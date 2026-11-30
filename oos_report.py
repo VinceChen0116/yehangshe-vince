@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 from rules_registry import RULES, active_on
 
 UNIT = 650.0
-PARALLEL_START = dt.date(2026, 11, 16)   # 旧规则 L 账户与 baseline B 并行实盘起始日（用户 11/16 定）
+PARALLEL_START = dt.date(2026, 11, 16)   # 旧规则 L 账户与 baseline B 并行实盘起始日（用户 11/16 定；11/30 起停掉 L，最后一天 11/27）
 
 
 def load(pattern: str) -> list[dict]:
