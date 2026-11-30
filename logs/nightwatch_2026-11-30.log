@@ -8,3 +8,15 @@
 20:34:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 40 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 97 页 · 8 段待补
 20:35:02 [INFO] nightwatch_run: 【NW健康】units 423 报价覆盖 1.0 成交缺口 True 成交年龄 0.9571018218994141s 连接 True 数据就绪 False
 20:35:12 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 110 页 · 8 段待补
+20:35:22 [INFO] nightwatch_run: 【NW倾向】待命 CALL 40 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 114 页 · 8 段待补
+20:35:27 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 118 页 · 8 段待补
+20:35:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 123 页 · 8 段待补
+20:35:57 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 126 页 · 8 段待补
+20:36:07 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 40 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 132 页 · 8 段待补
+20:36:23 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 138 页 · 8 段待补
+20:36:33 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 40 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 68 页 · 8 段待补
+20:36:43 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 73 页 · 8 段待补
+20:36:48 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 76 页 · 8 段待补
+20:37:43 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 98 页 · 8 段待补
+20:37:48 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 100 页 · 8 段待补
+20:40:03 [INFO] nightwatch_run: 【NW健康】units 850 报价覆盖 1.0 成交缺口 True 成交年龄 2.5457592010498047s 连接 True 数据就绪 False
