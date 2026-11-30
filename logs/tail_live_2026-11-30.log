@@ -36,3 +36,4 @@
 21:00:23 [INFO] tail.engine: 【倾向】中性 CALL 0 / PUT 10.0 分差 10 < 21 | strike_bias=弃权；charm_hedge_flow=PUT10.0；key_level=弃权；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=弃权；gex_regime=弃权（GEX 覆盖率 15% < 20%）；atm_flow_5m=PUT0
 21:00:29 [INFO] tail.engine: 【倾向】待命 CALL 0 / PUT 0 不在美东 15:30–16:00 | 
 21:00:29 [INFO] tail.engine: 【健康】现价 7344.1 报价延迟 24s 成交桶延迟 84s 现用合约 40 方向已知 0.845 信号 73 配额剩 51090 今日用 5562 本进程用 1485 推送 3 降级 Skew 不可用：没有合约或已到期；Charm 不可用：距到期不足 10 秒
+21:01:02 [INFO] tail.engine: 收盘总结已推送，退出（--exit-after-close）
