@@ -30,3 +30,4 @@
 20:54:08 [INFO] tail.engine: 【推送】中性（原始 中性，CALL 10.0 / PUT 15，证据分歧）
 20:54:13 [INFO] tail.engine: 【倾向】CALL CALL 60.0 / PUT 0  | strike_bias=弃权；charm_hedge_flow=CALL10.0；key_level=CALL15；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=CALL35；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
 20:57:11 [WARNING] yhs.client: 429 /v1/flow/tickers/SPX/bucket（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:58:12 [WARNING] yhs.client: 429 /v1/flow/tickers/SPX/bucket（RATE_LIMITED），按 Retry-After 等待 1.0s

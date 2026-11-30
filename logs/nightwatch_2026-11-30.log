@@ -76,3 +76,10 @@
 20:56:38 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 55 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 163 页 · 8 段待补
 20:57:03 [INFO] nightwatch_run: 【NW倾向】待命 CALL 30 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 177 页 · 8 段待补
 20:57:13 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 55 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 181 页 · 8 段待补
+20:57:23 [INFO] nightwatch_run: 【NW倾向】待命 CALL 30 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 186 页 · 8 段待补
+20:57:33 [INFO] nightwatch_run: 【NW倾向】待命 CALL 30 / PUT 10 · 证据分歧 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 192 页 · 8 段待补
+20:57:38 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 30 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 194 页 · 8 段待补
+20:57:48 [INFO] nightwatch_run: 【NW倾向】待命 CALL 15 / PUT 40 · 证据分歧 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 196 页 · 8 段待补
+20:57:58 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 55 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 198 页 · 8 段待补
+20:58:03 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：GEX 内容已 47 秒，超过 45 秒门槛（收到时 42 秒，收包后又过了 5 秒）；成交分页追补中 · 最近段优先 · 待补段已读 201 页 · 8 段待补
+20:58:13 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 55 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 205 页 · 8 段待补
