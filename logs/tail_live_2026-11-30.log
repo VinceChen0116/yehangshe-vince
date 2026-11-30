@@ -31,3 +31,5 @@
 20:54:13 [INFO] tail.engine: 【倾向】CALL CALL 60.0 / PUT 0  | strike_bias=弃权；charm_hedge_flow=CALL10.0；key_level=CALL15；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=CALL35；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
 20:57:11 [WARNING] yhs.client: 429 /v1/flow/tickers/SPX/bucket（RATE_LIMITED），按 Retry-After 等待 1.0s
 20:58:12 [WARNING] yhs.client: 429 /v1/flow/tickers/SPX/bucket（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:59:15 [INFO] tail.engine: 【倾向】中性 CALL 25.0 / PUT 30 证据分歧 分差 5 < 21 | strike_bias=弃权；charm_hedge_flow=CALL10.0；key_level=CALL15；skew_rr25=弃权；breakout_integrity=PUT15；rejection_reversal=PUT15；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=弃权
+20:59:15 [INFO] tail.engine: 【健康】现价 7362.22 报价延迟 -58s 成交桶延迟 73s 现用合约 40 方向已知 0.842 信号 64 配额剩 51278 今日用 5374 本进程用 1392 推送 3 降级 无
