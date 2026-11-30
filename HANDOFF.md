@@ -425,3 +425,5 @@ python3 archive.py --dry-run                 # 只看计划
   日志 `logs/nightwatch_<日期>.log`（【NW倾向】【NW健康】【NW推送】），16:02 关掉并推收盘总结。它自己限本进程 ≤3000 units。
 * 定时任务（均绑定本会话，周一至周五，美东）：我们的观察台 trig_01FNsW1kekDNYZ4W3VAGVkhv 14:45；
   分享版 trig_0144VuL5uvkpEXUTEV7Q8YuY 15:25 唤醒、15:30 启动，16:02 停，收盘报告 reports/nightwatch_<日期>.md。
+* 11-30 用户定：停掉我们自己的观察台（定时任务 trig_01FNsW1kekDNYZ4W3VAGVkhv 已停用，代码保留），只跑分享版（trig_0144VuL5uvkpEXUTEV7Q8YuY，15:30 启动）。
+  原因：11-30 两套同时跑把同一 key 的 60 RPM 限频占满，分享版成交补页全程没追上（全程待命，2,500+ units），我们的观察台更新被拖慢数分钟。
