@@ -1,3 +1,10 @@
 20:30:02 [INFO] nightwatch_run: 已启动分享版工作台 pid=2221 端口 8767
 20:30:12 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：有效期权报价不足50%；等待首轮成交数据；本轮成交覆盖不足；等待重新查询
 20:30:12 [INFO] nightwatch_run: 【NW健康】units 2 报价覆盖 0.0 成交缺口 True 成交年龄 Nones 连接 True 数据就绪 False
+20:30:22 [INFO] nightwatch_run: 【NW倾向】待命 CALL 55 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 3 页
+20:30:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 13 页 · 2 段待补
+20:30:52 [INFO] nightwatch_run: 【NW倾向】待命 CALL 55 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 15 页 · 2 段待补
+20:30:57 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 18 页 · 3 段待补
+20:34:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 40 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 97 页 · 8 段待补
+20:35:02 [INFO] nightwatch_run: 【NW健康】units 423 报价覆盖 1.0 成交缺口 True 成交年龄 0.9571018218994141s 连接 True 数据就绪 False
+20:35:12 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 110 页 · 8 段待补
