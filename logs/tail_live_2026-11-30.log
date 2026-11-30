@@ -24,3 +24,8 @@
 20:43:48 [INFO] tail.engine: 【推送】CALL（原始 CALL，CALL 60 / PUT 0）
 20:46:14 [INFO] tail.engine: 【健康】现价 7363.29 报价延迟 -59s 成交桶延迟 71s 现用合约 40 方向已知 0.837 信号 49 配额剩 53308 今日用 3344 本进程用 1112 推送 2 降级 无
 20:49:16 [INFO] tail.engine: 【倾向】CALL CALL 50.0 / PUT 0  | strike_bias=CALL40；charm_hedge_flow=CALL10.0；key_level=弃权；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=弃权；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
+20:51:20 [INFO] tail.engine: 【倾向】PUT CALL 0 / PUT 35  | strike_bias=弃权；charm_hedge_flow=PUT20；key_level=弃权；skew_rr25=弃权；breakout_integrity=PUT15；rejection_reversal=弃权；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=弃权
+20:51:27 [INFO] tail.engine: 【倾向】CALL CALL 70 / PUT 0  | strike_bias=弃权；charm_hedge_flow=CALL20；key_level=CALL15；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=CALL35；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
+20:52:53 [INFO] tail.engine: 【倾向】中性 CALL 10.0 / PUT 15 证据分歧 分差 5 < 21 | strike_bias=弃权；charm_hedge_flow=CALL10.0；key_level=弃权；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=PUT15；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
+20:54:08 [INFO] tail.engine: 【推送】中性（原始 中性，CALL 10.0 / PUT 15，证据分歧）
+20:54:13 [INFO] tail.engine: 【倾向】CALL CALL 60.0 / PUT 0  | strike_bias=弃权；charm_hedge_flow=CALL10.0；key_level=CALL15；skew_rr25=弃权；breakout_integrity=弃权；rejection_reversal=CALL35；gex_regime=-0（正 Gamma：0 分，钉住风险）；atm_flow_5m=CALL0
