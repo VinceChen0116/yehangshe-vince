@@ -27,6 +27,7 @@ class ParallelLegacyTest(unittest.TestCase):
 
     def build(self, **over):
         cfg = SystemConfig.load(None)
+        cfg.live_parallel_legacy = True          # 11/30 起默认关；这里测打开时的行为
         cfg.trades_csv = "live/trades_2026-11-16.csv"
         for k, v in over.items():
             setattr(cfg, k, v)
@@ -63,6 +64,9 @@ class ParallelLegacyTest(unittest.TestCase):
             self.assertIsNotNone(acc["L"].trader.notifier)
         finally:
             self._notifier = None
+
+    def test_default_off(self):              # 11/30 用户定：停掉旧规则 L，只跑 baseline
+        self.assertFalse(SystemConfig().live_parallel_legacy)
 
     def test_switch_off(self):
         self.assertEqual(sorted(a.name for a in self.build(live_parallel_legacy=False)), ["A", "B"])
