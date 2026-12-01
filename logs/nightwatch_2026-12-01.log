@@ -1,0 +1,4 @@
+20:20:04 [INFO] nightwatch_run: 已启动分享版工作台 pid=427 端口 8767，Flow 实时推送：开
+20:20:09 [INFO] nightwatch_run: 【NW成交通道】rest · 
+20:20:09 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：行情源尚未连接；尚未进入美东15:30至收盘的方向观察窗口；有效期权报价不足50%；尚未收到 Live GEX；等待首轮成交数据；本轮成交覆盖不足；等待重新查询
+20:20:09 [INFO] nightwatch_run: 【NW健康】units None 报价覆盖 0 成交缺口 True 成交年龄 Nones 连接 False 数据就绪 False 成交通道 rest
