@@ -143,7 +143,7 @@ def main(argv=None):
                    (pb.get("regime") or {}).get("label"), (pb.get("pin") or {}).get("state"))
             if key != last_key:
                 last_key = key
-                log.info("【NW倾向】%s %s | 阻挡：%s", LABEL.get(d, d), describe(pb),
+                log.info("【NW倾向】%s %s · 现价 %s | 阻挡：%s", LABEL.get(d, d), describe(pb), s.get("spot"),
                          "；".join(map(str, pb.get("blockers") or [])) or "无")
             now_et = et_now()
             m = now_et.replace(second=0, microsecond=0)
@@ -160,12 +160,12 @@ def main(argv=None):
                 pending = (d, cnt)
                 if cnt >= 2 and d != pushed:
                     pushed = d
-                    log.info("【NW推送】%s %s", LABEL.get(d), describe(pb))
+                    log.info("【NW推送】%s %s · 现价 %s", LABEL.get(d), describe(pb), s.get("spot"))
                     body = describe(pb)
                     ev = evidence_lines(pb)
                     if ev:
                         body += "\n" + "\n".join(ev)
-                    push(LABEL.get(d), f"{body}\n{now_et:%H:%M:%S} ET",
+                    push(LABEL.get(d), f"{body}\nSPX {s.get('spot')} · {now_et:%H:%M:%S} ET",
                          {"CALL": 0x2ECC71, "PUT": 0xE74C3C}.get(d, 0x95A5A6))
             if (pb.get("pin") or {}).get("state") == "ACTIVE" and not pin_pushed:
                 pin_pushed = True
