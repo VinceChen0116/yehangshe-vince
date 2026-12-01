@@ -1024,3 +1024,61 @@
 22:36:22 [INFO] yhs.archive: 存档 2026-10-19 完成
 22:36:22 [INFO] yhs.archive: 【Dealer GEX】2026-10-19 新存档 0 只
 22:36:22 [INFO] yhs.archive: 本次存档结束。本进程计费调用 0 次，免费调用 0 次；服务端剩余配额 未知 / 100000；按端点：{}
+00:13:38 [INFO] yhs.archive: ===== 存档 2026-11-30：54 只标的（全部近端到期）=====
+00:13:38 [INFO] yhs.archive:   AAPL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   AMD   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   AMZN  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   ANT   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   APLD  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   ASTS  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   AVGO  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   BABA  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   BE    12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   BMNR  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   COIN  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   CRWD  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   CRWV  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   DELL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   GME   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   GOOG  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   GOOGL 12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   HOOD  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   INTC  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   IREN  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MARA  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   META  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MRNA  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MRVL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MSFT  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MSTR  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   MU    12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NBIS  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NFLX  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NKE   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NOW   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NU    12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   NVDA  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   ONDS  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   ORCL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   PLTR  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   PYPL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   QCOM  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   QQQ   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   RIOT  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   RIVN  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   RKLB  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SKHY  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SMCI  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SNDK  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SOFI  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SOXL  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   SPY   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   TLT   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   TQQQ  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   TSLA  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   TSM   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   WMT   12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive:   WULF  12-04:待拉取  12-11:待拉取
+00:13:38 [INFO] yhs.archive: 存档 2026-11-30 完成
+00:13:38 [INFO] yhs.archive: 【Dealer GEX】2026-11-30 新存档 0 只
+00:13:38 [INFO] yhs.archive: 本次存档结束。本进程计费调用 0 次，免费调用 0 次；服务端剩余配额 未知 / 100000；按端点：{}
