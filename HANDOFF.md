@@ -447,3 +447,15 @@ python3 archive.py --dry-run                 # 只看计划
 ## R. 停掉旧规则 L 账户（2026-11-30 用户定）
 * `config.live_parallel_legacy = False`：11/30 起实盘只跑 baseline（B，另有 A 严格异动池账户照旧）。L 并行期 11/16–11/27 共 9 个交易日，
   结果留在 `backtests/oos/live.md` 的"并行对比"段（B 48 笔 +$2,658 / L 204 笔 −$5,507）。
+
+## T. B 候选淘汰记录（2026-11-30 用户要求；只记录，不影响开仓，不是规则改动）
+* 实盘（12/1 起）：`config.bl_candidate_log=True`。B 每轮每只没持仓的标的，判定结果逐条写 `yhs_data/candidates/<日期>.jsonl`，
+  收盘压缩为 `live/candidates_<日期>.jsonl.gz`（随日志一起提交）。outcome：signal / no_signal（reasons = 悬崖 / 跳板 / 逼空各自没通过的原因）/
+  blocked（开仓门槛：已有持仓、当日 2 笔、冷却、15:00 后、半日市 12:00 后）/ stale / opened / skipped / exec_rejected。
+  frame = Heatmap 快照标记 T，at = 实际判定时刻（T+5 之后）。
+* "差一点就开"（几何与触发通过但评分 < 55、日内衰竭拦截）同时在日志里打一行【baseline·候选未过】。
+* 统计：`python3 candidate_log.py live/candidates_<日期>.jsonl.gz`（各结构没通过原因的次数、差一点就开的清单、出了信号的去向）。
+* 历史日回补：`python3 candidates_replay.py --date D --summary`（0 配额，读 Heatmap 存档；服务端只留 3 个交易日，先
+  `python3 archive.py --date D --tickers <当天 B 名单>`）。开仓门槛按当天实盘交易明细复刻。11/16 验证：UBER / AVGO / AMD 三笔开仓时刻一致，
+  PFE 11:01 / 11:16 信号实盘同样没开成；只有 PFE 10:51 一根回放有信号、实盘没有（快照差异）。
+* 定时任务第 6 步的提交清单没写这个文件（任务提示改不了，classifier 拒绝），每天收盘手动一起提交。

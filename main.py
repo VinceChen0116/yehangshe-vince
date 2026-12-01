@@ -336,6 +336,15 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     # 2026-11-26 用户定（11/27 起，rules_registry: mark_5s）：B 持仓用 option-quotes 实时推送（0 配额）每 bl_stream_mark_s 秒盯一次；
     # 推送不健康时 B 自动退回每分钟 REST。A / L 不变。
     b_acc = next((a for a in accounts if a.name == "B"), None)
+    # 2026-11-30 用户要求：B 每轮每只标的的候选判定 / 淘汰原因落盘（只记录，不影响开仓）→ 收盘压缩为 live/candidates_<日期>.jsonl.gz
+    cand_log = None
+    if b_acc is not None and cfg.bl_candidate_log and hasattr(b_acc.engine, "cand_log"):
+        try:
+            from candidate_log import CandidateLog
+            cand_log = CandidateLog(day, data_dir=cfg.data_dir, out_dir=os.path.dirname(cfg.trades_csv) or "live")
+            b_acc.engine.cand_log = cand_log
+        except Exception as e:  # noqa: BLE001
+            log.warning("【候选记录】启动失败（不影响交易）：%s", e)
     qstream = None
     if quotes and b_acc is not None and cfg.bl_stream_quotes and cfg.bl_stream_mark_s > 0:
         try:
@@ -541,6 +550,12 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
         if flow_rec is not None:
             import flow_stream
             flow_stream.finish_background(flow_rec)
+        if cand_log is not None:
+            try:
+                out = cand_log.finish()
+                log.info("【候选记录】%s：%d 条 → %s", day, cand_log.n, out)
+            except Exception as e:  # noqa: BLE001
+                log.warning("【候选记录】收尾失败：%s", e)
 
 
 # =============================================================================

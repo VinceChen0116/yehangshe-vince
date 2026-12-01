@@ -671,6 +671,7 @@ class BaselineJudge:
         self.cfg = cfg
         self.frames: dict = {}            # 标的 → [Frame]（当天）
         self.last_reason: dict = {}
+        self.last_reasons: dict = {}    # 标的 → 每个结构没通过的原因列表（候选淘汰记录用）
 
     def observe(self, ticker: str, payload: dict, frame_t: dt.datetime, ref_date: dt.date):
         """记录一根快照。返回 (Frame, HeatmapSnapshot, 是否新快照)；同一根快照重复喂入时不重复记录、也不再出信号。"""
@@ -737,6 +738,7 @@ class BaselineJudge:
             if best is None or sig.score > best.score:
                 best = sig
         self.last_reason[ticker] = "；".join(reasons)
+        self.last_reasons[ticker] = reasons
         return best
 
 
@@ -1035,6 +1037,18 @@ class BaselineEngine(SessionEngine):
         super().__init__(cfg, client, detector, trader)
         self.judge = BaselineJudge(cfg)
         self.spot_override = None     # 可选 callable(position, now) -> 实时现价（实盘 Call/Put 平价反推；回放 1 分钟真实标的价）
+        self._pending_frame: dict = {}
+        self.cand_log = None          # 可选 candidate_log.CandidateLog：逐条记录候选判定 / 淘汰原因（只记录，不影响开仓）
+
+    def _cand(self, ticker: str, frame_t: dt.datetime, now_et: dt.datetime, outcome: str, **kw) -> None:
+        if self.cand_log is None:
+            return
+        try:
+            self.cand_log.write({"day": now_et.date().isoformat(), "frame": frame_t.strftime("%H:%M"),
+                                 "at": now_et.strftime("%H:%M:%S"), "ticker": ticker,
+                                 "spot": self.last_spot.get(ticker), "outcome": outcome, **kw})
+        except Exception as e:  # noqa: BLE001  记录失败不影响交易
+            log.debug("候选记录写入失败：%s", e)
 
     def can_enter(self, ticker: str, now_et: dt.datetime):
         """baseline 开仓门槛（2026-10-20 用户定）：不限持仓数量 / 每天笔数 / 午前笔数；保留 15:00 截止、
@@ -1074,16 +1088,27 @@ class BaselineEngine(SessionEngine):
             return
         if (now_et - frame_t).total_seconds() > self.cfg.max_snapshot_age_min * 60:
             log.info("【baseline】%s 快照 %s 已过时，不出信号", ticker, frame_t.strftime("%H:%M"))
+            self._cand(ticker, frame_t, now_et, "stale")
             return
         ok, why = self.can_enter(ticker, now_et)
         if not ok:
+            self._cand(ticker, frame_t, now_et, "blocked", why=why)
             return
+        self.judge.last_reasons.pop(ticker, None)
         sig = self.judge.evaluate(ticker, snap, now_et)
+        reasons = list(self.judge.last_reasons.get(ticker) or [])
         if sig is not None:
             log.info("【baseline·信号】%s %s", ticker, sig.describe())
             self.pending[ticker] = sig
+            self._pending_frame[ticker] = frame_t
+            self._cand(ticker, frame_t, now_et, "signal", score=round(sig.score, 1), structure=sig.cand.structure_type,
+                       trigger=sig.cand.trigger, detail=sig.describe(), reasons=reasons)
         else:
             log.debug("【baseline·无信号】%s %s", ticker, self.judge.last_reason.get(ticker, ""))
+            self._cand(ticker, frame_t, now_et, "no_signal", reasons=reasons or ["数据不足（没有可判定的快照）"])
+            near = [r for r in reasons if "几何与触发通过但评分" in r or "日内衰竭拦截" in r]
+            if near and self.cand_log is not None:
+                log.info("【baseline·候选未过】%s %s", ticker, "；".join(near)[:400])
 
     def mark_open(self, now_et: dt.datetime) -> None:
         for pos in list(self.trader.open_positions()):
@@ -1104,10 +1129,16 @@ class BaselineEngine(SessionEngine):
             ok, why = self.can_enter(sig.ticker, now_et)
             if not ok:
                 skipped.append(f"{sig.ticker}({sig.score:.0f},{why})")
+                self._cand(sig.ticker, self._pending_frame.get(sig.ticker, sig.time_et), now_et, "skipped", score=round(sig.score, 1), why=why)
                 continue
             self._record_flow(sig, now_et)
             if self.trader.open_position(self.client, sig, now_et) is not None:
                 opened.append(f"{sig.ticker}({sig.score:.0f})")
+                self._cand(sig.ticker, self._pending_frame.get(sig.ticker, sig.time_et), now_et, "opened", score=round(sig.score, 1),
+                           why=sig.cand.structure_type)
+            else:
+                self._cand(sig.ticker, self._pending_frame.get(sig.ticker, sig.time_et), now_et, "exec_rejected", score=round(sig.score, 1),
+                           why="执行层放弃（价差 / 单价上限 / 无报价等，见日志【阶段4·放弃】）")
         log.info("【baseline·排序】%s 本轮信号 %d 个 → 开仓 %s%s", now_et.strftime("%H:%M"), len(ranked),
                  "、".join(opened) or "无", ("；未开：" + "、".join(skipped[:8])) if skipped else "")
 
