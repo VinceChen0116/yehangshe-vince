@@ -34,6 +34,8 @@ class Config:
     massive_spot_key: str = field(default="", repr=False)
     nightwatch_max_units: int = 3000
     nightwatch_flow_stream: bool = False
+    # [本地修改 2026-12-01，用户定] 成交来源：rest = 原版逐单分页；bucket = 夜航社 0DTE 每分钟汇总
+    nightwatch_flow_source: str = "rest"
 
     @classmethod
     def from_env(cls):
@@ -51,6 +53,7 @@ class Config:
             massive_spot_key=os.getenv("MASSIVE_SPOT_API_KEY", "").strip(),
             nightwatch_max_units=int(os.getenv("NIGHTWATCH_MAX_UNITS", "3000")),
             nightwatch_flow_stream=os.getenv("NIGHTWATCH_FLOW_STREAM") == "1",
+            nightwatch_flow_source=os.getenv("NIGHTWATCH_FLOW_SOURCE", "rest"),
         )
 
     @property

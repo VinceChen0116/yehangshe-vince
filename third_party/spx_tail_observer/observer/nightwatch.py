@@ -33,6 +33,15 @@ INDEX_INTERVAL = 5
 CHAIN_PATH = "/v1/options/chain-snapshot/SPX"
 GEX_PATH = "/v1/derived/dealer-gex/SPX/live"
 FLOW_PATH = "/v1/flow/trades"
+# [本地修改 2026-12-01，用户定] 每分钟汇总模式（NIGHTWATCH_FLOW_SOURCE=bucket）。
+# 原版逐单分页在 SPXW 0DTE 尾盘追不上（11-30、12-01 实测全程待命），推送又因同账户已有连接被拒。
+BUCKET_PATH = "/v1/flow/tickers/SPX/bucket"
+BUCKET_POLL_INTERVAL = 10      # 秒；没有新分钟时不发请求，只刷新覆盖时间
+BUCKET_READY_DELAY = 40        # 一分钟结束后约 40 秒才去拉（实测约 50 秒内可用）
+BUCKET_GIVE_UP = 300           # 一分钟的汇总 5 分钟后仍没有就跳过（计缺失）
+BUCKET_STALE = 180             # 最新已拉到的汇总分钟结束超过 3 分钟 → 成交缺口
+BUCKET_TOP_PAGES = 3
+BIG_MIN_PREMIUM = 50000        # 大单另查（≥$5 万），只用于异动提示，不计入成交量
 CONTRACT = re.compile(r"^(?:O:)?(SPXW)(\d{6})([CP])(\d{8})$")
 QUOTE_AGE_LIMIT = 45
 FUTURE_TOLERANCE = 2
@@ -254,6 +263,7 @@ class NightwatchEngine(Engine):
         self.flow_resync_at = None
         self.flow_transport = "rest"
         self.flow_stream_note = None
+        self.big_seen = set()   # [本地修改 2026-12-01] 汇总模式下已处理的大单 aggregate_id
         self.last_quote_ok = 0
         self.gex_checked_at = 0
         self.gex_http_status = None
@@ -310,6 +320,7 @@ class NightwatchEngine(Engine):
             if self.cfg.massive_spot_key:
                 self.index_note = "等待独立 SPX 现价"
             self.aggregate_seen.clear()
+            self.big_seen = set()   # [本地修改 2026-12-01]
             self.quote_results.clear()
             self.flow_rows = self.flow_polls = 0
             self.last_flow_ok = self.last_quote_ok = 0
@@ -752,6 +763,81 @@ class NightwatchEngine(Engine):
         self.flow_polls += int(count_poll)
         self.last_flow_ok = now
 
+    # ---------------------------------------------------------------- [本地修改 2026-12-01]
+    def apply_flow_bucket(self, start, summary, rows, now):
+        """一分钟汇总 → 每个合约最多三笔合成成交（主动买 / 主动卖 / 未知）。
+
+        汇总只给单合约 net = ask 侧 − bid 侧权利金，按同一分钟同侧（Call/Put）的方向已知占比拆分，属估算。
+        合成成交时间放在该分钟末（略早于整分钟边界），flow_at 放在分钟中点，保证落在正确的分钟窗口。
+        """
+        def known(side):
+            gross = number(summary.get(f"{side}_premium_usd")) or 0
+            k = (number(summary.get(f"{side}_ask_premium_usd")) or 0) + (number(summary.get(f"{side}_bid_premium_usd")) or 0)
+            return max(0., min(1., k/gross)) if gross > 0 else 0.
+        ratio = {"C": known("call"), "P": known("put")}
+        end, mid = start + 59.999, start + 30
+        for row in rows:
+            key = contract(row.get("contract_symbol"), self.day)
+            size, gross = number(row.get("flow_contracts")), number(row.get("gross_premium_usd"))
+            net = number(row.get("net_premium_usd")) or 0
+            if key is None or size is None or gross is None or size <= 0 or gross <= 0:
+                continue
+            k = min(1., max(ratio[key[1]], abs(net)/gross))
+            buy_p, sell_p = max(0., (k*gross+net)/2), max(0., (k*gross-net)/2)
+            unk_p = max(0., gross-buy_p-sell_p)
+            q = self.option(key)
+            if q.first_observed is None:
+                q.first_observed = now
+            sym = row.get("contract_symbol")
+            for side, prem in (("BUY", buy_p), ("SELL", sell_p), ("UNKNOWN", unk_p)):
+                n = size*prem/gross
+                if n <= 0:
+                    continue
+                trade = {"ts": end, "flow_at": mid, "size": n, "price": prem/n/100, "premium": prem,
+                         "aggregate_id": f"bucket:{int(start)}:{sym}:{side}", "side": side,
+                         "quality": round(k, 2) if side != "UNKNOWN" else .5, "sampled": True, "bucket": True}
+                if q.trades and end < q.trades[-1]["ts"]:
+                    q.trades.append(trade)
+                    q.trades = deque(sorted(q.trades, key=lambda t: t["ts"]))
+                else:
+                    q.trades.append(trade)
+                d = self.daily[key]
+                d["volume"] += n
+                d["premium"] += prem
+                d[{"BUY": "buy", "SELL": "sell", "UNKNOWN": "unknown"}[side]] += n
+        self.flow_rows += len(rows)
+
+    def apply_big_print(self, row, now):
+        """大单只用于原版异动提示（large_ask_trade），不计入成交量，避免与汇总重复。"""
+        if row.get("kind") != "order":
+            return
+        key = contract(row.get("contract_symbol"), self.day)
+        ts = stamp(row.get("occurred_at"))
+        identity = row.get("aggregate_id")
+        size, premium = number(row.get("contracts")), number(row.get("premium_usd"))
+        bid, ask = number(row.get("nbbo_bid_usd")), number(row.get("nbbo_ask_usd"))
+        if (key is None or ts is None or not identity or identity in self.big_seen or size is None or size <= 0
+                or premium is None or premium <= 0 or bid is None or ask is None or not 0 < bid <= ask):
+            return
+        self.big_seen.add(identity)
+        if ts < self.started_at or now-ts > 60 or ts > now+FUTURE_TOLERANCE:
+            return
+        price = premium/size/100
+        if bid <= price <= ask and ask > bid:
+            pos = (price-bid)/(ask-bid)
+            side = "BUY" if pos >= .8 else "SELL" if pos <= .2 else "UNKNOWN"
+        else:
+            side = "UNKNOWN"
+        trade = {"ts": ts, "flow_at": ts, "size": size, "price": price, "premium": premium, "aggregate_id": identity,
+                 "side": side, "quality": 1 if side != "UNKNOWN" else .5, "sampled": True}
+        q = self.option(key)
+        current = q.bid, q.ask
+        q.bid, q.ask = bid, ask
+        if self.spot and 0 <= now-self.spot_at <= 45:
+            self.detect(key, ts, trade, "大单单独查询（≥$5 万）；按该订单 NBBO 估算方向；成交量来自每分钟汇总")
+        q.bid, q.ask = current
+    # ---------------------------------------------------------------- [本地修改结束]
+
     def analytics(self, q, now, remaining):
         if now-max(q.bid_at, q.ask_at) > 45:
             return None
@@ -1081,6 +1167,14 @@ class Service:
         self.blocked = False
         self.health_trace = deque(maxlen=380)
         self.run_log = run_log
+        # [本地修改 2026-12-01] 每分钟汇总模式的进度
+        self.bucket_mode = getattr(cfg, "nightwatch_flow_source", "rest") == "bucket"
+        self.bucket_next = self.bucket_last = None
+        self.bucket_missing = 0
+        self.big_due = 0
+        if self.bucket_mode:
+            engine.flow_transport = "bucket"
+            engine.flow_stream_note = "成交来源：夜航社每分钟汇总（本地修改，非原版逐单）"
 
     @property
     def flow_sweep(self):
@@ -1288,6 +1382,8 @@ class Service:
             self.flow_mark = max(e.started_at, session["open"].timestamp())
             self.reset_flow_work()
             self.flow_newest_seen = None
+            self.bucket_next = self.bucket_last = None   # [本地修改 2026-12-01]
+            self.bucket_missing, self.big_due = 0, 0
             self.due.clear()
         if self.blocked:
             self.sync_info()
@@ -1296,7 +1392,8 @@ class Service:
             self.reset_flow_work()
             self.due["flow"] = 0
             self.stream_repair = False
-        pending = {"discover": 3600} if not self.ready else {"gex": 10, "quotes": 10, "chain": 60, "flow": FLOW_POLL_INTERVAL}
+        pending = {"discover": 3600} if not self.ready else {"gex": 10, "quotes": 10, "chain": 60,
+                                                             "flow": BUCKET_POLL_INTERVAL if self.bucket_mode else FLOW_POLL_INTERVAL}
         while pending:
             # Re-evaluate deadlines after every HTTP call. Do not start another
             # paginated call when a GEX check is already due.
@@ -1391,7 +1488,72 @@ class Service:
             r = await c.get("/v1/options/quotes", params, "options.quotes")
             e.apply_quotes(r.data, time.time())
         elif job == "flow":
-            await self.flow_page(now)
+            if self.bucket_mode:   # [本地修改 2026-12-01]
+                await self.flow_buckets(now)
+            else:
+                await self.flow_page(now)
+
+    # ---------------------------------------------------------------- [本地修改 2026-12-01]
+    async def flow_buckets(self, now):
+        """每分钟汇总：补齐到最近一个已发布的整分钟；每分钟另查一页 ≥$5 万大单做异动提示。
+
+        覆盖口径：已核对到最近一个已发布的整分钟（通常比现在晚 1–2 分钟）。最新已拉到的分钟结束超过
+        BUCKET_STALE 秒仍没有新分钟，标成交缺口（原版规则照常待命）。
+        """
+        e, c = self.engine, self.client
+        day = e.day
+        t0 = time.monotonic()
+        session = e.session(now)
+        if self.bucket_next is None:
+            first = max(e.started_at - FLOW_LOOKBACK, session["open"].timestamp())
+            self.bucket_next = int(first // 60) * 60
+        minute_now = int(now // 60) * 60
+        while self.bucket_next < minute_now:
+            start = self.bucket_next
+            if now < start + 60 + BUCKET_READY_DELAY:
+                break
+            base = {"session_date": day, "window": "1m", "bucket_start_micros": int(start * 1_000_000)}
+            r = await c.get(BUCKET_PATH, dict(base, section="summary"))
+            zero = (r.data or {}).get("zero_dte") if isinstance(r.data, dict) else None
+            if not isinstance(zero, dict) or not zero.get("present"):
+                if now - (start + 60) > BUCKET_GIVE_UP:
+                    self.bucket_missing += 1
+                    self.bucket_next += 60
+                    continue
+                break
+            rows, cursor = [], None
+            for _ in range(BUCKET_TOP_PAGES):
+                params = dict(base, section="top_contracts", cohort="zero_dte", limit=100)
+                if cursor:
+                    params["cursor"] = cursor
+                r2 = await c.get(BUCKET_PATH, params)
+                d2 = r2.data if isinstance(r2.data, dict) else {}
+                rows.extend(x for x in (d2.get("rows") or []) if isinstance(x, dict))
+                cursor = d2.get("next_cursor") or r2.meta.get("next_cursor")
+                if not cursor:
+                    break
+            e.apply_flow_bucket(start, zero, rows, now + time.monotonic() - t0)
+            self.bucket_last = start
+            self.bucket_next += 60
+        if now >= self.big_due:
+            self.big_due = now + 60
+            r = await c.get(FLOW_PATH, {"session_date": day, "kind": "order", "tickers": "SPXW", "expirations": day,
+                                        "min_premium_usd": BIG_MIN_PREMIUM, "sort_by": "occurredAt",
+                                        "direction": "desc", "limit": FLOW_PAGE_SIZE}, "flow.trades")
+            for row in (r.data if isinstance(r.data, list) else []):
+                if isinstance(row, dict):
+                    e.apply_big_print(row, now + time.monotonic() - t0)
+        done = now + time.monotonic() - t0
+        latest_end = self.bucket_last + 60 if self.bucket_last is not None else None
+        stale = latest_end is None or done - latest_end > BUCKET_STALE
+        e.flow_gap = stale
+        if not stale:
+            e.flow_covered_at = done
+        e.flow_pending_pages = 0
+        e.flow_pending_ranges = int(max(0, (minute_now - self.bucket_next) // 60)) if self.bucket_next else 0
+        e.last_flow_ok = done
+        e.flow_polls += 1
+    # ---------------------------------------------------------------- [本地修改结束]
 
     async def flow_page(self, now):
         e = self.engine
@@ -1554,7 +1716,7 @@ def create_nightwatch_app(cfg, client=None, engine=None, *, run_log=TAIL_LOG_PAT
         tasks = [asyncio.create_task(worker())]
         if cfg.massive_spot_key:
             tasks.append(asyncio.create_task(index_worker()))
-        if cfg.nightwatch_flow_stream:
+        if cfg.nightwatch_flow_stream and cfg.nightwatch_flow_source != "bucket":   # [本地修改 2026-12-01] 汇总模式不连推送
             tasks.append(asyncio.create_task(service.stream_worker()))
         try:
             yield

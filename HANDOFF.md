@@ -428,3 +428,5 @@ python3 archive.py --dry-run                 # 只看计划
 * 11-30 用户定：12-01 起试用分享版原版的 Flow 实时推送（nightwatch_run.py 默认开，--no-stream 关）；连不上自动退回 REST。
 * 11-30 用户定：停掉我们自己的观察台（定时任务 trig_01FNsW1kekDNYZ4W3VAGVkhv 已停用，代码保留），只跑分享版（trig_0144VuL5uvkpEXUTEV7Q8YuY，15:30 启动）。
   原因：11-30 两套同时跑把同一 key 的 60 RPM 限频占满，分享版成交补页全程没追上（全程待命，2,500+ units），我们的观察台更新被拖慢数分钟。
+* 12-01 用户定：分享版成交来源改为每分钟汇总（本地修改，见 third_party/spx_tail_observer/LOCAL_CHANGES.md）；
+  nightwatch_run.py 默认 `--flow-source bucket`（`--flow-source rest [--stream]` 回到原版）。12-01 15:36 切换后首次"数据就绪"。

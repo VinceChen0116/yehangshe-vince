@@ -20,3 +20,16 @@
 20:31:16 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 115 页 · 8 段待补
 20:32:36 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 112 页 · 8 段待补
 20:32:46 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 114 页 · 8 段待补
+20:32:56 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 40 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 119 页 · 8 段待补
+20:33:06 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 124 页 · 8 段待补
+20:33:16 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 129 页 · 8 段待补
+20:33:32 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：GEX 内容已 48 秒，超过 45 秒门槛（收到时 44 秒，收包后又过了 4 秒）；成交分页追补中 · 最近段优先 · 待补段已读 137 页 · 8 段待补
+20:35:02 [INFO] nightwatch_run: 【NW健康】units 1310 报价覆盖 1.0 成交缺口 True 成交年龄 3.7902565002441406s 连接 True 数据就绪 False 成交通道 rest
+20:36:17 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 176 页 · 8 段待补
+20:36:22 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：成交分页追补中 · 最近段优先 · 待补段已读 177 页 · 8 段待补
+20:36:28 [INFO] (人工) 切换为每分钟汇总成交来源后重启（用户 12-01 定）
+20:36:31 [INFO] nightwatch_run: 已启动分享版工作台 pid=2284 端口 8767，成交来源：每分钟汇总（本地修改）
+20:36:36 [INFO] nightwatch_run: 【NW成交通道】bucket · 成交来源：夜航社每分钟汇总（本地修改，非原版逐单）
+20:36:36 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：有效期权报价不足50%；等待首轮成交数据；本轮成交覆盖不足；等待重新查询
+20:37:11 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 0 | 阻挡：无
+20:37:16 [INFO] nightwatch_run: 【NW推送】中性 CALL 0 / PUT 0

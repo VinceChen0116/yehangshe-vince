@@ -74,7 +74,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--log-file", default=None)
     ap.add_argument("--no-discord", action="store_true")
-    ap.add_argument("--no-stream", action="store_true", help="不开 Flow 实时推送（默认开，11-30 用户定 12-01 试用）")
+    ap.add_argument("--flow-source", default="bucket", choices=["bucket", "rest"],
+                    help="成交来源：bucket = 每分钟汇总（12-01 用户定，本地修改，默认）；rest = 原版逐单分页")
+    ap.add_argument("--stream", action="store_true", help="开原版 Flow 实时推送（仅 rest 模式；12-01 实测同账户已有连接被拒）")
     ap.add_argument("--start", default=START, help="启动时刻 HH:MM ET（默认 15:20；已过则立即启动）")
     a = ap.parse_args(argv)
     setup_logging("INFO", a.log_file)
@@ -100,12 +102,14 @@ def main(argv=None):
         log.error("没有 YHS_API_KEY")
         return 1
     env = dict(os.environ, NIGHTWATCH_API_KEY=cfg.api_key, OBSERVER_PORT=str(PORT), PYTHONUNBUFFERED="1")
-    if not a.no_stream:   # 分享版原版自带的 Flow WebSocket 推送模式（启动选项，不改它的代码）；连不上会自动退回 REST
+    env["NIGHTWATCH_FLOW_SOURCE"] = a.flow_source
+    if a.stream and a.flow_source == "rest":   # 原版 Flow WebSocket 推送；连不上会自动退回 REST
         env["NIGHTWATCH_FLOW_STREAM"] = "1"
     out = open(os.path.join(HERE, "logs", f"nightwatch_app_{today}.out"), "a", encoding="utf-8")
     proc = subprocess.Popen([VENV_PY, "-m", "observer.app", "--source", "nightwatch", "--port", str(PORT)],
                             cwd=APP_DIR, env=env, stdout=out, stderr=subprocess.STDOUT)
-    log.info("已启动分享版工作台 pid=%s 端口 %d，Flow 实时推送：%s", proc.pid, PORT, "关" if a.no_stream else "开")
+    log.info("已启动分享版工作台 pid=%s 端口 %d，成交来源：%s", proc.pid, PORT,
+             "每分钟汇总（本地修改）" if a.flow_source == "bucket" else ("逐单分页 + 实时推送" if a.stream else "逐单分页"))
     last_transport = None
     pending, pushed, last_key, last_health, pin_pushed = (None, 0), None, None, None, False
     last_pb, units = {}, None
@@ -130,7 +134,7 @@ def main(argv=None):
                 tr = last_transport
             if tr and tr != last_transport:
                 log.info("【NW成交通道】%s · %s", tr[0], tr[1] or "")
-                if not a.no_stream and last_transport is not None and tr[0] != last_transport[0]:
+                if a.stream and last_transport is not None and tr[0] != last_transport[0]:
                     push("成交通道变化", f"{'实时推送' if tr[0] == 'stream' else 'REST 逐页拉'} · {tr[1] or ''}", 0x5DADE2)
                 last_transport = tr
             units = (s.get("api") or {}).get("units", units)
