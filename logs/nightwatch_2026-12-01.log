@@ -46,3 +46,7 @@
 20:50:23 [INFO] nightwatch_run: 【NW推送】中性 CALL 30 / PUT 10 · 证据分歧
 20:50:29 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：A形反转 · 近价参考 7410P | 阻挡：无
 20:50:34 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：A形反转 · 近价参考 7410P
+20:50:39 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 形态：A形反转 · 近价参考 7410P | 阻挡：无
+20:50:49 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 30 / PUT 0 · 近价参考 7410C | 阻挡：无
+20:50:54 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 30 / PUT 0 · 近价参考 7410C
+20:51:00 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 形态：顺势延续 · 近价参考 7410P | 阻挡：无
