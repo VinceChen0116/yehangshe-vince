@@ -52,3 +52,10 @@
 20:51:00 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 形态：顺势延续 · 近价参考 7410P | 阻挡：无
 20:51:05 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 55 · 形态：顺势延续 · 近价参考 7410P
 20:52:41 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7410P | 阻挡：无
+20:53:21 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：GEX 内容已 49 秒，超过 45 秒门槛（收到时 39 秒，收包后又过了 10 秒）
+20:53:26 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7410P | 阻挡：无
+20:53:36 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：GEX 内容已 50 秒，超过 45 秒门槛（收到时 47 秒，收包后又过了 3 秒）
+20:53:46 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 30 · 近价参考 7410P | 阻挡：无
+20:54:11 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 30 / PUT 0 · 近价参考 7410C | 阻挡：无
+20:54:16 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 30 / PUT 0 · 近价参考 7410C
+20:54:21 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 近价参考 7410P | 阻挡：无
