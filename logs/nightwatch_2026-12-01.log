@@ -5,3 +5,5 @@
 20:20:14 [INFO] nightwatch_run: 【NW成交通道】rest · 同账户已有 Flow 连接 · 继续 REST
 20:20:24 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 55 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口；成交分页追补中 · 最近段优先 · 待补段已读 3 页
 20:20:29 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 65 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口；成交分页追补中 · 最近段优先 · 待补段已读 4 页
+20:20:34 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:20:39 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口；成交分页追补中 · 最近段优先 · 待补段已读 1 页
