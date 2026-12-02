@@ -322,7 +322,7 @@ class PaperTrader:
             log.info("【阶段4·放弃】%s %s 单张 $%.0f 超过上限 $%.0f，不开仓", sig.ticker, sym, cost * cfg.contract_multiplier, cap)
             return None
         p = Position(
-            position_id=f"P{now_et.strftime('%Y%m%d')}-{next(self._ids):04d}",
+            position_id=f"{getattr(self.cfg, 'position_id_prefix', 'P')}{now_et.strftime('%Y%m%d')}-{next(self._ids):04d}",
             ticker=sig.ticker, action=sig.structure.action, right=sig.structure.right,
             structure=sig.structure.structure, contract_symbol=sym, strike=strike, expiration=exp,
             entry_time=now_et, entry_spot=spot, entry_mid=mid, entry_option_price=round(cost, 4),

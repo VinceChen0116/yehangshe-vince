@@ -28,6 +28,7 @@ class ParallelLegacyTest(unittest.TestCase):
     def build(self, **over):
         cfg = SystemConfig.load(None)
         cfg.live_parallel_legacy = True          # 11/30 起默认关；这里测打开时的行为
+        cfg.live_shadow_relaxed_lock = False     # 影子组另测
         cfg.trades_csv = "live/trades_2026-11-16.csv"
         for k, v in over.items():
             setattr(cfg, k, v)
@@ -67,6 +68,27 @@ class ParallelLegacyTest(unittest.TestCase):
 
     def test_default_off(self):              # 11/30 用户定：停掉旧规则 L，只跑 baseline
         self.assertFalse(SystemConfig().live_parallel_legacy)
+
+    def test_shadow_account(self):           # 12/02 用户定：影子组 S，只换悬崖 / 跳板出场，不推 Discord
+        from notify import DiscordNotifier
+        import baseline as B
+        self._notifier = DiscordNotifier("")
+        try:
+            acc = {a.name: a for a in self.build(live_parallel_legacy=False, live_shadow_relaxed_lock=True)}
+        finally:
+            self._notifier = None
+        self.assertEqual(sorted(acc), ["A", "B", "S"])
+        s, b = acc["S"], acc["B"]
+        self.assertIsNone(s.trader.notifier)
+        self.assertIsNotNone(b.trader.notifier)
+        self.assertEqual(s.tickers, b.tickers)
+        self.assertEqual(s.cfg.trades_csv, "live/trades_2026-11-16_S.csv")
+        self.assertEqual(s.cfg.position_id_prefix, "S")
+        self.assertEqual(b.cfg.position_id_prefix, "P")
+        self.assertEqual(b.trader.ew_by_struct, {})
+        self.assertIsNone(b.cfg.bl_exit_overrides_by_structure)
+        self.assertEqual(sorted(s.trader.ew_by_struct), sorted(B.SHADOW_STRUCTURES))
+        self.assertEqual(s.trader.ew_by_struct["CLIFF_STRUCTURE"].tier3_base_lock, 3.0)
 
     def test_switch_off(self):
         self.assertEqual(sorted(a.name for a in self.build(live_parallel_legacy=False)), ["A", "B"])

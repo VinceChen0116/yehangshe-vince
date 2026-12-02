@@ -29,8 +29,8 @@ PARALLEL_START = dt.date(2026, 11, 16)   # 旧规则 L 账户与 baseline B 并�
 def load(pattern: str) -> list[dict]:
     rows = []
     for f in sorted(glob.glob(pattern)):
-        if f.endswith(("_A.csv", "_L.csv")):
-            continue            # A 账户（严格异动）与 B 重复；L 是并行的旧规则账户（单独统计）。只算 B
+        if f.endswith(("_A.csv", "_L.csv", "_S.csv")):
+            continue            # A 账户（严格异动）与 B 重复；L 是并行的旧规则账户、S 是影子组（单独统计）。只算 B
         with open(f, encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
                 try:
@@ -88,6 +88,57 @@ def parallel_section() -> list[str]:
         b = [r for r in rows["B"] if str(r["day"]) == d]
         l = [r for r in rows["L"] if str(r["day"]) == d]
         out.append(f"| {d} | {len(b)} | {sum(r['pnl'] for r in b):+,.0f} | {len(l)} | {sum(r['pnl'] for r in l):+,.0f} |")
+    return out
+
+
+SHADOW_START = dt.date(2026, 12, 3)   # 影子组 S（悬崖 / 跳板放宽锁利）起始日（用户 12/02 定，跑约半个月再看）
+
+
+def _trades(path: str) -> list[dict]:
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8-sig") as fh:
+        return list(csv.DictReader(fh))
+
+
+def shadow_section() -> list[str]:
+    """B（现行规则） vs S（影子组：悬崖 / 跳板峰值 < 40% 只保本不锁利）。按（标的、开仓分钟、方向）配对逐笔比较；
+    S 拿得更久，之后的同票冷却 / 每天 2 笔会和 B 分叉，未配对的单单列。"""
+    days = sorted({os.path.basename(f)[7:17] for f in glob.glob(os.path.join("live", "trades_????-??-??_S.csv"))
+                   if os.path.basename(f)[7:17] >= str(SHADOW_START)})
+    out = ["", f"## 影子组 S vs B（{SHADOW_START} 起；S 只改悬崖 / 跳板：峰值 < 40% 时只保本 +3%，不按棘轮锁利、现货不锁 50%）", ""]
+    if not days:
+        return out + ["> 还没有影子组交易日。"]
+    allb, alls, pairs, only_b, only_s = [], [], [], [], []
+    for d in days:
+        b = _trades(os.path.join("live", f"trades_{d}.csv"))
+        sh = _trades(os.path.join("live", f"trades_{d}_S.csv"))
+        allb += b
+        alls += sh
+        key = lambda r: (r["ticker"], r["entry_time"][:16], r["action"])
+        bm, sm = {key(r): r for r in b}, {key(r): r for r in sh}
+        for k in bm.keys() & sm.keys():
+            pairs.append((bm[k], sm[k]))
+        only_b += [bm[k] for k in bm.keys() - sm.keys()]
+        only_s += [sm[k] for k in sm.keys() - bm.keys()]
+    def roi_rows(rs):
+        return [dict(day=dt.date.fromisoformat(r["entry_time"][:10]), roi=float(r["realized_roi_pct"])) for r in rs]
+    act = lambda rs: [r for r in rs if r.get("bl_structure") in ("CLIFF_STRUCTURE", "SPRINGBOARD_STRUCTURE")]
+    out += [HEAD.replace("| 段 |", "| 账户 |", 1)]
+    for name, rs in (("B 全部", allb), ("S 全部", alls), ("B 悬崖+跳板", act(allb)), ("S 悬崖+跳板", act(alls))):
+        out.append(f"| {name}（实际 ${sum(float(r['realized_pnl']) for r in rs):+,.0f}） " + stats(roi_rows(rs)))
+    diff = [p for p in pairs if p[0]["realized_roi_pct"] != p[1]["realized_roi_pct"]]
+    out += ["", f"同一笔单（配对 {len(pairs)} 笔）出场不同的 {len(diff)} 笔：", "",
+            "| 日期 | 标的 | 结构 | B 出场 | B ROI | S 出场 | S ROI | 差（S−B） |", "|---|---|---|---|---|---|---|---|"]
+    for b, sh in sorted(diff, key=lambda p: p[0]["entry_time"]):
+        rb, rs_ = float(b["realized_roi_pct"]), float(sh["realized_roi_pct"])
+        out.append(f"| {b['entry_time'][:16].replace('T', ' ')} | {b['ticker']} | {b.get('bl_structure', '')[:5]} | "
+                   f"{b['exit_time'][11:16]} {b['exit_reason']} | {rb:+.1f}% | {sh['exit_time'][11:16]} {sh['exit_reason']} | {rs_:+.1f}% | {rs_ - rb:+.1f} |")
+    if only_b or only_s:
+        out += ["", f"只在 B 开的 {len(only_b)} 笔、只在 S 开的 {len(only_s)} 笔（S 持仓更久导致同票冷却 / 每天 2 笔分叉）：" +
+                "、".join(f"{r['entry_time'][5:16].replace('T', ' ')} {r['ticker']}（B {float(r['realized_roi_pct']):+.0f}%）" for r in only_b) +
+                ("；" if only_b and only_s else "") +
+                "、".join(f"{r['entry_time'][5:16].replace('T', ' ')} {r['ticker']}（S {float(r['realized_roi_pct']):+.0f}%）" for r in only_s)]
     return out
 
 
@@ -158,6 +209,7 @@ def main(argv=None) -> int:
         out.append(line + (f" {sum(d > r.decided for d in rep_days)} |" if rep else ""))
     spread = next(r for r in RULES if r.key == "spread_8")
     out += parallel_section()
+    out += shadow_section()
     out += ["", f"## 价差上限挡掉的信号（实盘日志，{spread.effective} 起为 8%）", "", "| 日期 | 次数 | 合约 |", "|---|---|---|"]
     for f in sorted(glob.glob(os.path.join("logs", "live_????-??-??.log"))):
         day = os.path.basename(f)[5:15]

@@ -41,6 +41,13 @@ RULES = [
 ]
 
 
+# 候选规则：只在影子账户跑，不进实盘 B（不算进上面的规则版本分段）。"决定日"之后的交易日才是它的样本外。
+CANDIDATES = [
+    Rule("shadow_relaxed_lock", "影子组 S：悬崖 / 跳板峰值 < 40% 只保本 +3%，不按棘轮锁利、现货 25% 档不锁涨幅、开盘不锁峰值 85%"
+         "（依据 backtests/after_exit/2026-12-02.md，样本内）", D(2026, 12, 2), D(2026, 12, 3), "exit"),
+]
+
+
 def last_decided(rules=RULES) -> dt.date:
     return max(r.decided for r in rules)
 

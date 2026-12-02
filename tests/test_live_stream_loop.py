@@ -85,7 +85,7 @@ class FakeStream:
 
 
 class LiveLoopTest(unittest.TestCase):
-    def run_day(self, day, stream_ok=True, until="10:00"):
+    def run_day(self, day, stream_ok=True, until="10:00", shadow=False):
         cfg = SystemConfig.load(None)
         cfg.flow_stream_record = False
         cfg.discord_heartbeat_min = 0
@@ -93,19 +93,24 @@ class LiveLoopTest(unittest.TestCase):
         clock = Clock(et_datetime(day, "09:20"))
         b, a = FakeAcc("B", clock), FakeAcc("A", clock)
         a.cfg.intraday_rules = "baseline"
+        accs = [b, a]
+        if shadow:
+            sh = FakeAcc("S", clock)
+            sh.trader.pos = [FakePos("O:AMD261130P00200000")]
+            accs.append(sh)
         client = mock.Mock(quota_remaining=99999)
         client.get.side_effect = lambda path, params=None: (
             {"data": {"session_date_et": day.isoformat()}} if "heatmap" in path else {"data": {"quotes": []}})
         stream = FakeStream(stream_ok)
         uni = [mock.Mock(ticker="NVDA")]
         with mock.patch.object(main, "et_now", clock.now), mock.patch.object(main.time, "sleep", clock.sleep), \
-                mock.patch.object(main, "build_live_accounts", return_value=(uni, [b, a])), \
+                mock.patch.object(main, "build_live_accounts", return_value=(uni, accs)), \
                 mock.patch.object(main, "is_strict", return_value=False), \
                 mock.patch.object(main, "finish_day"), \
                 mock.patch("quote_stream.start_background", return_value=stream), \
                 mock.patch("quote_stream.stop_background"):
             main.run_live_day(cfg, client, day, None)
-        return b, a, stream, clock
+        return (b, a, stream, clock) if not shadow else (b, a, stream, clock, accs[-1])
 
     @staticmethod
     def gaps(marks):
@@ -119,6 +124,13 @@ class LiveLoopTest(unittest.TestCase):
         self.assertTrue(stream.contracts)                            # 已订阅持仓合约 + 另一边
         self.assertIn("NVDA261130P00150000", [c.split(":")[-1] for c in stream.contracts])
         self.assertGreaterEqual(min(self.gaps(a.engine.marks)), 19)  # A 不受影响（分钟 / 20 秒）
+
+    def test_shadow_uses_stream_like_b(self):      # 12/02：影子组 S 与 B 同口径用推送盯仓
+        b, a, stream, _, sh = self.run_day(DAY, shadow=True)
+        self.assertEqual(len(sh.engine.marks), len(b.engine.marks))
+        self.assertGreater(len(sh.engine.marks), 1.5 * len(a.engine.marks))
+        self.assertIn("AMD261130P00200000", [c.split(":")[-1] for c in stream.contracts])
+        self.assertIn("NVDA261130C00150000", [c.split(":")[-1] for c in stream.contracts])
 
     def test_stream_down_falls_back_to_minute(self):
         b, a, _, _ = self.run_day(DAY, stream_ok=False)

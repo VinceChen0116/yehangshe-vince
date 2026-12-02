@@ -34,6 +34,11 @@ HW = HeatmapWeights()
 # 2026-11-27 用户定：18 分钟零动能截断线 当前 ≤ −20% → ≤ −17%（11/30 起，登记 rules_registry: dead_17）
 EW = replace(ExitWeights(), stage0_0dte_minutes=float("inf"), stage1_dead_minutes=18.0, stage1_dead_mae_floor_pct=-17.0,
              initial_stop_loss_roi_pct=-22.0)
+# 影子组 S 的候选出场（2026-12-02 用户定，只用于影子账户，不改 B）：悬崖 / 跳板峰值 < 40% 时只保本 +3%、不按棘轮锁利；
+# 现货棘轮 25% 档不再锁 50% 涨幅（只保留移到开仓价）；开盘 30 分钟"锁峰值 85%"不用。峰值 ≥ 40% 后与 B 相同。逼空不变。
+SHADOW_RELAXED_LOCK = {"tier2_base_lock": 3.0, "tier2_slope": 0.0, "tier3_base_lock": 3.0, "tier3_slope": 0.0,
+                       "spot_ratchet_m25_lock_gain": 0.0, "opening_scalp_lock_ratio": 0.0}
+SHADOW_STRUCTURES = ("CLIFF_STRUCTURE", "SPRINGBOARD_STRUCTURE")
 INDEX_TICKERS = {"SPX", "SPXW", "NDX", "QQQ"}   # 文档原文的"指数"集合（SPY 不在内）
 OUTER_WALL_STEPS = 3                             # 墙外侧 3 格以内有更大的正节点 → 结构不成立（2026-10-20 用户定）
 PATH_NEG_RATIO = 1.5                             # 路径上显著负节点合计 ≥ 1.5 × 显著正节点合计（2026-10-20 用户定）
@@ -891,6 +896,8 @@ class BaselineTrader(PaperTrader):
         self.max_contract_cost_usd = getattr(cfg, "bl_max_contract_cost_usd", 0.0)
         self.max_spread_pct = getattr(cfg, "bl_max_spread_pct", 0.0)
         self.ew = replace(EW, **(getattr(cfg, "bl_exit_overrides", None) or {}))
+        # 影子组 S：按结构换出场参数（B 不设，这里为空 → 全部用 self.ew）
+        self.ew_by_struct = {k: replace(self.ew, **v) for k, v in (getattr(cfg, "bl_exit_overrides_by_structure", None) or {}).items()}
         self.state: dict = {}         # position_id → PositionState
         self.meta: dict = {}          # position_id → 开仓时的 baseline 信息（写进交易明细）
         self.exit_note: dict = {}     # position_id → 起始点衰减截断的说明（平仓推送用）
@@ -976,7 +983,8 @@ class BaselineTrader(PaperTrader):
         mid = self.current_mid(p, spot, now_et)
         px = self._exit_value(p, mid)                    # 能卖出的价格（实盘 bid / 回放 中间价 − 半价差）
         held = (now_et - p.entry_time).total_seconds() / 60
-        action, reason, _ = evaluate_exit_tick(st, spot, px, held, (now_et.hour, now_et.minute), self.ew)
+        ew = self.ew_by_struct.get((self.meta.get(p.position_id) or {}).get("bl_structure"), self.ew) if self.ew_by_struct else self.ew
+        action, reason, _ = evaluate_exit_tick(st, spot, px, held, (now_et.hour, now_et.minute), ew)
         roi = (px / p.entry_option_price - 1) * 100
         dk = self.decay.get(p.position_id)
         if dk and dk["range"] > 0:

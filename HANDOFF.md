@@ -462,3 +462,11 @@ python3 archive.py --dry-run                 # 只看计划
   `python3 archive.py --date D --tickers <当天 B 名单>`）。开仓门槛按当天实盘交易明细复刻。11/16 验证：UBER / AVGO / AMD 三笔开仓时刻一致，
   PFE 11:01 / 11:16 信号实盘同样没开成；只有 PFE 10:51 一根回放有信号、实盘没有（快照差异）。
 * 定时任务第 6 步的提交清单没写这个文件（任务提示改不了，classifier 拒绝），每天收盘手动一起提交。
+
+## S. 影子组 S：悬崖 / 跳板放宽锁利（2026-12-02 用户定，12/03 起跑约半个月再看）
+* 依据：`backtests/after_exit/2026-12-02.md`（锁利出场的 106 笔里 48% 之后先到 +50% 或目标；悬崖 / 跳板一直拿更好，逼空更差）——样本内，只能用影子组的实盘结果检验。
+* 实现：实盘多一个账户 S（`config.live_shadow_relaxed_lock`，默认开），与 B 同一标的池、同一份 Heatmap、同样按金额开仓、同一条报价推送盯仓；
+  只把悬崖 / 跳板的出场换成 `baseline.SHADOW_RELAXED_LOCK`（峰值 < 40% 只保本 +3%；现货 25% 档不锁涨幅；开盘不锁峰值 85%），逼空不变。
+  不推 Discord，持仓编号前缀 S，交易明细 `live/trades_<日期>_S.csv`。B 的规则、出场、Discord 都不变（B 的 `ew_by_struct` 为空，有测试）。
+* S 拿得更久，之后的同票冷却 / 每天 2 笔会和 B 分叉；`oos_report.py` 的"影子组 S vs B"段按（标的、开仓分钟、方向）配对比较，未配对的单列。
+* 登记在 `rules_registry.CANDIDATES`（不进实盘规则版本分段）。

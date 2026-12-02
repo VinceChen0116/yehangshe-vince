@@ -12,6 +12,7 @@ import baseline as B                                   # noqa: E402
 from config import SystemConfig, et_datetime           # noqa: E402
 from detector import SignalDetector                    # noqa: E402
 from strategy_core_spec import compute_continuous_option_ratchet  # noqa: E402
+from dataclasses import replace  # noqa: E402
 
 DAY = dt.date(2026, 10, 19)
 EXP = DAY.isoformat()
@@ -695,3 +696,35 @@ class TestRealData1019(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestShadowRelaxedLock(unittest.TestCase):
+    """影子组 S（12/02 用户定）：悬崖 / 跳板峰值 < 40% 只保本 +3%；B（默认）照旧按棘轮锁利；逼空在 S 里也照旧。"""
+    def run_path(self, shadow, stype=None):
+        tr, fq, p, now = opened(stype=stype)
+        if shadow:
+            tr.ew_by_struct = {k: replace(tr.ew, **B.SHADOW_RELAXED_LOCK) for k in B.SHADOW_STRUCTURES}
+        t = TestExits()
+        out = [t.tick(tr, fq, p, now, 1, 2.5, 100.0),     # +25% 峰值
+               t.tick(tr, fq, p, now, 2, 2.22, 100.2)]    # 回落到 +11%
+        if out[-1] is None:
+            out.append(t.tick(tr, fq, p, now, 3, 2.04, 100.3))   # 回落到 +2%
+        return p, out
+
+    def test_b_locks(self):
+        p, out = self.run_path(False)
+        self.assertIsNotNone(out[1])
+        self.assertEqual(p.exit_reason, "TRAILING_STOP")
+
+    def test_shadow_holds_then_breakeven(self):
+        p, out = self.run_path(True)
+        self.assertIsNone(out[1])                    # +11% 不走
+        self.assertIsNotNone(out[2])                 # 跌破 +3% 才走
+        self.assertIn(p.exit_reason, ("TRAILING_STOP", "BREAKEVEN_STOP"))
+
+    def test_shadow_squeeze_unchanged(self):
+        p, out = self.run_path(True, stype="SHORT_GAMMA_VACUUM_SQUEEZE")
+        self.assertIsNotNone(out[1])
+
+    def test_default_b_has_no_overrides(self):
+        self.assertEqual(B.BaselineTrader(SystemConfig.load(None)).ew_by_struct, {})

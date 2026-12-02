@@ -28,7 +28,7 @@ from config import (SystemConfig, entry_blocked_window, session_close_hhmm, et_d
 from detector import (HEATMAP_PATH, FLOW_TRADES_PATH, SignalDetector, UniverseEntry, UniverseFilter,
                       extract_rows, is_strict, pick, pick_num)
 from archive import get_heatmap_rows, rows_to_frames
-from notify import TAG_A, TAG_B, TAG_L, DiscordNotifier, from_config as notify_from_config
+from notify import TAG_A, TAG_B, TAG_L, TAG_S, DiscordNotifier, from_config as notify_from_config
 from paper_trader import CHAIN_PATH, PaperTrader, SessionEngine, bs_price_greeks
 from yhs_client import QuotaExhausted, YHSApiError, YHSClient
 
@@ -286,6 +286,13 @@ def build_live_accounts(cfg: SystemConfig, client: YHSClient, day: dt.date, noti
         bcfg = copy.copy(broad_cfg)
         bcfg.trades_csv = cfg.trades_csv
         accounts.append(LiveAccount("B", bcfg, client, universe, notifier, TAG_B))
+        if cfg.live_shadow_relaxed_lock and cfg.intraday_rules == "baseline":
+            import baseline as _bl
+            scfg = copy.copy(bcfg)    # 影子组 S：同一标的池、同一份快照，只换悬崖 / 跳板出场参数；不推 Discord
+            scfg.bl_exit_overrides_by_structure = {k: dict(_bl.SHADOW_RELAXED_LOCK) for k in _bl.SHADOW_STRUCTURES}
+            scfg.trades_csv = _with_suffix(cfg.trades_csv, "_S")
+            scfg.position_id_prefix = "S"
+            accounts.append(LiveAccount("S", scfg, client, universe, None, TAG_S))
         if cfg.live_parallel_legacy and cfg.intraday_rules == "baseline":
             lcfg = copy.copy(bcfg)
             lcfg.intraday_rules = "legacy"
@@ -336,6 +343,8 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     # 2026-11-26 用户定（11/27 起，rules_registry: mark_5s）：B 持仓用 option-quotes 实时推送（0 配额）每 bl_stream_mark_s 秒盯一次；
     # 推送不健康时 B 自动退回每分钟 REST。A / L 不变。
     b_acc = next((a for a in accounts if a.name == "B"), None)
+    # 影子组 S（12/02 用户定）与 B 同口径：同一条推送、同样频率盯仓（0 配额）；B 的行为不变
+    stream_accs = [a for a in accounts if a.name in ("B", "S")]
     # 2026-11-30 用户要求：B 每轮每只标的的候选判定 / 淘汰原因落盘（只记录，不影响开仓）→ 收盘压缩为 live/candidates_<日期>.jsonl.gz
     cand_log = None
     if b_acc is not None and cfg.bl_candidate_log and hasattr(b_acc.engine, "cand_log"):
@@ -363,14 +372,14 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     def sync_stream() -> None:
         if qstream is not None and b_acc is not None:
             from baseline import pair_symbol
-            ps = b_acc.trader.open_positions()
+            ps = [p for a in stream_accs for p in a.trader.open_positions()]
             qstream.set_contracts([p.contract_symbol for p in ps] + [pair_symbol(p.contract_symbol) for p in ps])
 
     def refresh_quotes() -> None:
         sync_stream()
         if quotes:
             streamed = b_streamed()
-            accs = [a for a in accounts if not (streamed and a is b_acc)]   # 推送健康时 B 不再走 REST
+            accs = [a for a in accounts if not (streamed and a in stream_accs)]   # 推送健康时 B / S 不再走 REST
             syms = [p.contract_symbol for a in accs for p in a.trader.open_positions()]
             if bl_accounts:   # baseline 持仓：同行权价的另一边一起拉，用 Call/Put 平价反推实时现价（每个持仓多 1 配额）
                 from baseline import pair_symbol
@@ -380,7 +389,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     if quotes and bl_accounts:
         from baseline import parity_spot
         for a in bl_accounts:
-            if a is b_acc and qstream is not None:
+            if a in stream_accs and qstream is not None:
                 a.engine.spot_override = lambda pos, now: parity_spot(
                     pos.contract_symbol,
                     lambda sym: qstream.get(sym) or quotes.cache.get(sym.split(":")[-1]))
@@ -388,19 +397,22 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                 a.engine.spot_override = lambda pos, now: parity_spot(
                     pos.contract_symbol, lambda sym: quotes.cache.get(sym.split(":")[-1]))
     if qstream is not None:
-        b_acc.trader.quote_provider = b_quote
+        for a in stream_accs:
+            a.trader.quote_provider = b_quote
     stream_state = {"last": None, "notes": 0, "b_mark": None}
 
     def mark_b_stream(force: bool = False) -> None:
         """推送健康且 B 有持仓时，距上次 ≥ bl_stream_mark_s 秒就用推送报价盯一次 B（扫描 Heatmap 期间也照盯）。"""
-        if b_acc is None or not b_streamed() or not b_acc.trader.open_positions():
+        if b_acc is None or not b_streamed() or not any(a.trader.open_positions() for a in stream_accs):
             return
         now = et_now()
         last = stream_state["b_mark"]
         if force or last is None or (now - last).total_seconds() >= cfg.bl_stream_mark_s:
             stream_state["b_mark"] = now
             sync_stream()
-            b_acc.engine.mark_open(now)
+            for a in stream_accs:
+                if a.trader.open_positions():
+                    a.engine.mark_open(now)
 
     def note_stream() -> None:
         """推送健康状态变化：写日志；Discord 每天最多提示 6 次，避免刷屏。"""
@@ -519,9 +531,9 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                 note_stream()
                 streamed = b_streamed()
                 near = bool(fast) and any(getattr(a.trader, "any_near_trigger", lambda _t: False)(et_now())
-                                          for a in accounts if not (streamed and a is b_acc))
+                                          for a in accounts if not (streamed and a in stream_accs))
                 next_min = next_mark_tick(tick, grid, cfg.poll_offset_s, step, fast, near)
-                b_live = streamed and b_acc is not None and bool(b_acc.trader.open_positions())
+                b_live = streamed and b_acc is not None and any(a.trader.open_positions() for a in stream_accs)
                 t_next = min(next_min, et_now() + dt.timedelta(seconds=cfg.bl_stream_mark_s)) if b_live else next_min
                 if t_next >= nxt or t_next >= close_t:
                     break
