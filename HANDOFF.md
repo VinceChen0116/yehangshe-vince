@@ -428,6 +428,9 @@ python3 archive.py --dry-run                 # 只看计划
 * 同时修正：提前收盘日（感恩节次日、平安夜、7/3，13:00 收盘）实盘按 13:00 强平退出，原来会空跑到 16:00。
 * 回放同口径：见下一节（分钟线 + 关键分钟 5 秒精查）。
 
+* **2026-12-02 用户定（12/3 起，rules_registry: mark_30s）：5 秒噪音太多，`bl_stream_mark_s` 5 → 30 秒**。推送断开仍退回每分钟 REST；
+  回放的关键分钟精查也跟着按 30 秒走（`baseline_replay` 读同一个配置）。12/2 当天实盘进程仍是 5 秒（不重启）。
+
 ## S. baseline 回放改用真实瞬时 NBBO + 关键分钟 5 秒精查（2026-11-26 用户定，与 R 同口径）
 * `config.replay_tick_quotes=True`（只影响 `baseline_replay.py`）：
   * 开仓：按实盘实际开仓时刻（网格 + `replay_entry_lag_s`=85 秒；11/16–11/25 实盘 46 次开仓中位 84 秒）的真实 NBBO

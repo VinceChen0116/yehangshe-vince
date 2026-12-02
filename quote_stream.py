@@ -1,7 +1,7 @@
 """
 quote_stream.py —— 夜航社期权实时报价推送（option-quotes 频道；0 配额）
 =====================================================================
-2026-11-26 用户定：B 账户持仓改用实时推送报价、每 5 秒盯一次（11/27 起，rules_registry: mark_5s）；A / L 仍每分钟 REST。
+2026-11-26 用户定：B 账户持仓改用实时推送报价、每 5 秒盯一次（11/27 起，rules_registry: mark_5s）；12/2 用户定 12/3 起改每 30 秒（mark_30s）；A / L 仍每分钟 REST。
 
 * 入口：POST /v1/stream/token（weight 0）→ data.url（wss://stream.yehangshe.com/v1/stream），子协议 "dataplus-v1, <token>"，
   permessage-deflate。每个账户这个入口只能 1 条连接（与 Flow 采集的 /v1/flow/stream 是两个入口，互不占用）。

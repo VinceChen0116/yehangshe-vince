@@ -1,4 +1,4 @@
-"""实盘循环（虚拟时钟）：推送健康时 B 每 5 秒盯一次、A 仍每分钟；推送断开时 B 退回每分钟；提前收盘日 13:00 收（0 配额、不联网）。
+"""实盘循环（虚拟时钟）：推送健康时 B 每 bl_stream_mark_s（30）秒盯一次、A 仍每分钟；推送断开时 B 退回每分钟；提前收盘日 13:00 收（0 配额、不联网）。
 python3 -m unittest tests.test_live_stream_loop -v"""
 from __future__ import annotations
 
@@ -113,7 +113,8 @@ class LiveLoopTest(unittest.TestCase):
 
     def test_stream_b_every_5s_a_every_minute(self):
         b, a, stream, _ = self.run_day(DAY)
-        self.assertGreater(len(b.engine.marks), 4 * len(a.engine.marks))
+        self.assertGreater(len(b.engine.marks), 1.5 * len(a.engine.marks))
+        self.assertGreaterEqual(min(self.gaps(b.engine.marks)), 29)    # 12/3 起 30 秒一次，不再 5 秒
         self.assertLessEqual(max(self.gaps(b.engine.marks)), 60)     # 扫描间隙也不超过 1 分钟
         self.assertTrue(stream.contracts)                            # 已订阅持仓合约 + 另一边
         self.assertIn("NVDA261130P00150000", [c.split(":")[-1] for c in stream.contracts])

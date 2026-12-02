@@ -491,7 +491,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                             notifier.text(f"💤 {day} 判定休市（Heatmap 会话日期 {sd}），今日不交易。")
                         return
                     session_verified = True
-                mark_b_stream()   # 扫描 Heatmap 期间 B 持仓照样每 5 秒盯一次
+                mark_b_stream()   # 扫描 Heatmap 期间 B 持仓照样每 bl_stream_mark_s 秒盯一次
                 ts = et_now()
                 for a in accounts:   # 同一份快照喂给每个账户，A 不额外消耗配额
                     if t in a.tickers:
@@ -532,7 +532,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                         refresh_quotes()
                         for a in accounts:
                             a.engine.mark_open(et_now())
-                else:                    # 两次分钟检查之间：B 用推送报价每 5 秒盯一次（0 配额）
+                else:                    # 两次分钟检查之间：B 用推送报价每 bl_stream_mark_s 秒盯一次（0 配额；12/3 起 30 秒）
                     mark_b_stream(force=True)
             sleep_until(min(nxt, close_t))
         finish_all(close_t)

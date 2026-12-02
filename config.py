@@ -137,7 +137,8 @@ class SystemConfig:
     # 2026-11-26 用户定（11/27 起，rules_registry: mark_5s）：B 账户持仓改用 option-quotes 实时推送报价（0 配额）每 bl_stream_mark_s 秒盯一次；
     #   推送断开 / 连不上时自动退回每分钟 REST（+ 靠近触发线 20 秒）。A / L 不变。回放同口径见 HistoryClient（分钟线 + 关键分钟 5 秒精查）。
     bl_stream_quotes: bool = True
-    bl_stream_mark_s: int = 5
+    # 2026-12-02 用户定（12/3 起，rules_registry: mark_30s）：5 秒噪音太多 → 每 30 秒盯一次
+    bl_stream_mark_s: int = 30
     # 2026-11-30 用户要求：B 候选判定 / 淘汰原因逐条落盘（candidate_log.py；只记录、0 配额、不影响开仓）
     bl_candidate_log: bool = True
     bl_max_spread_pct: float = 0.08            # baseline 执行层保护：买卖价差 > 中间价 8% 不开（2026-10-26 晚用户定，10/27 起；旧 25%，回放见 bl_spr25/8/5）
