@@ -103,6 +103,9 @@ class BucketServiceTests(unittest.TestCase):
         self.assertIsNotNone(e.flow_covered_at)
         self.assertGreaterEqual(e.daily[(7405., "C")]["volume"], 1000)   # 回补 10 分钟
         self.assertFalse(any(p.get("bucket_start_micros") == int(m*1e6) for _, p in c.calls))
+        big = [p for path, p in c.calls if path.endswith("/flow/trades")]
+        self.assertEqual(len(big), 2)   # ≥$5 万 和 ≥50 张各一页
+        self.assertIn("min_contracts", big[1])
 
     def test_missing_minute_waits_then_gives_up(self):
         e = engine(started=NOW-60)

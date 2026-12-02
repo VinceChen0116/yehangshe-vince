@@ -41,7 +41,7 @@ BUCKET_READY_DELAY = 40        # 一分钟结束后约 40 秒才去拉（实测�
 BUCKET_GIVE_UP = 300           # 一分钟的汇总 5 分钟后仍没有就跳过（计缺失）
 BUCKET_STALE = 180             # 最新已拉到的汇总分钟结束超过 3 分钟 → 成交缺口
 BUCKET_TOP_PAGES = 3
-BIG_MIN_PREMIUM = 50000        # 大单另查（≥$5 万），只用于异动提示，不计入成交量
+BIG_MIN_PREMIUM = 50000        # 大单另查（≥$5 万 和 ≥50 张各一页），只用于异动提示，不计入成交量
 CONTRACT = re.compile(r"^(?:O:)?(SPXW)(\d{6})([CP])(\d{8})$")
 QUOTE_AGE_LIMIT = 45
 FUTURE_TOLERANCE = 2
@@ -1537,12 +1537,14 @@ class Service:
             self.bucket_next += 60
         if now >= self.big_due:
             self.big_due = now + 60
-            r = await c.get(FLOW_PATH, {"session_date": day, "kind": "order", "tickers": "SPXW", "expirations": day,
-                                        "min_premium_usd": BIG_MIN_PREMIUM, "sort_by": "occurredAt",
-                                        "direction": "desc", "limit": FLOW_PAGE_SIZE}, "flow.trades")
-            for row in (r.data if isinstance(r.data, list) else []):
-                if isinstance(row, dict):
-                    e.apply_big_print(row, now + time.monotonic() - t0)
+            # 原版大单条件是「≥50 张 或 ≥$5 万」：两种各查一页（12-02 修：之前只查了 ≥$5 万，漏掉 ≥50 张的小额大单）
+            base = {"session_date": day, "kind": "order", "tickers": "SPXW", "expirations": day,
+                    "sort_by": "occurredAt", "direction": "desc", "limit": FLOW_PAGE_SIZE}
+            for extra in ({"min_premium_usd": BIG_MIN_PREMIUM}, {"min_contracts": self.cfg.large_contracts}):
+                r = await c.get(FLOW_PATH, dict(base, **extra), "flow.trades")
+                for row in (r.data if isinstance(r.data, list) else []):
+                    if isinstance(row, dict):
+                        e.apply_big_print(row, now + time.monotonic() - t0)
         done = now + time.monotonic() - t0
         latest_end = self.bucket_last + 60 if self.bucket_last is not None else None
         stale = latest_end is None or done - latest_end > BUCKET_STALE
