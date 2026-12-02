@@ -1,0 +1,322 @@
+14:11:46 [INFO] yhs.main: 实盘监控启动（模拟盘）。API Key=sk_live_…sQTV，节奏：早盘/尾盘 5 分钟、午间 12 分钟，限频 50 RPM / 间隔 1.2s / 并发 3
+14:11:48 [INFO] yhs.main: discover：账户=已识别，本月剩余配额=91221（免费端点，0 配额）
+14:11:48 [INFO] yhs.main: 等待至 12-02 09:25 ET（等待拉取当日标的池），约 13 分钟
+14:25:00 [INFO] yhs.main: ==============================================================================
+14:25:00 [INFO] yhs.main: 交易日 2026-12-02 开始（标的池模式：both）
+14:25:00 [INFO] yhs.detector: 【阶段1】拉取当日期权成交量 Top150 榜单（计费 1 次）…
+14:25:00 [INFO] yhs.detector: 【阶段1】榜单共 150 行，截取成交量前 100 名
+14:25:00 [INFO] yhs.detector: 【阶段1】剔除：指数 6、非白名单 ETF 23、量能不足 0、PCR 未极端 0 → 入池 71 只（股价 ≥ $20 门槛将在首次 Heatmap 拉取时用 spot_usd 校验，零额外配额）
+14:25:00 [INFO] yhs.detector:    入池 BHF    偏向=BULL    评分=3.62  Vol/OI=0.88，PCR=0.02偏多
+14:25:00 [INFO] yhs.detector:    入池 ANT    偏向=NEUTRAL 评分=3.00  OI增幅=33.6%
+14:25:00 [INFO] yhs.detector:    入池 LAES   偏向=BULL    评分=3.00  OI增幅=7.1%，PCR=0.17偏多
+14:25:00 [INFO] yhs.detector:    入池 PCG    偏向=BULL    评分=2.68  PCR=0.04偏多
+14:25:00 [INFO] yhs.detector:    入池 KHC    偏向=BULL    评分=2.67  PCR=0.04偏多
+14:25:00 [INFO] yhs.detector:    入池 CLSK   偏向=BULL    评分=2.53  PCR=0.09偏多
+14:25:00 [INFO] yhs.detector:    入池 CRDO   偏向=BULL    评分=2.41  OI增幅=6.4%，PCR=0.34偏多
+14:25:00 [INFO] yhs.detector:    入池 GME    偏向=BULL    评分=2.37  PCR=0.14偏多
+14:25:00 [INFO] yhs.detector:    入池 EOSE   偏向=BULL    评分=2.35  PCR=0.15偏多
+14:25:00 [INFO] yhs.detector:    入池 GS     偏向=BULL    评分=2.30  PCR=0.17偏多
+14:25:00 [INFO] yhs.detector:    入池 SNAP   偏向=BULL    评分=2.27  PCR=0.18偏多
+14:25:00 [INFO] yhs.detector:    入池 HTZ    偏向=BULL    评分=2.27  PCR=0.18偏多
+14:25:00 [INFO] yhs.detector:    入池 NFLX   偏向=BULL    评分=2.20  PCR=0.20偏多
+14:25:00 [INFO] yhs.detector:    入池 APLD   偏向=BULL    评分=2.16  PCR=0.21偏多
+14:25:00 [INFO] yhs.detector:    入池 CIFR   偏向=BULL    评分=2.14  PCR=0.22偏多
+14:25:00 [INFO] yhs.detector:    入池 RIOT   偏向=BULL    评分=2.12  PCR=0.23偏多
+14:25:00 [INFO] yhs.detector:    入池 BMNR   偏向=BULL    评分=2.10  PCR=0.23偏多
+14:25:00 [INFO] yhs.detector:    入池 WULF   偏向=BULL    评分=2.07  PCR=0.24偏多
+14:25:00 [INFO] yhs.detector:    入池 UBER   偏向=BULL    评分=2.04  PCR=0.25偏多
+14:25:00 [INFO] yhs.detector:    入池 SOFI   偏向=BULL    评分=2.00  PCR=0.27偏多
+14:25:00 [INFO] yhs.detector:    入池 CBRS   偏向=BULL    评分=1.99  OI增幅=6.8%，PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 MARA   偏向=BULL    评分=1.94  PCR=0.29偏多
+14:25:00 [INFO] yhs.detector:    入池 NIO    偏向=BULL    评分=1.94  PCR=0.29偏多
+14:25:00 [INFO] yhs.detector:    入池 IONQ   偏向=BULL    评分=1.83  PCR=0.32偏多
+14:25:00 [INFO] yhs.detector:    入池 ARM    偏向=BULL    评分=1.78  PCR=0.34偏多
+14:25:00 [INFO] yhs.detector:    入池 SNDK   偏向=BULL    评分=1.67  PCR=0.38偏多
+14:25:00 [INFO] yhs.detector:    入池 AMZN   偏向=BULL    评分=1.65  PCR=0.38偏多
+14:25:00 [INFO] yhs.detector:    入池 GOOGL  偏向=BULL    评分=1.61  PCR=0.40偏多
+14:25:00 [INFO] yhs.detector:    入池 GOOG   偏向=BULL    评分=1.52  PCR=0.43偏多
+14:25:00 [INFO] yhs.detector:    入池 DIS    偏向=BULL    评分=1.49  PCR=0.44偏多
+14:25:00 [INFO] yhs.detector:    入池 IREN   偏向=BULL    评分=1.47  PCR=0.44偏多
+14:25:00 [INFO] yhs.detector:    入池 SKHY   偏向=BULL    评分=1.37  PCR=0.48偏多
+14:25:00 [INFO] yhs.detector:    入池 SMCI   偏向=BULL    评分=1.31  PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 TSLA   偏向=BULL    评分=1.30  PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 TSM    偏向=BULL    评分=1.30  PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 ASTS   偏向=BULL    评分=1.28  PCR=0.51偏多
+14:25:00 [INFO] yhs.detector:    入池 NBIS   偏向=BULL    评分=1.27  PCR=0.51偏多
+14:25:00 [INFO] yhs.detector:    入池 NVDA   偏向=BULL    评分=1.22  PCR=0.53偏多
+14:25:00 [INFO] yhs.detector:    入池 MRVL   偏向=BULL    评分=1.21  PCR=0.53偏多
+14:25:00 [INFO] yhs.detector:    入池 TLT    偏向=BULL    评分=1.21  PCR=0.53偏多
+14:25:00 [INFO] yhs.detector:    入池 HOOD   偏向=BULL    评分=1.18  PCR=0.54偏多
+14:25:00 [INFO] yhs.detector:    入池 META   偏向=BULL    评分=1.17  PCR=0.54偏多
+14:25:00 [INFO] yhs.detector:    入池 RKLB   偏向=BULL    评分=1.06  PCR=0.58偏多
+14:25:00 [INFO] yhs.detector:    入池 BABA   偏向=BULL    评分=1.02  PCR=0.59偏多
+14:25:00 [INFO] yhs.detector:    入池 MU     偏向=BULL    评分=1.01  PCR=0.60偏多
+14:25:00 [INFO] yhs.detector:    入池 SPY    偏向=NEUTRAL 评分=0.82  Vol/OI=0.82
+14:25:00 [INFO] yhs.detector:    入池 HIMS   偏向=NEUTRAL 评分=0.54  OI增幅=5.4%
+14:25:00 [INFO] yhs.detector:    入池 QQQ    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AMD    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AAPL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 INTC   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 MSFT   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AVGO   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 SOXL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 BE     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CRWV   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 PLTR   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 TQQQ   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 MSTR   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 ORCL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 WMT    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 COIN   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 DELL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NOW    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 BA     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 KO     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NOK    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NKE    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CRWD   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 PINS   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AAL    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.main: 【预算守卫】剩余配额 91221，本月剩余交易日 22，日预算约 4078 次 → 今日最多监控 44 只（上限 60）
+14:25:00 [INFO] yhs.main: 账户 B 监控 44 只：AAPL, AMD, AMZN, ANT, APLD, AVGO, BE, BHF, CBRS, CIFR, CRDO, CRWV, GME, GOOG, GOOGL, HOOD, INTC, IREN, LAES, MARA, META, MRVL, MSFT, MSTR, MU, NBIS, NFLX, NVDA, ORCL, PLTR, QQQ, RIOT, SMCI, SNAP, SNDK, SOFI, SOXL, SPY, TLT, TQQQ, TSLA, TSM, WMT, WULF
+14:25:00 [INFO] yhs.main: 账户 A 监控 4 只：BHF, CBRS, CRDO, LAES
+14:25:01 [INFO] yhs.main: 等待至 12-02 09:35 ET（等待开盘后第一个 Heatmap 快照），约 10 分钟
+14:25:02 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+14:35:26 [WARNING] yhs.main: LAES 不在 Heatmap 服务范围（404），移出标的池
+14:35:28 [WARNING] yhs.main: BHF 不在 Heatmap 服务范围（404），移出标的池
+14:36:16 [INFO] yhs.main: [09:36:16] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 91077；下一轮 09:40:25；B 盯仓：推送 5 秒
+14:36:16 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 5 秒盯一次
+14:41:14 [INFO] yhs.main: [09:41:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90927；下一轮 09:45:25；B 盯仓：推送 5 秒
+14:46:14 [INFO] yhs.main: [09:46:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90798；下一轮 09:50:25；B 盯仓：推送 5 秒
+14:51:14 [INFO] yhs.main: [09:51:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90670；下一轮 09:55:25；B 盯仓：推送 5 秒
+14:55:42 [INFO] yhs.baseline: 【baseline·信号】MSFT SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 68 | Call 墙 480(+22.5M) 跑道 1.31% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 2 | 现货止损 470.01 目标 480.00
+14:56:15 [INFO] yhs.trader: 【Flow 记录】MSFT 有大单：Ask 侧大单 $122,100，合约当日量 300 ≥ OI 79（日内主动建仓）
+14:56:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0001 MSFT BUY_CALL | 行权价 475.00 到期 2026-12-02 | 现货 473.80 | 中间价 1.770 → 成本 1.820（按 ask 成交（bid 1.720 / ask 1.820）） | δ=0.371 γ=0.0560 | 定价来源=quote | 目标加速位 480.00
+14:56:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 68 | Call 墙 480(+22.5M) 跑道 1.31% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 2 | 现货止损 470.01 目标 480.00
+14:56:18 [INFO] yhs.baseline: 【baseline·排序】09:56 本轮信号 1 个 → 开仓 MSFT(68)
+14:56:18 [INFO] yhs.main: [09:56:18] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 90573；下一轮 10:00:25；B 盯仓：推送 5 秒
+14:57:45 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0001 MSFT BUY_CALL | 原因 初始止损 −22% | 现货 473.80→473.26 | 期权 1.820→1.410 | ROI -22.5% | 峰值 -2.2% | 最大逆行 -22.5% | 盈亏 $-164.00
+15:01:14 [INFO] yhs.main: [10:01:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90479；下一轮 10:05:25；B 盯仓：推送 5 秒
+15:06:14 [INFO] yhs.main: [10:06:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90373；下一轮 10:10:25；B 盯仓：推送 5 秒
+15:10:36 [INFO] yhs.baseline: 【baseline·信号】AMD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 465(+4.4M) 距 0.15% · 燃料 462.5(-9.4M) · 路径负 13.9M / 正 0.0M · 目标 = 下方超大正节点 457.5(+14.4M) 空间 1.46% · R:R 1.83 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 468.01 目标 457.50
+15:11:15 [INFO] yhs.trader: 【Flow 记录】AMD 无大单：O:AMD270219P00460000 当日量 13 < OI 1,987（疑似平仓）
+15:11:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0002 AMD BUY_PUT | 行权价 462.50 到期 2026-12-02 | 现货 464.30 | 中间价 4.200 → 成本 4.350（按 ask 成交（bid 4.050 / ask 4.350）） | δ=0.413 γ=0.0302 | 定价来源=quote | 目标加速位 457.50
+15:11:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0002 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 465(+4.4M) 距 0.15% · 燃料 462.5(-9.4M) · 路径负 13.9M / 正 0.0M · 目标 = 下方超大正节点 457.5(+14.4M) 空间 1.46% · R:R 1.83 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 468.01 目标 457.50
+15:11:18 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 AMD(70)
+15:11:18 [INFO] yhs.main: [10:11:18] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 90242；下一轮 10:15:25；B 盯仓：推送 5 秒
+15:13:15 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0002 AMD BUY_PUT | 原因 连续棘轮锁利 | 现货 464.30→461.95 | 期权 4.350→4.800 | ROI +10.3% | 峰值 +24.1% | 最大逆行 -10.3% | 盈亏 $+45.00
+15:16:14 [INFO] yhs.main: [10:16:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90091；下一轮 10:20:25；B 盯仓：推送 5 秒
+15:21:14 [INFO] yhs.main: [10:21:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 90011；下一轮 10:25:25；B 盯仓：推送 5 秒
+15:26:14 [INFO] yhs.main: [10:26:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89944；下一轮 10:30:25；B 盯仓：推送 5 秒
+15:31:14 [INFO] yhs.main: [10:31:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89880；下一轮 10:35:25；B 盯仓：推送 5 秒
+15:36:14 [INFO] yhs.main: [10:36:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89788；下一轮 10:40:25；B 盯仓：推送 5 秒
+15:41:14 [INFO] yhs.main: [10:41:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89723；下一轮 10:45:25；B 盯仓：推送 5 秒
+15:45:51 [INFO] yhs.baseline: 【baseline·信号】META CLIFF_STRUCTURE/REJECTION_DROP 评分 72 | 天花板 640(+10.7M) 距 0.07% · 燃料 635(-9.3M) · 路径负 16.7M / 正 0.0M · 目标 = 下方超大正节点 632.5(+13.2M) 空间 1.10% · R:R 1.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 · 到期冲突 | 现货止损 644.68 目标 632.50
+15:46:15 [INFO] yhs.trader: 【Flow 记录】META 有大单：Ask 侧大单 $110,725，合约当日量 726 ≥ OI 657（日内主动建仓）
+15:46:18 [INFO] yhs.trader: 【阶段4·放弃】META O:META261202P00637500 买卖价差 8%（bid 2.04 / ask 2.22）> 8%，不开仓
+15:46:18 [INFO] yhs.baseline: 【baseline·排序】10:46 本轮信号 1 个 → 开仓 无
+15:46:18 [INFO] yhs.main: [10:46:18] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89656；下一轮 10:50:25；B 盯仓：推送 5 秒
+15:51:14 [INFO] yhs.main: [10:51:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89575；下一轮 10:55:25；B 盯仓：推送 5 秒
+15:56:14 [INFO] yhs.main: [10:56:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89507；下一轮 11:00:25；B 盯仓：推送 5 秒
+16:01:14 [INFO] yhs.main: [11:01:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89432；下一轮 11:05:25；B 盯仓：推送 5 秒
+16:06:26 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/HOOD/snapshot：The read operation timed out，4.0s 后第 1 次重试
+16:06:48 [INFO] yhs.main: [11:06:48] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89352；下一轮 11:10:25；B 盯仓：推送 5 秒
+16:11:21 [INFO] yhs.main: [11:11:21] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89289；下一轮 11:15:25；B 盯仓：推送 5 秒
+16:16:14 [INFO] yhs.main: [11:16:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89227；下一轮 11:20:25；B 盯仓：推送 5 秒
+16:20:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 735(+22.8M) 距 0.24% · 燃料 727.5(-8.4M) · 路径负 19.1M / 正 0.0M · 目标 = 下方超大正节点 725(+10.9M) 空间 1.13% · R:R 1.41 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 739.14 目标 725.00
+16:20:43 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+16:21:15 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $475,000，合约当日量 487 ≥ OI 15（日内主动建仓）
+16:21:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0003 MU BUY_PUT | 行权价 730.00 到期 2026-12-02 | 现货 733.27 | 中间价 5.725 → 成本 5.800（按 ask 成交（bid 5.650 / ask 5.800）） | δ=0.392 γ=0.0258 | 定价来源=quote | 目标加速位 725.00
+16:21:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 735(+22.8M) 距 0.24% · 燃料 727.5(-8.4M) · 路径负 19.1M / 正 0.0M · 目标 = 下方超大正节点 725(+10.9M) 空间 1.13% · R:R 1.41 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 739.14 目标 725.00
+16:21:18 [INFO] yhs.baseline: 【baseline·排序】11:21 本轮信号 1 个 → 开仓 MU(64)
+16:21:18 [INFO] yhs.main: [11:21:18] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 89149；下一轮 11:25:25；B 盯仓：推送 5 秒
+16:23:19 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:23:22 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:25:55 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0003 MU BUY_PUT | 原因 连续棘轮锁利 | 现货 733.27→728.07 | 期权 5.800→6.600 | ROI +13.8% | 峰值 +37.1% | 最大逆行 -2.6% | 盈亏 $+80.00
+16:26:14 [INFO] yhs.main: [11:26:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89057；下一轮 11:30:25；B 盯仓：推送 5 秒
+16:31:14 [INFO] yhs.main: [11:31:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 89010；下一轮 11:35:25；B 盯仓：推送 5 秒
+16:36:14 [INFO] yhs.main: [11:36:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 88963；下一轮 11:40:25；B 盯仓：推送 5 秒
+16:41:14 [INFO] yhs.main: [11:41:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 88893；下一轮 11:45:25；B 盯仓：推送 5 秒
+16:46:14 [INFO] yhs.main: [11:46:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 88847；下一轮 11:50:25；B 盯仓：推送 5 秒
+16:48:13 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+16:50:59 [INFO] yhs.baseline: 【baseline·信号】HOOD CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 76(+1.7M) 距 0.94% · 燃料 74(-1.8M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 72(+1.5M) 空间 4.38% · R:R 3.54 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 76.23 目标 72.00
+16:51:15 [INFO] yhs.trader: 【Flow 记录】HOOD 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+16:51:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0004 HOOD BUY_PUT | 行权价 75.00 到期 2026-12-04 | 现货 75.30 | 中间价 1.480 → 成本 1.500（按 ask 成交（bid 1.460 / ask 1.500）） | δ=0.465 γ=0.0936 | 定价来源=quote | 目标加速位 72.00
+16:51:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0004 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 76(+1.7M) 距 0.94% · 燃料 74(-1.8M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 72(+1.5M) 空间 4.38% · R:R 3.54 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 76.23 目标 72.00
+16:51:18 [INFO] yhs.baseline: 【baseline·排序】11:51 本轮信号 1 个 → 开仓 HOOD(78)
+16:51:18 [INFO] yhs.main: [11:51:18] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88797；下一轮 11:55:25；B 盯仓：推送 5 秒
+16:56:14 [INFO] yhs.main: [11:56:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88714；下一轮 12:00:25；B 盯仓：推送 5 秒
+17:01:14 [INFO] yhs.main: [12:01:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88668；下一轮 12:05:25；B 盯仓：推送 5 秒
+17:06:14 [INFO] yhs.main: [12:06:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88620；下一轮 12:10:25；B 盯仓：推送 5 秒
+17:10:19 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+17:10:20 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+17:10:36 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:10:38 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:11:14 [INFO] yhs.main: [12:11:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88536；下一轮 12:15:25；B 盯仓：推送 5 秒
+17:11:14 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 5 秒盯一次
+17:16:14 [INFO] yhs.main: [12:16:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 88490；下一轮 12:20:25；B 盯仓：推送 5 秒
+17:18:40 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0004 HOOD BUY_PUT | 原因 连续棘轮锁利 | 现货 75.30→75.34 | 期权 1.500→1.550 | ROI +3.3% | 峰值 +11.3% | 最大逆行 -8.7% | 盈亏 $+20.00
+17:21:14 [INFO] yhs.main: [12:21:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 88010；下一轮 12:25:25；B 盯仓：推送 5 秒
+17:24:39 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:24:42 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:26:14 [INFO] yhs.main: [12:26:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 86099；下一轮 12:30:25；B 盯仓：推送 5 秒
+17:30:42 [INFO] yhs.baseline: 【baseline·候选未过】MSFT 跳板：几何与触发通过但评分 44 < 55（SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 44 | 踏板 472.5(+51.3M) 距 0.47% · 燃料 475(-19.5M) · 路径负 19.5M / 正 12.2M · 目标 = 上方超大正节点 480(+29.8M) 空间 1.11% · R:R 1.38 | 环境 SPEED_BUMP_MUD · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 470.94 目标 480.00）
+17:31:14 [INFO] yhs.main: [12:31:14] 本轮完成：B 持仓 0；A 持仓 0；监控 42 只，配额剩余 84213；下一轮 12:35:25；B 盯仓：推送 5 秒
+17:35:46 [INFO] yhs.baseline: 【baseline·信号】MRVL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 160(+1.2M) 跑道 4.03% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 152.57 目标 160.00
+17:36:15 [INFO] yhs.trader: 【Flow 记录】MRVL 有大单：Ask 侧大单 $105,000，合约当日量 13,428 ≥ OI 5,816（日内主动建仓）
+17:36:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0005 MRVL BUY_CALL | 行权价 152.50 到期 2026-12-04 | 现货 153.80 | 中间价 5.350 → 成本 5.450（按 ask 成交（bid 5.250 / ask 5.450）） | δ=0.539 γ=0.0329 | 定价来源=quote | 目标加速位 160.00
+17:36:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 160(+1.2M) 跑道 4.03% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 152.57 目标 160.00
+17:36:18 [INFO] yhs.baseline: 【baseline·排序】12:36 本轮信号 1 个 → 开仓 MRVL(70)
+17:36:18 [INFO] yhs.main: [12:36:18] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 82325；下一轮 12:40:25；B 盯仓：推送 5 秒
+17:40:30 [INFO] yhs.baseline: 【baseline·信号】NVDA SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 155(+10.7M) 跑道 1.89% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 150.91 目标 155.00
+17:40:52 [INFO] yhs.baseline: 【baseline·信号】PLTR SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 56 | Call 墙 187.5(+3.3M) 跑道 2.08% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 182.21 目标 187.50
+17:41:15 [INFO] yhs.trader: 【Flow 记录】NVDA 有大单：Ask 侧大单 $70,675，合约当日量 30,169 ≥ OI 26,189（日内主动建仓）
+17:41:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0006 NVDA BUY_CALL | 行权价 152.50 到期 2026-12-02 | 现货 152.13 | 中间价 0.665 → 成本 0.670（按 ask 成交（bid 0.660 / ask 0.670）） | δ=0.380 γ=0.1664 | 定价来源=quote | 目标加速位 155.00
+17:41:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 155(+10.7M) 跑道 1.89% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 150.91 目标 155.00
+17:41:19 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR270617C00080000 当日量 13 < OI 844（疑似平仓）
+17:41:22 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0007 PLTR BUY_CALL | 行权价 182.50 到期 2026-12-04 | 现货 183.68 | 中间价 3.900 → 成本 3.950（按 ask 成交（bid 3.850 / ask 3.950）） | δ=0.544 γ=0.0485 | 定价来源=quote | 目标加速位 187.50
+17:41:22 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0007 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 56 | Call 墙 187.5(+3.3M) 跑道 2.08% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 182.21 目标 187.50
+17:41:22 [INFO] yhs.baseline: 【baseline·排序】12:41 本轮信号 2 个 → 开仓 NVDA(100)、PLTR(56)
+17:41:22 [INFO] yhs.main: [12:41:22] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 80408；下一轮 12:45:25；B 盯仓：推送 5 秒
+17:45:25 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0006 NVDA BUY_CALL | 原因 连续棘轮锁利 | 现货 152.13→152.19 | 期权 0.670→0.700 | ROI +4.5% | 峰值 +13.4% | 最大逆行 -4.5% | 盈亏 $+30.00
+17:46:23 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/GME/snapshot：Remote end closed connection without response，4.2s 后第 1 次重试
+17:46:34 [INFO] yhs.main: [12:46:34] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 78441；下一轮 12:50:25；B 盯仓：推送 5 秒
+17:51:14 [INFO] yhs.main: [12:51:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 76555；下一轮 12:55:25；B 盯仓：推送 5 秒
+17:56:14 [INFO] yhs.main: [12:56:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 75042；下一轮 13:00:25；B 盯仓：推送 5 秒
+18:01:14 [INFO] yhs.main: [13:01:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74995；下一轮 13:05:25；B 盯仓：推送 5 秒
+18:05:47 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/QQQ/snapshot：IncompleteRead(5076 bytes read, 22190 more expected)，4.1s 后第 1 次重试
+18:06:52 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/NFLX/snapshot：IncompleteRead(477 bytes read, 11386 more expected)，4.2s 后第 1 次重试
+18:07:15 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/HOOD/snapshot：IncompleteRead(1854 bytes read, 10014 more expected)，4.2s 后第 1 次重试
+18:07:38 [INFO] yhs.main: [13:07:38] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74944；下一轮 13:10:25；B 盯仓：推送 5 秒
+18:11:04 [INFO] yhs.baseline: 【baseline·信号】HOOD CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 96 | 天花板 76(+1.7M) 距 0.91% · 燃料 74(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 72(+1.6M) 空间 4.40% · R:R 3.65 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 76.23 目标 72.00
+18:11:20 [INFO] yhs.trader: 【Flow 记录】HOOD 无大单：O:HOOD270219P00120000 当日量 15 < OI 324（疑似平仓）
+18:11:23 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0008 HOOD BUY_PUT | 行权价 75.00 到期 2026-12-04 | 现货 75.32 | 中间价 1.615 → 成本 1.650（按 ask 成交（bid 1.580 / ask 1.650）） | δ=0.450 γ=0.0920 | 定价来源=quote | 目标加速位 72.00
+18:11:23 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0008 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 96 | 天花板 76(+1.7M) 距 0.91% · 燃料 74(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 72(+1.6M) 空间 4.40% · R:R 3.65 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 76.23 目标 72.00
+18:11:23 [INFO] yhs.baseline: 【baseline·排序】13:11 本轮信号 1 个 → 开仓 HOOD(96)
+18:11:23 [INFO] yhs.main: [13:11:23] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74872；下一轮 13:15:25；B 盯仓：推送 5 秒
+18:11:30 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0007 PLTR BUY_CALL | 原因 25 分钟滞涨截断 | 现货 183.68→182.91 | 期权 3.950→3.300 | ROI -16.5% | 峰值 +0.0% | 最大逆行 -16.5% | 盈亏 $-130.00
+18:15:49 [INFO] yhs.baseline: 【baseline·信号】INTC CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 72 | 天花板 62(+1.4M) 距 1.64% · 燃料 60(-2.1M) · 路径负 2.1M / 正 0.0M · 目标 = 下方超大正节点 59(+1.1M) 空间 3.28% · R:R 2.18 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 61.91 目标 59.00
+18:16:29 [INFO] yhs.trader: 【Flow 记录】INTC 有大单：Ask 侧大单 $65,120，合约当日量 91 ≥ OI 3（日内主动建仓）
+18:16:32 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0009 INTC BUY_PUT | 行权价 62.00 到期 2026-12-04 | 现货 61.00 | 中间价 2.120 → 成本 2.150（按 ask 成交（bid 2.090 / ask 2.150）） | δ=0.555 γ=0.0994 | 定价来源=quote | 目标加速位 59.00
+18:16:32 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0009 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 72 | 天花板 62(+1.4M) 距 1.64% · 燃料 60(-2.1M) · 路径负 2.1M / 正 0.0M · 目标 = 下方超大正节点 59(+1.1M) 空间 3.28% · R:R 2.18 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 61.91 目标 59.00
+18:16:32 [INFO] yhs.baseline: 【baseline·排序】13:16 本轮信号 1 个 → 开仓 INTC(72)
+18:16:32 [INFO] yhs.main: [13:16:32] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74821；下一轮 13:20:25；B 盯仓：推送 5 秒
+18:21:14 [INFO] yhs.main: [13:21:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74775；下一轮 13:25:25；B 盯仓：推送 5 秒
+18:26:21 [INFO] yhs.main: [13:26:21] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74705；下一轮 13:30:25；B 盯仓：推送 5 秒
+18:31:14 [INFO] yhs.main: [13:31:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74657；下一轮 13:35:25；B 盯仓：推送 5 秒
+18:36:16 [INFO] yhs.main: [13:36:16] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74611；下一轮 13:40:25；B 盯仓：推送 5 秒
+18:40:44 [INFO] yhs.baseline: 【baseline·信号】AVGO CLIFF_STRUCTURE/REJECTION_DROP 评分 82 | 天花板 342.5(+4.5M) 距 0.32% · 燃料 340(-10.2M) · 路径负 10.2M / 正 0.0M · 目标 = 下方超大正节点 337.5(+10.7M) 空间 1.15% · R:R 1.43 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 344.15 目标 337.50
+18:41:15 [INFO] yhs.trader: 【Flow 记录】AVGO 无大单：O:AVGO270115P00300000 当日量 726 < OI 15,194（疑似平仓）
+18:41:18 [INFO] yhs.trader: 【阶段4·放弃】AVGO O:AVGO261202P00340000 买卖价差 13%（bid 0.44 / ask 0.50）> 8%，不开仓
+18:41:18 [INFO] yhs.baseline: 【baseline·排序】13:41 本轮信号 1 个 → 开仓 无
+18:41:18 [INFO] yhs.main: [13:41:18] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74538；下一轮 13:45:25；B 盯仓：推送 5 秒
+18:46:16 [INFO] yhs.main: [13:46:16] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74489；下一轮 13:50:25；B 盯仓：推送 5 秒
+18:50:36 [INFO] yhs.baseline: 【baseline·信号】AMD CLIFF_STRUCTURE/REJECTION_DROP 评分 72 | 天花板 465(+22.0M) 距 0.35% · 燃料 462.5(-31.8M) · 路径负 48.8M / 正 0.0M · 目标 = 下方超大正节点 457.5(+32.5M) 空间 1.26% · R:R 1.58 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 · 到期冲突 | 现货止损 467.06 目标 457.50
+18:51:15 [INFO] yhs.trader: 【Flow 记录】AMD 无大单：O:AMD271217P00320000 当日量 11 < OI 1,938（疑似平仓）
+18:51:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0010 AMD BUY_PUT | 行权价 462.50 到期 2026-12-02 | 现货 463.36 | 中间价 1.395 → 成本 1.440（按 ask 成交（bid 1.350 / ask 1.440）） | δ=0.415 γ=0.0719 | 定价来源=quote | 目标加速位 457.50
+18:51:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0010 CLIFF_STRUCTURE/REJECTION_DROP 评分 72 | 天花板 465(+22.0M) 距 0.35% · 燃料 462.5(-31.8M) · 路径负 48.8M / 正 0.0M · 目标 = 下方超大正节点 457.5(+32.5M) 空间 1.26% · R:R 1.58 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 · 到期冲突 | 现货止损 467.06 目标 457.50
+18:51:18 [INFO] yhs.baseline: 【baseline·排序】13:51 本轮信号 1 个 → 开仓 AMD(72)
+18:51:18 [INFO] yhs.main: [13:51:18] 本轮完成：B 持仓 4；A 持仓 0；监控 42 只，配额剩余 74439；下一轮 13:55:25；B 盯仓：推送 5 秒
+18:56:04 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 109(+1.9M) 跑道 1.29% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 106.75 目标 109.00
+18:56:15 [INFO] yhs.trader: 【Flow 记录】ORCL 有大单：Ask 侧大单 $80,745，合约当日量 89 ≥ OI 74（日内主动建仓）
+18:56:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0011 ORCL BUY_CALL | 行权价 108.00 到期 2026-12-04 | 现货 107.61 | 中间价 2.350 → 成本 2.380（按 ask 成交（bid 2.320 / ask 2.380）） | δ=0.454 γ=0.0633 | 定价来源=quote | 目标加速位 109.00
+18:56:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0011 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 109(+1.9M) 跑道 1.29% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 106.75 目标 109.00
+18:56:18 [INFO] yhs.baseline: 【baseline·排序】13:56 本轮信号 1 个 → 开仓 ORCL(70)
+18:56:18 [INFO] yhs.main: [13:56:18] 本轮完成：B 持仓 5；A 持仓 0；监控 42 只，配额剩余 74368；下一轮 14:00:25；B 盯仓：推送 5 秒
+18:56:25 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+18:57:40 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0010 AMD BUY_PUT | 原因 连续棘轮锁利 | 现货 463.36→463.68 | 期权 1.440→1.510 | ROI +4.9% | 峰值 +14.6% | 最大逆行 -13.9% | 盈亏 $+35.00
+18:58:46 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+18:59:38 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+18:59:41 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:01:16 [INFO] yhs.main: [14:01:16] 本轮完成：B 持仓 4；A 持仓 0；监控 42 只，配额剩余 74320；下一轮 14:05:25；B 盯仓：推送 5 秒
+19:05:37 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0005 MRVL BUY_CALL | 原因 25 分钟滞涨截断 | 现货 153.80→152.78 | 期权 5.450→4.600 | ROI -15.6% | 峰值 +4.6% | 最大逆行 -15.6% | 盈亏 $-85.00
+19:06:14 [INFO] yhs.main: [14:06:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 74274；下一轮 14:10:25；B 盯仓：推送 5 秒
+19:09:10 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0009 INTC BUY_PUT | 原因 25 分钟滞涨截断 | 现货 61.00→61.54 | 期权 2.150→1.810 | ROI -15.8% | 峰值 -1.4% | 最大逆行 -15.8% | 盈亏 $-102.00
+19:11:14 [INFO] yhs.main: [14:11:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74205；下一轮 14:15:25；B 盯仓：推送 5 秒
+19:15:46 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/CRDO/snapshot：IncompleteRead(4584 bytes read, 6745 more expected)，4.2s 后第 1 次重试
+19:16:20 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/MU/snapshot：IncompleteRead(7814 bytes read, 11789 more expected)，4.2s 后第 1 次重试
+19:16:42 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/AMZN/snapshot：Remote end closed connection without response，4.3s 后第 1 次重试
+19:17:04 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/AMD/snapshot：IncompleteRead(1852 bytes read, 17210 more expected)，4.2s 后第 1 次重试
+19:17:40 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/SNDK/snapshot：Remote end closed connection without response，4.1s 后第 1 次重试
+19:18:15 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/SNDK/snapshot：IncompleteRead(1852 bytes read, 10150 more expected)，8.1s 后第 2 次重试
+19:19:07 [INFO] yhs.main: [14:19:07] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74152；下一轮 14:20:25；B 盯仓：推送 5 秒
+19:21:19 [INFO] yhs.main: [14:21:19] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74108；下一轮 14:25:25；B 盯仓：推送 5 秒
+19:26:19 [INFO] yhs.main: [14:26:19] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 74060；下一轮 14:30:25；B 盯仓：推送 5 秒
+19:31:15 [INFO] yhs.main: [14:31:15] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73992；下一轮 14:35:25；B 盯仓：推送 5 秒
+19:36:14 [INFO] yhs.main: [14:36:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73946；下一轮 14:40:25；B 盯仓：推送 5 秒
+19:40:40 [INFO] yhs.baseline: 【baseline·信号】INTC CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 62(+1.1M) 距 1.12% · 燃料 60(-2.1M) · 路径负 2.1M / 正 0.0M · 目标 = 下方超大正节点 59(+1.2M) 空间 3.78% · R:R 2.67 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 · 到期冲突 | 现货止损 62.18 目标 59.00
+19:41:15 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:41:18 [INFO] yhs.trader: 【阶段4·开仓】P20261202-0012 INTC BUY_PUT | 行权价 62.00 到期 2026-12-04 | 现货 61.32 | 中间价 1.895 → 成本 1.930（按 ask 成交（bid 1.860 / ask 1.930）） | δ=0.549 γ=0.1008 | 定价来源=quote | 目标加速位 59.00
+19:41:18 [INFO] yhs.baseline: 【baseline·开仓依据】P20261202-0012 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 62(+1.1M) 距 1.12% · 燃料 60(-2.1M) · 路径负 2.1M / 正 0.0M · 目标 = 下方超大正节点 59(+1.2M) 空间 3.78% · R:R 2.67 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 · 到期冲突 | 现货止损 62.18 目标 59.00
+19:41:18 [INFO] yhs.baseline: 【baseline·排序】14:41 本轮信号 1 个 → 开仓 INTC(74)
+19:41:18 [INFO] yhs.main: [14:41:18] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 73898；下一轮 14:45:25；B 盯仓：推送 5 秒
+19:46:14 [INFO] yhs.main: [14:46:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 73828；下一轮 14:50:25；B 盯仓：推送 5 秒
+19:51:14 [INFO] yhs.main: [14:51:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 73783；下一轮 14:55:25；B 盯仓：推送 5 秒
+19:56:14 [INFO] yhs.main: [14:56:14] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 73736；下一轮 15:00:25；B 盯仓：推送 5 秒
+20:01:43 [INFO] yhs.main: [15:01:43] 本轮完成：B 持仓 3；A 持仓 0；监控 42 只，配额剩余 73667；下一轮 15:05:25；B 盯仓：推送 5 秒
+20:05:44 [INFO] yhs.baseline: 【baseline·起始点衰减】P20261202-0012 62 连续 2 根变小 1.04M→1.02M→0.99M，最远进度 0% < 20%
+20:05:44 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0012 INTC BUY_PUT | 原因 起始点 10 分钟连续变小且进度 <20% 截断 | 现货 61.32→61.68 | 期权 1.930→1.690 | ROI -12.4% | 峰值 -3.1% | 最大逆行 -13.0% | 盈亏 $-72.00
+20:06:20 [INFO] yhs.main: [15:06:20] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73618；下一轮 15:10:25；B 盯仓：推送 5 秒
+20:10:53 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/AMD/snapshot：Remote end closed connection without response，4.2s 后第 1 次重试
+20:11:54 [INFO] yhs.main: [15:11:54] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73555；下一轮 15:15:25；B 盯仓：推送 5 秒
+20:16:42 [INFO] yhs.main: [15:16:42] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73485；下一轮 15:20:25；B 盯仓：推送 5 秒
+20:21:14 [INFO] yhs.main: [15:21:14] 本轮完成：B 持仓 2；A 持仓 0；监控 42 只，配额剩余 73371；下一轮 15:25:25；B 盯仓：推送 5 秒
+20:22:10 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0011 ORCL BUY_CALL | 原因 连续棘轮锁利 | 现货 107.61→108.02 | 期权 2.380→2.430 | ROI +2.1% | 峰值 +10.1% | 最大逆行 -7.1% | 盈亏 $+15.00
+20:26:14 [INFO] yhs.main: [15:26:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 73005；下一轮 15:30:25；B 盯仓：推送 5 秒
+20:28:36 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+20:28:39 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+20:31:14 [INFO] yhs.main: [15:31:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 72603；下一轮 15:35:25；B 盯仓：推送 5 秒
+20:36:14 [INFO] yhs.main: [15:36:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 72241；下一轮 15:40:25；B 盯仓：推送 5 秒
+20:41:14 [INFO] yhs.main: [15:41:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 71862；下一轮 15:45:25；B 盯仓：推送 5 秒
+20:46:15 [INFO] yhs.main: [15:46:15] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 71461；下一轮 15:50:25；B 盯仓：推送 5 秒
+20:48:23 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+20:48:26 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+20:51:14 [INFO] yhs.main: [15:51:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 71068；下一轮 15:55:25；B 盯仓：推送 5 秒
+20:53:34 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+20:53:35 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+20:54:25 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 5 秒盯一次
+20:56:14 [INFO] yhs.main: [15:56:14] 本轮完成：B 持仓 1；A 持仓 0；监控 42 只，配额剩余 70622；下一轮 16:00:25；B 盯仓：推送 5 秒
+20:58:59 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=None reason=
+20:59:00 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+20:59:05 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 5 秒盯一次
+21:00:00 [INFO] yhs.main: ----- 账户 B 收盘 -----
+21:00:00 [INFO] yhs.trader: 【收盘】16:00 ET 强制清平全部未结头寸（1 笔）
+21:00:00 [INFO] yhs.trader: 【阶段4·平仓】P20261202-0008 HOOD BUY_PUT | 原因 收盘强平 | 现货 75.32→75.27 | 期权 1.650→1.440 | ROI -12.7% | 峰值 +1.2% | 最大逆行 -14.5% | 盈亏 $-84.00
+21:00:01 [INFO] yhs.flow_stream: 【Flow 采集】2026-12-02：12674 笔大单（收到 14557 次更新，resync 0 次，断线 6 次）→ live/flow_stream_2026-12-02.jsonl.gz
+21:00:01 [INFO] yhs.trader: ==============================================================================
+21:00:01 [INFO] yhs.trader: 复盘统计：共 12 笔
+21:00:01 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 16.7%
+21:00:01 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 50.0%
+21:00:01 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +9.1%
+21:00:01 [INFO] yhs.trader:   平均实现收益率                 : -4.7%
+21:00:01 [INFO] yhs.trader:   平均最大逆行 MAE               : -12.1%
+21:00:01 [INFO] yhs.trader:   合计盈亏                       : $-412.00（每笔约 $650）
+21:00:01 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.35
+21:00:01 [INFO] yhs.trader:   出场原因分布                   : 初始止损 −22%×1，连续棘轮锁利×6，25 分钟滞涨截断×3，收盘强平×1，起始点 10 分钟连续变小且进度 <20% 截断×1
+21:00:01 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:00:01 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:00:01 [INFO] yhs.trader: P20261202-0001  MSFT   BUY_CALL  O:MSFT261202C00475000       -22.5     -2.2    -22.5  初始止损 −22% 09:56→09:57
+21:00:01 [INFO] yhs.trader: P20261202-0002  AMD    BUY_PUT   O:AMD261202P00462500        +10.3    +24.1    -10.3  连续棘轮锁利 10:11→10:13
+21:00:01 [INFO] yhs.trader: P20261202-0003  MU     BUY_PUT   O:MU261202P00730000         +13.8    +37.1     -2.6  连续棘轮锁利 11:21→11:25
+21:00:01 [INFO] yhs.trader: P20261202-0004  HOOD   BUY_PUT   O:HOOD261204P00075000        +3.3    +11.3     -8.7  连续棘轮锁利 11:51→12:18
+21:00:01 [INFO] yhs.trader: P20261202-0005  MRVL   BUY_CALL  O:MRVL261204C00152500       -15.6     +4.6    -15.6  25 分钟滞涨截断 12:36→14:05
+21:00:01 [INFO] yhs.trader: P20261202-0006  NVDA   BUY_CALL  O:NVDA261202C00152500        +4.5    +13.4     -4.5  连续棘轮锁利 12:41→12:45
+21:00:01 [INFO] yhs.trader: P20261202-0007  PLTR   BUY_CALL  O:PLTR261204C00182500       -16.5     +0.0    -16.5  25 分钟滞涨截断 12:41→13:11
+21:00:01 [INFO] yhs.trader: P20261202-0008  HOOD   BUY_PUT   O:HOOD261204P00075000       -12.7     +1.2    -14.5  收盘强平 13:11→16:00
+21:00:01 [INFO] yhs.trader: P20261202-0009  INTC   BUY_PUT   O:INTC261204P00062000       -15.8     -1.4    -15.8  25 分钟滞涨截断 13:16→14:09
+21:00:01 [INFO] yhs.trader: P20261202-0010  AMD    BUY_PUT   O:AMD261202P00462500         +4.9    +14.6    -13.9  连续棘轮锁利 13:51→13:57
+21:00:01 [INFO] yhs.trader: P20261202-0011  ORCL   BUY_CALL  O:ORCL261204C00108000        +2.1    +10.1     -7.1  连续棘轮锁利 13:56→15:22
+21:00:01 [INFO] yhs.trader: P20261202-0012  INTC   BUY_PUT   O:INTC261204P00062000       -12.4     -3.1    -13.0  起始点 10 分钟连续变小且进度 <20% 截断 14:41→15:05
+21:00:01 [INFO] yhs.trader: ==============================================================================
+21:00:01 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-02.csv
+21:00:01 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:01 [INFO] yhs.main: 本进程计费调用 3285 次，免费调用 4 次；服务端剩余配额 70408 / 100000；按端点：{'market/options-volume-rank': 1, 'derived/heatmap/snapshot': 3234, 'flow/trades': 14, 'options/chain-snapshot': 14, 'options/quote': 21, 'options/quotes': 1}
+21:00:01 [INFO] yhs.main: ----- 账户 A 收盘 -----
+21:00:01 [INFO] yhs.trader: ==============================================================================
+21:00:01 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:01 [INFO] yhs.trader: ==============================================================================
+21:00:02 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:02 [INFO] yhs.main: 本进程计费调用 3285 次，免费调用 4 次；服务端剩余配额 70408 / 100000；按端点：{'market/options-volume-rank': 1, 'derived/heatmap/snapshot': 3234, 'flow/trades': 14, 'options/chain-snapshot': 14, 'options/quote': 21, 'options/quotes': 1}
+21:00:02 [INFO] yhs.quote_stream: 【报价推送】结束：收到 581341 条报价，重连 7 次，状态 已连接
+21:00:02 [INFO] yhs.main: 【候选记录】2026-12-02：3152 条 → live/candidates_2026-12-02.jsonl.gz
+21:00:02 [INFO] yhs.main: 单日模式：今日结束，退出
