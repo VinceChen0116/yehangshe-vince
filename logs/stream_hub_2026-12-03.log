@@ -216,3 +216,4 @@
 20:31:29 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
 20:31:30 [INFO] yhs.stream_hub: 【中转】上游已连接（session 72898e5e-8ca5-418b-8774-dbb29deca443）
 20:34:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 53372800 行｜上游重连 3 次
+20:39:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 54136238 行｜上游重连 3 次
