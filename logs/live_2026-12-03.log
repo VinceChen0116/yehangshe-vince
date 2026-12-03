@@ -92,3 +92,19 @@
 14:36:03 [WARNING] yhs.main: HTZ 不在 Heatmap 服务范围（404），移出标的池
 14:36:06 [INFO] yhs.main: [09:36:06] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 70009；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:06 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+14:40:59 [INFO] yhs.main: [09:40:59] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 69757；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:46:00 [INFO] yhs.main: [09:46:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 69583；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:51:00 [INFO] yhs.main: [09:51:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 69411；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:56:00 [INFO] yhs.main: [09:56:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 69243；下一轮 10:00:25；B 盯仓：推送 30 秒
+15:01:00 [INFO] yhs.main: [10:01:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 69094；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:05:56 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.0M) 跑道 3.09% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.89 目标 109.00
+15:05:56 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.0M) 跑道 3.09% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.89 目标 109.00
+15:06:01 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：O:ORCL261218C00114000 当日量 144 < OI 1,000（疑似平仓）
+15:06:03 [INFO] yhs.trader: 【阶段4·开仓】P20261203-0001 ORCL BUY_CALL | 行权价 106.00 到期 2026-12-04 | 现货 105.73 | 中间价 1.680 → 成本 1.720（按 ask 成交（bid 1.640 / ask 1.720）） | δ=0.461 γ=0.0799 | 定价来源=quote | 目标加速位 109.00
+15:06:03 [INFO] yhs.baseline: 【baseline·开仓依据】P20261203-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.0M) 跑道 3.09% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.89 目标 109.00
+15:06:04 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 ORCL(78)
+15:06:05 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：O:ORCL261218C00114000 当日量 144 < OI 1,000（疑似平仓）
+15:06:06 [INFO] yhs.trader: 【阶段4·开仓】S20261203-0001 ORCL BUY_CALL | 行权价 106.00 到期 2026-12-04 | 现货 105.73 | 中间价 1.680 → 成本 1.720（按 ask 成交（bid 1.640 / ask 1.720）） | δ=0.461 γ=0.0799 | 定价来源=quote | 目标加速位 109.00
+15:06:06 [INFO] yhs.baseline: 【baseline·开仓依据】S20261203-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.0M) 跑道 3.09% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.89 目标 109.00
+15:06:06 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 ORCL(78)
+15:06:06 [INFO] yhs.main: [10:06:06] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 30 只，配额剩余 68905；下一轮 10:10:25；B 盯仓：推送 30 秒
