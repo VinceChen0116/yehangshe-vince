@@ -115,12 +115,19 @@ def shadow_section() -> list[str]:
         sh = _trades(os.path.join("live", f"trades_{d}_S.csv"))
         allb += b
         alls += sh
-        key = lambda r: (r["ticker"], r["entry_time"][:16], r["action"])
-        bm, sm = {key(r): r for r in b}, {key(r): r for r in sh}
-        for k in bm.keys() & sm.keys():
-            pairs.append((bm[k], sm[k]))
-        only_b += [bm[k] for k in bm.keys() - sm.keys()]
-        only_s += [sm[k] for k in sm.keys() - bm.keys()]
+        # 同一信号 B、S 依次开仓，开仓时刻可能差 1 分钟（12/03 13:20 / 13:21）：按（标的、方向、合约）配对，开仓时间相差 ≤ 2 分钟
+        tmin = lambda r: dt.datetime.fromisoformat(r["entry_time"])
+        left = list(sh)
+        for r in b:
+            m = next((x for x in left if x["ticker"] == r["ticker"] and x["action"] == r["action"]
+                      and x.get("contract_symbol") == r.get("contract_symbol")
+                      and abs((tmin(x) - tmin(r)).total_seconds()) <= 120), None)
+            if m is None:
+                only_b.append(r)
+            else:
+                left.remove(m)
+                pairs.append((r, m))
+        only_s += left
     def roi_rows(rs):
         return [dict(day=dt.date.fromisoformat(r["entry_time"][:10]), roi=float(r["realized_roi_pct"])) for r in rs]
     act = lambda rs: [r for r in rs if r.get("bl_structure") in ("CLIFF_STRUCTURE", "SPRINGBOARD_STRUCTURE")]
