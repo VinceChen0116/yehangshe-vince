@@ -7,6 +7,8 @@
 #
 # 用法（实盘定时会话里，开盘前）：bash run_shared.sh
 #   GEX_DIR        yehangshe-vince-2 的目录（默认 /home/user/gex_strategy）；不存在就只跑中转 + 本仓库实盘
+#   GEX_RUNNER     flowpulse（默认，用户 12/03 定：「微结构 + Flow Pulse」观察页，run_flowpulse.sh 的命令，日志 logs/flowpulse_<YYYYMMDD>.log）
+#                  或 session（GEX A–F 信号 + 微结构 + Flow Pulse，run_session.sh 的命令，日志 logs/<YYYYMMDD>.log）
 #   GEX_ENV_FILE   对方程序额外加载的环境文件（默认 $GEX_DIR/.env.local，有就 source）
 #   GEX_DISCORD_WEBHOOK_URL / GEX_DISCORD_SIGNAL_WEBHOOK_URL
 #                  给对方程序单独指定 Discord（不设就沿用环境里的 DISCORD_WEBHOOK_URL / DISCORD_SIGNAL_WEBHOOK_URL）
@@ -18,6 +20,12 @@ cd "$(dirname "$0")"
 DAY=$(TZ=America/New_York date +%F)
 PORT=${YHS_STREAM_HUB_PORT:-8765}
 GEX_DIR=${GEX_DIR:-/home/user/gex_strategy}
+GEX_RUNNER=${GEX_RUNNER:-flowpulse}
+case "$GEX_RUNNER" in
+  flowpulse) GEX_MOD=flowpulse.run; GEX_LOG_PREFIX=flowpulse_ ;;
+  session)   GEX_MOD=gexstrat.yhs_live; GEX_LOG_PREFIX= ;;
+  *) echo "GEX_RUNNER 只能是 flowpulse 或 session"; exit 1 ;;
+esac
 mkdir -p logs live
 python3 -c 'import websockets' 2>/dev/null || pip install -q websockets >/dev/null 2>&1
 python3 -c 'import websockets' || { echo "缺 websockets，无法启动中转"; exit 1; }
@@ -55,7 +63,7 @@ setsid nohup python3 main.py --live --one-day --log-file "logs/live_${DAY}.log" 
   > /dev/null 2>&1 &
 echo $! > live/live.pid
 
-# 3) yehangshe-vince-2 信号程序（GEX A–F + SPX 微结构 + Flow Pulse）：与它自己的 run_session.sh 相同的命令，
+# 3) yehangshe-vince-2 程序（默认 Flow Pulse 观察页）：与它自己的 run_flowpulse.sh / run_session.sh 相同的命令，
 #    每段最多 110 分钟；退出码 2 = 收盘 / 休市；非 0 非 2 视为崩溃，一天最多重启 3 次
 if [ -d "${GEX_DIR}" ]; then
   setsid nohup bash -c "
@@ -68,16 +76,16 @@ if [ -d "${GEX_DIR}" ]; then
     mkdir -p signals logs
     crashes=0
     while :; do
-      python3 -m gexstrat.yhs_live --out-dir signals --max-minutes 110 --exit-after-close \
-        >> \"logs/\$(TZ=America/New_York date +%Y%m%d).log\" 2>&1
+      python3 -m ${GEX_MOD} --out-dir signals --max-minutes 110 --exit-after-close \
+        >> \"logs/${GEX_LOG_PREFIX}\$(TZ=America/New_York date +%Y%m%d).log\" 2>&1
       rc=\$?
-      echo \"\$(date -u +%T) runner exit code \$rc\" >> \"logs/\$(TZ=America/New_York date +%Y%m%d).log\"
+      echo \"\$(date -u +%T) runner exit code \$rc\" >> \"logs/${GEX_LOG_PREFIX}\$(TZ=America/New_York date +%Y%m%d).log\"
       [ \$rc -eq 2 ] && break
       if [ \$rc -ne 0 ]; then crashes=\$((crashes+1)); [ \$crashes -ge 3 ] && break; fi
       sleep 5
     done" > /dev/null 2>&1 &
   echo $! > live/gex.pid
-  echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)、信号程序 $(cat live/gex.pid)（${GEX_DIR}）；中转到美东 ${UNTIL}"
+  echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)、${GEX_MOD} $(cat live/gex.pid)（${GEX_DIR}）；中转到美东 ${UNTIL}"
 else
   rm -f live/gex.pid
   echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)；没有 ${GEX_DIR}，信号程序未启动；中转到美东 ${UNTIL}"
