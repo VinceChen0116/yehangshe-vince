@@ -35,3 +35,6 @@
 20:31:02 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 25 · 近价参考 7400P · 现价 7401.48 | 阻挡：无
 20:31:07 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 25 · 近价参考 7400P · 现价 7401.48
 20:31:13 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 10 · 现价 7401.98 | 阻挡：无
+20:31:18 [INFO] nightwatch_run: 【NW推送】中性 CALL 0 / PUT 10 · 现价 7401.98
+20:31:23 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 25 · 近价参考 7400P · 现价 7402.39 | 阻挡：无
+20:31:28 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 25 · 近价参考 7400P · 现价 7402.39
