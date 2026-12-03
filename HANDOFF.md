@@ -470,3 +470,15 @@ python3 archive.py --dry-run                 # 只看计划
   不推 Discord，持仓编号前缀 S，交易明细 `live/trades_<日期>_S.csv`。B 的规则、出场、Discord 都不变（B 的 `ew_by_struct` 为空，有测试）。
 * S 拿得更久，之后的同票冷却 / 每天 2 笔会和 B 分叉；`oos_report.py` 的"影子组 S vs B"段按（标的、开仓分钟、方向）配对比较，未配对的单列。
 * 登记在 `rules_registry.CANDIDATES`（不进实盘规则版本分段）。
+
+## T. 行情推送本机中转：与 yehangshe-vince-2 同机共用 /v1/stream（2026-12-03 用户定）
+* 夜航社每账户每个推送入口只能 1 条连接。本仓库实盘（B / S 持仓报价）和 yehangshe-vince-2（SPX 指数 + 0DTE 期权报价，微结构）
+  都要用 /v1/stream；Flow 入口（/v1/flow/stream）交给 yehangshe-vince-2（SPXW 逐笔给 Flow Pulse），本仓库共用模式下不采集 Flow。
+* `stream_hub.py`：独占上游连接，在 ws://127.0.0.1:8765 提供**同协议**服务；客户端路径 /yhs-live（本仓库，优先级最高）、/gex-micro（对方）。
+  上游 200 合约 / 20 标的上限：按优先级分配，排不进的回 limit，被挤掉的回 unsubscribed(hub_capacity)，名额空出自动补订。
+  上游断线 → 关闭本机客户端（1012），客户端重连重订；上游 4409 → 60 秒后重试；401–403 / 4003 / 4009 → 停止。
+* `quote_stream.py`：环境变量 YHS_STREAM_HUB_URL 存在时连中转（不换 token、绝不直连上游）；中转不可用 → 退回每分钟 REST。
+  yehangshe-vince-2 `gexstrat/micro_stream.py` 同样改了（报价连接走中转；共用模式下最多订 160 个合约 = 现价上下各 40 个行权价，给本仓库留 40 个）。
+* `run_shared.sh`：同一个定时会话里依次启动中转、本仓库实盘、对方信号程序（$GEX_DIR，默认 /home/user/gex_strategy）。
+  对方的 Flow Pulse / 微结构信号发 DISCORD_SIGNAL_WEBHOOK_URL；对方心跳 / 复盘发 DISCORD_WEBHOOK_URL（可用 GEX_DISCORD_WEBHOOK_URL 单独指定）。
+* 测试：`tests/test_stream_hub.py`（假上游端到端，含对方真实 MicroStream，0 配额）。12/03 凌晨用真实上游试跑过启动脚本（桩程序）。

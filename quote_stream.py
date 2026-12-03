@@ -12,6 +12,9 @@ quote_stream.py —— 夜航社期权实时报价推送（option-quotes 频道�
 * 断线：重连后订阅不保留，按当前持仓重新订阅；4409（同账户已有连接）/ 4003（权限失效）停止，不抢线。
   断线或停止期间 healthy() = False，实盘自动退回每分钟 REST 盯仓（main.py）。
 
+* 中转模式（12/03 用户定）：环境变量 YHS_STREAM_HUB_URL（如 ws://127.0.0.1:8765）存在时，改连本机 stream_hub.py
+  （路径 /yhs-live，优先级最高），不换 token、也**绝不直连上游**（避免和中转抢同一入口）；中转连不上 / 不健康时同样退回每分钟 REST。
+
 主线程只调用 set_contracts() / get() / healthy()；连接在后台线程的 asyncio 循环里跑。
 """
 from __future__ import annotations
@@ -20,6 +23,7 @@ import asyncio
 import datetime as dt
 import json
 import logging
+import os
 import random
 import threading
 import time
@@ -38,9 +42,15 @@ def core(sym: str) -> str:
     return sym.split(":")[-1].upper()
 
 
+def hub_url() -> str | None:
+    u = (os.environ.get("YHS_STREAM_HUB_URL") or "").strip()
+    return u.rstrip("/") or None
+
+
 class QuoteStream:
     def __init__(self, cfg: SystemConfig, until_hhmm: str = "16:00"):
         self.cfg = cfg
+        self.hub = hub_url()
         self.until = until_hhmm
         self._lock = threading.Lock()
         self._want: set[str] = set()          # 主线程希望订阅的合约
@@ -149,9 +159,12 @@ class QuoteStream:
         return et_now().strftime("%H:%M") >= self.until
 
     async def _session(self, websockets) -> int | None:
-        tok = await asyncio.to_thread(fetch_token, self.cfg)
-        url = tok.get("url") or "wss://stream.yehangshe.com/v1/stream"
-        async with websockets.connect(url, subprotocols=["dataplus-v1", tok["token"]], compression="deflate",
+        if self.hub:      # 本机中转：不换 token，不直连上游
+            url, token = self.hub + "/yhs-live", "hub"
+        else:
+            tok = await asyncio.to_thread(fetch_token, self.cfg)
+            url, token = tok.get("url") or "wss://stream.yehangshe.com/v1/stream", tok["token"]
+        async with websockets.connect(url, subprotocols=["dataplus-v1", token], compression="deflate",
                                       ping_interval=None, max_size=2 ** 24, open_timeout=30) as ws:
             with self._lock:   # 新连接：订阅全部重来
                 self._subscribed.clear()
@@ -221,7 +234,9 @@ class QuoteStream:
         if not _ensure_websockets():
             self.stopped, self.status = True, "未安装 websockets"
             return
-        self.status = "连接中"
+        self.status = "连接中" + ("（本机中转）" if self.hub else "")
+        if self.hub:
+            log.info("【报价推送】中转模式：连 %s/yhs-live（不直连上游）", self.hub)
         asyncio.run(self._run())
 
     def stop(self) -> None:
