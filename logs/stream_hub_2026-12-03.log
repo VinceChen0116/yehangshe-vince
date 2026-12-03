@@ -129,3 +129,20 @@
 17:48:19 [INFO] yhs.stream_hub: 【中转】上游已连接（session a27e6beb-c1f6-4178-93be-26d72e94b4be）
 17:48:21 [INFO] websockets.server: connection open
 17:48:21 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+17:52:51 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 1881215 行｜上游重连 0 次
+17:53:38 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+17:53:38 [INFO] websockets.server: connection closed
+17:53:38 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+17:53:38 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+17:53:38 [INFO] websockets.server: connection closed
+17:53:38 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+17:53:38 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+18:09:52 [INFO] websockets.server: server listening on 127.0.0.1:8765
+18:09:52 [INFO] yhs.stream_hub: 【中转】本机服务 ws://127.0.0.1:8765 已启动，运行到美东 16:05
+18:09:53 [INFO] websockets.server: connection closed
+18:09:53 [INFO] websockets.server: connection closed
+18:09:53 [INFO] websockets.server: connection open
+18:09:53 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+18:09:55 [INFO] yhs.stream_hub: 【中转】上游已连接（session f82d02a2-a365-4dc5-9cd5-977f0413d706）
+18:09:56 [INFO] websockets.server: connection open
+18:09:56 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
