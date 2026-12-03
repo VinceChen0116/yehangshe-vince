@@ -5,3 +5,4 @@ __pycache__/
 config.json
 .env
 yhs_data/flow_stream/
+live/*.pid
