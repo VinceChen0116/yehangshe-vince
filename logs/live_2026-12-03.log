@@ -118,3 +118,22 @@
 15:35:40 [INFO] yhs.baseline: 【baseline·候选未过】GOOGL 跳板：几何与触发通过但评分 44 < 55（SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 44 | 踏板 290(+10.4M) 距 0.45% · 燃料 292.5(-6.1M) · 路径负 6.1M / 正 0.0M · 目标 = 上方超大正节点 295(+4.5M) 空间 1.27% · R:R 1.59 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 288.97 目标 295.00）
 15:36:00 [INFO] yhs.main: [10:36:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 68165；下一轮 10:40:25；B 盯仓：推送 30 秒
 15:41:01 [INFO] yhs.main: [10:41:01] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 68057；下一轮 10:45:25；B 盯仓：推送 30 秒
+15:43:51 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:46:00 [INFO] yhs.main: [10:46:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 67953；下一轮 10:50:25；B 盯仓：推送 30 秒
+15:51:00 [INFO] yhs.main: [10:51:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 67813；下一轮 10:55:25；B 盯仓：推送 30 秒
+15:55:56 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.6M) 跑道 3.15% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.82 目标 109.00
+15:55:56 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.6M) 跑道 3.15% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.82 目标 109.00
+15:56:01 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:56:04 [INFO] yhs.trader: 【阶段4·开仓】P20261203-0002 ORCL BUY_CALL | 行权价 106.00 到期 2026-12-04 | 现货 105.67 | 中间价 1.905 → 成本 1.950（按 ask 成交（bid 1.860 / ask 1.950）） | δ=0.451 γ=0.0824 | 定价来源=quote | 目标加速位 109.00
+15:56:04 [INFO] yhs.baseline: 【baseline·开仓依据】P20261203-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.6M) 跑道 3.15% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.82 目标 109.00
+15:56:04 [INFO] yhs.baseline: 【baseline·排序】10:56 本轮信号 1 个 → 开仓 ORCL(78)
+15:56:05 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:56:06 [INFO] yhs.trader: 【阶段4·开仓】S20261203-0002 ORCL BUY_CALL | 行权价 106.00 到期 2026-12-04 | 现货 105.67 | 中间价 1.905 → 成本 1.950（按 ask 成交（bid 1.860 / ask 1.950）） | δ=0.451 γ=0.0824 | 定价来源=quote | 目标加速位 109.00
+15:56:06 [INFO] yhs.baseline: 【baseline·开仓依据】S20261203-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 109(+2.6M) 跑道 3.15% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 104.82 目标 109.00
+15:56:06 [INFO] yhs.baseline: 【baseline·排序】10:56 本轮信号 1 个 → 开仓 ORCL(78)
+15:56:06 [INFO] yhs.main: [10:56:06] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 30 只，配额剩余 67706；下一轮 11:00:25；B 盯仓：推送 30 秒
+16:01:00 [INFO] yhs.main: [11:01:00] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 30 只，配额剩余 67615；下一轮 11:05:25；B 盯仓：推送 30 秒
+16:06:14 [INFO] yhs.main: [11:06:14] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 30 只，配额剩余 67472；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:10:58 [INFO] yhs.trader: 【阶段4·平仓】P20261203-0002 ORCL BUY_CALL | 原因 现货锁利止盈 | 现货 105.67→107.68 | 期权 1.950→2.890 | ROI +48.2% | 峰值 +66.7% | 最大逆行 -5.1% | 盈亏 $+282.00
+16:10:59 [INFO] yhs.trader: 【阶段4·平仓】S20261203-0002 ORCL BUY_CALL | 原因 现货锁利止盈 | 现货 105.67→107.68 | 期权 1.950→2.890 | ROI +48.2% | 峰值 +66.7% | 最大逆行 -5.1% | 盈亏 $+282.00
+16:11:12 [INFO] yhs.main: [11:11:12] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 67383；下一轮 11:15:25；B 盯仓：推送 30 秒
