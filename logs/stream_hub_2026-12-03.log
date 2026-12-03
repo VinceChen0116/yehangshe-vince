@@ -164,3 +164,26 @@
 19:29:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 35461383 行｜上游重连 0 次
 19:34:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 37261416 行｜上游重连 0 次
 19:39:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 38738444 行｜上游重连 0 次
+19:44:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 39905161 行｜上游重连 0 次
+19:49:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 41762068 行｜上游重连 0 次
+19:54:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 43488295 行｜上游重连 0 次
+19:59:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 44925927 行｜上游重连 0 次
+19:59:54 [INFO] websockets.server: connection closed
+19:59:54 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+19:59:54 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+19:59:59 [INFO] websockets.server: connection open
+19:59:59 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+20:04:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,gex-micro:160｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 46402923 行｜上游重连 0 次
+20:07:54 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+20:07:54 [INFO] websockets.server: connection closed
+20:07:54 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+20:07:54 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+20:07:54 [INFO] websockets.server: connection closed
+20:07:54 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+20:07:54 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+20:07:56 [INFO] websockets.server: connection open
+20:07:56 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+20:07:56 [INFO] websockets.server: connection open
+20:07:56 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+20:07:56 [INFO] yhs.stream_hub: 【中转】上游已连接（session 2c78df84-e422-4671-96e4-304534775c44）
+20:09:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 47697681 行｜上游重连 1 次
