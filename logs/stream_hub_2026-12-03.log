@@ -146,3 +146,9 @@
 18:09:55 [INFO] yhs.stream_hub: 【中转】上游已连接（session f82d02a2-a365-4dc5-9cd5-977f0413d706）
 18:09:56 [INFO] websockets.server: connection open
 18:09:56 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+18:14:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 1768152 行｜上游重连 0 次
+18:19:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 4168550 行｜上游重连 0 次
+18:24:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 7866816 行｜上游重连 0 次
+18:29:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 10546939 行｜上游重连 0 次
+18:34:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 13016523 行｜上游重连 0 次
+18:39:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 15836720 行｜上游重连 0 次
