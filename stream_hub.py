@@ -424,6 +424,8 @@ class Hub:
             try:
                 async for raw in ws:
                     await self.on_upstream(json.loads(raw))
+                    if self._past_until():      # 12/03：收盘后上游不断线时也要按时退出
+                        break
             finally:
                 self.up_ws = None
                 self.up_connected = False
@@ -469,6 +471,11 @@ class Hub:
         last_report = 0.0
         while True:
             await asyncio.sleep(PING_EVERY_S)
+            if self._past_until() and self.up_ws is not None:   # 兜底：上游没消息时也按时关掉
+                try:
+                    await self.up_ws.close(1000, "hub until reached")
+                except Exception:  # noqa: BLE001
+                    pass
             now = time.monotonic()
             for cl in list(self.clients):
                 if not cl.hello_sent:          # 上游未连上前不发 hello，客户端也不会发消息：不算空闲

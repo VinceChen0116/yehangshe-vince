@@ -248,6 +248,30 @@ class HubEndToEnd(_HubBase):
         self.assertTrue(self.wait(lambda: any(x.get("type") == "subscribed" and spx[4] in (x.get("contracts") or [])
                                               for x in m.msgs[m.msgs.index(ev):])))
 
+    def test_stops_at_until_while_upstream_connected(self):
+        """12/03：收盘后上游没断线，中转也要按 --until 准时退出（不能一直挂着）。"""
+        clock = {"t": "15:59"}
+        with mock.patch.object(stream_hub, "PING_EVERY_S", 0.2):
+            self.hub = stream_hub.Hub(upstream_url=f"ws://127.0.0.1:{self.up_port}", until_hhmm="16:05",
+                                      now_fn=lambda: clock["t"])
+            ready = asyncio.Event()
+
+            async def go():
+                task = asyncio.ensure_future(self.hub.serve(port=self.hub_port, ready=ready))
+                await ready.wait()
+                return task
+            task = self.call(go())
+            self.bg = [task]
+            deadline = time.time() + 5
+            while not self.hub.up_connected and time.time() < deadline:
+                time.sleep(0.05)
+            self.assertTrue(self.hub.up_connected)
+            clock["t"] = "16:05"
+            deadline = time.time() + 5
+            while not task.done() and time.time() < deadline:
+                time.sleep(0.05)
+            self.assertTrue(task.done(), "过了 until 中转应自行结束")
+
     def test_upstream_drop_reconnects_everyone(self):
         self.start_hub()
         m = self.start_micro(["SPXW261203C06800000"])
