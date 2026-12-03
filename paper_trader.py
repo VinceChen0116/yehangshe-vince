@@ -15,6 +15,7 @@ import itertools
 import logging
 import math
 import os
+import pickle
 from dataclasses import dataclass, field
 
 from config import SystemConfig, entry_blocked_window, hhmm_to_minutes, minutes_of_day, same_underlying
@@ -536,17 +537,65 @@ class PaperTrader:
                      p.entry_time.strftime("%H:%M"), p.exit_time.strftime("%H:%M"))
         log.info("=" * 78)
 
+    # ------------------------------------------------------------------ 随时存盘 / 重启接续（12/03 用户要求）
+    # 12/03 云端容器中途被回收两次，内存里的已平仓交易和编号计数随进程丢失（收盘复盘与交易明细都漏了上午 3 笔）。
+    # 实盘每轮扫描后、每次盯仓后调用 save_state()：持仓（含已平仓）+ 出场状态原子写入 persist_path，并把新平仓的交易
+    # 追加进交易明细（按 position_id 去重）。进程重启时 load_state() 读回，继续盯原持仓、编号接着排。只改记录方式，不动交易规则。
+    persist_path: str | None = None
+    _PERSIST_ATTRS = ("positions", "state", "meta", "exit_note", "orig_contracts", "partial", "decay")
+
+    def save_state(self) -> None:
+        if not self.persist_path:
+            return
+        try:
+            data = {a: getattr(self, a) for a in self._PERSIST_ATTRS if hasattr(self, a)}
+            tmp = self.persist_path + ".tmp"
+            with open(tmp, "wb") as f:
+                pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, self.persist_path)
+        except Exception as e:  # noqa: BLE001 - 存盘失败只记日志，不影响交易
+            log.warning("【存盘】%s 写入失败：%s", self.persist_path, e)
+        n_closed = sum(1 for p in self.positions if not p.is_open)
+        if n_closed > getattr(self, "_exported_closed", 0):
+            try:
+                self.export_trades_csv(append=True)
+                self._exported_closed = n_closed
+            except Exception as e:  # noqa: BLE001
+                log.warning("【存盘】交易明细追加失败（收盘会再导出一次）：%s", e)
+
+    def load_state(self) -> int:
+        """读回同一天的存盘；返回恢复的持仓笔数（含已平仓）。存盘不存在或读失败返回 0。"""
+        if not self.persist_path or not os.path.exists(self.persist_path):
+            return 0
+        try:
+            with open(self.persist_path, "rb") as f:
+                data = pickle.load(f)   # 本进程自己写的本地文件
+        except Exception as e:  # noqa: BLE001
+            log.warning("【存盘】%s 读取失败，按新的一天开始：%s", self.persist_path, e)
+            return 0
+        for a, v in data.items():
+            if a in self._PERSIST_ATTRS and hasattr(self, a):
+                setattr(self, a, v)
+        nums = [int(p.position_id.rsplit("-", 1)[-1]) for p in self.positions if p.position_id.rsplit("-", 1)[-1].isdigit()]
+        self._ids = itertools.count(max(nums, default=0) + 1)
+        self._exported_closed = sum(1 for p in self.positions if not p.is_open)
+        return len(self.positions)
+
     def export_trades_csv(self, path: str | None = None, append: bool = False) -> str:
         path = path or self.cfg.trades_csv
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         exists = os.path.exists(path) and os.path.getsize(path) > 0
         mode = "a" if (append and exists) else "w"
+        done: set = set()
+        if mode == "a":   # 追加时跳过已写过的交易（盘中随时追加 + 收盘再导出一次，不会重复）
+            with open(path, encoding="utf-8-sig", newline="") as f:
+                done = {r.get("position_id") for r in csv.DictReader(f)}
         with open(path, mode, newline="", encoding="utf-8-sig" if mode == "w" else "utf-8") as f:
             w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
             if mode == "w":
                 w.writeheader()
             for p in self.positions:
-                if p.is_open:
+                if p.is_open or p.position_id in done:
                     continue
                 row = {
                     "position_id": p.position_id, "ticker": p.ticker, "action": p.action,

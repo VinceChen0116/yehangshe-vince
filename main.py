@@ -110,6 +110,7 @@ def finish_day(cfg: SystemConfig, engine: SessionEngine, trader: PaperTrader, cl
         trader.notifier.daily_summary(when.date(), trader.stats(), trader.positions)
     if any(not p.is_open for p in trader.positions):
         trader.export_trades_csv(cfg.trades_csv, append=True)
+    trader.save_state()
     log.info("检测统计：%s", engine.detector.stats)
     log.info(client.quota_summary())
 
@@ -238,6 +239,13 @@ class QuoteBook:
         return self.cache.get(core)
 
 
+def state_path_for(trades_csv: str) -> str:
+    """live/trades_2026-12-03_S.csv → live/state_2026-12-03_S.pkl（按交易明细文件名，天然按日、按账户区分）。"""
+    d, b = os.path.split(trades_csv)
+    b = b[:-4] if b.endswith(".csv") else b
+    return os.path.join(d, "state_" + (b[len("trades_"):] if b.startswith("trades_") else b) + ".pkl")
+
+
 class LiveAccount:
     """实盘里的一套独立模拟账户（A 或 B）：自己的标的、检测器、持仓上限、交易明细与 Discord 标签。"""
 
@@ -254,6 +262,28 @@ class LiveAccount:
             self.trader = PaperTrader(cfg)
             self.trader.notifier = notifier.tagged(tag) if notifier else None
             self.engine = SessionEngine(cfg, client, self.detector, self.trader)
+        self.restored = 0
+        if getattr(cfg, "live_persist_state", True) and cfg.trades_csv:
+            self.trader.persist_path = state_path_for(cfg.trades_csv)
+            self.restored = self.trader.load_state()
+            if self.restored:
+                for p in self.trader.positions:   # 冷却期（同底层平仓后 N 分钟不再开）按恢复的已平仓交易重建
+                    if p.exit_time and p.exit_time > self.engine.last_exit_time.get(p.ticker, p.exit_time - dt.timedelta(1)):
+                        self.engine.last_exit_time[p.ticker] = p.exit_time
+                op = len(self.trader.open_positions())
+                log.warning("【重启接续】账户 %s 从 %s 恢复 %d 笔（持仓中 %d），继续盯仓，编号接着排",
+                            name, self.trader.persist_path, self.restored, op)
+                if notifier:
+                    notifier.text(f"♻️ 实盘进程重启：账户 {name} 已从存盘恢复 {self.restored} 笔交易（持仓中 {op} 笔），继续盯仓。")
+            for meth in ("flush", "mark_open"):   # 每轮扫描后、每次盯仓后存盘
+                orig = getattr(self.engine, meth)
+
+                def _wrapped(now, _orig=orig):
+                    try:
+                        return _orig(now)
+                    finally:
+                        self.trader.save_state()
+                setattr(self.engine, meth, _wrapped)
 
     def status(self) -> str:
         pos = self.trader.open_positions()

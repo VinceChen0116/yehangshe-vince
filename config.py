@@ -116,6 +116,7 @@ class SystemConfig:
     live_parallel_legacy: bool = False   # 11/16–11/27 并行跑旧规则 L 账户；用户 11/30 定停掉，只跑 baseline
     live_legacy_discord: bool = False  # 2026-11-25 用户定：L（旧规则）不再推 Discord（开平仓、收盘复盘、心跳里的 L 状态），只在后台跑、照常写 *_L.csv 与日志
     flow_stream_record: bool = True   # 实盘同时用 WebSocket 采集全市场 Ask 侧 ≥$50k 单腿大单（flow_stream.py；只记录、0 配额；11/25 用户定）
+    live_persist_state: bool = True         # 12/03 用户要求：实盘随时存盘（live/state_<日期>[_账户].pkl），进程重启后自动接续持仓、编号与当日交易
     live_shadow_relaxed_lock: bool = True   # 影子组 S（12/02 用户定，12/03 起跑约半个月）：与 B 同信号同标的池，只把悬崖 / 跳板的锁利放宽；不推 Discord，不影响 B
     position_id_prefix: str = "P"            # 持仓编号前缀（影子组 S 用 "S"，日志里好区分）
     bl_exit_overrides_by_structure: dict | None = None   # {结构名: ExitWeights 覆盖}；只给影子组 S 用（B 不设）

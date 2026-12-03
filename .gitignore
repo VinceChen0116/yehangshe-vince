@@ -9,3 +9,5 @@ live/*.pid
 # 运行时中间文件：候选原始记录收盘压缩为 live/candidates_<日期>.jsonl.gz 再提交；标的池缓存每天重建
 yhs_data/candidates/
 yhs_data/universe_*.json
+live/state_*.pkl
+live/state_*.pkl.tmp
