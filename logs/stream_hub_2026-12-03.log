@@ -190,3 +190,29 @@
 20:14:52 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 49304688 行｜上游重连 1 次
 20:19:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 50570659 行｜上游重连 1 次
 20:24:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 51594956 行｜上游重连 1 次
+20:27:13 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+20:27:13 [INFO] websockets.server: connection closed
+20:27:13 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+20:27:13 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+20:27:13 [INFO] websockets.server: connection closed
+20:27:13 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+20:27:13 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+20:27:14 [INFO] websockets.server: connection open
+20:27:14 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+20:27:15 [INFO] websockets.server: connection open
+20:27:15 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+20:27:15 [INFO] yhs.stream_hub: 【中转】上游已连接（session 9e0fda36-7980-4367-b0d1-1f2f63012f9c）
+20:29:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 52465329 行｜上游重连 2 次
+20:31:28 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+20:31:28 [INFO] websockets.server: connection closed
+20:31:28 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+20:31:28 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+20:31:28 [INFO] websockets.server: connection closed
+20:31:28 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+20:31:28 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+20:31:29 [INFO] websockets.server: connection open
+20:31:29 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+20:31:29 [INFO] websockets.server: connection open
+20:31:29 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+20:31:30 [INFO] yhs.stream_hub: 【中转】上游已连接（session 72898e5e-8ca5-418b-8774-dbb29deca443）
+20:34:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 53372800 行｜上游重连 3 次
