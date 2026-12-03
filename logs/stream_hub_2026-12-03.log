@@ -23,3 +23,15 @@
 14:56:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 36619277 行｜上游重连 0 次
 15:01:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 42178080 行｜上游重连 0 次
 15:06:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,gex-micro:160｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 48799349 行｜上游重连 0 次
+15:11:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,gex-micro:160｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 55629611 行｜上游重连 0 次
+15:16:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,gex-micro:160｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 62269676 行｜上游重连 0 次
+15:21:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 68611342 行｜上游重连 0 次
+15:26:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 75016284 行｜上游重连 0 次
+15:31:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 80765983 行｜上游重连 0 次
+15:36:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 86178716 行｜上游重连 0 次
+15:36:36 [INFO] websockets.server: connection closed
+15:36:36 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+15:36:36 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+15:36:41 [INFO] websockets.server: connection open
+15:36:41 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+15:41:12 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 91769783 行｜上游重连 0 次
