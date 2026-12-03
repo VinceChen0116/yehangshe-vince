@@ -217,3 +217,12 @@
 20:31:30 [INFO] yhs.stream_hub: 【中转】上游已连接（session 72898e5e-8ca5-418b-8774-dbb29deca443）
 20:34:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 53372800 行｜上游重连 3 次
 20:39:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 54136238 行｜上游重连 3 次
+20:44:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 54974226 行｜上游重连 3 次
+20:49:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 55914265 行｜上游重连 3 次
+20:54:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 56896783 行｜上游重连 3 次
+20:59:53 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 57439576 行｜上游重连 3 次
+21:00:00 [INFO] websockets.server: connection closed
+21:00:00 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+21:03:15 [INFO] websockets.server: connection closed
+21:03:15 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+21:03:15 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
