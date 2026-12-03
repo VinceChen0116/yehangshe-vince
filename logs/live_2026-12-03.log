@@ -170,3 +170,23 @@
 17:31:00 [INFO] yhs.main: [12:31:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 65847；下一轮 12:35:25；B 盯仓：推送 30 秒
 17:36:01 [INFO] yhs.main: [12:36:01] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 65763；下一轮 12:40:25；B 盯仓：推送 30 秒
 17:41:00 [INFO] yhs.main: [12:41:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 65656；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:46:00 [INFO] yhs.main: [12:46:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 30 只，配额剩余 65569；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:47:13 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:48:17 [INFO] yhs.main: 实盘监控启动（模拟盘）。API Key=sk_live_…sQTV，节奏：早盘/尾盘 5 分钟、午间 12 分钟，限频 50 RPM / 间隔 1.2s / 并发 3
+17:48:20 [INFO] yhs.main: discover：账户=已识别，本月剩余配额=65546（免费端点，0 配额）
+17:48:20 [INFO] yhs.main: ==============================================================================
+17:48:20 [INFO] yhs.main: 交易日 2026-12-03 开始（标的池模式：both）
+17:48:20 [INFO] yhs.detector: 【阶段1】命中当日标的池缓存 yhs_data/universe_2026-12-03_va0_pcr0.json（72 只），不消耗配额
+17:48:20 [INFO] yhs.main: 【预算守卫】剩余配额 65546，本月剩余交易日 21，日预算约 3050 次 → 今日最多监控 33 只（上限 60）
+17:48:20 [INFO] yhs.main: 账户 B 监控 33 只：AAPL, AMD, AMZN, ANT, AVGO, CBRS, CI, CRDO, CRWV, GOOGL, HTZ, INTC, IREN, LAES, META, MRVL, MSFT, MSTR, MU, NFLX, NVDA, ORCL, PCG, PINS, PLTR, QQQ, RIOT, SNDK, SOXL, SPY, TLT, TQQQ, TSLA
+17:48:20 [INFO] yhs.main: 账户 S 监控 33 只：AAPL, AMD, AMZN, ANT, AVGO, CBRS, CI, CRDO, CRWV, GOOGL, HTZ, INTC, IREN, LAES, META, MRVL, MSFT, MSTR, MU, NFLX, NVDA, ORCL, PCG, PINS, PLTR, QQQ, RIOT, SNDK, SOXL, SPY, TLT, TQQQ, TSLA
+17:48:20 [INFO] yhs.main: 账户 A 监控 5 只：CBRS, CI, CRDO, LAES, PINS
+17:48:21 [INFO] yhs.main: 【Flow 采集】共用中转模式：Flow 推送入口交给 yehangshe-vince-2，本实盘今天不采集
+17:48:21 [INFO] yhs.quote_stream: 【报价推送】中转模式：连 ws://127.0.0.1:8765/yhs-live（不直连上游）
+17:48:21 [WARNING] yhs.main: LAES 不在 Heatmap 服务范围（404），移出标的池
+17:48:22 [WARNING] yhs.main: PINS 不在 Heatmap 服务范围（404），移出标的池
+17:48:24 [WARNING] yhs.main: CI 不在 Heatmap 服务范围（404），移出标的池
+17:48:59 [WARNING] yhs.main: PCG 不在 Heatmap 服务范围（404），移出标的池
+17:49:00 [WARNING] yhs.main: HTZ 不在 Heatmap 服务范围（404），移出标的池
+17:49:00 [INFO] yhs.main: [12:49:00] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 28 只，配额剩余 65516；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:49:00 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
