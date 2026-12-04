@@ -99,3 +99,32 @@
 14:55:58 [INFO] yhs.main: [09:55:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 58469；下一轮 10:00:25；B 盯仓：推送 30 秒
 15:00:58 [INFO] yhs.main: [10:00:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 58286；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:05:58 [INFO] yhs.main: [10:05:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 58181；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:10:40 [INFO] yhs.baseline: 【baseline·信号】AMD CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 445(+5.7M) 距 0.27% · 燃料 435(-11.8M) · 路径负 25.5M / 正 0.0M · 目标 = 下方超大正节点 425(+2.7M) 空间 4.24% · R:R 5.30 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 447.35 目标 425.00
+15:10:40 [INFO] yhs.baseline: 【baseline·信号】AMD CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 445(+5.7M) 距 0.27% · 燃料 435(-11.8M) · 路径负 25.5M / 正 0.0M · 目标 = 下方超大正节点 425(+2.7M) 空间 4.24% · R:R 5.30 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 447.35 目标 425.00
+15:11:00 [INFO] yhs.trader: 【Flow 记录】AMD 有大单：Ask 侧大单 $207,000，合约当日量 10,888 ≥ OI 1,846（日内主动建仓）
+15:11:02 [INFO] yhs.trader: 【阶段4·放弃】AMD O:AMD261204P00442500 买卖价差 9%（bid 3.75 / ask 4.10）> 8%，不开仓
+15:11:02 [INFO] yhs.baseline: 【baseline·排序】10:10 本轮信号 1 个 → 开仓 无
+15:11:03 [INFO] yhs.trader: 【Flow 记录】AMD 有大单：Ask 侧大单 $207,000，合约当日量 10,888 ≥ OI 1,846（日内主动建仓）
+15:11:05 [INFO] yhs.trader: 【阶段4·放弃】AMD O:AMD261204P00442500 买卖价差 9%（bid 3.75 / ask 4.10）> 8%，不开仓
+15:11:05 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 无
+15:11:05 [INFO] yhs.main: [10:11:05] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 58071；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:15:58 [INFO] yhs.main: [10:15:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 57971；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:20:58 [INFO] yhs.main: [10:20:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 57834；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:25:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 710(+6.5M) 距 0.29% · 燃料 705(-7.3M) · 路径负 9.2M / 正 0.0M · 目标 = 下方超大正节点 700(+18.8M) 空间 1.12% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 713.58 目标 700.00
+15:25:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 710(+6.5M) 距 0.29% · 燃料 705(-7.3M) · 路径负 9.2M / 正 0.0M · 目标 = 下方超大正节点 700(+18.8M) 空间 1.12% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 713.58 目标 700.00
+15:25:40 [INFO] yhs.baseline: 【baseline·候选未过】AMD 悬崖：几何与触发通过但评分 38 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 38 | 天花板 445(+4.0M) 距 0.08% · 燃料 435(-11.4M) · 路径负 26.2M / 正 0.0M · 目标 = 下方超大正节点 425(+2.4M) 空间 4.42% · R:R 5.53 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 448.22 目标 425.00）
+15:26:00 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $224,945，合约当日量 16 ≥ OI 1（日内主动建仓）
+15:26:02 [INFO] yhs.trader: 【阶段4·开仓】P20261204-0001 MU BUY_PUT | 行权价 705.00 到期 2026-12-04 | 现货 707.92 | 中间价 6.825 → 成本 6.900（按 ask 成交（bid 6.750 / ask 6.900）） | δ=0.377 γ=0.0180 | 定价来源=quote | 目标加速位 700.00
+15:26:02 [INFO] yhs.baseline: 【baseline·开仓依据】P20261204-0001 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 710(+6.5M) 距 0.29% · 燃料 705(-7.3M) · 路径负 9.2M / 正 0.0M · 目标 = 下方超大正节点 700(+18.8M) 空间 1.12% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 713.58 目标 700.00
+15:26:02 [INFO] yhs.baseline: 【baseline·排序】10:25 本轮信号 1 个 → 开仓 MU(74)
+15:26:03 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $224,945，合约当日量 16 ≥ OI 1（日内主动建仓）
+15:26:04 [INFO] yhs.trader: 【阶段4·开仓】S20261204-0001 MU BUY_PUT | 行权价 705.00 到期 2026-12-04 | 现货 707.92 | 中间价 6.825 → 成本 6.900（按 ask 成交（bid 6.750 / ask 6.900）） | δ=0.377 γ=0.0180 | 定价来源=quote | 目标加速位 700.00
+15:26:04 [INFO] yhs.baseline: 【baseline·开仓依据】S20261204-0001 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 710(+6.5M) 距 0.29% · 燃料 705(-7.3M) · 路径负 9.2M / 正 0.0M · 目标 = 下方超大正节点 700(+18.8M) 空间 1.12% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 713.58 目标 700.00
+15:26:04 [INFO] yhs.baseline: 【baseline·排序】10:26 本轮信号 1 个 → 开仓 MU(74)
+15:26:04 [INFO] yhs.main: [10:26:04] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 29 只，配额剩余 57723；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:29:55 [INFO] yhs.trader: 【阶段4·平仓】P20261204-0001 MU BUY_PUT | 原因 初始止损 −22% | 现货 707.92→711.00 | 期权 6.900→5.350 | ROI -22.5% | 峰值 -2.2% | 最大逆行 -22.5% | 盈亏 $-155.00
+15:29:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-04.csv
+15:29:55 [INFO] yhs.trader: 【阶段4·平仓】S20261204-0001 MU BUY_PUT | 原因 初始止损 −22% | 现货 707.92→711.10 | 期权 6.900→5.300 | ROI -23.2% | 峰值 -2.2% | 最大逆行 -23.2% | 盈亏 $-160.00
+15:29:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-04_S.csv
+15:30:58 [INFO] yhs.main: [10:30:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 57622；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:35:58 [INFO] yhs.main: [10:35:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 57474；下一轮 10:40:25；B 盯仓：推送 30 秒
