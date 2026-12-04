@@ -471,7 +471,8 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
             notifier.text(msg)
 
     flow_rec = None
-    if cfg.flow_stream_record and os.environ.get("YHS_STREAM_HUB_URL"):
+    # 12/04 用户定：Flow Pulse 暂停后 Flow 推送入口还给本实盘。只有对方程序在跑（run_shared.sh 设 YHS_FLOW_OWNER=gex）时才让出
+    if cfg.flow_stream_record and os.environ.get("YHS_FLOW_OWNER") == "gex":
         # 12/03 用户定：与 yehangshe-vince-2 同机运行（行情走本机中转）时，Flow 推送入口交给对方的 SPXW 逐笔，本实盘不采集
         log.info("【Flow 采集】共用中转模式：Flow 推送入口交给 yehangshe-vince-2，本实盘今天不采集")
     elif cfg.flow_stream_record:   # 11/25 用户定：WebSocket 采集全市场 Ask 侧 ≥$50k 大单，只记录不参与交易（0 配额）

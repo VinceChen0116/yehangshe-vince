@@ -3,7 +3,7 @@
 #
 # 为什么：夜航社每个账户在 /v1/stream 入口只能有 1 条连接。stream_hub.py 独占这条连接，在本机
 #   ws://127.0.0.1:$PORT 提供同协议服务；本仓库实盘（B / S 盯仓）和 yehangshe-vince-2（SPX 0DTE 微结构）都连本机。
-#   Flow 推送（/v1/flow/stream）交给 yehangshe-vince-2 独用；本仓库共用模式下不采集 Flow（main.py 自动跳过）。
+#   Flow 推送（/v1/flow/stream）：对方程序在跑时交给它（YHS_FLOW_OWNER=gex，main.py 跳过采集）；GEX_RUNNER=none 时本仓库实盘自己采集。
 #
 # 用法（实盘定时会话里，开盘前）：bash run_shared.sh
 #   GEX_DIR        yehangshe-vince-2 的目录（默认 /home/user/gex_strategy）；不存在就只跑中转 + 本仓库实盘
@@ -39,6 +39,8 @@ h, m = map(int, session_close_hhmm(et_now().date()).split(':'))
 t = dt.datetime(2000, 1, 1, h, m) + dt.timedelta(minutes=5)
 print(t.strftime('%H:%M'))")
 export YHS_STREAM_HUB_URL="ws://127.0.0.1:${PORT}"
+# Flow 推送（/v1/flow/stream）每个账户只能 1 条连接：对方程序在跑时归它，本实盘不采集；GEX_RUNNER=none 时本实盘自己采集（12/04 用户定）
+if [ -n "${GEX_MOD}" ] && [ -d "${GEX_DIR}" ]; then export YHS_FLOW_OWNER=gex; else unset YHS_FLOW_OWNER; fi
 
 # 1) 中转：崩了就重启，到 UNTIL 为止
 setsid nohup bash -c "
