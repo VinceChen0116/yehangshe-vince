@@ -34,3 +34,4 @@
 15:38:46 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
 15:38:51 [INFO] websockets.server: connection open
 15:38:51 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+15:43:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 89931099 行｜上游重连 0 次
