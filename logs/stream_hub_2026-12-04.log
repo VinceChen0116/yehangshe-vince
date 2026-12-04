@@ -87,3 +87,5 @@
 17:06:38 [INFO] websockets.server: connection open
 17:06:38 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
 17:06:39 [INFO] yhs.stream_hub: 【中转】上游已连接（session 0967bd6a-9bc9-44cb-b0d0-dbad17f1a5c6）
+17:08:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 176463161 行｜上游重连 3 次
+17:13:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 180376054 行｜上游重连 3 次
