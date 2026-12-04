@@ -494,8 +494,8 @@ class TestExits(unittest.TestCase):
 
     def test_spread_cap(self):
         with self.assertRaises(AssertionError):
-            opened(ask=2.0, bid=1.84)                         # 价差 0.16 / 中间价 1.92 = 8.3% > 8% → 不开
-        tr, fq, p, now = opened(ask=2.0, bid=1.86)            # 7.3% → 开
+            opened(ask=2.0, bid=1.80)                         # 价差 0.20 / 中间价 1.90 = 10.5% > 10% → 不开（12/07 起 10%）
+        tr, fq, p, now = opened(ask=2.0, bid=1.84)            # 8.3% → 开（8% 时代会被挡）
         self.assertIsNotNone(p)
 
     def test_contract_cost_cap(self):

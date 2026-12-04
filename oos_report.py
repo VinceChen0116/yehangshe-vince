@@ -217,7 +217,8 @@ def main(argv=None) -> int:
     spread = next(r for r in RULES if r.key == "spread_8")
     out += parallel_section()
     out += shadow_section()
-    out += ["", f"## 价差上限挡掉的信号（实盘日志，{spread.effective} 起为 8%）", "", "| 日期 | 次数 | 合约 |", "|---|---|---|"]
+    s10 = next((r for r in RULES if r.key == "spread_10"), None)
+    out += ["", f"## 价差上限挡掉的信号（实盘日志，{spread.effective} 起为 8%" + (f"，{s10.effective} 起为 10%" if s10 else "") + "）", "", "| 日期 | 次数 | 合约 |", "|---|---|---|"]
     for f in sorted(glob.glob(os.path.join("logs", "live_????-??-??.log"))):
         day = os.path.basename(f)[5:15]
         if day < str(spread.effective):

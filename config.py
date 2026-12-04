@@ -121,6 +121,7 @@ class SystemConfig:
     position_id_prefix: str = "P"            # 持仓编号前缀（影子组 S 用 "S"，日志里好区分）
     bl_exit_overrides_by_structure: dict | None = None   # {结构名: ExitWeights 覆盖}；只给影子组 S 用（B 不设）
     legacy_notional_sizing: bool = False  # 旧规则也按 bl_target_notional_usd 开仓（只在 L 账户打开；旧规则原来每笔 contracts_per_trade 张）
+    live_fixed_universe_size: int = 65    # 2026-12-04 用户定（12/07 起）：B 每天固定盯 65 只，不按预算守卫压缩；剩余配额 < quota_soft_floor 时才退回预算守卫。0 = 旧行为
     max_universe_size: int = 60           # 预算守卫上限（10/19 60 → 40；2026-10-20 用户定加回 60）
     est_polls_per_ticker_day: int = 78    # baseline 全天 5 分钟一根：09:35–16:00 ≈ 78 次/标的/日（旧规则午间 12 分钟时约 57）
     flow_chain_budget_share: float = 0.15 # 每日预算中预留给 Flow/期权链的比例
@@ -145,7 +146,7 @@ class SystemConfig:
     bl_stream_mark_s: int = 30
     # 2026-11-30 用户要求：B 候选判定 / 淘汰原因逐条落盘（candidate_log.py；只记录、0 配额、不影响开仓）
     bl_candidate_log: bool = True
-    bl_max_spread_pct: float = 0.08            # baseline 执行层保护：买卖价差 > 中间价 8% 不开（2026-10-26 晚用户定，10/27 起；旧 25%，回放见 bl_spr25/8/5）
+    bl_max_spread_pct: float = 0.10            # baseline 执行层保护：买卖价差 > 中间价 10% 不开（2026-12-04 用户定 8% → 10%，12/07 起；10/27–12/04 为 8%，更早 25%）
     bl_exit_overrides: dict | None = None      # baseline 出场参数覆盖（ExitWeights 字段名 → 值），只给回放做对比；None = 按 baseline.EW
     bl_max_contract_cost_usd: float = 1000.0   # baseline 日内：单张成本（ask × 100）超过 $1,000 不开（2026-10-20 用户定）
     bl_target_notional_usd: float = 650.0      # baseline 日内：每笔总成本目标约 $650（2026-10-20 用户定：贵的少开、便宜的多开，盈亏可比）

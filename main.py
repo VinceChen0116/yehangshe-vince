@@ -305,6 +305,15 @@ def build_live_accounts(cfg: SystemConfig, client: YHSClient, day: dt.date, noti
     # A 池永远排在最前，配额不够截断时只截 B 池里成交量靠后的
     universe.sort(key=lambda e: (not is_strict(e, cfg), e.rank))
     cap = budget_cap(cfg, client.quota_remaining, day)
+    fixed = getattr(cfg, "live_fixed_universe_size", 0)
+    rem = client.quota_remaining
+    if fixed and (rem is None or rem >= cfg.quota_soft_floor):   # 12/04 用户定：固定 65 只，不按预算压缩
+        log.info("【标的池】按用户设定固定监控 %d 只（预算守卫建议 %d 只，不采用；剩余配额 %s）", fixed, cap, rem)
+        cap = fixed
+    elif fixed:
+        log.warning("【标的池】剩余配额 %s 低于 %d，退回预算守卫：今日监控 %d 只", rem, cfg.quota_soft_floor, cap)
+        if notifier:
+            notifier.text(f"⚠️ 夜航社配额只剩 {rem}，今天标的池按预算守卫缩到 {cap} 只（平时固定 {fixed} 只）。")
     mode = cfg.live_universe_mode
     strict = [e for e in universe if is_strict(e, cfg)]
     if mode == "strict":
