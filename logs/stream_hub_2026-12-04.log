@@ -89,3 +89,24 @@
 17:06:39 [INFO] yhs.stream_hub: 【中转】上游已连接（session 0967bd6a-9bc9-44cb-b0d0-dbad17f1a5c6）
 17:08:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 176463161 行｜上游重连 3 次
 17:13:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 180376054 行｜上游重连 3 次
+17:18:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 184129568 行｜上游重连 3 次
+17:21:13 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+17:21:13 [INFO] websockets.server: connection closed
+17:21:13 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+17:21:13 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+17:21:13 [INFO] websockets.server: connection closed
+17:21:13 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+17:21:13 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+17:21:14 [INFO] websockets.server: connection open
+17:21:14 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+17:21:15 [INFO] websockets.server: connection open
+17:21:15 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+17:21:15 [INFO] yhs.stream_hub: 【中转】上游已连接（session 5e30db43-842b-4371-a9aa-64f4047e5978）
+17:23:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 187488379 行｜上游重连 4 次
+17:28:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:2｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 190220048 行｜上游重连 4 次
+17:28:52 [INFO] websockets.server: connection closed
+17:28:52 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+17:28:52 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+17:28:57 [INFO] websockets.server: connection open
+17:28:57 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+17:33:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,gex-micro:160｜上游合约 162（已确认 162）｜指数 ['SPX']｜收到 193297873 行｜上游重连 4 次
