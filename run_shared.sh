@@ -7,7 +7,7 @@
 #
 # 用法（实盘定时会话里，开盘前）：bash run_shared.sh
 #   GEX_DIR        yehangshe-vince-2 的目录（默认 /home/user/gex_strategy）；不存在就只跑中转 + 本仓库实盘
-#   GEX_RUNNER     flowpulse（默认，用户 12/03 定：「微结构 + Flow Pulse」观察页，run_flowpulse.sh 的命令，日志 logs/flowpulse_<YYYYMMDD>.log）
+#   GEX_RUNNER     none = 不启动对方程序（12/04 起每日任务用这个）；flowpulse（默认，用户 12/03 定：「微结构 + Flow Pulse」观察页，run_flowpulse.sh 的命令，日志 logs/flowpulse_<YYYYMMDD>.log）
 #                  或 session（GEX A–F 信号 + 微结构 + Flow Pulse，run_session.sh 的命令，日志 logs/<YYYYMMDD>.log）
 #   GEX_ENV_FILE   对方程序额外加载的环境文件（默认 $GEX_DIR/.env.local，有就 source）
 #   GEX_DISCORD_WEBHOOK_URL / GEX_DISCORD_SIGNAL_WEBHOOK_URL
@@ -24,7 +24,8 @@ GEX_RUNNER=${GEX_RUNNER:-flowpulse}
 case "$GEX_RUNNER" in
   flowpulse) GEX_MOD=flowpulse.run; GEX_LOG_PREFIX=flowpulse_ ;;
   session)   GEX_MOD=gexstrat.yhs_live; GEX_LOG_PREFIX= ;;
-  *) echo "GEX_RUNNER 只能是 flowpulse 或 session"; exit 1 ;;
+  none)      GEX_MOD= ;;              # 12/04 用户定：停掉 Flow Pulse 观察页，只跑中转 + 本仓库实盘
+  *) echo "GEX_RUNNER 只能是 flowpulse、session 或 none"; exit 1 ;;
 esac
 mkdir -p logs live
 python3 -c 'import websockets' 2>/dev/null || pip install -q websockets >/dev/null 2>&1
@@ -65,7 +66,7 @@ echo $! > live/live.pid
 
 # 3) yehangshe-vince-2 程序（默认 Flow Pulse 观察页）：与它自己的 run_flowpulse.sh / run_session.sh 相同的命令，
 #    每段最多 110 分钟；退出码 2 = 收盘 / 休市；非 0 非 2 视为崩溃，一天最多重启 3 次
-if [ -d "${GEX_DIR}" ]; then
+if [ -n "${GEX_MOD}" ] && [ -d "${GEX_DIR}" ]; then
   setsid nohup bash -c "
     cd '${GEX_DIR}'
     ENVF=\${GEX_ENV_FILE:-.env.local}
@@ -88,5 +89,5 @@ if [ -d "${GEX_DIR}" ]; then
   echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)、${GEX_MOD} $(cat live/gex.pid)（${GEX_DIR}）；中转到美东 ${UNTIL}"
 else
   rm -f live/gex.pid
-  echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)；没有 ${GEX_DIR}，信号程序未启动；中转到美东 ${UNTIL}"
+  echo "已启动：中转 $(cat live/hub.pid)、实盘 $(cat live/live.pid)；信号程序未启动（GEX_RUNNER=${GEX_RUNNER}，GEX_DIR=${GEX_DIR}）；中转到美东 ${UNTIL}"
 fi
