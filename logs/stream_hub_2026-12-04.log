@@ -128,3 +128,21 @@
 18:38:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 4 次
 18:43:22 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 4 次
 18:48:22 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 4 次
+18:53:22 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 4 次
+18:55:03 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+18:55:03 [INFO] websockets.server: connection closed
+18:55:03 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+18:55:03 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+18:55:04 [INFO] websockets.server: connection open
+18:55:04 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+18:55:05 [INFO] yhs.stream_hub: 【中转】上游已连接（session fd193bbc-ebe2-4618-9b10-e5bf0a7c058d）
+18:58:22 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 5 次
+19:02:26 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:02:26 [INFO] websockets.server: connection closed
+19:02:26 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:02:26 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:02:28 [INFO] websockets.server: connection open
+19:02:28 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:02:30 [INFO] yhs.stream_hub: 【中转】上游已连接（session 3c8eb10c-3a04-49f9-a3d9-c34dc5363f30）
+19:03:23 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 6 次
+19:08:23 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 242555038 行｜上游重连 6 次
