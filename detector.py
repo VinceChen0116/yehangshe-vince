@@ -101,6 +101,8 @@ class UniverseEntry:
     is_etf: bool = False
     spot_checked: bool = False
     spot_usd: float | None = None
+    premium_usd: float | None = None   # 上一交易日期权成交权利金（12/07 起排序用）
+    vol_rank: int | None = None        # 原始成交量（张数）排名
 
 
 def _oi_group(row: dict, group: str) -> tuple[float | None, float | None, float | None]:
@@ -161,10 +163,44 @@ class UniverseFilter:
         if not rows:
             raise RuntimeError(f"成交量榜单解析为空，响应顶层字段：{list(payload.keys()) if isinstance(payload, dict) else type(payload)}")
         entries = self.filter_rows(rows)
+        if getattr(self.cfg, "universe_rank_by", "contracts") == "premium_contracts":
+            entries = self.rank_by_premium(client, entries, day)
         os.makedirs(self.cfg.data_dir, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump({"date": day.isoformat(), "entries": [asdict(e) for e in entries]}, f,
                       ensure_ascii=False, indent=1)
+        return entries
+
+    def rank_by_premium(self, client, entries: list[UniverseEntry], day: dt.date) -> list[UniverseEntry]:
+        """12/04 用户定（12/07 起）：按"张数 × 权利金"的几何平均重新排名，避免低价股靠张数挤占名额（AVGO 被 RIOT / BAC / IREN 挤掉）。
+        开盘前当天还没成交，用上一交易日的 /v1/flow/tickers/{t}/overview（每只 1 次配额）。取不到的按全体中位"每张权利金"估算。"""
+        from config import is_trading_day
+        prev = day - dt.timedelta(days=1)
+        while not is_trading_day(prev):
+            prev -= dt.timedelta(days=1)
+        stats = {}
+        for e in entries:
+            try:
+                d = (client.get(f"/v1/flow/tickers/{e.ticker}/overview", {"session_date": prev.isoformat(), "window": "1d"}) or {}).get("data") or {}
+                sm = d.get("summary") or {}
+                if sm.get("gross_premium_usd") and sm.get("flow_contracts"):
+                    stats[e.ticker] = (float(sm["flow_contracts"]), float(sm["gross_premium_usd"]))
+            except Exception as ex:  # noqa: BLE001 - 单只失败不影响建池
+                if "Quota" in type(ex).__name__:
+                    raise
+                log.info("【阶段1】%s 上一交易日权利金获取失败：%s", e.ticker, ex)
+        ppc = sorted(p / c for c, p in stats.values() if c)
+        med = ppc[len(ppc) // 2] if ppc else 100.0
+        for e in entries:
+            c, p = stats.get(e.ticker, (e.total_volume, e.total_volume * med))
+            e.premium_usd, e.vol_rank = round(p), e.rank
+            e._mix = (c * p) ** 0.5
+        entries.sort(key=lambda e: -e._mix)
+        for i, e in enumerate(entries, 1):
+            e.rank = i
+            del e._mix
+        log.info("【阶段1】按 %s 的张数 × 权利金重新排名（%d/%d 只取到权利金，每只 1 次配额）：%s", prev, len(stats), len(entries),
+                 "、".join(f"{e.ticker}({e.vol_rank}→{e.rank}, ${e.premium_usd / 1e6:.0f}M)" for e in entries[:60]))
         return entries
 
     def filter_rows(self, rows: list[dict]) -> list[UniverseEntry]:

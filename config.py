@@ -121,7 +121,8 @@ class SystemConfig:
     position_id_prefix: str = "P"            # 持仓编号前缀（影子组 S 用 "S"，日志里好区分）
     bl_exit_overrides_by_structure: dict | None = None   # {结构名: ExitWeights 覆盖}；只给影子组 S 用（B 不设）
     legacy_notional_sizing: bool = False  # 旧规则也按 bl_target_notional_usd 开仓（只在 L 账户打开；旧规则原来每笔 contracts_per_trade 张）
-    live_fixed_universe_size: int = 65    # 2026-12-04 用户定（12/07 起）：B 每天固定盯 65 只，不按预算守卫压缩；剩余配额 < quota_soft_floor 时才退回预算守卫。0 = 旧行为
+    universe_rank_by: str = "premium_contracts"  # 2026-12-04 用户定（12/07 起）：按上一交易日 张数 × 权利金 排名（旧 = contracts 只看张数）
+    live_fixed_universe_size: int = 50    # 2026-12-04 用户定（12/07 起）：B 每天固定盯 50 只（先说 65，同日改 50），不按预算守卫压缩；剩余配额 < quota_soft_floor 时才退回预算守卫。0 = 旧行为
     max_universe_size: int = 60           # 预算守卫上限（10/19 60 → 40；2026-10-20 用户定加回 60）
     est_polls_per_ticker_day: int = 78    # baseline 全天 5 分钟一根：09:35–16:00 ≈ 78 次/标的/日（旧规则午间 12 分钟时约 57）
     flow_chain_budget_share: float = 0.15 # 每日预算中预留给 Flow/期权链的比例

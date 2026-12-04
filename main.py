@@ -307,7 +307,7 @@ def build_live_accounts(cfg: SystemConfig, client: YHSClient, day: dt.date, noti
     cap = budget_cap(cfg, client.quota_remaining, day)
     fixed = getattr(cfg, "live_fixed_universe_size", 0)
     rem = client.quota_remaining
-    if fixed and (rem is None or rem >= cfg.quota_soft_floor):   # 12/04 用户定：固定 65 只，不按预算压缩
+    if fixed and (rem is None or rem >= cfg.quota_soft_floor):   # 12/04 用户定：固定只数（50），不按预算压缩
         log.info("【标的池】按用户设定固定监控 %d 只（预算守卫建议 %d 只，不采用；剩余配额 %s）", fixed, cap, rem)
         cap = fixed
     elif fixed:
