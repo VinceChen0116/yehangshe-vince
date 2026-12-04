@@ -203,3 +203,20 @@
 17:40:56 [INFO] yhs.trader: 【阶段4·平仓】S20261204-0004 MU BUY_PUT | 原因 现货锁利止盈 | 现货 728.03→723.90 | 期权 4.200→6.000 | ROI +42.9% | 峰值 +65.5% | 最大逆行 -16.7% | 盈亏 $+180.00
 17:40:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-04_S.csv
 17:40:58 [INFO] yhs.main: [12:40:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54926；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:45:58 [INFO] yhs.main: [12:45:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54840；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:50:58 [INFO] yhs.main: [12:50:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54755；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:55:58 [INFO] yhs.main: [12:55:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54648；下一轮 13:00:25；B 盯仓：推送 30 秒
+18:00:59 [INFO] yhs.main: [13:00:59] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54564；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:05:27 [INFO] yhs.baseline: 【baseline·信号】SNOW CLIFF_STRUCTURE/REJECTION_DROP 评分 90 | 天花板 295(+5.4M) 距 0.22% · 燃料 292.5(-3.9M) · 路径负 3.9M / 正 0.0M · 目标 = 下方超大正节点 290(+3.3M) 空间 1.48% · R:R 1.85 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 296.72 目标 290.00
+18:05:27 [INFO] yhs.baseline: 【baseline·信号】SNOW CLIFF_STRUCTURE/REJECTION_DROP 评分 90 | 天花板 295(+5.4M) 距 0.22% · 燃料 292.5(-3.9M) · 路径负 3.9M / 正 0.0M · 目标 = 下方超大正节点 290(+3.3M) 空间 1.48% · R:R 1.85 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 296.72 目标 290.00
+18:05:27 [INFO] yhs.baseline: 【baseline·信号】SNOW CLIFF_STRUCTURE/REJECTION_DROP 评分 90 | 天花板 295(+5.4M) 距 0.22% · 燃料 292.5(-3.9M) · 路径负 3.9M / 正 0.0M · 目标 = 下方超大正节点 290(+3.3M) 空间 1.48% · R:R 1.85 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 2 | 现货止损 296.72 目标 290.00
+18:06:00 [INFO] yhs.trader: 【Flow 记录】SNOW 有大单：Ask 侧大单 $75,840，合约当日量 305 ≥ OI 226（日内主动建仓）
+18:06:02 [INFO] yhs.trader: 【阶段4·放弃】SNOW O:SNOW261204P00295000 买卖价差 15%（bid 2.17 / ask 2.51）> 8%，不开仓
+18:06:02 [INFO] yhs.baseline: 【baseline·排序】13:05 本轮信号 1 个 → 开仓 无
+18:06:03 [INFO] yhs.trader: 【Flow 记录】SNOW 有大单：Ask 侧大单 $75,840，合约当日量 305 ≥ OI 226（日内主动建仓）
+18:06:05 [INFO] yhs.trader: 【阶段4·放弃】SNOW O:SNOW261204P00295000 买卖价差 15%（bid 2.17 / ask 2.51）> 8%，不开仓
+18:06:05 [INFO] yhs.baseline: 【baseline·排序】13:06 本轮信号 1 个 → 开仓 无
+18:06:06 [INFO] yhs.trader: 【Flow 记录】SNOW 有大单：Ask 侧大单 $75,840，合约当日量 305 ≥ OI 226（日内主动建仓）
+18:06:07 [INFO] yhs.trader: 【阶段4·放弃】SNOW O:SNOW261204P00295000 买卖价差 15%（bid 2.17 / ask 2.51）> 8%，不开仓
+18:06:07 [INFO] yhs.baseline: 【baseline·排序】13:06 本轮信号 1 个 → 开仓 无
+18:06:07 [INFO] yhs.main: [13:06:07] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 54470；下一轮 13:10:25；B 盯仓：推送 30 秒
