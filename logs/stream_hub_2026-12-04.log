@@ -58,3 +58,27 @@
 16:28:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 143232777 行｜上游重连 1 次
 16:33:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 148548927 行｜上游重连 1 次
 16:38:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 153929344 行｜上游重连 1 次
+16:43:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 158731687 行｜上游重连 1 次
+16:48:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,gex-micro:160｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 163390035 行｜上游重连 1 次
+16:52:25 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+16:52:25 [INFO] websockets.server: connection closed
+16:52:25 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+16:52:25 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+16:52:25 [INFO] websockets.server: connection closed
+16:52:25 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+16:52:25 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+16:52:26 [INFO] websockets.server: connection open
+16:52:26 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连入（优先级 1）
+16:52:27 [INFO] websockets.server: connection open
+16:52:27 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+16:52:27 [INFO] yhs.stream_hub: 【中转】上游已连接（session 82b6a48e-ac1c-44ec-8cfc-2433bafd5ed0）
+16:53:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 167487243 行｜上游重连 2 次
+16:58:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 171465554 行｜上游重连 2 次
+17:03:21 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 gex-micro:160,yhs-live:0｜上游合约 160（已确认 160）｜指数 ['SPX']｜收到 174518520 行｜上游重连 2 次
+17:06:36 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+17:06:36 [INFO] websockets.server: connection closed
+17:06:36 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 连接结束：ConnectionClosedError
+17:06:36 [INFO] yhs.stream_hub: 【中转】客户端 gex-micro 断开
+17:06:36 [INFO] websockets.server: connection closed
+17:06:36 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+17:06:36 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
