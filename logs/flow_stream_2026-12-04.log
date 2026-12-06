@@ -3,3 +3,7 @@
 18:57:28 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 18:59:19 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
 18:59:22 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+20:56:29 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+20:56:31 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+21:00:00 [INFO] yhs.flow_stream: 【Flow 采集】2026-12-04：4968 笔大单（收到 5766 次更新，resync 0 次，断线 3 次）→ live/flow_stream_2026-12-04.jsonl.gz
+live/flow_stream_2026-12-04.jsonl.gz

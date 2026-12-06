@@ -252,3 +252,58 @@
 20:25:58 [INFO] yhs.main: [15:25:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 52325；下一轮 15:30:25；B 盯仓：推送 30 秒
 20:30:58 [INFO] yhs.main: [15:30:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 51936；下一轮 15:35:25；B 盯仓：推送 30 秒
 20:35:58 [INFO] yhs.main: [15:35:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 51579；下一轮 15:40:25；B 盯仓：推送 30 秒
+20:40:58 [INFO] yhs.main: [15:40:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 51211；下一轮 15:45:25；B 盯仓：推送 30 秒
+20:45:58 [INFO] yhs.main: [15:45:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 50828；下一轮 15:50:25；B 盯仓：推送 30 秒
+20:50:58 [INFO] yhs.main: [15:50:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 50438；下一轮 15:55:25；B 盯仓：推送 30 秒
+20:55:58 [INFO] yhs.main: [15:55:58] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 29 只，配额剩余 50012；下一轮 16:00:25；B 盯仓：推送 30 秒
+21:00:00 [INFO] yhs.main: ----- 账户 B 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：共 4 笔
+21:00:00 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 25.0%
+21:00:00 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 25.0%
+21:00:00 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +3.6%
+21:00:00 [INFO] yhs.trader:   平均实现收益率                 : -15.6%
+21:00:00 [INFO] yhs.trader:   平均最大逆行 MAE               : -22.4%
+21:00:00 [INFO] yhs.trader:   合计盈亏                       : $-425.00（每笔约 $650）
+21:00:00 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.10
+21:00:00 [INFO] yhs.trader:   出场原因分布                   : 初始止损 −22%×3，连续棘轮锁利×1
+21:00:00 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:00:00 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:00:00 [INFO] yhs.trader: P20261204-0001  MU     BUY_PUT   O:MU261204P00705000         -22.5     -2.2    -22.5  初始止损 −22% 10:25→10:29
+21:00:00 [INFO] yhs.trader: P20261204-0002  ANT    BUY_CALL  O:ANT261204C00120000        -26.8     -2.4    -26.8  初始止损 −22% 10:45→10:47
+21:00:00 [INFO] yhs.trader: P20261204-0003  HOOD   BUY_CALL  O:HOOD261204C00070000       -23.8     -4.8    -23.8  初始止损 −22% 10:55→10:59
+21:00:00 [INFO] yhs.trader: P20261204-0004  MU     BUY_PUT   O:MU261204P00725000         +10.7    +23.8    -16.7  连续棘轮锁利 12:25→12:32
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-04.csv
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 2266 次，免费调用 4 次；服务端剩余配额 50012 / 100000；按端点：{'market/options-volume-rank': 1, 'derived/heatmap/snapshot': 2233, 'flow/trades': 13, 'options/chain-snapshot': 13, 'options/quote': 6}
+21:00:00 [INFO] yhs.main: ----- 账户 S 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：共 4 笔
+21:00:00 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 25.0%
+21:00:00 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 25.0%
+21:00:00 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +14.0%
+21:00:00 [INFO] yhs.trader:   平均实现收益率                 : -8.0%
+21:00:00 [INFO] yhs.trader:   平均最大逆行 MAE               : -22.9%
+21:00:00 [INFO] yhs.trader:   合计盈亏                       : $-301.00（每笔约 $650）
+21:00:00 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.37
+21:00:00 [INFO] yhs.trader:   出场原因分布                   : 初始止损 −22%×3，现货锁利止盈×1
+21:00:00 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:00:00 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:00:00 [INFO] yhs.trader: S20261204-0001  MU     BUY_PUT   O:MU261204P00705000         -23.2     -2.2    -23.2  初始止损 −22% 10:26→10:29
+21:00:00 [INFO] yhs.trader: S20261204-0002  ANT    BUY_CALL  O:ANT261204C00120000        -26.8     -2.4    -26.8  初始止损 −22% 10:46→10:47
+21:00:00 [INFO] yhs.trader: S20261204-0003  HOOD   BUY_CALL  O:HOOD261204C00070000       -24.8     -4.8    -24.8  初始止损 −22% 10:56→10:59
+21:00:00 [INFO] yhs.trader: S20261204-0004  MU     BUY_PUT   O:MU261204P00725000         +42.9    +65.5    -16.7  现货锁利止盈 12:26→12:40
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-04_S.csv
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 2266 次，免费调用 4 次；服务端剩余配额 50012 / 100000；按端点：{'market/options-volume-rank': 1, 'derived/heatmap/snapshot': 2233, 'flow/trades': 13, 'options/chain-snapshot': 13, 'options/quote': 6}
+21:00:00 [INFO] yhs.main: ----- 账户 A 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 2266 次，免费调用 4 次；服务端剩余配额 50012 / 100000；按端点：{'market/options-volume-rank': 1, 'derived/heatmap/snapshot': 2233, 'flow/trades': 13, 'options/chain-snapshot': 13, 'options/quote': 6}
+21:00:00 [INFO] yhs.quote_stream: 【报价推送】结束：收到 99910 条报价，重连 6 次，状态 已连接
+21:00:01 [INFO] yhs.main: 【候选记录】2026-12-04：2237 条 → live/candidates_2026-12-04.jsonl.gz
+21:00:01 [INFO] yhs.main: 单日模式：今日结束，退出
