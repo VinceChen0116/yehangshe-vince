@@ -14,7 +14,7 @@
 | 2026-11-27 – 2026-11-29（bl_core, bl_sizing, sq_B, sq_C, sq_fuel, goog_cooldown, pin_1pct, sq_trend, spread_8, stop_25, mark_5s, halfday_noon） | 1 | 4 | +451 | +451 | 75% | +17.4% | 3.78 |
 | 2026-11-30 – 2026-12-02（bl_core, bl_sizing, sq_B, sq_C, sq_fuel, goog_cooldown, pin_1pct, sq_trend, spread_8, stop_25, mark_5s, stop_22, dead_17, halfday_noon） | 3 | 23 | -308 | -103 | 57% | -2.1% | 0.70 |
 | 2026-12-03 – 2026-12-06（bl_core, bl_sizing, sq_B, sq_C, sq_fuel, goog_cooldown, pin_1pct, sq_trend, spread_8, stop_25, mark_5s, stop_22, dead_17, mark_30s, halfday_noon） | 2 | 9 | -86 | -43 | 56% | -1.5% | 0.84 |
-| 2026-12-07 起（bl_core, bl_sizing, sq_B, sq_C, sq_fuel, goog_cooldown, pin_1pct, sq_trend, spread_8, stop_25, mark_5s, stop_22, dead_17, mark_30s, spread_10, pool_65, halfday_noon） | 0 | 0 | — | — | — | — | — |
+| 2026-12-07 起（bl_core, bl_sizing, sq_B, sq_C, sq_fuel, goog_cooldown, pin_1pct, sq_trend, spread_8, stop_25, mark_5s, stop_22, dead_17, mark_30s, spread_10, pool_50, rank_premium, halfday_noon） | 0 | 0 | — | — | — | — | — |
 
 ## 每条规则的样本外天数
 
@@ -35,7 +35,8 @@
 | dead_17：18 分钟零动能截断线：当前 ≤ −20% → ≤ −17%（最高 < +4% 不变） | 2026-11-27 | 5 |
 | mark_30s：B 盯仓：实时推送每 5 秒 → 每 30 秒（5 秒噪音太多；推送断开仍退回每分钟） | 2026-12-02 | 2 |
 | spread_10：买卖价差上限 8% → 10%（12/04 AMD、SNOW 等信号被 8% 挡掉，用户定放宽） | 2026-12-04 | 0 |
-| pool_65：B 标的池：按剩余配额 / 剩余交易日压缩（上限 60）→ 每天固定 65 只（配额 < 5,000 时才退回压缩） | 2026-12-04 | 0 |
+| pool_50：B 标的池：按剩余配额 / 剩余交易日压缩（上限 60）→ 每天固定 50 只（配额 < 5,000 时才退回压缩） | 2026-12-04 | 0 |
+| rank_premium：标的池排序：期权成交张数 → 上一交易日 张数 × 权利金 的几何平均（低价股不再靠张数挤占名额） | 2026-12-04 | 0 |
 | halfday_noon：提前收盘日（13:00 收盘）12:00 后不开新仓 | 2026-11-25 | 6 |
 
 ## 并行对比：B（baseline） vs L（旧规则）（2026-11-16 起，同一标的池、每笔约 $650）
