@@ -114,3 +114,19 @@
 20:54:58 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7216.48 | 阻挡：GEX 内容已 81 秒，超过 45 秒门槛（收到时 76 秒，收包后又过了 5 秒）
 20:55:03 [INFO] nightwatch_run: 【NW健康】units 2243 报价覆盖 0.8 成交缺口 False 成交年龄 0.19866561889648438s 连接 True 数据就绪 False 成交通道 bucket
 20:55:08 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7216.12 | 阻挡：GEX 内容已 91 秒，超过 45 秒门槛（收到时 87 秒，收包后又过了 4 秒）
+20:55:18 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 45 · 近价参考 7215P · 现价 7216.01 | 阻挡：无
+20:55:18 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 45 · 近价参考 7215P · 现价 7216.01
+20:55:38 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7218.6 | 阻挡：GEX 内容已 47 秒，超过 45 秒门槛（收到时 46 秒，收包后又过了 1 秒）
+20:55:43 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7218.6 | 阻挡：GEX 内容已 52 秒，超过 45 秒门槛（收到时 46 秒，收包后又过了 6 秒）
+20:55:53 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7218.71 | 阻挡：GEX 内容已 61 秒，超过 45 秒门槛（收到时 59 秒，收包后又过了 2 秒）
+20:56:03 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7217.58 | 阻挡：GEX 内容已 71 秒，超过 45 秒门槛（收到时 70 秒，收包后又过了 1 秒）
+20:56:08 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7217.58 | 阻挡：GEX 内容已 76 秒，超过 45 秒门槛（收到时 70 秒，收包后又过了 6 秒）
+20:56:28 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7216.96 | 阻挡：GEX 内容已 97 秒，超过 45 秒门槛（收到时 93 秒，收包后又过了 4 秒）
+20:57:34 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7217.9 | 阻挡：GEX 内容已 162 秒，超过 45 秒门槛（收到时 161 秒，收包后又过了 1 秒）
+20:57:39 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7217.9 | 阻挡：GEX 内容已 167 秒，超过 45 秒门槛（收到时 161 秒，收包后又过了 6 秒）
+20:58:29 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7220.08 | 阻挡：GEX 内容已 149 秒，超过 45 秒门槛（收到时 149 秒，收包后又过了 0 秒）
+20:58:34 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7220.08 | 阻挡：GEX 内容已 154 秒，超过 45 秒门槛（收到时 149 秒，收包后又过了 5 秒）
+20:58:54 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7220.37 | 阻挡：GEX 内容已 174 秒，超过 45 秒门槛（收到时 173 秒，收包后又过了 1 秒）
+20:59:19 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7220.73 | 阻挡：GEX 内容已 199 秒，超过 45 秒门槛（收到时 195 秒，收包后又过了 4 秒）
+21:00:04 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7222.74 | 阻挡：当前不在美股正常交易时段；GEX 内容已 244 秒，超过 45 秒门槛（收到时 239 秒，收包后又过了 5 秒）
+21:00:04 [INFO] nightwatch_run: 【NW健康】units 2563 报价覆盖 0.5 成交缺口 False 成交年龄 9.49981951713562s 连接 True 数据就绪 False 成交通道 bucket
