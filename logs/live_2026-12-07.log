@@ -170,3 +170,28 @@
 16:56:24 [INFO] yhs.main: [11:56:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46803；下一轮 12:00:25；B 盯仓：推送 30 秒
 17:01:24 [INFO] yhs.main: [12:01:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46747；下一轮 12:05:25；B 盯仓：推送 30 秒
 17:06:24 [INFO] yhs.main: [12:06:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46671；下一轮 12:10:25；B 盯仓：推送 30 秒
+17:10:32 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/REJECTION_DROP 评分 84 | 天花板 367.5(+6.6M) 距 0.44% · 燃料 365(-6.8M) · 路径负 16.9M / 正 0.0M · 目标 = 下方超大正节点 355(+3.4M) 空间 2.98% · R:R 3.72 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 368.83 目标 355.00
+17:10:32 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/REJECTION_DROP 评分 84 | 天花板 367.5(+6.6M) 距 0.44% · 燃料 365(-6.8M) · 路径负 16.9M / 正 0.0M · 目标 = 下方超大正节点 355(+3.4M) 空间 2.98% · R:R 3.72 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 368.83 目标 355.00
+17:11:25 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $263,220，合约当日量 1,164 ≥ OI 740（日内主动建仓）
+17:11:28 [INFO] yhs.trader: 【阶段4·开仓】P20261207-0004 TSLA BUY_PUT | 行权价 365.00 到期 2026-12-07 | 现货 365.90 | 中间价 1.515 → 成本 1.530（按 ask 成交（bid 1.500 / ask 1.530）） | δ=0.349 γ=0.0596 | 定价来源=quote | 目标加速位 355.00
+17:11:28 [INFO] yhs.baseline: 【baseline·开仓依据】P20261207-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 84 | 天花板 367.5(+6.6M) 距 0.44% · 燃料 365(-6.8M) · 路径负 16.9M / 正 0.0M · 目标 = 下方超大正节点 355(+3.4M) 空间 2.98% · R:R 3.72 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 368.83 目标 355.00
+17:11:28 [INFO] yhs.baseline: 【baseline·排序】12:11 本轮信号 1 个 → 开仓 TSLA(84)
+17:11:28 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $263,220，合约当日量 1,164 ≥ OI 740（日内主动建仓）
+17:11:30 [INFO] yhs.trader: 【阶段4·开仓】S20261207-0004 TSLA BUY_PUT | 行权价 365.00 到期 2026-12-07 | 现货 365.90 | 中间价 1.515 → 成本 1.530（按 ask 成交（bid 1.500 / ask 1.530）） | δ=0.349 γ=0.0596 | 定价来源=quote | 目标加速位 355.00
+17:11:30 [INFO] yhs.baseline: 【baseline·开仓依据】S20261207-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 84 | 天花板 367.5(+6.6M) 距 0.44% · 燃料 365(-6.8M) · 路径负 16.9M / 正 0.0M · 目标 = 下方超大正节点 355(+3.4M) 空间 2.98% · R:R 3.72 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 368.83 目标 355.00
+17:11:30 [INFO] yhs.baseline: 【baseline·排序】12:11 本轮信号 1 个 → 开仓 TSLA(84)
+17:11:30 [INFO] yhs.main: [12:11:30] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 46611；下一轮 12:15:25；B 盯仓：推送 30 秒
+17:12:20 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:12:28 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:16:24 [INFO] yhs.main: [12:16:24] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 46553；下一轮 12:20:25；B 盯仓：推送 30 秒
+17:16:46 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:16:49 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:17:56 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:21:24 [INFO] yhs.main: [12:21:24] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 46477；下一轮 12:25:25；B 盯仓：推送 30 秒
+17:24:55 [INFO] yhs.trader: 【阶段4·平仓】P20261207-0004 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 365.90→366.25 | 期权 1.530→1.590 | ROI +3.9% | 峰值 +13.7% | 最大逆行 -11.1% | 盈亏 $+24.00
+17:24:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-07.csv
+17:25:25 [INFO] yhs.trader: 【阶段4·平仓】S20261207-0004 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 365.90→366.34 | 期权 1.530→1.550 | ROI +1.3% | 峰值 +13.7% | 最大逆行 -11.1% | 盈亏 $+8.00
+17:25:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-07_S.csv
+17:26:24 [INFO] yhs.main: [12:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46421；下一轮 12:30:25；B 盯仓：推送 30 秒
+17:31:25 [INFO] yhs.main: [12:31:25] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46366；下一轮 12:35:25；B 盯仓：推送 30 秒
+17:36:24 [INFO] yhs.main: [12:36:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 46283；下一轮 12:40:25；B 盯仓：推送 30 秒
