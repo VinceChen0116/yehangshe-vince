@@ -12,3 +12,5 @@
 14:23:54 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
 14:26:27 [INFO] websockets.server: connection open
 14:26:27 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+14:28:55 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:33:55 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
