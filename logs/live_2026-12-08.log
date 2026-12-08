@@ -186,3 +186,32 @@
 20:26:24 [INFO] yhs.main: [15:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 96417；下一轮 15:30:25；B 盯仓：推送 30 秒
 20:31:24 [INFO] yhs.main: [15:31:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 96021；下一轮 15:35:25；B 盯仓：推送 30 秒
 20:36:24 [INFO] yhs.main: [15:36:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 95610；下一轮 15:40:25；B 盯仓：推送 30 秒
+20:41:24 [INFO] yhs.main: [15:41:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 95231；下一轮 15:45:25；B 盯仓：推送 30 秒
+20:45:41 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+20:45:43 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+20:46:24 [INFO] yhs.main: [15:46:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 94824；下一轮 15:50:25；B 盯仓：推送 30 秒
+20:50:37 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+20:51:24 [INFO] yhs.main: [15:51:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 94419；下一轮 15:55:25；B 盯仓：推送 30 秒
+20:56:24 [INFO] yhs.main: [15:56:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 94000；下一轮 16:00:25；B 盯仓：推送 30 秒
+21:00:00 [INFO] yhs.main: ----- 账户 B 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 3921 次，免费调用 2 次；服务端剩余配额 94000 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 70, 'derived/heatmap/snapshot': 3850}
+21:00:00 [INFO] yhs.main: ----- 账户 S 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 3921 次，免费调用 2 次；服务端剩余配额 94000 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 70, 'derived/heatmap/snapshot': 3850}
+21:00:00 [INFO] yhs.main: ----- 账户 A 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:01 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:01 [INFO] yhs.main: 本进程计费调用 3921 次，免费调用 2 次；服务端剩余配额 94000 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 70, 'derived/heatmap/snapshot': 3850}
+21:00:01 [INFO] yhs.quote_stream: 【报价推送】结束：收到 0 条报价，重连 10 次，状态 已连接
+21:00:01 [INFO] yhs.flow_stream: 【Flow 采集】2026-12-08：13668 笔大单（收到 15769 次更新，resync 0 次，断线 8 次）→ live/flow_stream_2026-12-08.jsonl.gz
+21:00:01 [INFO] yhs.main: 【候选记录】2026-12-08：3850 条 → live/candidates_2026-12-08.jsonl.gz
+21:00:01 [INFO] yhs.main: 单日模式：今日结束，退出
