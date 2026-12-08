@@ -163,3 +163,11 @@
 19:04:26 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
 19:04:30 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 19:06:24 [INFO] yhs.main: [14:06:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97855；下一轮 14:10:25；B 盯仓：推送 30 秒
+19:09:48 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:11:24 [INFO] yhs.main: [14:11:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97800；下一轮 14:15:25；B 盯仓：推送 30 秒
+19:16:24 [INFO] yhs.main: [14:16:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97692；下一轮 14:20:25；B 盯仓：推送 30 秒
+19:21:24 [INFO] yhs.main: [14:21:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97639；下一轮 14:25:25；B 盯仓：推送 30 秒
+19:26:24 [INFO] yhs.main: [14:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97583；下一轮 14:30:25；B 盯仓：推送 30 秒
+19:30:29 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:30:32 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:31:24 [INFO] yhs.main: [14:31:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 97504；下一轮 14:35:25；B 盯仓：推送 30 秒
