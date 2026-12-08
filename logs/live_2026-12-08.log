@@ -93,3 +93,13 @@
 14:56:24 [INFO] yhs.main: [09:56:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 40250；下一轮 10:00:25；B 盯仓：推送 30 秒
 15:01:24 [INFO] yhs.main: [10:01:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 40130；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:06:56 [INFO] yhs.main: [10:06:56] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39989；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:11:45 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/ARM/snapshot：IncompleteRead(9183 bytes read, 2569 more expected)，4.1s 后第 1 次重试
+15:12:27 [INFO] yhs.main: [10:12:27] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39896；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:15:46 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/SPY/snapshot：The read operation timed out，4.1s 后第 1 次重试
+15:16:11 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/NVDA/snapshot：IncompleteRead(1856 bytes read, 16061 more expected)，4.1s 后第 1 次重试
+15:17:51 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/GME/snapshot：Remote end closed connection without response，4.1s 后第 1 次重试
+15:17:56 [INFO] yhs.main: [10:17:56] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39813；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:21:25 [INFO] yhs.main: [10:21:25] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39711；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:26:24 [INFO] yhs.main: [10:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39638；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:31:24 [INFO] yhs.main: [10:31:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39569；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:36:31 [INFO] yhs.main: [10:36:31] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 39482；下一轮 10:40:25；B 盯仓：推送 30 秒
