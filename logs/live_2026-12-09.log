@@ -228,3 +228,26 @@
 19:06:18 [INFO] yhs.main: [14:06:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89727；下一轮 14:10:25；B 盯仓：推送 30 秒
 19:06:53 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
 19:06:56 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:11:18 [INFO] yhs.main: [14:11:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89653；下一轮 14:15:25；B 盯仓：推送 30 秒
+19:11:44 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:12:37 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:12:40 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:16:18 [INFO] yhs.main: [14:16:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89602；下一轮 14:20:25；B 盯仓：推送 30 秒
+19:20:28 [INFO] yhs.baseline: 【baseline·信号】NVDA CLIFF_STRUCTURE/REJECTION_DROP 评分 88 | 天花板 131(+7.3M) 距 0.10% · 燃料 130(-10.4M) · 路径负 12.3M / 正 2.7M · 目标 = 下方超大正节点 126(+3.7M) 空间 3.72% · R:R 4.65 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 131.92 目标 126.00
+19:20:28 [INFO] yhs.baseline: 【baseline·信号】NVDA CLIFF_STRUCTURE/REJECTION_DROP 评分 88 | 天花板 131(+7.3M) 距 0.10% · 燃料 130(-10.4M) · 路径负 12.3M / 正 2.7M · 目标 = 下方超大正节点 126(+3.7M) 空间 3.72% · R:R 4.65 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 131.92 目标 126.00
+19:21:19 [INFO] yhs.trader: 【Flow 记录】NVDA 无大单：O:NVDA280121P00210000 当日量 83 < OI 6,428（疑似平仓）
+19:21:21 [INFO] yhs.trader: 【阶段4·开仓】P20261209-0005 NVDA BUY_PUT | 行权价 131.00 到期 2026-12-09 | 现货 130.87 | 中间价 1.645 → 成本 1.660（按 ask 成交（bid 1.630 / ask 1.660）） | δ=0.509 γ=0.0958 | 定价来源=quote | 目标加速位 126.00
+19:21:21 [INFO] yhs.baseline: 【baseline·开仓依据】P20261209-0005 CLIFF_STRUCTURE/REJECTION_DROP 评分 88 | 天花板 131(+7.3M) 距 0.10% · 燃料 130(-10.4M) · 路径负 12.3M / 正 2.7M · 目标 = 下方超大正节点 126(+3.7M) 空间 3.72% · R:R 4.65 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 131.92 目标 126.00
+19:21:22 [INFO] yhs.baseline: 【baseline·排序】14:21 本轮信号 1 个 → 开仓 NVDA(88)
+19:21:22 [INFO] yhs.trader: 【Flow 记录】NVDA 无大单：O:NVDA280121P00210000 当日量 83 < OI 6,428（疑似平仓）
+19:21:24 [INFO] yhs.trader: 【阶段4·开仓】S20261209-0005 NVDA BUY_PUT | 行权价 131.00 到期 2026-12-09 | 现货 130.87 | 中间价 1.645 → 成本 1.660（按 ask 成交（bid 1.630 / ask 1.660）） | δ=0.509 γ=0.0958 | 定价来源=quote | 目标加速位 126.00
+19:21:24 [INFO] yhs.baseline: 【baseline·开仓依据】S20261209-0005 CLIFF_STRUCTURE/REJECTION_DROP 评分 88 | 天花板 131(+7.3M) 距 0.10% · 燃料 130(-10.4M) · 路径负 12.3M / 正 2.7M · 目标 = 下方超大正节点 126(+3.7M) 空间 3.72% · R:R 4.65 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 131.92 目标 126.00
+19:21:24 [INFO] yhs.baseline: 【baseline·排序】14:21 本轮信号 1 个 → 开仓 NVDA(88)
+19:21:24 [INFO] yhs.main: [14:21:24] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89542；下一轮 14:25:25；B 盯仓：推送 30 秒
+19:26:18 [INFO] yhs.main: [14:26:18] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89455；下一轮 14:30:25；B 盯仓：推送 30 秒
+19:31:18 [INFO] yhs.main: [14:31:18] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89404；下一轮 14:35:25；B 盯仓：推送 30 秒
+19:32:25 [INFO] yhs.trader: 【阶段4·平仓】P20261209-0005 NVDA BUY_PUT | 原因 连续棘轮锁利 | 现货 130.87→130.72 | 期权 1.660→1.680 | ROI +1.2% | 峰值 +16.3% | 最大逆行 -10.2% | 盈亏 $+8.00
+19:32:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09.csv
+19:32:25 [INFO] yhs.trader: 【阶段4·平仓】S20261209-0005 NVDA BUY_PUT | 原因 连续棘轮锁利 | 现货 130.87→130.74 | 期权 1.660→1.670 | ROI +0.6% | 峰值 +16.3% | 最大逆行 -10.2% | 盈亏 $+4.00
+19:32:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09_S.csv
+19:36:18 [INFO] yhs.main: [14:36:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89353；下一轮 14:40:25；B 盯仓：推送 30 秒
