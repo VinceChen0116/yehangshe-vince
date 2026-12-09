@@ -225,3 +225,6 @@
 19:00:25 [INFO] yhs.trader: 【阶段4·平仓】S20261209-0004 QQQ BUY_CALL | 原因 连续棘轮锁利 | 现货 651.66→649.07 | 期权 2.020→1.270 | ROI -37.1% | 峰值 +10.4% | 最大逆行 -37.1% | 盈亏 $-225.00
 19:00:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09_S.csv
 19:01:18 [INFO] yhs.main: [14:01:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89777；下一轮 14:05:25；B 盯仓：推送 30 秒
+19:06:18 [INFO] yhs.main: [14:06:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89727；下一轮 14:10:25；B 盯仓：推送 30 秒
+19:06:53 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:06:56 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
