@@ -271,3 +271,63 @@
 20:26:20 [INFO] yhs.main: [15:26:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 88323；下一轮 15:30:25；B 盯仓：推送 30 秒
 20:31:26 [INFO] yhs.main: [15:31:26] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 87948；下一轮 15:35:25；B 盯仓：推送 30 秒
 20:36:25 [INFO] yhs.main: [15:36:25] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 87585；下一轮 15:40:25；B 盯仓：推送 30 秒
+20:41:43 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/BABA/snapshot：Remote end closed connection without response，4.2s 后第 1 次重试
+20:41:59 [INFO] yhs.main: [15:41:59] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 87168；下一轮 15:45:25；B 盯仓：推送 30 秒
+20:46:19 [INFO] yhs.main: [15:46:19] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 86809；下一轮 15:50:25；B 盯仓：推送 30 秒
+20:51:18 [INFO] yhs.main: [15:51:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 86416；下一轮 15:55:25；B 盯仓：推送 30 秒
+20:52:59 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+20:56:18 [INFO] yhs.main: [15:56:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 85996；下一轮 16:00:25；B 盯仓：推送 30 秒
+21:00:00 [INFO] yhs.main: ----- 账户 B 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：共 5 笔
+21:00:00 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 20.0%
+21:00:00 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 40.0%
+21:00:00 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +7.2%
+21:00:00 [INFO] yhs.trader:   平均实现收益率                 : -12.8%
+21:00:00 [INFO] yhs.trader:   平均最大逆行 MAE               : -18.5%
+21:00:00 [INFO] yhs.trader:   合计盈亏                       : $-392.00（每笔约 $650）
+21:00:00 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.06
+21:00:00 [INFO] yhs.trader:   出场原因分布                   : 25 分钟滞涨截断×2，起始点 10 分钟连续变小且进度 <20% 截断×1，连续棘轮锁利×2
+21:00:00 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:00:00 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:00:00 [INFO] yhs.trader: P20261209-0001  ORCL   BUY_CALL  O:ORCL261211C00100000       -15.4     -0.4    -15.4  25 分钟滞涨截断 10:51→12:09
+21:00:00 [INFO] yhs.trader: P20261209-0002  MSFT   BUY_PUT   O:MSFT261209P00457500       -15.2     +4.8    -17.0  25 分钟滞涨截断 12:11→12:37
+21:00:00 [INFO] yhs.trader: P20261209-0003  NVDA   BUY_PUT   O:NVDA261209P00132000        +2.5     +5.1    -12.7  起始点 10 分钟连续变小且进度 <20% 截断 12:21→12:40
+21:00:00 [INFO] yhs.trader: P20261209-0004  QQQ    BUY_CALL  O:QQQ261209C00654000        -37.1    +10.4    -37.1  连续棘轮锁利 13:41→14:00
+21:00:00 [INFO] yhs.trader: P20261209-0005  NVDA   BUY_PUT   O:NVDA261209P00131000        +1.2    +16.3    -10.2  连续棘轮锁利 14:21→14:32
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09.csv
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 3574 次，免费调用 7 次；服务端剩余配额 85996 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 75, 'derived/heatmap/snapshot': 3465, 'flow/trades': 12, 'options/chain-snapshot': 12, 'options/quote': 9}
+21:00:00 [INFO] yhs.main: ----- 账户 S 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：共 5 笔
+21:00:00 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 20.0%
+21:00:00 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 40.0%
+21:00:00 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +7.2%
+21:00:00 [INFO] yhs.trader:   平均实现收益率                 : -12.9%
+21:00:00 [INFO] yhs.trader:   平均最大逆行 MAE               : -18.5%
+21:00:00 [INFO] yhs.trader:   合计盈亏                       : $-396.00（每笔约 $650）
+21:00:00 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.05
+21:00:00 [INFO] yhs.trader:   出场原因分布                   : 25 分钟滞涨截断×2，起始点 10 分钟连续变小且进度 <20% 截断×1，连续棘轮锁利×2
+21:00:00 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:00:00 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:00:00 [INFO] yhs.trader: S20261209-0001  ORCL   BUY_CALL  O:ORCL261211C00100000       -15.4     -0.4    -15.4  25 分钟滞涨截断 10:51→12:09
+21:00:00 [INFO] yhs.trader: S20261209-0002  MSFT   BUY_PUT   O:MSFT261209P00457500       -15.2     +4.8    -17.0  25 分钟滞涨截断 12:11→12:37
+21:00:00 [INFO] yhs.trader: S20261209-0003  NVDA   BUY_PUT   O:NVDA261209P00132000        +2.5     +5.1    -12.7  起始点 10 分钟连续变小且进度 <20% 截断 12:21→12:40
+21:00:00 [INFO] yhs.trader: S20261209-0004  QQQ    BUY_CALL  O:QQQ261209C00654000        -37.1    +10.4    -37.1  连续棘轮锁利 13:41→14:00
+21:00:00 [INFO] yhs.trader: S20261209-0005  NVDA   BUY_PUT   O:NVDA261209P00131000        +0.6    +16.3    -10.2  连续棘轮锁利 14:21→14:32
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09_S.csv
+21:00:00 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:00 [INFO] yhs.main: 本进程计费调用 3574 次，免费调用 7 次；服务端剩余配额 85996 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 75, 'derived/heatmap/snapshot': 3465, 'flow/trades': 12, 'options/chain-snapshot': 12, 'options/quote': 9}
+21:00:00 [INFO] yhs.main: ----- 账户 A 收盘 -----
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:00 [INFO] yhs.trader: 复盘统计：本次运行无已平仓交易
+21:00:00 [INFO] yhs.trader: ==============================================================================
+21:00:01 [INFO] yhs.flow_stream: 【Flow 采集】2026-12-09：14679 笔大单（收到 16893 次更新，resync 0 次，断线 5 次）→ live/flow_stream_2026-12-09.jsonl.gz
+21:00:01 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:00:01 [INFO] yhs.main: 本进程计费调用 3574 次，免费调用 7 次；服务端剩余配额 85996 / 100000；按端点：{'market/options-volume-rank': 1, 'flow/tickers': 75, 'derived/heatmap/snapshot': 3465, 'flow/trades': 12, 'options/chain-snapshot': 12, 'options/quote': 9}
+21:00:01 [INFO] yhs.quote_stream: 【报价推送】结束：收到 636457 条报价，重连 7 次，状态 已连接
+21:00:01 [INFO] yhs.main: 【候选记录】2026-12-09：3441 条 → live/candidates_2026-12-09.jsonl.gz
+21:00:01 [INFO] yhs.main: 单日模式：今日结束，退出
