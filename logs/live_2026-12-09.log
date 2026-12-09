@@ -206,3 +206,22 @@
 18:30:28 [INFO] yhs.baseline: 【baseline·候选未过】QQQ 跳板：几何与触发通过但评分 54 < 55（SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 54 | 踏板 648(+83.5M) 距 0.51% · 燃料 655(-197.6M) · 路径负 701.8M / 正 17.6M · 目标 = 上方超大正节点 665(+39.0M) 空间 2.11% · R:R 2.61 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 646.05 目标 665.00）
 18:31:18 [INFO] yhs.main: [13:31:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 90121；下一轮 13:35:25；B 盯仓：推送 30 秒
 18:36:19 [INFO] yhs.main: [13:36:19] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 90073；下一轮 13:40:25；B 盯仓：推送 30 秒
+18:40:28 [INFO] yhs.baseline: 【baseline·信号】QQQ SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 62 | 踏板 648(+92.3M) 距 0.56% · 燃料 655(-207.3M) · 路径负 700.8M / 正 31.8M · 目标 = 上方超大正节点 665(+43.1M) 空间 2.05% · R:R 2.38 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 646.05 目标 665.00
+18:40:28 [INFO] yhs.baseline: 【baseline·信号】QQQ SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 62 | 踏板 648(+92.3M) 距 0.56% · 燃料 655(-207.3M) · 路径负 700.8M / 正 31.8M · 目标 = 上方超大正节点 665(+43.1M) 空间 2.05% · R:R 2.38 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 646.05 目标 665.00
+18:41:19 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $267,260，合约当日量 5,648 ≥ OI 4,171（日内主动建仓）
+18:41:21 [INFO] yhs.trader: 【阶段4·开仓】P20261209-0004 QQQ BUY_CALL | 行权价 654.00 到期 2026-12-09 | 现货 651.66 | 中间价 2.010 → 成本 2.020（按 ask 成交（bid 2.000 / ask 2.020）） | δ=0.376 γ=0.0468 | 定价来源=quote | 目标加速位 665.00
+18:41:21 [INFO] yhs.baseline: 【baseline·开仓依据】P20261209-0004 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 62 | 踏板 648(+92.3M) 距 0.56% · 燃料 655(-207.3M) · 路径负 700.8M / 正 31.8M · 目标 = 上方超大正节点 665(+43.1M) 空间 2.05% · R:R 2.38 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 646.05 目标 665.00
+18:41:22 [INFO] yhs.baseline: 【baseline·排序】13:41 本轮信号 1 个 → 开仓 QQQ(62)
+18:41:23 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $267,260，合约当日量 5,648 ≥ OI 4,171（日内主动建仓）
+18:41:24 [INFO] yhs.trader: 【阶段4·开仓】S20261209-0004 QQQ BUY_CALL | 行权价 654.00 到期 2026-12-09 | 现货 651.66 | 中间价 2.010 → 成本 2.020（按 ask 成交（bid 2.000 / ask 2.020）） | δ=0.376 γ=0.0468 | 定价来源=quote | 目标加速位 665.00
+18:41:24 [INFO] yhs.baseline: 【baseline·开仓依据】S20261209-0004 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 62 | 踏板 648(+92.3M) 距 0.56% · 燃料 655(-207.3M) · 路径负 700.8M / 正 31.8M · 目标 = 上方超大正节点 665(+43.1M) 空间 2.05% · R:R 2.38 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 646.05 目标 665.00
+18:41:24 [INFO] yhs.baseline: 【baseline·排序】13:41 本轮信号 1 个 → 开仓 QQQ(62)
+18:41:24 [INFO] yhs.main: [13:41:24] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89998；下一轮 13:45:25；B 盯仓：推送 30 秒
+18:46:18 [INFO] yhs.main: [13:46:18] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89948；下一轮 13:50:25；B 盯仓：推送 30 秒
+18:51:18 [INFO] yhs.main: [13:51:18] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89899；下一轮 13:55:25；B 盯仓：推送 30 秒
+18:56:18 [INFO] yhs.main: [13:56:18] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 45 只，配额剩余 89827；下一轮 14:00:25；B 盯仓：推送 30 秒
+19:00:25 [INFO] yhs.trader: 【阶段4·平仓】P20261209-0004 QQQ BUY_CALL | 原因 连续棘轮锁利 | 现货 651.66→649.07 | 期权 2.020→1.270 | ROI -37.1% | 峰值 +10.4% | 最大逆行 -37.1% | 盈亏 $-225.00
+19:00:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09.csv
+19:00:25 [INFO] yhs.trader: 【阶段4·平仓】S20261209-0004 QQQ BUY_CALL | 原因 连续棘轮锁利 | 现货 651.66→649.07 | 期权 2.020→1.270 | ROI -37.1% | 峰值 +10.4% | 最大逆行 -37.1% | 盈亏 $-225.00
+19:00:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-09_S.csv
+19:01:18 [INFO] yhs.main: [14:01:18] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 45 只，配额剩余 89777；下一轮 14:05:25；B 盯仓：推送 30 秒
