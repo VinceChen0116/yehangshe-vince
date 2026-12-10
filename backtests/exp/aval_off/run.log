@@ -1,0 +1,394 @@
+21:35:24 [INFO] yhs.baseline_replay: 2026-10-07：212 只有存档（共 212 只）
+21:35:24 [INFO] yhs.baseline: 【baseline·信号】SHOP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 170(+1.6M) 跑道 4.10% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 162.00 目标 170.00
+21:35:24 [WARNING] yhs.main: 【历史】SHOP261009C00162500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract SHOP261009C00162500 (expired 2026-10-09) (/v1/options/contract-intraday/SHOP261009C00162500)
+21:35:24 [INFO] yhs.main: 【历史】SHOP261009C00162500 真实 IV 序列 390 个点（1m）
+21:35:24 [INFO] yhs.trader: 【阶段4·放弃】SHOP O:SHOP261009C00162500 买卖价差 21%（bid 3.00 / ask 3.70）> 10%，不开仓
+21:35:24 [INFO] yhs.baseline: 【baseline·排序】09:55 本轮信号 1 个 → 开仓 无
+21:35:24 [INFO] yhs.baseline: 【baseline·信号】MU SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 88 | 踏板 1030(+43.5M) 距 0.41% · 燃料 1045(-20.9M) · 路径负 30.6M / 正 0.0M · 目标 = 上方超大正节点 1050(+18.8M) 空间 1.52% · R:R 1.90 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 1025.99 目标 1050.00
+21:35:25 [WARNING] yhs.main: 【历史】MU261007C01035000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract MU261007C01035000 (expired 2026-10-07) (/v1/options/contract-intraday/MU261007C01035000)
+21:35:25 [INFO] yhs.main: 【历史】MU261007C01035000 真实 IV 序列 249 个点（1m）
+21:35:26 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0001 MU BUY_CALL | 行权价 1035.00 到期 2026-10-07 | 现货 1034.27 | 中间价 6.370 → 成本 6.679（含滑点 3%） | δ=0.587 γ=0.0329 | 定价来源=real_data | 目标加速位 1050.00
+21:35:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0001 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 88 | 踏板 1030(+43.5M) 距 0.41% · 燃料 1045(-20.9M) · 路径负 30.6M / 正 0.0M · 目标 = 上方超大正节点 1050(+18.8M) 空间 1.52% · R:R 1.90 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 1025.99 目标 1050.00
+21:35:26 [INFO] yhs.baseline: 【baseline·排序】10:05 本轮信号 1 个 → 开仓 MU(88)
+21:35:26 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0001 MU BUY_CALL | 原因 连续棘轮锁利 | 现货 1034.27→1036.68 | 期权 6.679→7.183 | ROI +7.5% | 峰值 +18.9% | 最大逆行 -9.3% | 盈亏 $+50.37
+21:35:26 [INFO] yhs.baseline: 【baseline·信号】SHOP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 80 | Call 墙 170(+1.6M) 跑道 4.04% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 162.09 目标 170.00
+21:35:26 [INFO] yhs.trader: 【阶段4·放弃】SHOP O:SHOP261009C00162500 买卖价差 12%（bid 3.00 / ask 3.40）> 10%，不开仓
+21:35:26 [INFO] yhs.baseline: 【baseline·排序】10:20 本轮信号 1 个 → 开仓 无
+21:35:26 [INFO] yhs.baseline: 【baseline·信号】SHOP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 80 | Call 墙 170(+1.6M) 跑道 4.06% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 162.05 目标 170.00
+21:35:26 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0002 SHOP BUY_CALL | 行权价 162.50 到期 2026-10-09 | 现货 163.36 | 中间价 3.151 → 成本 3.293（含滑点 3%） | δ=0.553 γ=0.0689 | 定价来源=real_data | 目标加速位 170.00
+21:35:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 80 | Call 墙 170(+1.6M) 跑道 4.06% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 162.05 目标 170.00
+21:35:26 [INFO] yhs.baseline: 【baseline·排序】11:15 本轮信号 1 个 → 开仓 SHOP(80)
+21:35:26 [INFO] yhs.baseline: 【baseline·信号】NBIS CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 235(+1.9M) 距 0.23% · 燃料 230(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 225(+1.5M) 空间 4.03% · R:R 5.04 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 236.34 目标 225.00
+21:35:27 [WARNING] yhs.main: 【历史】NBIS261009P00235000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract NBIS261009P00235000 (expired 2026-10-09) (/v1/options/contract-intraday/NBIS261009P00235000)
+21:35:27 [INFO] yhs.main: 【历史】NBIS261009P00235000 真实 IV 序列 390 个点（1m）
+21:35:27 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0003 NBIS BUY_PUT | 行权价 235.00 到期 2026-10-09 | 现货 234.46 | 中间价 5.898 → 成本 5.998（含滑点 3%） | δ=0.488 γ=0.0488 | 定价来源=real_data | 目标加速位 225.00
+21:35:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 235(+1.9M) 距 0.23% · 燃料 230(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 225(+1.5M) 空间 4.03% · R:R 5.04 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 236.34 目标 225.00
+21:35:27 [INFO] yhs.baseline: 【baseline·排序】11:30 本轮信号 1 个 → 开仓 NBIS(70)
+21:35:27 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0003 NBIS BUY_PUT | 原因 18 分钟零动能截断 | 现货 234.46→236.11 | 期权 5.998→4.865 | ROI -18.9% | 峰值 -3.3% | 最大逆行 -18.9% | 盈亏 $-113.28
+21:35:27 [INFO] yhs.baseline: 【baseline·信号】NBIS CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 235(+2.1M) 距 0.07% · 燃料 230(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 225(+1.5M) 空间 4.19% · R:R 5.23 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 236.71 目标 225.00
+21:35:27 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0004 NBIS BUY_PUT | 行权价 235.00 到期 2026-10-09 | 现货 234.83 | 中间价 5.519 → 成本 5.639（含滑点 3%） | δ=0.505 γ=0.0492 | 定价来源=real_data | 目标加速位 225.00
+21:35:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 235(+2.1M) 距 0.07% · 燃料 230(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 225(+1.5M) 空间 4.19% · R:R 5.23 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 236.71 目标 225.00
+21:35:27 [INFO] yhs.baseline: 【baseline·排序】12:20 本轮信号 1 个 → 开仓 NBIS(70)
+21:35:27 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 1730(+1.6M) 距 0.42% · 燃料 1720(-4.9M) · 路径负 4.9M / 正 0.0M · 目标 = 下方超大正节点 1700(+14.3M) 空间 1.32% · R:R 1.65 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 1736.58 目标 1700.00
+21:35:28 [WARNING] yhs.main: 【历史】SNDK261009P01720000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract SNDK261009P01720000 (expired 2026-10-09) (/v1/options/contract-intraday/SNDK261009P01720000)
+21:35:28 [INFO] yhs.main: 【历史】SNDK261009P01720000 真实 IV 序列 390 个点（1m）
+21:35:28 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3126 超过上限 $1000，不开仓
+21:35:28 [INFO] yhs.baseline: 【baseline·排序】12:30 本轮信号 1 个 → 开仓 无
+21:35:28 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 78 | 天花板 1730(+1.6M) 距 0.54% · 燃料 1720(-4.8M) · 路径负 4.8M / 正 0.0M · 目标 = 下方超大正节点 1700(+14.4M) 空间 1.20% · R:R 1.43 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 1735.16 目标 1700.00
+21:35:28 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3270 超过上限 $1000，不开仓
+21:35:28 [INFO] yhs.baseline: 【baseline·排序】12:40 本轮信号 1 个 → 开仓 无
+21:35:28 [INFO] yhs.baseline: 【baseline·信号】TQQQ CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 84(+3.2M) 距 0.67% · 燃料 83(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 82(+2.3M) 空间 1.73% · R:R 1.79 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 84.25 目标 82.00
+21:35:29 [WARNING] yhs.main: 【历史】TQQQ261007P00084000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TQQQ261007P00084000 (expired 2026-10-07) (/v1/options/contract-intraday/TQQQ261007P00084000)
+21:35:29 [INFO] yhs.main: 【历史】TQQQ261007P00084000 真实 IV 序列 359 个点（1m）
+21:35:29 [INFO] yhs.trader: 【阶段4·放弃】TQQQ O:TQQQ261007P00084000 买卖价差 15%（bid 0.67 / ask 0.78）> 10%，不开仓
+21:35:29 [INFO] yhs.baseline: 【baseline·排序】13:25 本轮信号 1 个 → 开仓 无
+21:35:29 [INFO] yhs.baseline: 【baseline·信号】TQQQ CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 84(+2.8M) 距 0.82% · 燃料 83(-4.3M) · 路径负 4.3M / 正 0.0M · 目标 = 下方超大正节点 82(+2.6M) 空间 1.58% · R:R 1.42 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 84.25 目标 82.00
+21:35:30 [WARNING] yhs.main: 【历史】TQQQ261007P00083000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TQQQ261007P00083000 (expired 2026-10-07) (/v1/options/contract-intraday/TQQQ261007P00083000)
+21:35:30 [INFO] yhs.main: 【历史】TQQQ261007P00083000 真实 IV 序列 388 个点（1m）
+21:35:30 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0005 TQQQ BUY_PUT | 行权价 83.00 到期 2026-10-07 | 现货 83.32 | 中间价 0.149 → 成本 0.154（含滑点 3%） | δ=0.284 γ=0.5526 | 定价来源=real_data | 目标加速位 82.00
+21:35:30 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 84(+2.8M) 距 0.82% · 燃料 83(-4.3M) · 路径负 4.3M / 正 0.0M · 目标 = 下方超大正节点 82(+2.6M) 空间 1.58% · R:R 1.42 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 84.25 目标 82.00
+21:35:30 [INFO] yhs.baseline: 【baseline·排序】13:30 本轮信号 1 个 → 开仓 TQQQ(66)
+21:35:30 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 1085(+78.0M) 距 0.12% · 燃料 1080(-107.6M) · 路径负 107.6M / 正 5.8M · 目标 = 下方超大正节点 1070(+57.6M) 空间 1.26% · R:R 1.58 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 1092.36 目标 1070.00
+21:35:31 [WARNING] yhs.main: 【历史】MU261007P01080000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract MU261007P01080000 (expired 2026-10-07) (/v1/options/contract-intraday/MU261007P01080000)
+21:35:31 [INFO] yhs.main: 【历史】MU261007P01080000 真实 IV 序列 381 个点（1m）
+21:35:31 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0006 MU BUY_PUT | 行权价 1080.00 到期 2026-10-07 | 现货 1083.69 | 中间价 2.511 → 成本 2.588（含滑点 3%） | δ=0.285 γ=0.0449 | 定价来源=real_data | 目标加速位 1070.00
+21:35:31 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0006 CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 1085(+78.0M) 距 0.12% · 燃料 1080(-107.6M) · 路径负 107.6M / 正 5.8M · 目标 = 下方超大正节点 1070(+57.6M) 空间 1.26% · R:R 1.58 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 1092.36 目标 1070.00
+21:35:31 [INFO] yhs.baseline: 【baseline·排序】13:40 本轮信号 1 个 → 开仓 MU(60)
+21:35:31 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0006 MU BUY_PUT | 原因 初始止损 −22% | 现货 1083.69→1085.60 | 期权 2.588→1.774 | ROI -31.5% | 峰值 -6.0% | 最大逆行 -31.5% | 盈亏 $-244.43
+21:35:31 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0005 TQQQ BUY_PUT | 原因 初始止损 −22% | 现货 83.32→83.42 | 期权 0.154→0.116 | ROI -24.4% | 峰值 -5.1% | 最大逆行 -24.4% | 盈亏 $-157.72
+21:35:32 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 80 | 天花板 1730(+2.9M) 距 0.54% · 燃料 1720(-7.3M) · 路径负 7.3M / 正 0.0M · 目标 = 下方超大正节点 1700(+13.3M) 空间 1.21% · R:R 1.45 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 1735.16 目标 1700.00
+21:35:32 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3239 超过上限 $1000，不开仓
+21:35:32 [INFO] yhs.baseline: 【baseline·排序】13:55 本轮信号 1 个 → 开仓 无
+21:35:32 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0002 SHOP BUY_CALL | 原因 持仓满 180 分钟 | 现货 163.36→165.88 | 期权 3.292→4.537 | ROI +37.8% | 峰值 +38.4% | 最大逆行 -8.6% | 盈亏 $+248.95
+21:35:32 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 78 | 天花板 1730(+3.5M) 距 0.24% · 燃料 1720(-7.4M) · 路径负 10.5M / 正 0.0M · 目标 = 下方超大正节点 1700(+14.1M) 空间 1.50% · R:R 1.87 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 1739.68 目标 1700.00
+21:35:32 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $2952 超过上限 $1000，不开仓
+21:35:32 [INFO] yhs.baseline: 【baseline·排序】14:20 本轮信号 1 个 → 开仓 无
+21:35:32 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 1730(+3.4M) 距 0.28% · 燃料 1720(-7.4M) · 路径负 10.6M / 正 0.0M · 目标 = 下方超大正节点 1700(+13.9M) 空间 1.46% · R:R 1.83 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 1739.04 目标 1700.00
+21:35:32 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $2977 超过上限 $1000，不开仓
+21:35:32 [INFO] yhs.baseline: 【baseline·排序】14:25 本轮信号 1 个 → 开仓 无
+21:35:32 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0004 NBIS BUY_PUT | 原因 25 分钟滞涨截断 | 现货 234.83→235.91 | 期权 5.639→4.714 | ROI -16.4% | 峰值 +1.5% | 最大逆行 -16.4% | 盈亏 $-92.43
+21:35:32 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 76 | 天花板 195(+13.1M) 距 0.82% · 燃料 190(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 187.5(+7.0M) 空间 3.06% · R:R 2.74 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 195.58 目标 187.50
+21:35:32 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 1730(+3.4M) 距 0.41% · 燃料 1720(-7.4M) · 路径负 7.4M / 正 0.0M · 目标 = 下方超大正节点 1700(+14.1M) 空间 1.33% · R:R 1.67 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 1736.78 目标 1700.00
+21:35:33 [WARNING] yhs.main: 【历史】PLTR261009P00192500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract PLTR261009P00192500 (expired 2026-10-09) (/v1/options/contract-intraday/PLTR261009P00192500)
+21:35:33 [INFO] yhs.main: 【历史】PLTR261009P00192500 真实 IV 序列 390 个点（1m）
+21:35:33 [INFO] yhs.trader: 【阶段4·开仓】P20261007-0007 PLTR BUY_PUT | 行权价 192.50 到期 2026-10-09 | 现货 193.42 | 中间价 2.059 → 成本 2.075（含滑点 3%） | δ=0.441 γ=0.0602 | 定价来源=real_data | 目标加速位 187.50
+21:35:33 [INFO] yhs.baseline: 【baseline·开仓依据】P20261007-0007 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 76 | 天花板 195(+13.1M) 距 0.82% · 燃料 190(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 187.5(+7.0M) 空间 3.06% · R:R 2.74 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 195.58 目标 187.50
+21:35:33 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3121 超过上限 $1000，不开仓
+21:35:33 [INFO] yhs.baseline: 【baseline·排序】14:35 本轮信号 2 个 → 开仓 PLTR(76)
+21:35:33 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 1730(+3.4M) 距 0.37% · 燃料 1720(-7.1M) · 路径负 7.1M / 正 0.0M · 目标 = 下方超大正节点 1700(+14.0M) 空间 1.37% · R:R 1.71 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 1737.42 目标 1700.00
+21:35:33 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3024 超过上限 $1000，不开仓
+21:35:33 [INFO] yhs.baseline: 【baseline·排序】14:45 本轮信号 1 个 → 开仓 无
+21:35:33 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 1730(+4.9M) 距 0.42% · 燃料 1720(-6.4M) · 路径负 6.4M / 正 0.0M · 目标 = 下方超大正节点 1700(+13.9M) 空间 1.32% · R:R 1.65 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 1736.47 目标 1700.00
+21:35:33 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261009P01720000 单张 $3049 超过上限 $1000，不开仓
+21:35:33 [INFO] yhs.baseline: 【baseline·排序】14:50 本轮信号 1 个 → 开仓 无
+21:35:33 [INFO] yhs.trader: 【阶段4·平仓】P20261007-0007 PLTR BUY_PUT | 原因 连续棘轮锁利 | 现货 193.42→193.09 | 期权 2.075→2.182 | ROI +5.2% | 峰值 +14.7% | 最大逆行 -6.8% | 盈亏 $+32.08
+21:35:33 [INFO] yhs.trader: ==============================================================================
+21:35:33 [INFO] yhs.trader: 复盘统计：共 7 笔
+21:35:33 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 28.6%
+21:35:33 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 42.9%
+21:35:33 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +8.5%
+21:35:33 [INFO] yhs.trader:   平均实现收益率                 : -5.8%
+21:35:33 [INFO] yhs.trader:   平均最大逆行 MAE               : -16.6%
+21:35:33 [INFO] yhs.trader:   合计盈亏                       : $-276.46（每笔约 $650）
+21:35:33 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.55
+21:35:33 [INFO] yhs.trader:   出场原因分布                   : 连续棘轮锁利×2，持仓满 180 分钟×1，18 分钟零动能截断×1，25 分钟滞涨截断×1，初始止损 −22%×2
+21:35:33 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:35:33 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:35:33 [INFO] yhs.trader: P20261007-0001  MU     BUY_CALL  O:MU261007C01035000          +7.5    +18.9     -9.3  连续棘轮锁利 10:05→10:07
+21:35:33 [INFO] yhs.trader: P20261007-0002  SHOP   BUY_CALL  O:SHOP261009C00162500       +37.8    +38.4     -8.6  持仓满 180 分钟 11:15→14:15
+21:35:33 [INFO] yhs.trader: P20261007-0003  NBIS   BUY_PUT   O:NBIS261009P00235000       -18.9     -3.3    -18.9  18 分钟零动能截断 11:30→11:48
+21:35:33 [INFO] yhs.trader: P20261007-0004  NBIS   BUY_PUT   O:NBIS261009P00235000       -16.4     +1.5    -16.4  25 分钟滞涨截断 12:20→14:29
+21:35:33 [INFO] yhs.trader: P20261007-0005  TQQQ   BUY_PUT   O:TQQQ261007P00083000       -24.4     -5.1    -24.4  初始止损 −22% 13:30→13:44
+21:35:33 [INFO] yhs.trader: P20261007-0006  MU     BUY_PUT   O:MU261007P01080000         -31.5     -6.0    -31.5  初始止损 −22% 13:40→13:42
+21:35:33 [INFO] yhs.trader: P20261007-0007  PLTR   BUY_PUT   O:PLTR261009P00192500        +5.2    +14.7     -6.8  连续棘轮锁利 14:35→15:51
+21:35:33 [INFO] yhs.trader: ==============================================================================
+21:35:33 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/backtests/exp/aval_off/trades_2026-10-07.csv
+21:35:33 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:35:33 [INFO] yhs.main: 本进程计费调用 0 次，免费调用 8 次；服务端剩余配额 未知 / 100000；按端点：{}
+21:35:34 [INFO] yhs.baseline_replay: 2026-10-08：212 只有存档（共 212 只）
+21:35:34 [INFO] yhs.baseline: 【baseline·信号】MRNA SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 200(+1.5M) 跑道 1.82% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 194.85 目标 200.00
+21:35:35 [WARNING] yhs.main: 【历史】MRNA261009C00195000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract MRNA261009C00195000 (expired 2026-10-09) (/v1/options/contract-intraday/MRNA261009C00195000)
+21:35:35 [INFO] yhs.main: 【历史】MRNA261009C00195000 真实 IV 序列 390 个点（1m）
+21:35:35 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0001 MRNA BUY_CALL | 行权价 195.00 到期 2026-10-09 | 现货 196.42 | 中间价 5.350 → 成本 5.449（含滑点 3%） | δ=0.563 γ=0.0737 | 定价来源=real_data | 目标加速位 200.00
+21:35:35 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 200(+1.5M) 跑道 1.82% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 194.85 目标 200.00
+21:35:35 [INFO] yhs.baseline: 【baseline·排序】09:50 本轮信号 1 个 → 开仓 MRNA(98)
+21:35:35 [INFO] yhs.baseline: 【baseline·信号】SHOP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 170(+3.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 165.98 目标 170.00
+21:35:35 [WARNING] yhs.main: 【历史】SHOP261009C00167500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract SHOP261009C00167500 (expired 2026-10-09) (/v1/options/contract-intraday/SHOP261009C00167500)
+21:35:36 [INFO] yhs.main: 【历史】SHOP261009C00167500 真实 IV 序列 390 个点（1m）
+21:35:36 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0002 SHOP BUY_CALL | 行权价 167.50 到期 2026-10-09 | 现货 167.32 | 中间价 2.069 → 成本 2.171（含滑点 3%） | δ=0.528 γ=0.0904 | 定价来源=real_data | 目标加速位 170.00
+21:35:36 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 170(+3.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 165.98 目标 170.00
+21:35:36 [INFO] yhs.baseline: 【baseline·排序】09:55 本轮信号 1 个 → 开仓 SHOP(78)
+21:35:36 [INFO] yhs.baseline: 【baseline·信号】ACN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 215(+2.4M) 跑道 4.30% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 204.49 目标 215.00
+21:35:37 [WARNING] yhs.main: 【历史】ACN261009C00205000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract ACN261009C00205000 (expired 2026-10-09) (/v1/options/contract-intraday/ACN261009C00205000)
+21:35:37 [INFO] yhs.main: 【历史】ACN261009C00205000 真实 IV 序列 390 个点（1m）
+21:35:37 [INFO] yhs.trader: 【阶段4·放弃】ACN O:ACN261009C00205000 买卖价差 32%（bid 2.75 / ask 3.80）> 10%，不开仓
+21:35:37 [INFO] yhs.baseline: 【baseline·排序】10:00 本轮信号 1 个 → 开仓 无
+21:35:37 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0002 SHOP BUY_CALL | 原因 初始止损 −22% | 现货 167.32→166.78 | 期权 2.171→1.684 | ROI -22.4% | 峰值 +3.8% | 最大逆行 -22.4% | 盈亏 $-146.05
+21:35:37 [INFO] yhs.baseline: 【baseline·信号】LRCX SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 330(+3.2M) 跑道 2.01% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 320.90 目标 330.00
+21:35:38 [WARNING] yhs.main: 【历史】LRCX261009C00325000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract LRCX261009C00325000 (expired 2026-10-09) (/v1/options/contract-intraday/LRCX261009C00325000)
+21:35:38 [INFO] yhs.main: 【历史】LRCX261009C00325000 真实 IV 序列 390 个点（1m）
+21:35:38 [INFO] yhs.trader: 【阶段4·放弃】LRCX O:LRCX261009C00325000 买卖价差 15%（bid 1.91 / ask 2.23）> 10%，不开仓
+21:35:38 [INFO] yhs.baseline: 【baseline·排序】10:05 本轮信号 1 个 → 开仓 无
+21:35:38 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0001 MRNA BUY_CALL | 原因 18 分钟零动能截断 | 现货 196.42→195.40 | 期权 5.449→4.466 | ROI -18.0% | 峰值 +2.1% | 最大逆行 -18.0% | 盈亏 $-98.27
+21:35:38 [INFO] yhs.baseline: 【baseline·信号】NVDA SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 90 | Call 墙 240(+149.2M) 跑道 1.76% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 233.95 目标 240.00
+21:35:38 [INFO] yhs.baseline: 【baseline·信号】PEP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 129(+1.2M) 跑道 2.10% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 125.33 目标 129.00
+21:35:39 [WARNING] yhs.main: 【历史】NVDA261009C00235000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract NVDA261009C00235000 (expired 2026-10-09) (/v1/options/contract-intraday/NVDA261009C00235000)
+21:35:39 [INFO] yhs.main: 【历史】NVDA261009C00235000 真实 IV 序列 390 个点（1m）
+21:35:39 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0003 NVDA BUY_CALL | 行权价 235.00 到期 2026-10-09 | 现货 235.84 | 中间价 2.200 → 成本 2.217（含滑点 3%） | δ=0.598 γ=0.0637 | 定价来源=real_data | 目标加速位 240.00
+21:35:39 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 90 | Call 墙 240(+149.2M) 跑道 1.76% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 233.95 目标 240.00
+21:35:40 [WARNING] yhs.main: 【历史】PEP261009C00126000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract PEP261009C00126000 (expired 2026-10-09) (/v1/options/contract-intraday/PEP261009C00126000)
+21:35:40 [INFO] yhs.main: 【历史】PEP261009C00126000 真实 IV 序列 389 个点（1m）
+21:35:40 [INFO] yhs.trader: 【阶段4·放弃】PEP O:PEP261009C00126000 买卖价差 11%（bid 1.17 / ask 1.30）> 10%，不开仓
+21:35:40 [INFO] yhs.baseline: 【baseline·排序】10:10 本轮信号 2 个 → 开仓 NVDA(90)
+21:35:41 [INFO] yhs.baseline: 【baseline·信号】AMD SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 72 | 踏板 640(+23.6M) 距 0.43% · 燃料 650(-7.2M) · 路径负 12.0M / 正 0.0M · 目标 = 上方超大正节点 652.5(+10.8M) 空间 1.51% · R:R 1.89 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 637.65 目标 652.50
+21:35:42 [WARNING] yhs.main: 【历史】AMD261009C00642500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract AMD261009C00642500 (expired 2026-10-09) (/v1/options/contract-intraday/AMD261009C00642500)
+21:35:42 [INFO] yhs.main: 【历史】AMD261009C00642500 真实 IV 序列 390 个点（1m）
+21:35:42 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0004 AMD BUY_CALL | 行权价 642.50 到期 2026-10-09 | 现货 642.79 | 中间价 7.500 → 成本 7.703（含滑点 3%） | δ=0.459 γ=0.0238 | 定价来源=real_data | 目标加速位 652.50
+21:35:42 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0004 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 72 | 踏板 640(+23.6M) 距 0.43% · 燃料 650(-7.2M) · 路径负 12.0M / 正 0.0M · 目标 = 上方超大正节点 652.5(+10.8M) 空间 1.51% · R:R 1.89 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 637.65 目标 652.50
+21:35:42 [INFO] yhs.baseline: 【baseline·排序】10:30 本轮信号 1 个 → 开仓 AMD(72)
+21:35:42 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0003 NVDA BUY_CALL | 原因 连续棘轮锁利 | 现货 235.84→236.64 | 期权 2.217→2.668 | ROI +20.3% | 峰值 +35.2% | 最大逆行 -4.2% | 盈亏 $+135.32
+21:35:42 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0004 AMD BUY_CALL | 原因 初始止损 −22% | 现货 642.79→639.55 | 期权 7.703→5.693 | ROI -26.1% | 峰值 -1.2% | 最大逆行 -26.1% | 盈亏 $-201.00
+21:35:42 [INFO] yhs.baseline: 【baseline·信号】AMZN CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 56 | 天花板 260(+15.3M) 距 0.68% · 燃料 257.5(-5.5M) · 路径负 5.5M / 正 0.0M · 目标 = 下方超大正节点 252.5(+15.0M) 空间 2.23% · R:R 2.28 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 260.77 目标 252.50
+21:35:43 [WARNING] yhs.main: 【历史】AMZN261009P00257500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract AMZN261009P00257500 (expired 2026-10-09) (/v1/options/contract-intraday/AMZN261009P00257500)
+21:35:43 [INFO] yhs.main: 【历史】AMZN261009P00257500 真实 IV 序列 390 个点（1m）
+21:35:43 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0005 AMZN BUY_PUT | 行权价 257.50 到期 2026-10-09 | 现货 258.25 | 中间价 1.368 → 成本 1.395（含滑点 3%） | δ=0.437 γ=0.0598 | 定价来源=real_data | 目标加速位 252.50
+21:35:43 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 56 | 天花板 260(+15.3M) 距 0.68% · 燃料 257.5(-5.5M) · 路径负 5.5M / 正 0.0M · 目标 = 下方超大正节点 252.5(+15.0M) 空间 2.23% · R:R 2.28 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 260.77 目标 252.50
+21:35:43 [INFO] yhs.baseline: 【baseline·排序】11:35 本轮信号 1 个 → 开仓 AMZN(56)
+21:35:43 [INFO] yhs.baseline: 【baseline·信号】HD SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 297.5(+1.9M) 跑道 2.86% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 286.91 目标 297.50
+21:35:43 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 467.5(+4.2M) 距 0.43% · 燃料 460(-11.3M) · 路径负 17.4M / 正 1.6M · 目标 = 下方超大正节点 450(+3.2M) 空间 3.33% · R:R 4.16 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 | 现货止损 469.20 目标 450.00
+21:35:44 [WARNING] yhs.main: 【历史】HD261009C00290000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract HD261009C00290000 (expired 2026-10-09) (/v1/options/contract-intraday/HD261009C00290000)
+21:35:44 [INFO] yhs.main: 【历史】HD261009C00290000 真实 IV 序列 390 个点（1m）
+21:35:44 [INFO] yhs.trader: 【阶段4·放弃】HD O:HD261009C00290000 买卖价差 39%（bid 0.94 / ask 1.39）> 10%，不开仓
+21:35:45 [WARNING] yhs.main: 【历史】TSM261009P00467500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TSM261009P00467500 (expired 2026-10-09) (/v1/options/contract-intraday/TSM261009P00467500)
+21:35:45 [INFO] yhs.main: 【历史】TSM261009P00467500 真实 IV 序列 349 个点（1m）
+21:35:45 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0006 TSM BUY_PUT | 行权价 467.50 到期 2026-10-09 | 现货 465.48 | 中间价 3.919 → 成本 4.044（含滑点 3%） | δ=0.614 γ=0.0331 | 定价来源=real_data | 目标加速位 450.00
+21:35:45 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0006 CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 467.5(+4.2M) 距 0.43% · 燃料 460(-11.3M) · 路径负 17.4M / 正 1.6M · 目标 = 下方超大正节点 450(+3.2M) 空间 3.33% · R:R 4.16 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 | 现货止损 469.20 目标 450.00
+21:35:45 [INFO] yhs.baseline: 【baseline·排序】11:40 本轮信号 2 个 → 开仓 TSM(56)
+21:35:45 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0005 AMZN BUY_PUT | 原因 连续棘轮锁利 | 现货 258.25→258.00 | 期权 1.395→1.469 | ROI +5.3% | 峰值 +13.7% | 最大逆行 -5.9% | 盈亏 $+36.93
+21:35:45 [INFO] yhs.baseline: 【baseline·信号】GME SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 26(+1.1M) 跑道 3.69% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 24.87 目标 26.00
+21:35:46 [WARNING] yhs.main: 【历史】GME261009C00025000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract GME261009C00025000 (expired 2026-10-09) (/v1/options/contract-intraday/GME261009C00025000)
+21:35:47 [INFO] yhs.main: 【历史】GME261009C00025000 真实 IV 序列 390 个点（1m）
+21:35:47 [INFO] yhs.trader: 【阶段4·放弃】GME O:GME261009C00025000 买卖价差 11%（bid 0.27 / ask 0.30）> 10%，不开仓
+21:35:47 [INFO] yhs.baseline: 【baseline·排序】11:45 本轮信号 1 个 → 开仓 无
+21:35:47 [INFO] yhs.baseline: 【baseline·信号】GME SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 26(+1.1M) 跑道 2.34% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 25.20 目标 26.00
+21:35:48 [WARNING] yhs.main: 【历史】GME261009C00025500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract GME261009C00025500 (expired 2026-10-09) (/v1/options/contract-intraday/GME261009C00025500)
+21:35:48 [INFO] yhs.main: 【历史】GME261009C00025500 真实 IV 序列 390 个点（1m）
+21:35:48 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0007 GME BUY_CALL | 行权价 25.50 到期 2026-10-09 | 现货 25.41 | 中间价 0.430 → 成本 0.437（含滑点 3%） | δ=0.476 γ=0.6103 | 定价来源=real_data | 目标加速位 26.00
+21:35:48 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0007 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 26(+1.1M) 跑道 2.34% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 25.20 目标 26.00
+21:35:48 [INFO] yhs.baseline: 【baseline·排序】11:50 本轮信号 1 个 → 开仓 GME(78)
+21:35:48 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0007 GME BUY_CALL | 原因 棘轮软止损 | 现货 25.41→25.28 | 期权 0.437→0.384 | ROI -12.2% | 峰值 +8.2% | 最大逆行 -12.2% | 盈亏 $-80.22
+21:35:48 [INFO] yhs.baseline: 【baseline·起始点衰减】P20261008-0006 467.5 连续 2 根变小 5.03M→4.76M→4.62M，最远进度 12% < 20%
+21:35:48 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0006 TSM BUY_PUT | 原因 起始点 10 分钟连续变小且进度 <20% 截断 | 现货 465.48→463.68 | 期权 4.044→4.936 | ROI +22.1% | 峰值 +24.9% | 最大逆行 -6.6% | 盈亏 $+89.21
+21:35:48 [INFO] yhs.baseline: 【baseline·信号】TLT SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 70 | 踏板 77(+9.5M) 距 0.47% · 燃料 77.5(-19.1M) · 路径负 21.1M / 正 1.0M · 目标 = 上方超大正节点 79(+6.6M) 空间 2.12% · R:R 2.65 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 76.74 目标 79.00
+21:35:49 [WARNING] yhs.main: 【历史】TLT261009C00077500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TLT261009C00077500 (expired 2026-10-09) (/v1/options/contract-intraday/TLT261009C00077500)
+21:35:49 [INFO] yhs.main: 【历史】TLT261009C00077500 真实 IV 序列 390 个点（1m）
+21:35:49 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0008 TLT BUY_CALL | 行权价 77.50 到期 2026-10-09 | 现货 77.36 | 中间价 0.241 → 成本 0.247（含滑点 3%） | δ=0.462 γ=0.2030 | 定价来源=real_data | 目标加速位 79.00
+21:35:49 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0008 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 70 | 踏板 77(+9.5M) 距 0.47% · 燃料 77.5(-19.1M) · 路径负 21.1M / 正 1.0M · 目标 = 上方超大正节点 79(+6.6M) 空间 2.12% · R:R 2.65 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 76.74 目标 79.00
+21:35:49 [INFO] yhs.baseline: 【baseline·排序】12:10 本轮信号 1 个 → 开仓 TLT(70)
+21:35:49 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0008 TLT BUY_CALL | 原因 现货锁利止盈 | 现货 77.36→77.53 | 期权 0.247→0.341 | ROI +37.8% | 峰值 +53.6% | 最大逆行 -5.4% | 盈亏 $+242.97
+21:35:49 [INFO] yhs.baseline: 【baseline·信号】TQQQ SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 72 | 踏板 82(+3.2M) 距 0.36% · 燃料 83(-2.4M) · 路径负 2.4M / 正 1.3M · 目标 = 上方超大正节点 85(+4.1M) 空间 3.29% · R:R 4.11 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 81.64 目标 85.00
+21:35:50 [WARNING] yhs.main: 【历史】TQQQ261009C00082000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TQQQ261009C00082000 (expired 2026-10-09) (/v1/options/contract-intraday/TQQQ261009C00082000)
+21:35:50 [INFO] yhs.main: 【历史】TQQQ261009C00082000 真实 IV 序列 390 个点（1m）
+21:35:50 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0009 TQQQ BUY_CALL | 行权价 82.00 到期 2026-10-09 | 现货 82.30 | 中间价 1.060 → 成本 1.084（含滑点 3%） | δ=0.585 γ=0.1892 | 定价来源=real_data | 目标加速位 85.00
+21:35:50 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0009 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 72 | 踏板 82(+3.2M) 距 0.36% · 燃料 83(-2.4M) · 路径负 2.4M / 正 1.3M · 目标 = 上方超大正节点 85(+4.1M) 空间 3.29% · R:R 4.11 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 81.64 目标 85.00
+21:35:50 [INFO] yhs.baseline: 【baseline·排序】12:20 本轮信号 1 个 → 开仓 TQQQ(72)
+21:35:50 [INFO] yhs.baseline: 【baseline·信号】ORCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 145(+3.7M) 跑道 2.18% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 140.77 目标 145.00
+21:35:51 [WARNING] yhs.main: 【历史】ORCL261009C00142000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract ORCL261009C00142000 (expired 2026-10-09) (/v1/options/contract-intraday/ORCL261009C00142000)
+21:35:51 [INFO] yhs.main: 【历史】ORCL261009C00142000 真实 IV 序列 389 个点（1m）
+21:35:51 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0010 ORCL BUY_CALL | 行权价 142.00 到期 2026-10-09 | 现货 141.91 | 中间价 1.369 → 成本 1.389（含滑点 3%） | δ=0.504 γ=0.1113 | 定价来源=real_data | 目标加速位 145.00
+21:35:51 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0010 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 145(+3.7M) 跑道 2.18% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 140.77 目标 145.00
+21:35:51 [INFO] yhs.baseline: 【baseline·排序】12:25 本轮信号 1 个 → 开仓 ORCL(98)
+21:35:51 [INFO] yhs.baseline: 【baseline·信号】META CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 720(+16.8M) 距 0.14% · 燃料 715(-4.3M) · 路径负 6.3M / 正 0.0M · 目标 = 下方超大正节点 710(+14.0M) 空间 1.25% · R:R 1.57 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 724.77 目标 710.00
+21:35:52 [WARNING] yhs.main: 【历史】META261009P00720000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract META261009P00720000 (expired 2026-10-09) (/v1/options/contract-intraday/META261009P00720000)
+21:35:52 [INFO] yhs.main: 【历史】META261009P00720000 真实 IV 序列 390 个点（1m）
+21:35:52 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0011 META BUY_PUT | 行权价 720.00 到期 2026-10-09 | 现货 719.02 | 中间价 6.368 → 成本 6.540（含滑点 3%） | δ=0.505 γ=0.0220 | 定价来源=real_data | 目标加速位 710.00
+21:35:52 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0011 CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 720(+16.8M) 距 0.14% · 燃料 715(-4.3M) · 路径负 6.3M / 正 0.0M · 目标 = 下方超大正节点 710(+14.0M) 空间 1.25% · R:R 1.57 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 724.77 目标 710.00
+21:35:52 [INFO] yhs.baseline: 【baseline·排序】12:30 本轮信号 1 个 → 开仓 META(86)
+21:35:52 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0009 TQQQ BUY_CALL | 原因 棘轮软止损 | 现货 82.30→82.05 | 期权 1.084→0.929 | ROI -14.3% | 峰值 +6.3% | 最大逆行 -14.3% | 盈亏 $-93.26
+21:35:52 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0010 ORCL BUY_CALL | 原因 现货锁利止盈 | 现货 141.91→140.36 | 期权 1.389→0.908 | ROI -34.7% | 峰值 +15.7% | 最大逆行 -34.7% | 盈亏 $-240.85
+21:35:52 [INFO] yhs.baseline: 【baseline·信号】AMZN CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 60 | 天花板 260(+10.1M) 距 0.93% · 燃料 257.5(-11.0M) · 路径负 18.3M / 正 0.0M · 目标 = 下方超大正节点 252.5(+16.2M) 空间 1.99% · R:R 1.62 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 260.77 目标 252.50
+21:35:52 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0012 AMZN BUY_PUT | 行权价 257.50 到期 2026-10-09 | 现货 257.62 | 中间价 1.729 → 成本 1.790（含滑点 3%） | δ=0.420 γ=0.0618 | 定价来源=real_data | 目标加速位 252.50
+21:35:52 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0012 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 60 | 天花板 260(+10.1M) 距 0.93% · 燃料 257.5(-11.0M) · 路径负 18.3M / 正 0.0M · 目标 = 下方超大正节点 252.5(+16.2M) 空间 1.99% · R:R 1.62 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 260.77 目标 252.50
+21:35:52 [INFO] yhs.baseline: 【baseline·排序】12:50 本轮信号 1 个 → 开仓 AMZN(60)
+21:35:52 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0012 AMZN BUY_PUT | 原因 初始止损 −22% | 现货 257.62→258.34 | 期权 1.790→1.341 | ROI -25.1% | 峰值 -0.3% | 最大逆行 -25.1% | 盈亏 $-179.51
+21:35:52 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0011 META BUY_PUT | 原因 连续棘轮锁利 | 现货 719.02→716.15 | 期权 6.540→7.753 | ROI +18.6% | 峰值 +31.9% | 最大逆行 -13.0% | 盈亏 $+121.34
+21:35:52 [INFO] yhs.baseline: 【baseline·信号】DELL CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 575(+2.9M) 距 0.39% · 燃料 570(-1.6M) · 路径负 1.6M / 正 0.0M · 目标 = 下方超大正节点 565(+1.5M) 空间 1.36% · R:R 1.70 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 577.36 目标 565.00
+21:35:54 [WARNING] yhs.main: 【历史】DELL261009P00570000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract DELL261009P00570000 (expired 2026-10-09) (/v1/options/contract-intraday/DELL261009P00570000)
+21:35:54 [INFO] yhs.main: 【历史】DELL261009P00570000 真实 IV 序列 390 个点（1m）
+21:35:54 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261009P00570000 买卖价差 13%（bid 2.40 / ask 2.72）> 10%，不开仓
+21:35:54 [INFO] yhs.baseline: 【baseline·排序】13:00 本轮信号 1 个 → 开仓 无
+21:35:54 [INFO] yhs.baseline: 【baseline·信号】TLT CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 79(+8.9M) 距 1.69% · 燃料 77.5(-26.5M) · 路径负 31.9M / 正 3.3M · 目标 = 下方超大正节点 76(+5.0M) 空间 2.17% · R:R 1.45 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 78.85 目标 76.00
+21:35:55 [WARNING] yhs.main: 【历史】TLT261009P00077500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract TLT261009P00077500 (expired 2026-10-09) (/v1/options/contract-intraday/TLT261009P00077500)
+21:35:55 [INFO] yhs.main: 【历史】TLT261009P00077500 真实 IV 序列 390 个点（1m）
+21:35:55 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0013 TLT BUY_PUT | 行权价 77.50 到期 2026-10-09 | 现货 77.69 | 中间价 0.210 → 成本 0.215（含滑点 3%） | δ=0.363 γ=0.2052 | 定价来源=real_data | 目标加速位 76.00
+21:35:55 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0013 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 79(+8.9M) 距 1.69% · 燃料 77.5(-26.5M) · 路径负 31.9M / 正 3.3M · 目标 = 下方超大正节点 76(+5.0M) 空间 2.17% · R:R 1.45 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 78.85 目标 76.00
+21:35:55 [INFO] yhs.baseline: 【baseline·排序】13:15 本轮信号 1 个 → 开仓 TLT(66)
+21:35:55 [INFO] yhs.baseline: 【baseline·信号】ACN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 215(+1.7M) 跑道 5.36% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 202.43 目标 215.00
+21:35:55 [INFO] yhs.baseline: 【baseline·信号】HD SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 297.5(+5.0M) 跑道 1.37% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 291.15 目标 297.50
+21:35:55 [INFO] yhs.trader: 【阶段4·放弃】ACN O:ACN261009C00205000 买卖价差 29%（bid 1.45 / ask 1.95）> 10%，不开仓
+21:35:56 [WARNING] yhs.main: 【历史】HD261009C00292500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract HD261009C00292500 (expired 2026-10-09) (/v1/options/contract-intraday/HD261009C00292500)
+21:35:56 [INFO] yhs.main: 【历史】HD261009C00292500 真实 IV 序列 390 个点（1m）
+21:35:56 [INFO] yhs.trader: 【阶段4·放弃】HD O:HD261009C00292500 买卖价差 19%（bid 2.55 / ask 3.10）> 10%，不开仓
+21:35:56 [INFO] yhs.baseline: 【baseline·排序】13:20 本轮信号 2 个 → 开仓 无
+21:35:56 [INFO] yhs.baseline: 【baseline·起始点衰减】P20261008-0013 79 连续 2 根变小 8.93M→8.41M→7.18M，最远进度 0% < 20%
+21:35:56 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0013 TLT BUY_PUT | 原因 起始点 10 分钟连续变小且进度 <20% 截断 | 现货 77.69→77.75 | 期权 0.215→0.175 | ROI -18.3% | 峰值 -4.7% | 最大逆行 -18.7% | 盈亏 $-117.74
+21:35:56 [INFO] yhs.baseline: 【baseline·信号】NVDA CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 235(+16.3M) 距 2.02% · 燃料 227.5(-46.8M) · 路径负 109.9M / 正 0.0M · 目标 = 下方超大正节点 220(+21.8M) 空间 4.49% · R:R 3.00 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 233.81 目标 220.00
+21:35:57 [WARNING] yhs.main: 【历史】NVDA261009P00230000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract NVDA261009P00230000 (expired 2026-10-09) (/v1/options/contract-intraday/NVDA261009P00230000)
+21:35:57 [INFO] yhs.main: 【历史】NVDA261009P00230000 真实 IV 序列 390 个点（1m）
+21:35:57 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0014 NVDA BUY_PUT | 行权价 230.00 到期 2026-10-09 | 现货 230.35 | 中间价 1.679 → 成本 1.694（含滑点 3%） | δ=0.461 γ=0.0704 | 定价来源=real_data | 目标加速位 220.00
+21:35:57 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0014 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 235(+16.3M) 距 2.02% · 燃料 227.5(-46.8M) · 路径负 109.9M / 正 0.0M · 目标 = 下方超大正节点 220(+21.8M) 空间 4.49% · R:R 3.00 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 233.81 目标 220.00
+21:35:57 [INFO] yhs.baseline: 【baseline·排序】14:00 本轮信号 1 个 → 开仓 NVDA(66)
+21:35:57 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0014 NVDA BUY_PUT | 原因 连续棘轮锁利 | 现货 230.35→230.28 | 期权 1.694→1.714 | ROI +1.2% | 峰值 +10.5% | 最大逆行 -1.8% | 盈亏 $+7.82
+21:35:57 [INFO] yhs.baseline: 【baseline·信号】PEP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 56 | Call 墙 129(+1.7M) 跑道 1.55% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 | 现货止损 126.02 目标 129.00
+21:35:58 [WARNING] yhs.main: 【历史】PEP261009C00127000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract PEP261009C00127000 (expired 2026-10-09) (/v1/options/contract-intraday/PEP261009C00127000)
+21:35:58 [INFO] yhs.main: 【历史】PEP261009C00127000 真实 IV 序列 390 个点（1m）
+21:35:58 [INFO] yhs.trader: 【阶段4·放弃】PEP O:PEP261009C00127000 买卖价差 20%（bid 0.58 / ask 0.71）> 10%，不开仓
+21:35:58 [INFO] yhs.baseline: 【baseline·排序】14:10 本轮信号 1 个 → 开仓 无
+21:35:58 [INFO] yhs.baseline: 【baseline·信号】CRWV CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 62 | 天花板 84(+1.7M) 距 1.54% · 燃料 82(-1.2M) · 路径负 1.2M / 正 0.0M · 目标 = 下方超大正节点 81(+1.0M) 空间 2.09% · R:R 1.39 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.97 目标 81.00
+21:36:00 [WARNING] yhs.main: 【历史】CRWV261009P00083000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract CRWV261009P00083000 (expired 2026-10-09) (/v1/options/contract-intraday/CRWV261009P00083000)
+21:36:00 [INFO] yhs.main: 【历史】CRWV261009P00083000 真实 IV 序列 390 个点（1m）
+21:36:00 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0015 CRWV BUY_PUT | 行权价 83.00 到期 2026-10-09 | 现货 82.72 | 中间价 1.459 → 成本 1.499（含滑点 3%） | δ=0.555 γ=0.1972 | 定价来源=real_data | 目标加速位 81.00
+21:36:00 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0015 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 62 | 天花板 84(+1.7M) 距 1.54% · 燃料 82(-1.2M) · 路径负 1.2M / 正 0.0M · 目标 = 下方超大正节点 81(+1.0M) 空间 2.09% · R:R 1.39 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.97 目标 81.00
+21:36:00 [INFO] yhs.baseline: 【baseline·排序】14:30 本轮信号 1 个 → 开仓 CRWV(62)
+21:36:00 [INFO] yhs.baseline: 【baseline·信号】PEP SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 126(+1.9M) 距 0.47% · 燃料 128(-1.0M) · 路径负 1.0M / 正 0.0M · 目标 = 上方超大正节点 129(+1.5M) 空间 1.90% · R:R 2.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 | 现货止损 125.58 目标 129.00
+21:36:00 [INFO] yhs.trader: 【阶段4·放弃】PEP O:PEP261009C00127000 买卖价差 26%（bid 0.50 / ask 0.65）> 10%，不开仓
+21:36:00 [INFO] yhs.baseline: 【baseline·排序】14:35 本轮信号 1 个 → 开仓 无
+21:36:00 [INFO] yhs.baseline: 【baseline·信号】INTC CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 70 | 天花板 107(+3.5M) 距 0.70% · 燃料 106(-2.6M) · 路径负 4.5M / 正 0.0M · 目标 = 下方超大正节点 104(+4.4M) 空间 2.13% · R:R 2.13 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 107.32 目标 104.00
+21:36:01 [WARNING] yhs.main: 【历史】INTC261009P00106000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract INTC261009P00106000 (expired 2026-10-09) (/v1/options/contract-intraday/INTC261009P00106000)
+21:36:01 [INFO] yhs.main: 【历史】INTC261009P00106000 真实 IV 序列 390 个点（1m）
+21:36:01 [INFO] yhs.trader: 【阶段4·开仓】P20261008-0016 INTC BUY_PUT | 行权价 106.00 到期 2026-10-09 | 现货 106.26 | 中间价 1.300 → 成本 1.324（含滑点 3%） | δ=0.453 γ=0.1541 | 定价来源=real_data | 目标加速位 104.00
+21:36:01 [INFO] yhs.baseline: 【baseline·开仓依据】P20261008-0016 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 70 | 天花板 107(+3.5M) 距 0.70% · 燃料 106(-2.6M) · 路径负 4.5M / 正 0.0M · 目标 = 下方超大正节点 104(+4.4M) 空间 2.13% · R:R 2.13 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 107.32 目标 104.00
+21:36:01 [INFO] yhs.baseline: 【baseline·排序】14:40 本轮信号 1 个 → 开仓 INTC(70)
+21:36:01 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0015 CRWV BUY_PUT | 原因 连续棘轮锁利 | 现货 82.72→82.48 | 期权 1.499→1.556 | ROI +3.8% | 峰值 +11.5% | 最大逆行 -5.3% | 盈亏 $+22.83
+21:36:01 [INFO] yhs.baseline: 【baseline·信号】PEP SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 129(+1.8M) 跑道 1.53% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 126.04 目标 129.00
+21:36:01 [INFO] yhs.trader: 【阶段4·放弃】PEP O:PEP261009C00127000 买卖价差 17%（bid 0.79 / ask 0.94）> 10%，不开仓
+21:36:01 [INFO] yhs.baseline: 【baseline·排序】14:50 本轮信号 1 个 → 开仓 无
+21:36:01 [INFO] yhs.trader: 【阶段4·平仓】P20261008-0016 INTC BUY_PUT | 原因 连续棘轮锁利 | 现货 106.26→106.16 | 期权 1.324→1.394 | ROI +5.3% | 峰值 +15.6% | 最大逆行 -5.2% | 盈亏 $+34.91
+21:36:01 [INFO] yhs.trader: ==============================================================================
+21:36:01 [INFO] yhs.trader: 复盘统计：共 16 笔
+21:36:01 [INFO] yhs.trader:   方向正确率（峰值浮盈 ≥ +15%）: 37.5%
+21:36:01 [INFO] yhs.trader:   胜率（实现盈亏 > 0）           : 50.0%
+21:36:01 [INFO] yhs.trader:   平均峰值收益率 Avg Peak MFE    : +14.2%
+21:36:01 [INFO] yhs.trader:   平均实现收益率                 : -3.6%
+21:36:01 [INFO] yhs.trader:   平均最大逆行 MAE               : -13.7%
+21:36:01 [INFO] yhs.trader:   合计盈亏                       : $-465.57（每笔约 $650）
+21:36:01 [INFO] yhs.trader:   盈亏比 Profit Factor           : 0.60
+21:36:01 [INFO] yhs.trader:   出场原因分布                   : 18 分钟零动能截断×1，初始止损 −22%×3，连续棘轮锁利×6，起始点 10 分钟连续变小且进度 <20% 截断×2，棘轮软止损×2，现货锁利止盈×2
+21:36:01 [INFO] yhs.trader: ------------------------------------------------------------------------------
+21:36:01 [INFO] yhs.trader: 仓位              标的     方向        合约                            实现%      峰值%      逆行%  出场
+21:36:01 [INFO] yhs.trader: P20261008-0001  MRNA   BUY_CALL  O:MRNA261009C00195000       -18.0     +2.1    -18.0  18 分钟零动能截断 09:50→10:10
+21:36:01 [INFO] yhs.trader: P20261008-0002  SHOP   BUY_CALL  O:SHOP261009C00167500       -22.4     +3.8    -22.4  初始止损 −22% 09:55→10:04
+21:36:01 [INFO] yhs.trader: P20261008-0003  NVDA   BUY_CALL  O:NVDA261009C00235000       +20.3    +35.2     -4.2  连续棘轮锁利 10:10→10:36
+21:36:01 [INFO] yhs.trader: P20261008-0004  AMD    BUY_CALL  O:AMD261009C00642500        -26.1     -1.2    -26.1  初始止损 −22% 10:30→10:36
+21:36:01 [INFO] yhs.trader: P20261008-0005  AMZN   BUY_PUT   O:AMZN261009P00257500        +5.3    +13.7     -5.9  连续棘轮锁利 11:35→11:45
+21:36:01 [INFO] yhs.trader: P20261008-0006  TSM    BUY_PUT   O:TSM261009P00467500        +22.1    +24.9     -6.6  起始点 10 分钟连续变小且进度 <20% 截断 11:40→12:05
+21:36:01 [INFO] yhs.trader: P20261008-0007  GME    BUY_CALL  O:GME261009C00025500        -12.2     +8.2    -12.2  棘轮软止损 11:50→11:54
+21:36:01 [INFO] yhs.trader: P20261008-0008  TLT    BUY_CALL  O:TLT261009C00077500        +37.8    +53.6     -5.4  现货锁利止盈 12:10→12:19
+21:36:01 [INFO] yhs.trader: P20261008-0009  TQQQ   BUY_CALL  O:TQQQ261009C00082000       -14.3     +6.3    -14.3  棘轮软止损 12:20→12:43
+21:36:01 [INFO] yhs.trader: P20261008-0010  ORCL   BUY_CALL  O:ORCL261009C00142000       -34.7    +15.7    -34.7  现货锁利止盈 12:25→12:43
+21:36:01 [INFO] yhs.trader: P20261008-0011  META   BUY_PUT   O:META261009P00720000       +18.6    +31.9    -13.0  连续棘轮锁利 12:30→12:55
+21:36:01 [INFO] yhs.trader: P20261008-0012  AMZN   BUY_PUT   O:AMZN261009P00257500       -25.1     -0.3    -25.1  初始止损 −22% 12:50→12:55
+21:36:01 [INFO] yhs.trader: P20261008-0013  TLT    BUY_PUT   O:TLT261009P00077500        -18.3     -4.7    -18.7  起始点 10 分钟连续变小且进度 <20% 截断 13:15→13:25
+21:36:01 [INFO] yhs.trader: P20261008-0014  NVDA   BUY_PUT   O:NVDA261009P00230000        +1.2    +10.5     -1.8  连续棘轮锁利 14:00→14:02
+21:36:01 [INFO] yhs.trader: P20261008-0015  CRWV   BUY_PUT   O:CRWV261009P00083000        +3.8    +11.5     -5.3  连续棘轮锁利 14:30→14:42
+21:36:01 [INFO] yhs.trader: P20261008-0016  INTC   BUY_PUT   O:INTC261009P00106000        +5.3    +15.6     -5.2  连续棘轮锁利 14:40→15:17
+21:36:01 [INFO] yhs.trader: ==============================================================================
+21:36:01 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/backtests/exp/aval_off/trades_2026-10-08.csv
+21:36:01 [INFO] yhs.main: 检测统计：{'snapshots': 0, 'structures': 0, 'fatigue_reject': 0, 'pcr_reject': 0, 'flow_calls': 0, 'flow_throttled': 0, 'flow_reject': 0, 'signals': 0, 'stale_skip': 0}
+21:36:01 [INFO] yhs.main: 本进程计费调用 0 次，免费调用 31 次；服务端剩余配额 未知 / 100000；按端点：{}
+21:36:02 [INFO] yhs.baseline_replay: 2026-10-09：212 只有存档（共 212 只）
+21:36:02 [INFO] yhs.baseline: 【baseline·信号】AFRM SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 79(+0.9M) 跑道 1.37% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 77.31 目标 79.00
+21:36:02 [WARNING] yhs.main: 【历史】AFRM261009C00078000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract AFRM261009C00078000 (expired 2026-10-09) (/v1/options/contract-intraday/AFRM261009C00078000)
+21:36:02 [INFO] yhs.main: 【历史】AFRM261009C00078000 真实 IV 序列 239 个点（1m）
+21:36:02 [INFO] yhs.trader: 【阶段4·放弃】AFRM O:AFRM261009C00078000 买卖价差 27%（bid 0.91 / ask 1.19）> 10%，不开仓
+21:36:02 [INFO] yhs.baseline: 【baseline·排序】09:50 本轮信号 1 个 → 开仓 无
+21:36:02 [INFO] yhs.baseline: 【baseline·信号】ACN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 215(+2.6M) 跑道 3.68% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 205.71 目标 215.00
+21:36:02 [INFO] yhs.baseline: 【baseline·信号】DELL CLIFF_STRUCTURE/REJECTION_DROP 评分 78 | 天花板 575(+4.8M) 距 0.24% · 燃料 570(-4.3M) · 路径负 7.2M / 正 0.0M · 目标 = 下方超大正节点 565(+2.2M) 空间 1.50% · R:R 1.88 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 578.20 目标 565.00
+21:36:03 [WARNING] yhs.main: 【历史】ACN261009C00207500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract ACN261009C00207500 (expired 2026-10-09) (/v1/options/contract-intraday/ACN261009C00207500)
+21:36:03 [INFO] yhs.main: 【历史】ACN261009C00207500 真实 IV 序列 389 个点（1m）
+21:36:03 [INFO] yhs.trader: 【阶段4·放弃】ACN O:ACN261009C00207500 买卖价差 105%（bid 0.75 / ask 2.40）> 10%，不开仓
+21:36:05 [WARNING] yhs.main: 【历史】DELL261009P00572500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract DELL261009P00572500 (expired 2026-10-09) (/v1/options/contract-intraday/DELL261009P00572500)
+21:36:05 [INFO] yhs.main: 【历史】DELL261009P00572500 真实 IV 序列 387 个点（1m）
+21:36:05 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0001 DELL BUY_PUT | 行权价 572.50 到期 2026-10-09 | 现货 573.61 | 中间价 4.669 → 成本 4.815（含滑点 3%） | δ=0.326 γ=0.0578 | 定价来源=real_data | 目标加速位 565.00
+21:36:05 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0001 CLIFF_STRUCTURE/REJECTION_DROP 评分 78 | 天花板 575(+4.8M) 距 0.24% · 燃料 570(-4.3M) · 路径负 7.2M / 正 0.0M · 目标 = 下方超大正节点 565(+2.2M) 空间 1.50% · R:R 1.88 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 578.20 目标 565.00
+21:36:05 [INFO] yhs.baseline: 【baseline·排序】09:55 本轮信号 2 个 → 开仓 DELL(78)
+21:36:05 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0001 DELL BUY_PUT | 原因 初始止损 −22% | 现货 573.61→576.00 | 期权 4.815→3.390 | ROI -29.6% | 峰值 -3.4% | 最大逆行 -29.6% | 盈亏 $-142.44
+21:36:05 [INFO] yhs.baseline: 【baseline·信号】BE SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 280(+2.7M) 跑道 1.86% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 272.69 目标 280.00
+21:36:05 [INFO] yhs.baseline: 【baseline·信号】COIN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 177.5(+4.5M) 跑道 1.61% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 173.28 目标 177.50
+21:36:06 [WARNING] yhs.main: 【历史】BE261009C00275000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract BE261009C00275000 (expired 2026-10-09) (/v1/options/contract-intraday/BE261009C00275000)
+21:36:06 [INFO] yhs.main: 【历史】BE261009C00275000 真实 IV 序列 375 个点（1m）
+21:36:06 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0002 BE BUY_CALL | 行权价 275.00 到期 2026-10-09 | 现货 274.89 | 中间价 2.780 → 成本 2.836（含滑点 3%） | δ=0.406 γ=0.1241 | 定价来源=real_data | 目标加速位 280.00
+21:36:06 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 280(+2.7M) 跑道 1.86% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 272.69 目标 280.00
+21:36:07 [WARNING] yhs.main: 【历史】COIN261009C00175000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract COIN261009C00175000 (expired 2026-10-09) (/v1/options/contract-intraday/COIN261009C00175000)
+21:36:07 [INFO] yhs.main: 【历史】COIN261009C00175000 真实 IV 序列 202 个点（1m）
+21:36:07 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0003 COIN BUY_CALL | 行权价 175.00 到期 2026-10-09 | 现货 174.68 | 中间价 1.291 → 成本 1.338（含滑点 3%） | δ=0.629 γ=0.1931 | 定价来源=real_data | 目标加速位 177.50
+21:36:07 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 177.5(+4.5M) 跑道 1.61% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 173.28 目标 177.50
+21:36:07 [INFO] yhs.baseline: 【baseline·排序】10:05 本轮信号 2 个 → 开仓 BE(88)、COIN(84)
+21:36:07 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0002 BE BUY_CALL | 原因 初始止损 −22% | 现货 274.89→273.30 | 期权 2.836→1.911 | ROI -32.6% | 峰值 -3.9% | 最大逆行 -32.6% | 盈亏 $-184.88
+21:36:07 [INFO] yhs.baseline: 【baseline·分批止盈】P20261009-0003 COIN 10:11 +101% 卖出 2 张 @ $2.69（+270），剩 3 张
+21:36:07 [INFO] yhs.baseline: 【baseline·信号】ACN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 80 | Call 墙 215(+1.8M) 跑道 3.82% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 205.43 目标 215.00
+21:36:07 [INFO] yhs.trader: 【阶段4·放弃】ACN O:ACN261009C00207500 买卖价差 105%（bid 0.75 / ask 2.40）> 10%，不开仓
+21:36:07 [INFO] yhs.baseline: 【baseline·排序】10:15 本轮信号 1 个 → 开仓 无
+21:36:07 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0003 COIN BUY_CALL | 原因 到达结构目标 | 现货 174.68→178.18 | 期权 1.338→3.517 | ROI +162.9% | 峰值 +162.9% | 最大逆行 -7.1% | 盈亏 $+653.69
+21:36:07 [INFO] yhs.baseline: 【baseline·信号】ACN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 80 | Call 墙 215(+1.8M) 跑道 3.74% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 205.59 目标 215.00
+21:36:07 [INFO] yhs.baseline: 【baseline·信号】DELL CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 575(+5.4M) 距 0.94% · 燃料 565(-1.6M) · 路径负 1.6M / 正 0.0M · 目标 = 下方超大正节点 560(+2.7M) 空间 1.69% · R:R 1.36 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 576.71 目标 560.00
+21:36:07 [INFO] yhs.trader: 【阶段4·放弃】ACN O:ACN261009C00207500 买卖价差 74%（bid 0.55 / ask 1.20）> 10%，不开仓
+21:36:08 [WARNING] yhs.main: 【历史】DELL261009P00567500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract DELL261009P00567500 (expired 2026-10-09) (/v1/options/contract-intraday/DELL261009P00567500)
+21:36:08 [INFO] yhs.main: 【历史】DELL261009P00567500 真实 IV 序列 389 个点（1m）
+21:36:08 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0004 DELL BUY_PUT | 行权价 567.50 到期 2026-10-09 | 现货 569.64 | 中间价 3.200 → 成本 3.359（含滑点 3%） | δ=0.388 γ=0.0594 | 定价来源=real_data | 目标加速位 560.00
+21:36:08 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0004 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 575(+5.4M) 距 0.94% · 燃料 565(-1.6M) · 路径负 1.6M / 正 0.0M · 目标 = 下方超大正节点 560(+2.7M) 空间 1.69% · R:R 1.36 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 576.71 目标 560.00
+21:36:08 [INFO] yhs.baseline: 【baseline·排序】10:40 本轮信号 2 个 → 开仓 DELL(64)
+21:36:08 [INFO] yhs.baseline: 【baseline·信号】LLY CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 1170(+2.4M) 距 0.33% · 燃料 1162.5(-2.6M) · 路径负 8.9M / 正 0.0M · 目标 = 下方超大正节点 1145(+1.9M) 空间 1.81% · R:R 2.27 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 1175.46 目标 1145.00
+21:36:08 [INFO] yhs.baseline: 【baseline·信号】WFC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 84(+0.9M) 跑道 1.50% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 82.09 目标 84.00
+21:36:09 [WARNING] yhs.main: 【历史】WFC261009C00083000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract WFC261009C00083000 (expired 2026-10-09) (/v1/options/contract-intraday/WFC261009C00083000)
+21:36:09 [INFO] yhs.main: 【历史】WFC261009C00083000 真实 IV 序列 309 个点（1m）
+21:36:09 [INFO] yhs.trader: 【阶段4·放弃】WFC O:WFC261009C00083000 买卖价差 86%（bid 0.10 / ask 0.25）> 10%，不开仓
+21:36:10 [WARNING] yhs.main: 【历史】LLY261009P01162500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract LLY261009P01162500 (expired 2026-10-09) (/v1/options/contract-intraday/LLY261009P01162500)
+21:36:10 [INFO] yhs.main: 【历史】LLY261009P01162500 真实 IV 序列 390 个点（1m）
+21:36:11 [INFO] yhs.trader: 【阶段4·放弃】LLY O:LLY261009P01162500 买卖价差 58%（bid 1.01 / ask 1.84）> 10%，不开仓
+21:36:11 [INFO] yhs.baseline: 【baseline·排序】10:50 本轮信号 2 个 → 开仓 无
+21:36:11 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0004 DELL BUY_PUT | 原因 现货锁利止盈 | 现货 569.64→569.66 | 期权 3.359→2.717 | ROI -19.1% | 峰值 +16.5% | 最大逆行 -21.9% | 盈亏 $-128.50
+21:36:11 [INFO] yhs.baseline: 【baseline·信号】BE SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 280(+5.5M) 跑道 1.92% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 272.52 目标 280.00
+21:36:11 [INFO] yhs.baseline: 【baseline·信号】LRCX SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 80 | 踏板 320(+3.8M) 距 0.26% · 燃料 322.5(-2.1M) · 路径负 5.8M / 正 0.0M · 目标 = 上方超大正节点 330(+2.5M) 空间 2.85% · R:R 3.57 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 | 现货止损 318.28 目标 330.00
+21:36:11 [INFO] yhs.baseline: 【baseline·信号】NFLX CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 58 | 天花板 72(+2.9M) 距 1.08% · 燃料 70(-8.5M) · 路径负 16.4M / 正 0.0M · 目标 = 下方超大正节点 69(+1.7M) 空间 3.13% · R:R 2.27 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 72.21 目标 69.00
+21:36:11 [INFO] yhs.baseline: 【baseline·信号】WFC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 84(+1.0M) 跑道 1.36% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 82.21 目标 84.00
+21:36:11 [INFO] yhs.trader: 【阶段4·放弃】WFC O:WFC261009C00083000 买卖价差 86%（bid 0.10 / ask 0.25）> 10%，不开仓
+21:36:12 [WARNING] yhs.main: 【历史】LRCX261009C00320000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract LRCX261009C00320000 (expired 2026-10-09) (/v1/options/contract-intraday/LRCX261009C00320000)
+21:36:12 [INFO] yhs.main: 【历史】LRCX261009C00320000 真实 IV 序列 390 个点（1m）
+21:36:12 [INFO] yhs.trader: 【阶段4·放弃】LRCX O:LRCX261009C00320000 买卖价差 15%（bid 2.20 / ask 2.55）> 10%，不开仓
+21:36:12 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0005 BE BUY_CALL | 行权价 275.00 到期 2026-10-09 | 现货 274.72 | 中间价 1.981 → 成本 2.042（含滑点 3%） | δ=0.525 γ=0.1335 | 定价来源=real_data | 目标加速位 280.00
+21:36:12 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 78 | Call 墙 280(+5.5M) 跑道 1.92% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 272.52 目标 280.00
+21:36:12 [INFO] yhs.main: 【历史】NFLX261009P00071000 真实成交 bar 150 根（12:50–15:59）
+21:36:12 [INFO] yhs.main: 【历史】NFLX261009P00071000 真实 IV 序列 374 个点（1m）
+21:36:12 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0006 NFLX BUY_PUT | 行权价 71.00 到期 2026-10-09 | 现货 71.23 | 中间价 0.119 → 成本 0.123（含滑点 3%） | δ=0.363 γ=0.4926 | 定价来源=real_data | 目标加速位 69.00
+21:36:12 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0006 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 58 | 天花板 72(+2.9M) 距 1.08% · 燃料 70(-8.5M) · 路径负 16.4M / 正 0.0M · 目标 = 下方超大正节点 69(+1.7M) 空间 3.13% · R:R 2.27 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 72.21 目标 69.00
+21:36:12 [INFO] yhs.baseline: 【baseline·排序】10:55 本轮信号 4 个 → 开仓 BE(78)、NFLX(58)
+21:36:12 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0005 BE BUY_CALL | 原因 现货锁利止盈 | 现货 274.72→275.42 | 期权 2.042→2.248 | ROI +10.1% | 峰值 +33.8% | 最大逆行 -6.0% | 盈亏 $+61.72
+21:36:12 [INFO] yhs.baseline: 【baseline·分批止盈】P20261009-0006 NFLX 11:09 +103% 卖出 26 张 @ $0.25（+331），剩 27 张
+21:36:12 [INFO] yhs.baseline: 【baseline·信号】CRWV CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 83(+3.6M) 距 0.55% · 燃料 82(-2.9M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 81(+2.7M) 空间 1.87% · R:R 2.20 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 | 现货止损 83.25 目标 81.00
+21:36:12 [INFO] yhs.trader: 【阶段4·平仓】P20261009-0006 NFLX BUY_PUT | 原因 连续棘轮锁利 | 现货 71.23→70.96 | 期权 0.123→0.222 | ROI +79.7% | 峰值 +103.3% | 最大逆行 -7.2% | 盈亏 $+265.40
+21:36:12 [INFO] yhs.baseline: 【baseline·信号】WDC CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 70 | 天花板 392.5(+4.5M) 距 0.62% · 燃料 390(-3.1M) · 路径负 5.0M / 正 0.0M · 目标 = 下方超大正节点 382.5(+4.1M) 空间 1.95% · R:R 2.13 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 393.67 目标 382.50
+21:36:13 [WARNING] yhs.main: 【历史】WDC261009P00390000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract WDC261009P00390000 (expired 2026-10-09) (/v1/options/contract-intraday/WDC261009P00390000)
+21:36:13 [INFO] yhs.main: 【历史】WDC261009P00390000 真实 IV 序列 390 个点（1m）
+21:36:13 [INFO] yhs.trader: 【阶段4·放弃】WDC O:WDC261009P00390000 买卖价差 12%（bid 2.10 / ask 2.36）> 10%，不开仓
+21:36:14 [WARNING] yhs.main: 【历史】CRWV261009P00083000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract CRWV261009P00083000 (expired 2026-10-09) (/v1/options/contract-intraday/CRWV261009P00083000)
+21:36:14 [INFO] yhs.main: 【历史】CRWV261009P00083000 真实 IV 序列 367 个点（1m）
+21:36:14 [INFO] yhs.trader: 【阶段4·放弃】CRWV O:CRWV261009P00083000 买卖价差 12%（bid 0.70 / ask 0.79）> 10%，不开仓
+21:36:14 [INFO] yhs.baseline: 【baseline·排序】11:10 本轮信号 2 个 → 开仓 无
+21:36:14 [INFO] yhs.baseline: 【baseline·信号】CRCL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 56 | Call 墙 87(+1.4M) 跑道 1.55% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 | 现货止损 84.98 目标 87.00
+21:36:15 [WARNING] yhs.main: 【历史】CRCL261009C00086000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract CRCL261009C00086000 (expired 2026-10-09) (/v1/options/contract-intraday/CRCL261009C00086000)
+21:36:15 [INFO] yhs.main: 【历史】CRCL261009C00086000 真实 IV 序列 389 个点（1m）
+21:36:15 [INFO] yhs.trader: 【阶段4·放弃】CRCL O:CRCL261009C00086000 买卖价差 21%（bid 0.47 / ask 0.58）> 10%，不开仓
+21:36:15 [INFO] yhs.baseline: 【baseline·排序】11:25 本轮信号 1 个 → 开仓 无
+21:36:15 [INFO] yhs.baseline: 【baseline·信号】WDC CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 392.5(+4.2M) 距 0.60% · 燃料 390(-3.0M) · 路径负 5.1M / 正 0.0M · 目标 = 下方超大正节点 382.5(+4.1M) 空间 1.97% · R:R 2.19 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 393.67 目标 382.50
+21:36:15 [INFO] yhs.trader: 【阶段4·放弃】WDC O:WDC261009P00390000 买卖价差 21%（bid 2.00 / ask 2.47）> 10%，不开仓
+21:36:15 [INFO] yhs.baseline: 【baseline·排序】11:30 本轮信号 1 个 → 开仓 无
+21:36:15 [INFO] yhs.baseline: 【baseline·信号】WDC CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 392.5(+4.4M) 距 0.26% · 燃料 390(-3.2M) · 路径负 5.2M / 正 0.0M · 目标 = 下方超大正节点 382.5(+3.6M) 空间 2.29% · R:R 2.87 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 394.61 目标 382.50
+21:36:15 [INFO] yhs.trader: 【阶段4·放弃】WDC O:WDC261009P00390000 买卖价差 21%（bid 2.00 / ask 2.47）> 10%，不开仓
+21:36:15 [INFO] yhs.baseline: 【baseline·排序】11:40 本轮信号 1 个 → 开仓 无
+21:36:16 [INFO] yhs.baseline: 【baseline·信号】WFC CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 66 | 天花板 84(+1.2M) 距 0.93% · 燃料 83(-2.1M) · 路径负 2.1M / 正 0.0M · 目标 = 下方超大正节点 80(+0.9M) 空间 3.88% · R:R 3.17 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 84.25 目标 80.00
+21:36:16 [WARNING] yhs.main: 【历史】WFC261009P00083000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract WFC261009P00083000 (expired 2026-10-09) (/v1/options/contract-intraday/WFC261009P00083000)
+21:36:16 [INFO] yhs.main: 【历史】WFC261009P00083000 真实 IV 序列 369 个点（1m）
+21:36:16 [INFO] yhs.trader: 【阶段4·放弃】WFC O:WFC261009P00083000 买卖价差 183%（bid 0.01 / ask 0.22）> 10%，不开仓
+21:36:16 [INFO] yhs.baseline: 【baseline·排序】12:50 本轮信号 1 个 → 开仓 无
+21:36:17 [INFO] yhs.baseline: 【baseline·信号】STX SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 90 | Call 墙 795(+1.8M) 跑道 1.29% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 778.58 目标 795.00
