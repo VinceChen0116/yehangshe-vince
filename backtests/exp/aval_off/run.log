@@ -392,3 +392,18 @@
 21:36:16 [INFO] yhs.trader: 【阶段4·放弃】WFC O:WFC261009P00083000 买卖价差 183%（bid 0.01 / ask 0.22）> 10%，不开仓
 21:36:16 [INFO] yhs.baseline: 【baseline·排序】12:50 本轮信号 1 个 → 开仓 无
 21:36:17 [INFO] yhs.baseline: 【baseline·信号】STX SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 90 | Call 墙 795(+1.8M) 跑道 1.29% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 778.58 目标 795.00
+21:36:18 [WARNING] yhs.main: 【历史】STX261009C00785000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract STX261009C00785000 (expired 2026-10-09) (/v1/options/contract-intraday/STX261009C00785000)
+21:36:18 [INFO] yhs.main: 【历史】STX261009C00785000 真实 IV 序列 390 个点（1m）
+21:36:18 [INFO] yhs.trader: 【阶段4·放弃】STX O:STX261009C00785000 买卖价差 15%（bid 3.10 / ask 3.60）> 10%，不开仓
+21:36:18 [INFO] yhs.baseline: 【baseline·排序】13:35 本轮信号 1 个 → 开仓 无
+21:36:18 [INFO] yhs.baseline: 【baseline·信号】PANW CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 417.5(+4.5M) 距 0.09% · 燃料 415(-3.4M) · 路径负 3.4M / 正 0.0M · 目标 = 下方超大正节点 410(+2.2M) 空间 1.71% · R:R 2.13 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 420.45 目标 410.00
+21:36:19 [WARNING] yhs.main: 【历史】PANW261009P00417500 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract PANW261009P00417500 (expired 2026-10-09) (/v1/options/contract-intraday/PANW261009P00417500)
+21:36:19 [INFO] yhs.main: 【历史】PANW261009P00417500 真实 IV 序列 373 个点（1m）
+21:36:19 [INFO] yhs.trader: 【阶段4·放弃】PANW O:PANW261009P00417500 买卖价差 41%（bid 1.09 / ask 1.66）> 10%，不开仓
+21:36:19 [INFO] yhs.baseline: 【baseline·排序】14:00 本轮信号 1 个 → 开仓 无
+21:36:19 [INFO] yhs.baseline: 【baseline·信号】ORCL CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 143(+7.5M) 距 0.32% · 燃料 142(-7.4M) · 路径负 7.4M / 正 0.0M · 目标 = 下方超大正节点 141(+13.1M) 空间 1.08% · R:R 1.35 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 143.68 目标 141.00
+21:36:19 [INFO] yhs.baseline: 【baseline·信号】PANW CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 417.5(+4.3M) 距 0.20% · 燃料 415(-3.4M) · 路径负 3.4M / 正 0.0M · 目标 = 下方超大正节点 410(+1.9M) 空间 1.60% · R:R 2.00 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 420.00 目标 410.00
+21:36:20 [WARNING] yhs.main: 【历史】ORCL261009P00142000 分钟线获取失败：HTTP 404 NOT_FOUND: No current intraday data exists on options.contract_intraday for expired contract ORCL261009P00142000 (expired 2026-10-09) (/v1/options/contract-intraday/ORCL261009P00142000)
+21:36:20 [INFO] yhs.main: 【历史】ORCL261009P00142000 真实 IV 序列 389 个点（1m）
+21:36:20 [INFO] yhs.trader: 【阶段4·开仓】P20261009-0007 ORCL BUY_PUT | 行权价 142.00 到期 2026-10-09 | 现货 142.54 | 中间价 0.280 → 成本 0.286（含滑点 3%） | δ=0.369 γ=0.3555 | 定价来源=real_data | 目标加速位 141.00
+21:36:20 [INFO] yhs.baseline: 【baseline·开仓依据】P20261009-0007 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 143(+7.5M) 距 0.32% · 燃料 142(-7.4M) · 路径负 7.4M / 正 0.0M · 目标 = 下方超大正节点 141(+13.1M) 空间 1.08% · R:R 1.35 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 143.68 目标 141.00
