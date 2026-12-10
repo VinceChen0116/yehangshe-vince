@@ -123,3 +123,32 @@
 15:31:20 [INFO] yhs.main: [10:31:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 84242；下一轮 10:35:25；B 盯仓：推送 30 秒
 15:36:20 [INFO] yhs.main: [10:36:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 84096；下一轮 10:40:25；B 盯仓：推送 30 秒
 15:41:20 [INFO] yhs.main: [10:41:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 84024；下一轮 10:45:25；B 盯仓：推送 30 秒
+15:45:51 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:45:59 [WARNING] yhs.main: HOOD Heatmap 拉取失败：HTTP 409 HTTP_409: 请求失败 (/v1/derived/heatmap/HOOD/snapshot)
+15:46:21 [INFO] yhs.main: [10:46:21] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 83957；下一轮 10:50:25；B 盯仓：推送 30 秒
+15:50:31 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 76 | 天花板 750(+7.2M) 距 0.20% · 燃料 725(-3.5M) · 路径负 10.3M / 正 0.0M · 目标 = 下方超大正节点 720(+8.9M) 空间 3.81% · R:R 4.76 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 754.49 目标 720.00
+15:50:31 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 76 | 天花板 750(+7.2M) 距 0.20% · 燃料 725(-3.5M) · 路径负 10.3M / 正 0.0M · 目标 = 下方超大正节点 720(+8.9M) 空间 3.81% · R:R 4.76 | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 754.49 目标 720.00
+15:51:21 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $137,670，合约当日量 2,009 ≥ OI 101（日内主动建仓）
+15:51:24 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261211P00745000 单张 $1720 超过上限 $1000，不开仓
+15:51:24 [INFO] yhs.baseline: 【baseline·排序】10:51 本轮信号 1 个 → 开仓 无
+15:51:25 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $137,670，合约当日量 2,009 ≥ OI 101（日内主动建仓）
+15:51:26 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261211P00745000 单张 $1720 超过上限 $1000，不开仓
+15:51:26 [INFO] yhs.baseline: 【baseline·排序】10:51 本轮信号 1 个 → 开仓 无
+15:51:26 [INFO] yhs.main: [10:51:26] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 83832；下一轮 10:55:25；B 盯仓：推送 30 秒
+15:56:05 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+15:56:08 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+15:56:20 [INFO] yhs.main: [10:56:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 83761；下一轮 11:00:25；B 盯仓：推送 30 秒
+15:57:11 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:00:31 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 750(+6.7M) 距 1.55% · 燃料 725(-3.8M) · 路径负 5.7M / 正 0.0M · 目标 = 下方超大正节点 720(+9.8M) 空间 2.52% · R:R 1.68 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 749.66 目标 720.00
+16:00:31 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 750(+6.7M) 距 1.55% · 燃料 725(-3.8M) · 路径负 5.7M / 正 0.0M · 目标 = 下方超大正节点 720(+9.8M) 空间 2.52% · R:R 1.68 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 749.66 目标 720.00
+16:01:21 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $198,400，合约当日量 131 ≥ OI 3（日内主动建仓）
+16:01:24 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261211P00740000 单张 $1815 超过上限 $1000，不开仓
+16:01:24 [INFO] yhs.baseline: 【baseline·排序】11:01 本轮信号 1 个 → 开仓 无
+16:01:25 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $198,400，合约当日量 131 ≥ OI 3（日内主动建仓）
+16:01:27 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261211P00740000 单张 $1815 超过上限 $1000，不开仓
+16:01:27 [INFO] yhs.baseline: 【baseline·排序】11:01 本轮信号 1 个 → 开仓 无
+16:01:27 [INFO] yhs.main: [11:01:27] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 83681；下一轮 11:05:25；B 盯仓：推送 30 秒
+16:04:17 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:06:21 [INFO] yhs.main: [11:06:21] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 83588；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:07:28 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:07:31 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
