@@ -58,3 +58,4 @@
 20:40:04 [INFO] nightwatch_run: 【NW健康】units 1198 报价覆盖 0.0 成交缺口 False 成交年龄 2.1027839183807373s 连接 True 数据就绪 False 成交通道 bucket
 20:40:30 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7072.11 | 阻挡：有效期权报价不足50%
 20:43:35 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 0 · 现价 7068.55 | 阻挡：无
+20:45:00 [INFO] nightwatch_run: 【NW健康】units 1338 报价覆盖 1.0 成交缺口 False 成交年龄 9.49925971031189s 连接 True 数据就绪 True 成交通道 bucket
