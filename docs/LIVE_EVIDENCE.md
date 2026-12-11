@@ -742,3 +742,29 @@
 | 12:36 | TSLA 352.5C 跳板 | 1 | 13:12 | THETA_STAGNATION_TRUNCATE_25M | -70 | 无存档 |
 
 逼空 B / C / 燃料拦下的信号：当天没有 Heatmap 存档（11/17 起每晚存档暂停），未统计；候选规则列同样不可用。
+
+## 2026-12-11
+
+实盘 17 笔，合计 $-1,514.00（胜率 29%）
+
+| 开仓 | 交易 | 张数 | 平仓 | 原因 | 盈亏 | 候选规则触发 |
+|---|---|---|---|---|---|---|
+| 10:01 | GOOG 260P 悬崖 | 3 | 10:03 | INITIAL_STOP_LOSS | -153 | 无存档 |
+| 10:16 | MU 740C 逼空 | 1 | 10:20 | SPOT_STOP | +75 | 无存档 |
+| 10:26 | MSFT 440C 跳板 | 3 | 10:33 | TRAILING_STOP | +3 | 无存档 |
+| 10:31 | INTC 54C 跳板 | 6 | 10:35 | INITIAL_STOP_LOSS | -180 | 无存档 |
+| 10:41 | AVGO 335P 悬崖 | 3 | 10:47 | INITIAL_STOP_LOSS | -276 | 无存档 |
+| 10:46 | GOOGL 265C 跳板 | 3 | 10:56 | TRAILING_STOP | +42 | 无存档 |
+| 11:11 | META 682.5C 逼空 | 2 | 11:12 | INITIAL_STOP_LOSS | -212 | 无存档 |
+| 11:21 | INTC 54C 跳板 | 8 | 11:35 | SPOT_PROFIT_STOP | +160 | 无存档 |
+| 11:31 | MSFT 445C 逼空 | 5 | 11:37 | INITIAL_STOP_LOSS | -135 | 无存档 |
+| 11:36 | GOOGL 270C 跳板 | 6 | 11:37 | INITIAL_STOP_LOSS | -156 | 无存档 |
+| 11:51 | PLTR 180P 悬崖 | 4 | 11:52 | INITIAL_STOP_LOSS | -168 | 无存档 |
+| 12:11 | SNDK 86.25C 逼空 | 6 | 12:13 | INITIAL_STOP_LOSS | -150 | 无存档 |
+| 12:26 | PLTR 180P 悬崖 | 3 | 12:33 | INITIAL_STOP_LOSS | -159 | 无存档 |
+| 13:16 | SOXL 34C 逼空 | 9 | 13:17 | SPOT_STOP | -36 | 无存档 |
+| 13:16 | SNDK 86.25C 逼空 | 11 | 13:19 | INITIAL_STOP_LOSS | -165 | 无存档 |
+| 13:21 | MU 760P 悬崖 | 1 | 13:30 | START_NODE_DECAY_10M | -40 | 无存档 |
+| 14:01 | TSLA 352.5C 跳板 | 6 | 14:02 | TRAILING_STOP | +36 | 无存档 |
+
+逼空 B / C / 燃料拦下的信号：当天没有 Heatmap 存档（11/17 起每晚存档暂停），未统计；候选规则列同样不可用。
