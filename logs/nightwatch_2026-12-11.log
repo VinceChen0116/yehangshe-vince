@@ -130,3 +130,32 @@
 20:50:04 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7076.33 | 阻挡：无
 20:50:04 [INFO] nightwatch_run: 【NW健康】units 1943 报价覆盖 1.0 成交缺口 False 成交年龄 4.265701055526733s 连接 True 数据就绪 True 成交通道 bucket
 20:50:09 [INFO] nightwatch_run: 【NW推送】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7076.33
+20:50:25 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 近价参考 7075P · 现价 7074.22 | 阻挡：无
+20:50:30 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 40 · 近价参考 7075P · 现价 7074.22
+20:51:00 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 50 · 形态：顺势延续 · 近价参考 7070P · 现价 7067.7 | 阻挡：无
+20:51:20 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：顺势延续 · 近价参考 7065P · 现价 7067.1 | 阻挡：无
+20:51:25 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 50 · 证据分歧 · 形态：顺势延续 · 近价参考 7065P · 现价 7067.1 | 阻挡：无
+20:52:21 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：顺势延续 · 近价参考 7065P · 现价 7067.08 | 阻挡：无
+20:52:31 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7068.91 | 阻挡：无
+20:52:36 [INFO] nightwatch_run: 【NW推送】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7068.91
+20:52:41 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 50 · 证据分歧 · 形态：顺势延续 · 近价参考 7070P · 现价 7068.2 | 阻挡：无
+20:52:46 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7068.2 | 阻挡：无
+20:52:56 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 30 / PUT 0 · 近价参考 7065C · 现价 7067.27 | 阻挡：无
+20:53:01 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 30 / PUT 0 · 近价参考 7065C · 现价 7067.27
+20:53:07 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7067.05 | 阻挡：无
+20:53:12 [INFO] nightwatch_run: 【NW推送】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7067.05
+20:53:28 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 近价参考 7070P · 现价 7069.27 | 阻挡：无
+20:53:33 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 80 · 近价参考 7070P · 现价 7069.27 | 阻挡：无
+20:53:33 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 80 · 近价参考 7070P · 现价 7069.27
+20:53:39 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 30 / PUT 65 · 证据分歧 · 近价参考 7070P · 现价 7070.59 | 阻挡：无
+20:53:44 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 65 · 证据分歧 · 近价参考 7070P · 现价 7070.59 | 阻挡：无
+20:53:49 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 30 / PUT 0 · 近价参考 7065C · 现价 7067.13 | 阻挡：无
+20:53:54 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7067.13 | 阻挡：无
+20:53:59 [INFO] nightwatch_run: 【NW推送】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7067.13
+20:54:04 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：A形反转 · 近价参考 7065P · 现价 7066.41 | 阻挡：无
+20:54:09 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 15 / PUT 40 · 证据分歧 · 形态：A形反转 · 近价参考 7065P · 现价 7066.41
+20:54:25 [INFO] nightwatch_run: 【NW倾向】中性 CALL 30 / PUT 10 · 证据分歧 · 现价 7066.87 | 阻挡：无
+20:54:30 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 65 · 证据分歧 · 近价参考 7065P · 现价 7066.87 | 阻挡：无
+20:54:35 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 80 · 证据分歧 · 形态：A形反转 · 近价参考 7065P · 现价 7066.23 | 阻挡：无
+20:54:50 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 15 / PUT 65 · 证据分歧 · 近价参考 7070P · 现价 7067.89 | 阻挡：无
+20:55:00 [INFO] nightwatch_run: 【NW健康】units 2264 报价覆盖 1.0 成交缺口 False 成交年龄 4.548478364944458s 连接 True 数据就绪 True 成交通道 bucket
