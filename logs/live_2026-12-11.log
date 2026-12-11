@@ -292,3 +292,29 @@
 16:37:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
 16:37:00 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0009 MSFT BUY_CALL | 原因 初始止损 −22% | 现货 442.99→442.63 | 期权 1.220→0.950 | ROI -22.1% | 峰值 -4.1% | 最大逆行 -22.1% | 盈亏 $-135.00
 16:37:00 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+16:37:55 [INFO] yhs.trader: 【阶段4·平仓】P20261211-0010 GOOGL BUY_CALL | 原因 初始止损 −22% | 现货 269.49→268.75 | 期权 1.040→0.780 | ROI -25.0% | 峰值 -6.7% | 最大逆行 -25.0% | 盈亏 $-156.00
+16:37:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
+16:37:55 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0010 GOOGL BUY_CALL | 原因 初始止损 −22% | 现货 269.49→268.75 | 期权 1.040→0.780 | ROI -25.0% | 峰值 -6.7% | 最大逆行 -25.0% | 盈亏 $-156.00
+16:37:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+16:41:22 [INFO] yhs.main: [11:41:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73705；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:46:22 [INFO] yhs.main: [11:46:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73648；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:49:09 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:49:11 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:49:50 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:51:02 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 180(+3.2M) 距 0.57% · 燃料 177.5(-6.1M) · 路径负 8.4M / 正 0.0M · 目标 = 下方超大正节点 172.5(+1.5M) 空间 3.62% · R:R 4.15 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 180.54 目标 172.50
+16:51:02 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 180(+3.2M) 距 0.57% · 燃料 177.5(-6.1M) · 路径负 8.4M / 正 0.0M · 目标 = 下方超大正节点 172.5(+1.5M) 空间 3.62% · R:R 4.15 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 180.54 目标 172.50
+16:51:24 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR270416P00170000 当日量 32 < OI 1,517（疑似平仓）
+16:51:26 [INFO] yhs.trader: 【阶段4·开仓】P20261211-0011 PLTR BUY_PUT | 行权价 180.00 到期 2026-12-11 | 现货 178.98 | 中间价 1.765 → 成本 1.840（按 ask 成交（bid 1.690 / ask 1.840）） | δ=0.496 γ=0.1345 | 定价来源=quote | 目标加速位 172.50
+16:51:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261211-0011 CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 180(+3.2M) 距 0.57% · 燃料 177.5(-6.1M) · 路径负 8.4M / 正 0.0M · 目标 = 下方超大正节点 172.5(+1.5M) 空间 3.62% · R:R 4.15 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 180.54 目标 172.50
+16:51:27 [INFO] yhs.baseline: 【baseline·排序】11:51 本轮信号 1 个 → 开仓 PLTR(64)
+16:51:27 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR270416P00170000 当日量 32 < OI 1,517（疑似平仓）
+16:51:28 [INFO] yhs.trader: 【阶段4·开仓】S20261211-0011 PLTR BUY_PUT | 行权价 180.00 到期 2026-12-11 | 现货 178.98 | 中间价 1.765 → 成本 1.840（按 ask 成交（bid 1.690 / ask 1.840）） | δ=0.623 γ=0.1256 | 定价来源=quote | 目标加速位 172.50
+16:51:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261211-0011 CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 180(+3.2M) 距 0.57% · 燃料 177.5(-6.1M) · 路径负 8.4M / 正 0.0M · 目标 = 下方超大正节点 172.5(+1.5M) 空间 3.62% · R:R 4.15 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 180.54 目标 172.50
+16:51:28 [INFO] yhs.baseline: 【baseline·排序】11:51 本轮信号 1 个 → 开仓 PLTR(64)
+16:51:28 [INFO] yhs.main: [11:51:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 73562；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:52:25 [INFO] yhs.trader: 【阶段4·平仓】P20261211-0011 PLTR BUY_PUT | 原因 初始止损 −22% | 现货 178.98→178.98 | 期权 1.840→1.420 | ROI -22.8% | 峰值 -8.2% | 最大逆行 -22.8% | 盈亏 $-168.00
+16:52:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
+16:52:26 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0011 PLTR BUY_PUT | 原因 初始止损 −22% | 现货 178.98→178.98 | 期权 1.840→1.420 | ROI -22.8% | 峰值 -8.2% | 最大逆行 -22.8% | 盈亏 $-168.00
+16:52:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+16:56:22 [INFO] yhs.main: [11:56:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73505；下一轮 12:00:25；B 盯仓：推送 30 秒
+17:01:22 [INFO] yhs.main: [12:01:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73452；下一轮 12:05:25；B 盯仓：推送 30 秒
