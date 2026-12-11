@@ -388,3 +388,58 @@
 18:01:28 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 无
 18:01:28 [INFO] yhs.main: [13:01:28] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72616；下一轮 13:05:25；B 盯仓：推送 30 秒
 18:06:22 [INFO] yhs.main: [13:06:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72557；下一轮 13:10:25；B 盯仓：推送 30 秒
+18:11:22 [INFO] yhs.main: [13:11:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72453；下一轮 13:15:25；B 盯仓：推送 30 秒
+18:15:36 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.5M) 跑道 2.12% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.48 目标 88.00
+18:15:36 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.5M) 跑道 2.12% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.48 目标 88.00
+18:15:54 [INFO] yhs.baseline: 【baseline·信号】SOXL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 36(+0.9M) 跑道 3.72% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 34.43 目标 36.00
+18:15:54 [INFO] yhs.baseline: 【baseline·信号】SOXL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 36(+0.9M) 跑道 3.72% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 34.43 目标 36.00
+18:16:24 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+18:16:26 [INFO] yhs.trader: 【阶段4·开仓】P20261211-0014 SNDK BUY_CALL | 行权价 86.25 到期 2026-12-11 | 现货 86.17 | 中间价 0.575 → 成本 0.600（按 ask 成交（bid 0.550 / ask 0.600）） | δ=0.387 γ=0.1861 | 定价来源=quote | 目标加速位 88.00
+18:16:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261211-0014 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.5M) 跑道 2.12% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.48 目标 88.00
+18:16:27 [INFO] yhs.trader: 【Flow 记录】SOXL 有大单：Ask 侧大单 $53,700，合约当日量 22,209 ≥ OI 7,479（日内主动建仓）
+18:16:30 [INFO] yhs.trader: 【阶段4·开仓】P20261211-0015 SOXL BUY_CALL | 行权价 34.00 到期 2026-12-11 | 现货 34.71 | 中间价 0.755 → 成本 0.760（按 ask 成交（bid 0.750 / ask 0.760）） | δ=0.464 γ=0.2641 | 定价来源=quote | 目标加速位 36.00
+18:16:30 [INFO] yhs.baseline: 【baseline·开仓依据】P20261211-0015 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 36(+0.9M) 跑道 3.72% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 34.43 目标 36.00
+18:16:30 [INFO] yhs.baseline: 【baseline·排序】13:16 本轮信号 2 个 → 开仓 SNDK(88)、SOXL(62)
+18:16:31 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+18:16:32 [INFO] yhs.trader: 【阶段4·开仓】S20261211-0014 SNDK BUY_CALL | 行权价 86.25 到期 2026-12-11 | 现货 86.17 | 中间价 0.575 → 成本 0.600（按 ask 成交（bid 0.550 / ask 0.600）） | δ=0.406 γ=0.1953 | 定价来源=quote | 目标加速位 88.00
+18:16:32 [INFO] yhs.baseline: 【baseline·开仓依据】S20261211-0014 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.5M) 跑道 2.12% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.48 目标 88.00
+18:16:33 [INFO] yhs.trader: 【Flow 记录】SOXL 有大单：Ask 侧大单 $53,700，合约当日量 22,209 ≥ OI 7,479（日内主动建仓）
+18:16:34 [INFO] yhs.trader: 【阶段4·开仓】S20261211-0015 SOXL BUY_CALL | 行权价 34.00 到期 2026-12-11 | 现货 34.71 | 中间价 0.755 → 成本 0.760（按 ask 成交（bid 0.750 / ask 0.760）） | δ=0.639 γ=0.2927 | 定价来源=quote | 目标加速位 36.00
+18:16:34 [INFO] yhs.baseline: 【baseline·开仓依据】S20261211-0015 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 36(+0.9M) 跑道 3.72% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 34.43 目标 36.00
+18:16:34 [INFO] yhs.baseline: 【baseline·排序】13:16 本轮信号 2 个 → 开仓 SNDK(88)、SOXL(62)
+18:16:34 [INFO] yhs.main: [13:16:34] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 49 只，配额剩余 72389；下一轮 13:20:25；B 盯仓：推送 30 秒
+18:17:25 [INFO] yhs.trader: 【阶段4·平仓】P20261211-0015 SOXL BUY_CALL | 原因 现货止损 | 现货 34.71→34.40 | 期权 0.760→0.720 | ROI -5.3% | 峰值 -1.3% | 最大逆行 -5.3% | 盈亏 $-36.00
+18:17:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
+18:17:25 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0015 SOXL BUY_CALL | 原因 现货止损 | 现货 34.71→34.40 | 期权 0.760→0.720 | ROI -5.3% | 峰值 -1.3% | 最大逆行 -5.3% | 盈亏 $-36.00
+18:17:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+18:19:55 [INFO] yhs.trader: 【阶段4·平仓】P20261211-0014 SNDK BUY_CALL | 原因 初始止损 −22% | 现货 86.17→85.60 | 期权 0.600→0.450 | ROI -25.0% | 峰值 -8.3% | 最大逆行 -25.0% | 盈亏 $-165.00
+18:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
+18:19:55 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0014 SNDK BUY_CALL | 原因 初始止损 −22% | 现货 86.17→85.60 | 期权 0.600→0.450 | ROI -25.0% | 峰值 -8.3% | 最大逆行 -25.0% | 盈亏 $-165.00
+18:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+18:20:32 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 760(+25.2M) 距 0.14% · 燃料 755(-18.2M) · 路径负 18.2M / 正 0.0M · 目标 = 下方超大正节点 750(+48.1M) 空间 1.18% · R:R 1.47 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 765.00 目标 750.00
+18:20:32 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 760(+25.2M) 距 0.14% · 燃料 755(-18.2M) · 路径负 18.2M / 正 0.0M · 目标 = 下方超大正节点 750(+48.1M) 空间 1.18% · R:R 1.47 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 765.00 目标 750.00
+18:21:24 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $248,335，合约当日量 82 ≥ OI 30（日内主动建仓）
+18:21:26 [INFO] yhs.trader: 【阶段4·开仓】P20261211-0016 MU BUY_PUT | 行权价 760.00 到期 2026-12-11 | 现货 758.93 | 中间价 6.100 → 成本 6.250（按 ask 成交（bid 5.950 / ask 6.250）） | δ=0.439 γ=0.0310 | 定价来源=quote | 目标加速位 750.00
+18:21:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261211-0016 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 760(+25.2M) 距 0.14% · 燃料 755(-18.2M) · 路径负 18.2M / 正 0.0M · 目标 = 下方超大正节点 750(+48.1M) 空间 1.18% · R:R 1.47 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 765.00 目标 750.00
+18:21:27 [INFO] yhs.baseline: 【baseline·排序】13:21 本轮信号 1 个 → 开仓 MU(74)
+18:21:27 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $248,335，合约当日量 82 ≥ OI 30（日内主动建仓）
+18:21:28 [INFO] yhs.trader: 【阶段4·开仓】S20261211-0016 MU BUY_PUT | 行权价 760.00 到期 2026-12-11 | 现货 758.93 | 中间价 6.100 → 成本 6.250（按 ask 成交（bid 5.950 / ask 6.250）） | δ=0.439 γ=0.0310 | 定价来源=quote | 目标加速位 750.00
+18:21:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261211-0016 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 760(+25.2M) 距 0.14% · 燃料 755(-18.2M) · 路径负 18.2M / 正 0.0M · 目标 = 下方超大正节点 750(+48.1M) 空间 1.18% · R:R 1.47 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 765.00 目标 750.00
+18:21:28 [INFO] yhs.baseline: 【baseline·排序】13:21 本轮信号 1 个 → 开仓 MU(74)
+18:21:28 [INFO] yhs.main: [13:21:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 72323；下一轮 13:25:25；B 盯仓：推送 30 秒
+18:25:43 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 76 | 天花板 332.5(+3.7M) 距 0.38% · 燃料 330(-5.2M) · 路径负 8.3M / 正 0.0M · 目标 = 下方超大正节点 325(+3.1M) 空间 1.88% · R:R 2.35 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 333.89 目标 325.00
+18:25:43 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 76 | 天花板 332.5(+3.7M) 距 0.38% · 燃料 330(-5.2M) · 路径负 8.3M / 正 0.0M · 目标 = 下方超大正节点 325(+3.1M) 空间 1.88% · R:R 2.35 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 333.89 目标 325.00
+18:26:24 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：O:TSM270617P00300000 当日量 131 < OI 15,217（疑似平仓）
+18:26:26 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261211P00330000 买卖价差 54%（bid 0.50 / ask 0.87）> 10%，不开仓
+18:26:26 [INFO] yhs.baseline: 【baseline·排序】13:26 本轮信号 1 个 → 开仓 无
+18:26:28 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：O:TSM270617P00300000 当日量 131 < OI 15,217（疑似平仓）
+18:26:28 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261211P00330000 买卖价差 54%（bid 0.50 / ask 0.87）> 10%，不开仓
+18:26:28 [INFO] yhs.baseline: 【baseline·排序】13:26 本轮信号 1 个 → 开仓 无
+18:26:28 [INFO] yhs.main: [13:26:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 72208；下一轮 13:30:25；B 盯仓：推送 30 秒
+18:30:32 [INFO] yhs.baseline: 【baseline·起始点衰减】P20261211-0016 760 连续 2 根变小 25.16M→11.92M→10.50M，最远进度 7% < 20%
+18:30:32 [INFO] yhs.trader: 【阶段4·平仓】P20261211-0016 MU BUY_PUT | 原因 起始点 10 分钟连续变小且进度 <20% 截断 | 现货 758.93→758.42 | 期权 6.250→5.850 | ROI -6.4% | 峰值 -4.0% | 最大逆行 -20.0% | 盈亏 $-40.00
+18:30:32 [INFO] yhs.baseline: 【baseline·起始点衰减】S20261211-0016 760 连续 2 根变小 25.16M→11.92M→10.50M，最远进度 7% < 20%
+18:30:32 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0016 MU BUY_PUT | 原因 起始点 10 分钟连续变小且进度 <20% 截断 | 现货 758.93→758.42 | 期权 6.250→5.850 | ROI -6.4% | 峰值 -4.0% | 最大逆行 -20.0% | 盈亏 $-40.00
+18:31:22 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
+18:31:22 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
+18:31:22 [INFO] yhs.main: [13:31:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72154；下一轮 13:35:25；B 盯仓：推送 30 秒
