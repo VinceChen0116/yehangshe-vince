@@ -166,3 +166,20 @@
 15:36:28 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261211C00327500 买卖价差 16%（bid 1.85 / ask 2.18）> 10%，不开仓
 15:36:28 [INFO] yhs.baseline: 【baseline·排序】10:36 本轮信号 1 个 → 开仓 无
 15:36:28 [INFO] yhs.main: [10:36:28] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 74762；下一轮 10:40:25；B 盯仓：推送 30 秒
+15:40:38 [INFO] yhs.baseline: 【baseline·信号】AVGO CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 340(+5.3M) 距 1.09% · 燃料 332.5(-10.4M) · 路径负 10.4M / 正 0.0M · 目标 = 下方超大正节点 330(+2.9M) 空间 1.88% · R:R 1.36 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 | 现货止损 341.01 目标 330.00
+15:40:38 [INFO] yhs.baseline: 【baseline·信号】AVGO CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 340(+5.3M) 距 1.09% · 燃料 332.5(-10.4M) · 路径负 10.4M / 正 0.0M · 目标 = 下方超大正节点 330(+2.9M) 空间 1.88% · R:R 1.36 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 | 现货止损 341.01 目标 330.00
+15:41:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 84 | 踏板 34.5(+1.8M) 距 0.48% · 燃料 35(-1.4M) · 路径负 1.4M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.8M) 空间 2.41% · R:R 3.01 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 34.39 目标 35.50
+15:41:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 84 | 踏板 34.5(+1.8M) 距 0.48% · 燃料 35(-1.4M) · 路径负 1.4M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.8M) 空间 2.41% · R:R 3.01 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 34.39 目标 35.50
+15:41:24 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:41:26 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 17%（bid 0.27 / ask 0.32）> 10%，不开仓
+15:41:27 [INFO] yhs.trader: 【Flow 记录】AVGO 有大单：Ask 侧大单 $112,505，合约当日量 64 ≥ OI 49（日内主动建仓）
+15:41:30 [INFO] yhs.trader: 【阶段4·开仓】P20261211-0005 AVGO BUY_PUT | 行权价 335.00 到期 2026-12-11 | 现货 336.33 | 中间价 2.340 → 成本 2.390（按 ask 成交（bid 2.290 / ask 2.390）） | δ=0.411 γ=0.0438 | 定价来源=quote | 目标加速位 330.00
+15:41:30 [INFO] yhs.baseline: 【baseline·开仓依据】P20261211-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 340(+5.3M) 距 1.09% · 燃料 332.5(-10.4M) · 路径负 10.4M / 正 0.0M · 目标 = 下方超大正节点 330(+2.9M) 空间 1.88% · R:R 1.36 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 | 现货止损 341.01 目标 330.00
+15:41:31 [INFO] yhs.baseline: 【baseline·排序】10:41 本轮信号 2 个 → 开仓 AVGO(74)
+15:41:31 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:41:32 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 17%（bid 0.27 / ask 0.32）> 10%，不开仓
+15:41:34 [INFO] yhs.trader: 【Flow 记录】AVGO 有大单：Ask 侧大单 $112,505，合约当日量 64 ≥ OI 49（日内主动建仓）
+15:41:35 [INFO] yhs.trader: 【阶段4·开仓】S20261211-0005 AVGO BUY_PUT | 行权价 335.00 到期 2026-12-11 | 现货 336.33 | 中间价 2.340 → 成本 2.390（按 ask 成交（bid 2.290 / ask 2.390）） | δ=0.411 γ=0.0438 | 定价来源=quote | 目标加速位 330.00
+15:41:35 [INFO] yhs.baseline: 【baseline·开仓依据】S20261211-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 340(+5.3M) 距 1.09% · 燃料 332.5(-10.4M) · 路径负 10.4M / 正 0.0M · 目标 = 下方超大正节点 330(+2.9M) 空间 1.88% · R:R 1.36 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 1 | 现货止损 341.01 目标 330.00
+15:41:35 [INFO] yhs.baseline: 【baseline·排序】10:41 本轮信号 2 个 → 开仓 AVGO(74)
+15:41:35 [INFO] yhs.main: [10:41:35] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 74676；下一轮 10:45:25；B 盯仓：推送 30 秒
