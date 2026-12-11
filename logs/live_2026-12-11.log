@@ -443,3 +443,4 @@
 18:31:22 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11.csv
 18:31:22 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
 18:31:22 [INFO] yhs.main: [13:31:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72154；下一轮 13:35:25；B 盯仓：推送 30 秒
+18:36:22 [INFO] yhs.main: [13:36:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72102；下一轮 13:40:25；B 盯仓：推送 30 秒
