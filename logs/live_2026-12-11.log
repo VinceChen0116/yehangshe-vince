@@ -357,3 +357,34 @@
 17:33:55 [INFO] yhs.trader: 【阶段4·平仓】S20261211-0013 PLTR BUY_PUT | 原因 初始止损 −22% | 现货 178.86→179.31 | 期权 1.960→1.430 | ROI -27.0% | 峰值 -8.7% | 最大逆行 -27.0% | 盈亏 $-159.00
 17:33:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
 17:36:22 [INFO] yhs.main: [12:36:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72972；下一轮 12:40:25；B 盯仓：推送 30 秒
+17:41:22 [INFO] yhs.main: [12:41:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72893；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:46:22 [INFO] yhs.main: [12:46:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72838；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:49:21 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:51:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 68 | 踏板 34.5(+1.9M) 距 0.73% · 燃料 35(-2.8M) · 路径负 2.8M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.9M) 空间 2.14% · R:R 2.07 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 2 | 现货止损 34.40 目标 35.50
+17:51:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 68 | 踏板 34.5(+1.9M) 距 0.73% · 燃料 35(-2.8M) · 路径负 2.8M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.9M) 空间 2.14% · R:R 2.07 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 2 | 现货止损 34.40 目标 35.50
+17:51:24 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+17:51:26 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 28%（bid 0.25 / ask 0.33）> 10%，不开仓
+17:51:26 [INFO] yhs.baseline: 【baseline·排序】12:51 本轮信号 1 个 → 开仓 无
+17:51:27 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+17:51:28 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 28%（bid 0.25 / ask 0.33）> 10%，不开仓
+17:51:28 [INFO] yhs.baseline: 【baseline·排序】12:51 本轮信号 1 个 → 开仓 无
+17:51:28 [INFO] yhs.main: [12:51:28] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72776；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:55:36 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.2M) 跑道 2.43% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.23 目标 88.00
+17:55:36 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 88(+2.2M) 跑道 2.43% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 85.23 目标 88.00
+17:56:24 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $73,800，合约当日量 2,372 ≥ OI 2,303（日内主动建仓）
+17:56:26 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261211C00086250 买卖价差 18%（bid 0.50 / ask 0.60）> 10%，不开仓
+17:56:26 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:27 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $73,800，合约当日量 2,372 ≥ OI 2,303（日内主动建仓）
+17:56:29 [INFO] yhs.trader: 【阶段4·放弃】SNDK O:SNDK261211C00086250 买卖价差 18%（bid 0.50 / ask 0.60）> 10%，不开仓
+17:56:29 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:29 [INFO] yhs.main: [12:56:29] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72676；下一轮 13:00:25；B 盯仓：推送 30 秒
+18:01:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 96 | 踏板 34.5(+1.7M) 距 0.83% · 燃料 35(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.8M) 空间 2.04% · R:R 1.80 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 34.40 目标 35.50
+18:01:16 [INFO] yhs.baseline: 【baseline·信号】NKE SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 96 | 踏板 34.5(+1.7M) 距 0.83% · 燃料 35(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 上方超大正节点 35.5(+0.8M) 空间 2.04% · R:R 1.80 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 34.40 目标 35.50
+18:01:24 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：O:NKE270917C00027500 当日量 64 < OI 338（疑似平仓）
+18:01:26 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 25%（bid 0.28 / ask 0.36）> 10%，不开仓
+18:01:26 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 无
+18:01:28 [INFO] yhs.trader: 【Flow 记录】NKE 无大单：O:NKE270917C00027500 当日量 64 < OI 338（疑似平仓）
+18:01:28 [INFO] yhs.trader: 【阶段4·放弃】NKE O:NKE261211C00034500 买卖价差 25%（bid 0.28 / ask 0.36）> 10%，不开仓
+18:01:28 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 无
+18:01:28 [INFO] yhs.main: [13:01:28] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72616；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:06:22 [INFO] yhs.main: [13:06:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 72557；下一轮 13:10:25；B 盯仓：推送 30 秒
