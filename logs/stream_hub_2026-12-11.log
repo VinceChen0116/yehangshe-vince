@@ -3,3 +3,13 @@
 13:48:30 [INFO] websockets.server: connection closed
 13:48:30 [INFO] websockets.server: connection closed
 13:48:30 [INFO] yhs.stream_hub: 【中转】上游已连接（session 6f341342-4938-4e7c-9252-edcd06c938b6）
+13:53:29 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+13:58:30 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:03:30 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:08:30 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:13:31 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:18:31 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:23:31 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
+14:26:25 [INFO] websockets.server: connection open
+14:26:25 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+14:28:32 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0｜上游合约 0（已确认 0）｜指数 []｜收到 0 行｜上游重连 0 次
