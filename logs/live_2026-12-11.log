@@ -318,3 +318,5 @@
 16:52:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-11_S.csv
 16:56:22 [INFO] yhs.main: [11:56:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73505；下一轮 12:00:25；B 盯仓：推送 30 秒
 17:01:22 [INFO] yhs.main: [12:01:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73452；下一轮 12:05:25；B 盯仓：推送 30 秒
+17:06:22 [INFO] yhs.main: [12:06:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 73372；下一轮 12:10:25；B 盯仓：推送 30 秒
+17:07:31 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
