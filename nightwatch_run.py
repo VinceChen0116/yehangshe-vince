@@ -6,7 +6,7 @@ nightwatch_run.py —— 云端并行运行别人分享的「SPX 尾盘工作台
 做的事（只用标准库）：
   1. 非交易日 / 半日市：不启动。
   2. 15:20 ET（11-30 用户定；可用 --start 改）用独立 venv 启动它：`python -m observer.app --source nightwatch --port 8767`，
-     key 通过环境变量 NIGHTWATCH_API_KEY 传入（取自 YHS_API_KEY，不打印、不落盘）。它自己限本进程 ≤3000 units。
+     key 通过环境变量 NIGHTWATCH_API_KEY 传入（取自 YHS_API_KEY，不打印、不落盘）。它自己限本进程 ≤NIGHTWATCH_MAX_UNITS（本脚本传 --max-units，默认 5000；原版默认 3000）。
   3. 每 5 秒读 http://127.0.0.1:8767/api/snapshot（只读本机，不调夜航社）：
        方向（CALL / PUT / NEUTRAL）连续 2 次一致且与上次推送不同 → 推 Discord「🌙【分享版工作台】」；疑似 pin 出现时推一次。
        日志：【NW倾向】每次变化；【NW健康】每 5 分钟（units、报价覆盖、成交缺口、阻挡原因）。
@@ -77,6 +77,8 @@ def main(argv=None):
     ap.add_argument("--flow-source", default="bucket", choices=["bucket", "rest"],
                     help="成交来源：bucket = 每分钟汇总（12-01 用户定，本地修改，默认）；rest = 原版逐单分页")
     ap.add_argument("--stream", action="store_true", help="开原版 Flow 实时推送（仅 rest 模式；12-01 实测同账户已有连接被拒）")
+    ap.add_argument("--max-units", type=int, default=5000,
+                    help="分享版单进程配额上限（原版默认 3000；12-14 以每分钟约 95 units 在 15:51 用满被停，故调到 5000）")
     ap.add_argument("--start", default=START, help="启动时刻 HH:MM ET（默认 15:20；已过则立即启动）")
     a = ap.parse_args(argv)
     setup_logging("INFO", a.log_file)
@@ -103,6 +105,7 @@ def main(argv=None):
         return 1
     env = dict(os.environ, NIGHTWATCH_API_KEY=cfg.api_key, OBSERVER_PORT=str(PORT), PYTHONUNBUFFERED="1")
     env["NIGHTWATCH_FLOW_SOURCE"] = a.flow_source
+    env["NIGHTWATCH_MAX_UNITS"] = str(a.max_units)
     if a.stream and a.flow_source == "rest":   # 原版 Flow WebSocket 推送；连不上会自动退回 REST
         env["NIGHTWATCH_FLOW_STREAM"] = "1"
     out = open(os.path.join(HERE, "logs", f"nightwatch_app_{today}.out"), "a", encoding="utf-8")
