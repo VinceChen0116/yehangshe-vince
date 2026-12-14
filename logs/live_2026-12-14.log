@@ -241,3 +241,4 @@
 19:11:11 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 19:11:12 [WARNING] yhs.main: AMC 不在 Heatmap 服务范围（404），移出标的池
 19:11:13 [WARNING] yhs.main: HBAN 不在 Heatmap 服务范围（404），移出标的池
+19:11:14 [WARNING] yhs.main: LAES 不在 Heatmap 服务范围（404），移出标的池
