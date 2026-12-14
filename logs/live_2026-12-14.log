@@ -103,3 +103,24 @@
 14:56:26 [INFO] yhs.main: [09:56:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66811；下一轮 10:00:25；B 盯仓：推送 30 秒
 15:01:20 [INFO] yhs.main: [10:01:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66700；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:06:20 [INFO] yhs.main: [10:06:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66561；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:11:20 [INFO] yhs.main: [10:11:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66472；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:15:32 [INFO] yhs.baseline: 【baseline·候选未过】TSLA 悬崖：几何与触发通过但评分 54 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 54 | 天花板 365(+13.6M) 距 0.11% · 燃料 362.5(-7.0M) · 路径负 7.0M / 正 0.0M · 目标 = 下方超大正节点 360(+9.4M) 空间 1.26% · R:R 1.57 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 367.51 目标 360.00）
+15:16:20 [INFO] yhs.main: [10:16:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66398；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:21:20 [INFO] yhs.main: [10:21:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66316；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:26:20 [INFO] yhs.main: [10:26:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66246；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:30:58 [INFO] yhs.baseline: 【baseline·信号】CRWV SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 45(+1.0M) 跑道 4.17% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 42.85 目标 45.00
+15:30:58 [INFO] yhs.baseline: 【baseline·信号】CRWV SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 45(+1.0M) 跑道 4.17% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 42.85 目标 45.00
+15:31:21 [INFO] yhs.trader: 【Flow 记录】CRWV 无大单：O:CRWV261231C00050000 当日量 1,162 < OI 3,372（疑似平仓）
+15:31:24 [INFO] yhs.trader: 【阶段4·开仓】P20261214-0002 CRWV BUY_CALL | 行权价 43.00 到期 2026-12-18 | 现货 43.20 | 中间价 2.565 → 成本 2.640（按 ask 成交（bid 2.490 / ask 2.640）） | δ=0.535 γ=0.0624 | 定价来源=quote | 目标加速位 45.00
+15:31:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261214-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 45(+1.0M) 跑道 4.17% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 42.85 目标 45.00
+15:31:24 [INFO] yhs.baseline: 【baseline·排序】10:31 本轮信号 1 个 → 开仓 CRWV(66)
+15:31:25 [INFO] yhs.trader: 【Flow 记录】CRWV 无大单：O:CRWV261231C00050000 当日量 1,162 < OI 3,372（疑似平仓）
+15:31:26 [INFO] yhs.trader: 【阶段4·开仓】S20261214-0002 CRWV BUY_CALL | 行权价 43.00 到期 2026-12-18 | 现货 43.20 | 中间价 2.565 → 成本 2.640（按 ask 成交（bid 2.490 / ask 2.640）） | δ=0.535 γ=0.0624 | 定价来源=quote | 目标加速位 45.00
+15:31:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261214-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 45(+1.0M) 跑道 4.17% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 42.85 目标 45.00
+15:31:26 [INFO] yhs.baseline: 【baseline·排序】10:31 本轮信号 1 个 → 开仓 CRWV(66)
+15:31:26 [INFO] yhs.main: [10:31:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 66176；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:33:55 [INFO] yhs.trader: 【阶段4·平仓】P20261214-0002 CRWV BUY_CALL | 原因 现货止损 | 现货 43.20→42.81 | 期权 2.640→2.390 | ROI -9.5% | 峰值 -5.7% | 最大逆行 -9.5% | 盈亏 $-50.00
+15:33:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14.csv
+15:33:55 [INFO] yhs.trader: 【阶段4·平仓】S20261214-0002 CRWV BUY_CALL | 原因 现货止损 | 现货 43.20→42.81 | 期权 2.640→2.390 | ROI -9.5% | 峰值 -5.7% | 最大逆行 -9.5% | 盈亏 $-50.00
+15:33:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14_S.csv
+15:36:20 [INFO] yhs.main: [10:36:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 66061；下一轮 10:40:25；B 盯仓：推送 30 秒
