@@ -38,3 +38,21 @@
 20:30:01 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7015P · 现价 7016.06 | 阻挡：无
 20:30:01 [INFO] nightwatch_run: 【NW健康】units 941 报价覆盖 1.0 成交缺口 False 成交年龄 4.613347053527832s 连接 True 数据就绪 True 成交通道 bucket
 20:30:06 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 55 · 近价参考 7015P · 现价 7016.06
+20:30:27 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 65 · 近价参考 7015P · 现价 7015.49 | 阻挡：无
+20:30:32 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7015P · 现价 7015.04 | 阻挡：无
+20:30:37 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 65 · 近价参考 7015P · 现价 7015.04 | 阻挡：无
+20:30:47 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7015P · 现价 7014.48 | 阻挡：无
+20:31:22 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 65 · 近价参考 7015P · 现价 7015.0 | 阻挡：无
+20:31:27 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 50 · 现价 7015.0 | 阻挡：GEX 内容已 48 秒，超过 45 秒门槛（收到时 39 秒，收包后又过了 9 秒）
+20:31:32 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 40 · 现价 7014.19 | 阻挡：GEX 内容已 54 秒，超过 45 秒门槛（收到时 52 秒，收包后又过了 2 秒）
+20:31:47 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 0 · 现价 7015.32 | 阻挡：无
+20:31:52 [INFO] nightwatch_run: 【NW推送】中性 CALL 0 / PUT 0 · 现价 7015.32
+20:32:03 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7016.3 | 阻挡：GEX 内容已 50 秒，超过 45 秒门槛（收到时 42 秒，收包后又过了 8 秒）
+20:32:43 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7015.33 | 阻挡：GEX 内容已 53 秒，超过 45 秒门槛（收到时 50 秒，收包后又过了 3 秒）
+20:32:53 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 0 · 现价 7012.83 | 阻挡：无
+20:33:08 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7013.25 | 阻挡：GEX 内容已 48 秒，超过 45 秒门槛（收到时 43 秒，收包后又过了 5 秒）
+20:33:38 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7012.55 | 阻挡：GEX 内容已 56 秒，超过 45 秒门槛（收到时 54 秒，收包后又过了 2 秒）
+20:33:58 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7013.03 | 阻挡：GEX 内容已 76 秒，超过 45 秒门槛（收到时 70 秒，收包后又过了 6 秒）
+20:34:08 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 10 · 现价 7012.01 | 阻挡：GEX 内容已 86 秒，超过 45 秒门槛（收到时 81 秒，收包后又过了 5 秒）
+20:34:18 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7009.6 | 阻挡：GEX 内容已 97 秒，超过 45 秒门槛（收到时 92 秒，收包后又过了 5 秒）
+20:35:03 [INFO] nightwatch_run: 【NW健康】units 1416 报价覆盖 1.0 成交缺口 False 成交年龄 4.966095209121704s 连接 True 数据就绪 False 成交通道 bucket
