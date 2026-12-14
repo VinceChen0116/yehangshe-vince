@@ -191,3 +191,26 @@
 18:06:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261214-0004 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 72 | 天花板 780(+18.5M) 距 1.49% · 燃料 765(-16.5M) · 路径负 23.7M / 正 6.5M · 目标 = 下方超大正节点 750(+10.1M) 空间 2.41% · R:R 1.61 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 STABLE · 共振 1 | 现货止损 780.05 目标 750.00
 18:06:26 [INFO] yhs.baseline: 【baseline·排序】13:06 本轮信号 1 个 → 开仓 MU(72)
 18:06:26 [INFO] yhs.main: [13:06:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 63972；下一轮 13:10:25；B 盯仓：推送 30 秒
+18:11:20 [INFO] yhs.main: [13:11:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 63889；下一轮 13:15:25；B 盯仓：推送 30 秒
+18:13:25 [INFO] yhs.trader: 【阶段4·平仓】P20261214-0004 MU BUY_PUT | 原因 连续棘轮锁利 | 现货 768.52→768.33 | 期权 3.750→3.500 | ROI -6.7% | 峰值 +14.7% | 最大逆行 -10.7% | 盈亏 $-50.00
+18:13:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14.csv
+18:13:25 [INFO] yhs.trader: 【阶段4·平仓】S20261214-0004 MU BUY_PUT | 原因 连续棘轮锁利 | 现货 768.52→768.33 | 期权 3.750→3.500 | ROI -6.7% | 峰值 +14.7% | 最大逆行 -10.7% | 盈亏 $-50.00
+18:13:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14_S.csv
+18:16:20 [INFO] yhs.main: [13:16:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63838；下一轮 13:20:25；B 盯仓：推送 30 秒
+18:20:33 [INFO] yhs.baseline: 【baseline·信号】AVGO CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 88 | 天花板 355(+5.3M) 距 0.67% · 燃料 350(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 347.5(+3.0M) 空间 1.45% · R:R 1.49 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 356.06 目标 347.50
+18:20:33 [INFO] yhs.baseline: 【baseline·信号】AVGO CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 88 | 天花板 355(+5.3M) 距 0.67% · 燃料 350(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 347.5(+3.0M) 空间 1.45% · R:R 1.49 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 356.06 目标 347.50
+18:21:21 [INFO] yhs.trader: 【Flow 记录】AVGO 无大单：O:AVGO261218P00350000 当日量 1,645 < OI 9,469（疑似平仓）
+18:21:24 [INFO] yhs.trader: 【阶段4·开仓】P20261214-0005 AVGO BUY_PUT | 行权价 352.50 到期 2026-12-14 | 现货 352.62 | 中间价 1.655 → 成本 1.730（按 ask 成交（bid 1.580 / ask 1.730）） | δ=0.449 γ=0.0876 | 定价来源=quote | 目标加速位 347.50
+18:21:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261214-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 88 | 天花板 355(+5.3M) 距 0.67% · 燃料 350(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 347.5(+3.0M) 空间 1.45% · R:R 1.49 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 356.06 目标 347.50
+18:21:24 [INFO] yhs.baseline: 【baseline·排序】13:21 本轮信号 1 个 → 开仓 AVGO(88)
+18:21:25 [INFO] yhs.trader: 【Flow 记录】AVGO 无大单：O:AVGO261218P00350000 当日量 1,645 < OI 9,469（疑似平仓）
+18:21:26 [INFO] yhs.trader: 【阶段4·开仓】S20261214-0005 AVGO BUY_PUT | 行权价 352.50 到期 2026-12-14 | 现货 352.62 | 中间价 1.655 → 成本 1.730（按 ask 成交（bid 1.580 / ask 1.730）） | δ=0.449 γ=0.0876 | 定价来源=quote | 目标加速位 347.50
+18:21:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261214-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 88 | 天花板 355(+5.3M) 距 0.67% · 燃料 350(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 347.5(+3.0M) 空间 1.45% · R:R 1.49 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 356.06 目标 347.50
+18:21:26 [INFO] yhs.baseline: 【baseline·排序】13:21 本轮信号 1 个 → 开仓 AVGO(88)
+18:21:26 [INFO] yhs.main: [13:21:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 63778；下一轮 13:25:25；B 盯仓：推送 30 秒
+18:22:25 [INFO] yhs.trader: 【阶段4·平仓】P20261214-0005 AVGO BUY_PUT | 原因 初始止损 −22% | 现货 352.62→352.62 | 期权 1.730→1.210 | ROI -30.1% | 峰值 -8.7% | 最大逆行 -30.1% | 盈亏 $-208.00
+18:22:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14.csv
+18:22:25 [INFO] yhs.trader: 【阶段4·平仓】S20261214-0005 AVGO BUY_PUT | 原因 初始止损 −22% | 现货 352.62→352.62 | 期权 1.730→1.210 | ROI -30.1% | 峰值 -8.7% | 最大逆行 -30.1% | 盈亏 $-208.00
+18:22:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-14_S.csv
+18:26:20 [INFO] yhs.main: [13:26:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63688；下一轮 13:30:25；B 盯仓：推送 30 秒
+18:31:20 [INFO] yhs.main: [13:31:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63636；下一轮 13:35:25；B 盯仓：推送 30 秒
