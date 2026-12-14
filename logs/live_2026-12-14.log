@@ -249,3 +249,19 @@
 19:26:20 [INFO] yhs.main: [14:26:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 62895；下一轮 14:30:25；B 盯仓：推送 30 秒
 19:31:20 [INFO] yhs.main: [14:31:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 62843；下一轮 14:35:25；B 盯仓：推送 30 秒
 19:36:20 [INFO] yhs.main: [14:36:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 62787；下一轮 14:40:25；B 盯仓：推送 30 秒
+19:41:20 [INFO] yhs.main: [14:41:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 62715；下一轮 14:45:25；B 盯仓：推送 30 秒
+19:45:53 [INFO] yhs.baseline: 【baseline·信号】PLTR SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 86 | Call 墙 182.5(+2.1M) 跑道 2.69% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 176.29 目标 182.50
+19:45:53 [INFO] yhs.baseline: 【baseline·信号】PLTR SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 86 | Call 墙 182.5(+2.1M) 跑道 2.69% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 176.29 目标 182.50
+19:46:21 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR261218C00180000 当日量 3,719 < OI 9,966（疑似平仓）
+19:46:24 [INFO] yhs.trader: 【阶段4·开仓】P20261214-0006 PLTR BUY_CALL | 行权价 177.50 到期 2026-12-18 | 现货 177.72 | 中间价 5.075 → 成本 5.200（按 ask 成交（bid 4.950 / ask 5.200）） | δ=0.513 γ=0.0307 | 定价来源=quote | 目标加速位 182.50
+19:46:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261214-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 86 | Call 墙 182.5(+2.1M) 跑道 2.69% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 176.29 目标 182.50
+19:46:24 [INFO] yhs.baseline: 【baseline·排序】14:46 本轮信号 1 个 → 开仓 PLTR(86)
+19:46:25 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR261218C00180000 当日量 3,719 < OI 9,966（疑似平仓）
+19:46:26 [INFO] yhs.trader: 【阶段4·开仓】S20261214-0006 PLTR BUY_CALL | 行权价 177.50 到期 2026-12-18 | 现货 177.72 | 中间价 5.075 → 成本 5.200（按 ask 成交（bid 4.950 / ask 5.200）） | δ=0.513 γ=0.0307 | 定价来源=quote | 目标加速位 182.50
+19:46:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261214-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 86 | Call 墙 182.5(+2.1M) 跑道 2.69% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 176.29 目标 182.50
+19:46:26 [INFO] yhs.baseline: 【baseline·排序】14:46 本轮信号 1 个 → 开仓 PLTR(86)
+19:46:26 [INFO] yhs.main: [14:46:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 62652；下一轮 14:50:25；B 盯仓：推送 30 秒
+19:51:20 [INFO] yhs.main: [14:51:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 62593；下一轮 14:55:25；B 盯仓：推送 30 秒
+19:56:20 [INFO] yhs.main: [14:56:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 62518；下一轮 15:00:25；B 盯仓：推送 30 秒
+20:01:20 [INFO] yhs.main: [15:01:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 62458；下一轮 15:05:25；B 盯仓：推送 30 秒
+20:06:20 [INFO] yhs.main: [15:06:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 62400；下一轮 15:10:25；B 盯仓：推送 30 秒
