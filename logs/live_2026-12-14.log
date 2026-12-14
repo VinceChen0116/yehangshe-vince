@@ -221,3 +221,23 @@
 18:56:20 [INFO] yhs.main: [13:56:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63301；下一轮 14:00:25；B 盯仓：推送 30 秒
 19:01:20 [INFO] yhs.main: [14:01:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63246；下一轮 14:05:25；B 盯仓：推送 30 秒
 19:06:20 [INFO] yhs.main: [14:06:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 63194；下一轮 14:10:25；B 盯仓：推送 30 秒
+19:10:55 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:10:55 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:10:56 [WARNING] yhs.client: 网络异常 /v1/derived/heatmap/GME/snapshot：<urlopen error [Errno 111] Connection refused>，4.2s 后第 1 次重试
+19:10:57 [WARNING] yhs.flow_stream: 【Flow 采集】连接异常：URLError: <urlopen error [Errno 111] Connection refused>
+19:11:08 [INFO] yhs.main: 实盘监控启动（模拟盘）。API Key=sk_live_…sQTV，节奏：早盘/尾盘 5 分钟、午间 12 分钟，限频 50 RPM / 间隔 1.2s / 并发 3
+19:11:09 [INFO] yhs.main: discover：账户=已识别，本月剩余配额=63137（免费端点，0 配额）
+19:11:10 [INFO] yhs.main: ==============================================================================
+19:11:10 [INFO] yhs.main: 交易日 2026-12-14 开始（标的池模式：both）
+19:11:10 [INFO] yhs.detector: 【阶段1】命中当日标的池缓存 yhs_data/universe_2026-12-14_va0_pcr0.json（67 只），不消耗配额
+19:11:10 [INFO] yhs.main: 【预算守卫】剩余配额 63137，本月剩余交易日 14，日预算约 4403 次 → 今日最多监控 47 只（上限 60）
+19:11:10 [INFO] yhs.main: 【标的池】按用户设定固定监控 50 只（预算守卫建议 47 只，不采用；剩余配额 63137）
+19:11:10 [WARNING] yhs.main: 【重启接续】账户 B 从 live/state_2026-12-14.pkl 恢复 5 笔（持仓中 0），继续盯仓，编号接着排
+19:11:10 [WARNING] yhs.main: 【重启接续】账户 S 从 live/state_2026-12-14_S.pkl 恢复 5 笔（持仓中 0），继续盯仓，编号接着排
+19:11:10 [INFO] yhs.main: 账户 B 监控 50 只：AAPL, AMC, AMD, AMZN, ANT, ASTS, AVGO, BA, BABA, BAC, BE, COIN, CRWD, CRWV, DELL, GLW, GME, GOOG, GOOGL, HBAN, HOOD, INTC, IREN, LAES, META, MRVL, MSFT, MSTR, MU, NBIS, NFLX, NOW, NVDA, ORCL, PLTR, QQQ, RIOT, RKLB, SMCI, SNDK, SNOW, SOXL, SPY, TLT, TQQQ, TSLA, TSM, UBER, WULF, XOM
+19:11:10 [INFO] yhs.main: 账户 S 监控 50 只：AAPL, AMC, AMD, AMZN, ANT, ASTS, AVGO, BA, BABA, BAC, BE, COIN, CRWD, CRWV, DELL, GLW, GME, GOOG, GOOGL, HBAN, HOOD, INTC, IREN, LAES, META, MRVL, MSFT, MSTR, MU, NBIS, NFLX, NOW, NVDA, ORCL, PLTR, QQQ, RIOT, RKLB, SMCI, SNDK, SNOW, SOXL, SPY, TLT, TQQQ, TSLA, TSM, UBER, WULF, XOM
+19:11:10 [INFO] yhs.main: 账户 A 监控 4 只：AMC, HBAN, LAES, RIOT
+19:11:10 [INFO] yhs.quote_stream: 【报价推送】中转模式：连 ws://127.0.0.1:8765/yhs-live（不直连上游）
+19:11:11 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:11:12 [WARNING] yhs.main: AMC 不在 Heatmap 服务范围（404），移出标的池
+19:11:13 [WARNING] yhs.main: HBAN 不在 Heatmap 服务范围（404），移出标的池
