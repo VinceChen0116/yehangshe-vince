@@ -146,3 +146,54 @@
 15:56:26 [INFO] yhs.main: [10:56:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 98203；下一轮 11:00:25；B 盯仓：推送 30 秒
 16:01:20 [INFO] yhs.main: [11:01:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 98128；下一轮 11:05:25；B 盯仓：推送 30 秒
 16:06:20 [INFO] yhs.main: [11:06:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 98012；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:10:29 [INFO] yhs.baseline: 【baseline·信号】MU SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 800(+14.9M) 跑道 3.30% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 768.25 目标 800.00
+16:10:29 [INFO] yhs.baseline: 【baseline·信号】MU SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 800(+14.9M) 跑道 3.30% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 768.25 目标 800.00
+16:11:21 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $105,785，合约当日量 19,791 ≥ OI 6,050（日内主动建仓）
+16:11:24 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261216C00775000 单张 $1695 超过上限 $1000，不开仓
+16:11:24 [INFO] yhs.baseline: 【baseline·排序】11:11 本轮信号 1 个 → 开仓 无
+16:11:25 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $105,785，合约当日量 19,791 ≥ OI 6,050（日内主动建仓）
+16:11:26 [INFO] yhs.trader: 【阶段4·放弃】MU O:MU261216C00775000 单张 $1695 超过上限 $1000，不开仓
+16:11:26 [INFO] yhs.baseline: 【baseline·排序】11:11 本轮信号 1 个 → 开仓 无
+16:11:26 [INFO] yhs.main: [11:11:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 97948；下一轮 11:15:25；B 盯仓：推送 30 秒
+16:13:41 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:15:35 [INFO] yhs.baseline: 【baseline·信号】META SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 670(+10.1M) 距 0.27% · 燃料 687.5(-4.0M) · 路径负 4.0M / 正 1.7M · 目标 = 上方超大正节点 690(+11.2M) 空间 2.70% · R:R 3.38 | 环境 SPEED_BUMP_MUD · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 666.47 目标 690.00
+16:15:35 [INFO] yhs.baseline: 【baseline·信号】META SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 670(+10.1M) 距 0.27% · 燃料 687.5(-4.0M) · 路径负 4.0M / 正 1.7M · 目标 = 上方超大正节点 690(+11.2M) 空间 2.70% · R:R 3.38 | 环境 SPEED_BUMP_MUD · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 666.47 目标 690.00
+16:15:38 [INFO] yhs.baseline: 【baseline·信号】ORCL CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 108(+1.4M) 距 0.12% · 燃料 106(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 下方超大正节点 105(+4.3M) 空间 2.66% · R:R 3.32 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 108.73 目标 105.00
+16:15:38 [INFO] yhs.baseline: 【baseline·信号】ORCL CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 108(+1.4M) 距 0.12% · 燃料 106(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 下方超大正节点 105(+4.3M) 空间 2.66% · R:R 3.32 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 108.73 目标 105.00
+16:16:21 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：O:ORCL270617P00060000 当日量 1,704 < OI 3,549（疑似平仓）
+16:16:24 [INFO] yhs.trader: 【阶段4·开仓】P20261215-0004 ORCL BUY_PUT | 行权价 108.00 到期 2026-12-18 | 现货 107.87 | 中间价 3.500 → 成本 3.550（按 ask 成交（bid 3.450 / ask 3.550）） | δ=0.514 γ=0.0447 | 定价来源=quote | 目标加速位 105.00
+16:16:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261215-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 108(+1.4M) 距 0.12% · 燃料 106(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 下方超大正节点 105(+4.3M) 空间 2.66% · R:R 3.32 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 108.73 目标 105.00
+16:16:25 [INFO] yhs.trader: 【Flow 记录】META 无大单：O:META270617C00500000 当日量 3 < OI 792（疑似平仓）
+16:16:27 [INFO] yhs.trader: 【阶段4·开仓】P20261215-0005 META BUY_CALL | 行权价 675.00 到期 2026-12-16 | 现货 671.84 | 中间价 7.125 → 成本 7.250（按 ask 成交（bid 7.000 / ask 7.250）） | δ=0.449 γ=0.0189 | 定价来源=quote | 目标加速位 690.00
+16:16:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261215-0005 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 670(+10.1M) 距 0.27% · 燃料 687.5(-4.0M) · 路径负 4.0M / 正 1.7M · 目标 = 上方超大正节点 690(+11.2M) 空间 2.70% · R:R 3.38 | 环境 SPEED_BUMP_MUD · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 666.47 目标 690.00
+16:16:28 [INFO] yhs.baseline: 【baseline·排序】11:16 本轮信号 2 个 → 开仓 ORCL(86)、META(66)
+16:16:28 [INFO] yhs.trader: 【Flow 记录】ORCL 无大单：O:ORCL270617P00060000 当日量 1,704 < OI 3,549（疑似平仓）
+16:16:30 [INFO] yhs.trader: 【阶段4·开仓】S20261215-0004 ORCL BUY_PUT | 行权价 108.00 到期 2026-12-18 | 现货 107.87 | 中间价 3.500 → 成本 3.550（按 ask 成交（bid 3.450 / ask 3.550）） | δ=0.487 γ=0.0458 | 定价来源=quote | 目标加速位 105.00
+16:16:30 [INFO] yhs.baseline: 【baseline·开仓依据】S20261215-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 86 | 天花板 108(+1.4M) 距 0.12% · 燃料 106(-3.2M) · 路径负 3.2M / 正 0.0M · 目标 = 下方超大正节点 105(+4.3M) 空间 2.66% · R:R 3.32 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 1 | 现货止损 108.73 目标 105.00
+16:16:31 [INFO] yhs.trader: 【Flow 记录】META 无大单：O:META270617C00500000 当日量 3 < OI 792（疑似平仓）
+16:16:32 [INFO] yhs.trader: 【阶段4·开仓】S20261215-0005 META BUY_CALL | 行权价 675.00 到期 2026-12-16 | 现货 671.84 | 中间价 7.125 → 成本 7.250（按 ask 成交（bid 7.000 / ask 7.250）） | δ=0.449 γ=0.0189 | 定价来源=quote | 目标加速位 690.00
+16:16:32 [INFO] yhs.baseline: 【baseline·开仓依据】S20261215-0005 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 670(+10.1M) 距 0.27% · 燃料 687.5(-4.0M) · 路径负 4.0M / 正 1.7M · 目标 = 上方超大正节点 690(+11.2M) 空间 2.70% · R:R 3.38 | 环境 SPEED_BUMP_MUD · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 666.47 目标 690.00
+16:16:32 [INFO] yhs.baseline: 【baseline·排序】11:16 本轮信号 2 个 → 开仓 ORCL(86)、META(66)
+16:16:32 [INFO] yhs.main: [11:16:32] 本轮完成：B 持仓 4；S 持仓 4；A 持仓 0；监控 47 只，配额剩余 97869；下一轮 11:20:25；B 盯仓：推送 30 秒
+16:19:55 [INFO] yhs.trader: 【阶段4·平仓】P20261215-0003 GOOGL BUY_PUT | 原因 初始止损 −22% | 现货 265.52→266.72 | 期权 2.600→1.960 | ROI -24.6% | 峰值 +5.8% | 最大逆行 -24.6% | 盈亏 $-192.00
+16:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15.csv
+16:19:55 [INFO] yhs.trader: 【阶段4·平仓】S20261215-0003 GOOGL BUY_PUT | 原因 初始止损 −22% | 现货 265.52→266.72 | 期权 2.600→1.960 | ROI -24.6% | 峰值 +5.8% | 最大逆行 -24.6% | 盈亏 $-192.00
+16:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15_S.csv
+16:20:56 [INFO] yhs.trader: 【阶段4·平仓】P20261215-0005 META BUY_CALL | 原因 连续棘轮锁利 | 现货 671.84→672.40 | 期权 7.250→7.000 | ROI -3.4% | 峰值 +13.8% | 最大逆行 -3.4% | 盈亏 $-25.00
+16:20:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15.csv
+16:20:56 [INFO] yhs.trader: 【阶段4·平仓】S20261215-0005 META BUY_CALL | 原因 连续棘轮锁利 | 现货 671.84→672.48 | 期权 7.250→7.050 | ROI -2.8% | 峰值 +13.8% | 最大逆行 -3.4% | 盈亏 $-20.00
+16:20:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15_S.csv
+16:21:20 [INFO] yhs.main: [11:21:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 97756；下一轮 11:25:25；B 盯仓：推送 30 秒
+16:22:55 [INFO] yhs.trader: 【阶段4·平仓】P20261215-0004 ORCL BUY_PUT | 原因 现货止损 | 现货 107.87→108.75 | 期权 3.550→3.150 | ROI -11.3% | 峰值 -2.8% | 最大逆行 -11.3% | 盈亏 $-80.00
+16:22:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15.csv
+16:22:56 [INFO] yhs.trader: 【阶段4·平仓】S20261215-0004 ORCL BUY_PUT | 原因 现货止损 | 现货 107.87→108.75 | 期权 3.550→3.150 | ROI -11.3% | 峰值 -2.8% | 最大逆行 -11.3% | 盈亏 $-80.00
+16:22:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15_S.csv
+16:25:22 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:25:24 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:26:20 [INFO] yhs.main: [11:26:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 97701；下一轮 11:30:25；B 盯仓：推送 30 秒
+16:31:20 [INFO] yhs.main: [11:31:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 97648；下一轮 11:35:25；B 盯仓：推送 30 秒
+16:31:55 [INFO] yhs.trader: 【阶段4·平仓】P20261215-0002 PLTR BUY_CALL | 原因 连续棘轮锁利 | 现货 179.78→180.67 | 期权 4.150→4.750 | ROI +14.5% | 峰值 +26.5% | 最大逆行 -7.2% | 盈亏 $+60.00
+16:31:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15.csv
+16:31:55 [INFO] yhs.trader: 【阶段4·平仓】S20261215-0002 PLTR BUY_CALL | 原因 连续棘轮锁利 | 现货 179.78→180.67 | 期权 4.150→4.750 | ROI +14.5% | 峰值 +26.5% | 最大逆行 -7.2% | 盈亏 $+60.00
+16:31:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15_S.csv
+16:36:20 [INFO] yhs.main: [11:36:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 97567；下一轮 11:40:25；B 盯仓：推送 30 秒
