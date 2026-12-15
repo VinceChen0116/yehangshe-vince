@@ -95,3 +95,30 @@
 19:23:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 214258 行｜上游重连 3 次
 19:28:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:4｜上游合约 4（已确认 4）｜指数 []｜收到 220571 行｜上游重连 3 次
 19:33:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:4｜上游合约 4（已确认 4）｜指数 []｜收到 228170 行｜上游重连 3 次
+19:38:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:4｜上游合约 4（已确认 4）｜指数 []｜收到 236688 行｜上游重连 3 次
+19:43:35 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:43:35 [INFO] websockets.server: connection closed
+19:43:35 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:43:35 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:43:37 [INFO] websockets.server: connection open
+19:43:37 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:43:37 [INFO] yhs.stream_hub: 【中转】上游已连接（session 0fa0bd7f-9468-4c6b-9075-c44e0b631e78）
+19:43:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 242942 行｜上游重连 4 次
+19:46:54 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:46:54 [INFO] websockets.server: connection closed
+19:46:54 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:46:54 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:46:55 [INFO] websockets.server: connection open
+19:46:55 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:46:56 [INFO] yhs.stream_hub: 【中转】上游已连接（session c437dabc-c72a-4abf-a291-985ebc8f4e58）
+19:48:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 242950 行｜上游重连 5 次
+19:49:02 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:49:02 [INFO] websockets.server: connection closed
+19:49:02 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:49:02 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:49:03 [INFO] websockets.server: connection open
+19:49:03 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:49:04 [INFO] yhs.stream_hub: 【中转】上游已连接（session 52c38ee9-bef1-4ab6-894f-678d575a9447）
+19:53:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 242958 行｜上游重连 6 次
+19:58:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 242964 行｜上游重连 6 次
+20:03:44 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2｜上游合约 2（已确认 2）｜指数 []｜收到 242972 行｜上游重连 6 次

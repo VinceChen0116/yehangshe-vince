@@ -295,3 +295,27 @@
 19:26:26 [INFO] yhs.main: [14:26:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 95412；下一轮 14:30:25；B 盯仓：推送 30 秒
 19:31:20 [INFO] yhs.main: [14:31:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 95353；下一轮 14:35:25；B 盯仓：推送 30 秒
 19:36:20 [INFO] yhs.main: [14:36:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 95300；下一轮 14:40:25；B 盯仓：推送 30 秒
+19:41:13 [INFO] yhs.baseline: 【baseline·信号】CSCO SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 125(+1.2M) 跑道 3.92% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 119.33 目标 125.00
+19:41:13 [INFO] yhs.baseline: 【baseline·信号】CSCO SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 125(+1.2M) 跑道 3.92% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 119.33 目标 125.00
+19:41:22 [INFO] yhs.trader: 【Flow 记录】CSCO 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+19:41:24 [INFO] yhs.trader: 【阶段4·放弃】CSCO O:CSCO261218C00120000 买卖价差 14%（bid 2.24 / ask 2.59）> 10%，不开仓
+19:41:24 [INFO] yhs.baseline: 【baseline·排序】14:41 本轮信号 1 个 → 开仓 无
+19:41:25 [INFO] yhs.trader: 【Flow 记录】CSCO 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+19:41:26 [INFO] yhs.trader: 【阶段4·放弃】CSCO O:CSCO261218C00120000 买卖价差 14%（bid 2.24 / ask 2.59）> 10%，不开仓
+19:41:26 [INFO] yhs.baseline: 【baseline·排序】14:41 本轮信号 1 个 → 开仓 无
+19:41:26 [INFO] yhs.main: [14:41:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 95218；下一轮 14:45:25；B 盯仓：推送 30 秒
+19:43:25 [INFO] yhs.trader: 【阶段4·平仓】P20261215-0007 ANT BUY_PUT | 原因 25 分钟滞涨截断 | 现货 128.97→130.55 | 期权 5.200→4.400 | ROI -15.4% | 峰值 -1.9% | 最大逆行 -15.4% | 盈亏 $-80.00
+19:43:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15.csv
+19:43:25 [INFO] yhs.trader: 【阶段4·平仓】S20261215-0007 ANT BUY_PUT | 原因 25 分钟滞涨截断 | 现货 128.92→130.55 | 期权 5.200→4.400 | ROI -15.4% | 峰值 -1.9% | 最大逆行 -15.4% | 盈亏 $-80.00
+19:43:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-15_S.csv
+19:43:35 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:46:20 [INFO] yhs.main: [14:46:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 95159；下一轮 14:50:25；B 盯仓：推送 30 秒
+19:46:54 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:46:55 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+19:47:00 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:47:03 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:47:25 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+19:49:02 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:51:20 [INFO] yhs.main: [14:51:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 95099；下一轮 14:55:25；B 盯仓：推送 30 秒
+19:56:20 [INFO] yhs.main: [14:56:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 95021；下一轮 15:00:25；B 盯仓：推送 30 秒
+20:01:20 [INFO] yhs.main: [15:01:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 94970；下一轮 15:05:25；B 盯仓：推送 30 秒
