@@ -1,3 +1,88 @@
 13:48:34 [INFO] yhs.main: 实盘监控启动（模拟盘）。API Key=sk_live_…sQTV，节奏：早盘/尾盘 5 分钟、午间 12 分钟，限频 50 RPM / 间隔 1.2s / 并发 3
 13:48:36 [INFO] yhs.main: discover：账户=已识别，本月剩余配额=100000（免费端点，0 配额）
 13:48:36 [INFO] yhs.main: 等待至 12-15 09:25 ET（等待拉取当日标的池），约 36 分钟
+14:25:00 [INFO] yhs.main: ==============================================================================
+14:25:00 [INFO] yhs.main: 交易日 2026-12-15 开始（标的池模式：both）
+14:25:00 [INFO] yhs.detector: 【阶段1】拉取当日期权成交量 Top150 榜单（计费 1 次）…
+14:25:00 [INFO] yhs.detector: 【阶段1】榜单共 150 行，截取成交量前 100 名
+14:25:00 [INFO] yhs.detector: 【阶段1】剔除：指数 5、非白名单 ETF 24、量能不足 0、PCR 未极端 0 → 入池 71 只（股价 ≥ $20 门槛将在首次 Heatmap 拉取时用 spot_usd 校验，零额外配额）
+14:25:00 [INFO] yhs.detector:    入池 TSLR   偏向=BEAR    评分=6.00  Vol/OI=10.99，PCR=775.34偏空
+14:25:00 [INFO] yhs.detector:    入池 STLA   偏向=BEAR    评分=3.00  PCR=49.45偏空
+14:25:00 [INFO] yhs.detector:    入池 TSM    偏向=BEAR    评分=3.00  PCR=4.83偏空
+14:25:00 [INFO] yhs.detector:    入池 EWC    偏向=BULL    评分=2.77  PCR=0.01偏多
+14:25:00 [INFO] yhs.detector:    入池 MRK    偏向=BULL    评分=2.67  PCR=0.04偏多
+14:25:00 [INFO] yhs.detector:    入池 GILD   偏向=BULL    评分=2.52  PCR=0.09偏多
+14:25:00 [INFO] yhs.detector:    入池 CNQ    偏向=NEUTRAL 评分=2.47  Vol/OI=2.47
+14:25:00 [INFO] yhs.detector:    入池 AMC    偏向=BULL    评分=2.19  PCR=0.20偏多
+14:25:00 [INFO] yhs.detector:    入池 LAES   偏向=BULL    评分=2.18  PCR=0.21偏多
+14:25:00 [INFO] yhs.detector:    入池 RIVN   偏向=BULL    评分=2.16  PCR=0.21偏多
+14:25:00 [INFO] yhs.detector:    入池 RIOT   偏向=BULL    评分=2.13  PCR=0.22偏多
+14:25:00 [INFO] yhs.detector:    入池 PCG    偏向=BULL    评分=2.01  PCR=0.26偏多
+14:25:00 [INFO] yhs.detector:    入池 GME    偏向=BULL    评分=1.89  PCR=0.30偏多
+14:25:00 [INFO] yhs.detector:    入池 APLD   偏向=BULL    评分=1.88  PCR=0.31偏多
+14:25:00 [INFO] yhs.detector:    入池 BMNR   偏向=BULL    评分=1.85  PCR=0.32偏多
+14:25:00 [INFO] yhs.detector:    入池 RKLB   偏向=BULL    评分=1.82  PCR=0.33偏多
+14:25:00 [INFO] yhs.detector:    入池 WULF   偏向=BULL    评分=1.70  PCR=0.37偏多
+14:25:00 [INFO] yhs.detector:    入池 GOOG   偏向=BULL    评分=1.62  PCR=0.39偏多
+14:25:00 [INFO] yhs.detector:    入池 MRVL   偏向=BULL    评分=1.62  PCR=0.39偏多
+14:25:00 [INFO] yhs.detector:    入池 MARA   偏向=BULL    评分=1.60  PCR=0.40偏多
+14:25:00 [INFO] yhs.detector:    入池 CSCO   偏向=BULL    评分=1.43  PCR=0.46偏多
+14:25:00 [INFO] yhs.detector:    入池 INTC   偏向=BULL    评分=1.33  PCR=0.49偏多
+14:25:00 [INFO] yhs.detector:    入池 USAR   偏向=BULL    评分=1.31  PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 ORCL   偏向=BULL    评分=1.30  PCR=0.50偏多
+14:25:00 [INFO] yhs.detector:    入池 SOFI   偏向=BULL    评分=1.18  PCR=0.54偏多
+14:25:00 [INFO] yhs.detector:    入池 PFE    偏向=BULL    评分=1.17  PCR=0.54偏多
+14:25:00 [INFO] yhs.detector:    入池 BAC    偏向=BULL    评分=1.15  PCR=0.55偏多
+14:25:00 [INFO] yhs.detector:    入池 BE     偏向=BULL    评分=1.10  PCR=0.57偏多
+14:25:00 [INFO] yhs.detector:    入池 GOOGL  偏向=BULL    评分=1.09  PCR=0.57偏多
+14:25:00 [INFO] yhs.detector:    入池 TLT    偏向=BULL    评分=1.07  PCR=0.58偏多
+14:25:00 [INFO] yhs.detector:    入池 NFLX   偏向=BULL    评分=1.05  PCR=0.58偏多
+14:25:00 [INFO] yhs.detector:    入池 NVO    偏向=BEAR    评分=1.04  PCR=1.64偏空
+14:25:00 [INFO] yhs.detector:    入池 CVE    偏向=NEUTRAL 评分=0.95  Vol/OI=0.95
+14:25:00 [INFO] yhs.detector:    入池 SPY    偏向=NEUTRAL 评分=0.82  Vol/OI=0.82
+14:25:00 [INFO] yhs.detector:    入池 QQQ    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NVDA   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 TSLA   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 MU     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AAPL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 ANT    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AMD    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AMZN   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 MSFT   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 META   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 AVGO   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 TQQQ   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 SNDK   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 IREN   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 SOXL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 MSTR   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CRWV   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 PLTR   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 BMY    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 BA     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NBIS   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 SMCI   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NOW    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 HIMS   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 HOOD   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 WMT    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 JPM    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 VZ     偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NIO    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 ASTS   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 DELL   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CMG    偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 NCLH   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 COIN   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CRWD   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 CIFR   偏向=NEUTRAL 评分=0.00  
+14:25:00 [INFO] yhs.detector:    入池 V      偏向=NEUTRAL 评分=0.00  
+14:26:25 [INFO] yhs.detector: 【阶段1】按 2026-12-14 的张数 × 权利金重新排名（71/71 只取到权利金，每只 1 次配额）：SPY(1→1, $2753M)、QQQ(2→2, $2909M)、NVDA(4→3, $3340M)、TSLA(6→4, $1209M)、MU(7→5, $2002M)、ANT(9→6, $867M)、AAPL(8→7, $622M)、MSFT(19→8, $814M)、AMD(16→9, $688M)、META(20→10, $515M)、SNDK(25→11, $729M)、ORCL(12→12, $316M)、AMZN(18→13, $307M)、AVGO(23→14, $391M)、GOOGL(22→15, $294M)、MRK(48→16, $622M)、TSM(37→17, $386M)、INTC(28→18, $203M)、MSTR(38→19, $224M)、SOXL(30→20, $146M)、TLT(17→21, $50M)、IREN(27→22, $80M)、PLTR(44→23, $152M)、BA(58→24, $214M)、NBIS(59→25, $214M)、NFLX(31→26, $94M)、GOOG(56→27, $171M)、GILD(98→28, $298M)、CRWV(40→29, $72M)、MRVL(55→30, $124M)、TQQQ(24→31, $45M)、EWC(77→32, $107M)、BMY(47→33, $51M)、NOW(66→34, $79M)、COIN(92→35, $119M)、DELL(84→36, $113M)、JPM(73→37, $74M)、WULF(39→38, $23M)、GME(43→39, $25M)、CRWD(96→40, $77M)、BE(87→41, $68M)、CSCO(83→42, $54M)、HOOD(68→43, $31M)、WMT(70→44, $31M)、RIOT(34→45, $11M)、SOFI(36→46, $12M)、SMCI(61→47, $19M)、BAC(62→48, $17M)、STLA(35→49, $7M)、RKLB(95→50, $26M)、CNQ(33→51, $41M)、RIVN(53→52, $9M)、ASTS(78→53, $22M)、HIMS(67→54, $13M)、V(99→55, $61M)、LAES(49→56, $7M)、CMG(85→57, $10M)、PFE(50→58, $6M)、APLD(86→59, $8M)、CIFR(97→60, $9M)
+14:26:25 [INFO] yhs.main: 【预算守卫】剩余配额 99927，本月剩余交易日 13，日预算约 7571 次 → 今日最多监控 82 只（上限 60）
+14:26:25 [INFO] yhs.main: 【标的池】按用户设定固定监控 50 只（预算守卫建议 60 只，不采用；剩余配额 99927）
+14:26:25 [INFO] yhs.main: 账户 B 监控 50 只：AAPL, AMD, AMZN, ANT, AVGO, BA, BAC, BE, BMY, COIN, CRWD, CRWV, CSCO, DELL, EWC, GILD, GME, GOOG, GOOGL, HOOD, INTC, IREN, JPM, META, MRK, MRVL, MSFT, MSTR, MU, NBIS, NFLX, NOW, NVDA, ORCL, PLTR, QQQ, RIOT, SMCI, SNDK, SOFI, SOXL, SPY, STLA, TLT, TQQQ, TSLA, TSLR, TSM, WMT, WULF
+14:26:25 [INFO] yhs.main: 账户 S 监控 50 只：AAPL, AMD, AMZN, ANT, AVGO, BA, BAC, BE, BMY, COIN, CRWD, CRWV, CSCO, DELL, EWC, GILD, GME, GOOG, GOOGL, HOOD, INTC, IREN, JPM, META, MRK, MRVL, MSFT, MSTR, MU, NBIS, NFLX, NOW, NVDA, ORCL, PLTR, QQQ, RIOT, SMCI, SNDK, SOFI, SOXL, SPY, STLA, TLT, TQQQ, TSLA, TSLR, TSM, WMT, WULF
+14:26:25 [INFO] yhs.main: 账户 A 监控 1 只：TSLR
+14:26:25 [INFO] yhs.main: 等待至 12-15 09:35 ET（等待开盘后第一个 Heatmap 快照），约 9 分钟
+14:26:25 [INFO] yhs.quote_stream: 【报价推送】中转模式：连 ws://127.0.0.1:8765/yhs-live（不直连上游）
+14:26:26 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
