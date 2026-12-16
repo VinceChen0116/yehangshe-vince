@@ -126,3 +126,6 @@
 21:00:51 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
 21:00:53 [INFO] yhs.stream_hub: 【中转】上游已连接（session b61d10f1-430b-46b4-92fb-ba86abc112bc）
 21:03:45 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 354959 行｜上游重连 6 次
+21:05:00 [INFO] websockets.server: server closing
+21:05:00 [INFO] websockets.server: server closed
+21:05:00 [INFO] yhs.stream_hub: 【中转】结束：收到 354959 行，上游重连 7 次，客户端连入 5 次
