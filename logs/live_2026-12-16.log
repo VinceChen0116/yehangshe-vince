@@ -207,3 +207,25 @@
 16:03:25 [INFO] yhs.trader: 【阶段4·平仓】P20261216-0006 ANT BUY_PUT | 原因 连续棘轮锁利 | 现货 129.76→128.35 | 期权 4.900→5.500 | ROI +12.2% | 峰值 +28.6% | 最大逆行 -10.2% | 盈亏 $+60.00
 16:03:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-16.csv
 16:06:21 [INFO] yhs.main: [11:06:21] 本轮完成：B 持仓 0；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 88314；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:11:21 [INFO] yhs.main: [11:11:21] 本轮完成：B 持仓 0；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 88255；下一轮 11:15:25；B 盯仓：推送 30 秒
+16:13:49 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:13:51 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:16:21 [INFO] yhs.main: [11:16:21] 本轮完成：B 持仓 0；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 88199；下一轮 11:20:25；B 盯仓：推送 30 秒
+16:19:55 [INFO] yhs.trader: 【阶段4·平仓】S20261216-0006 ANT BUY_PUT | 原因 现货锁利止盈 | 现货 129.76→127.00 | 期权 4.900→6.200 | ROI +26.5% | 峰值 +44.9% | 最大逆行 -10.2% | 盈亏 $+130.00
+16:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-16_S.csv
+16:20:49 [INFO] yhs.baseline: 【baseline·信号】GOOG SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 262.5(+11.5M) 跑道 1.56% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 256.40 目标 262.50
+16:20:49 [INFO] yhs.baseline: 【baseline·信号】GOOG SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 262.5(+11.5M) 跑道 1.56% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 256.40 目标 262.50
+16:21:22 [INFO] yhs.trader: 【Flow 记录】GOOG 无大单：O:GOOG290119C00360000 当日量 174 < OI 1,584（疑似平仓）
+16:21:25 [INFO] yhs.trader: 【阶段4·开仓】P20261216-0008 GOOG BUY_CALL | 行权价 257.50 到期 2026-12-18 | 现货 258.47 | 中间价 4.725 → 成本 4.900（按 ask 成交（bid 4.550 / ask 4.900）） | δ=0.551 γ=0.0395 | 定价来源=quote | 目标加速位 262.50
+16:21:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261216-0008 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 262.5(+11.5M) 跑道 1.56% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 256.40 目标 262.50
+16:21:25 [INFO] yhs.baseline: 【baseline·排序】11:21 本轮信号 1 个 → 开仓 GOOG(66)
+16:21:26 [INFO] yhs.trader: 【Flow 记录】GOOG 无大单：O:GOOG290119C00360000 当日量 174 < OI 1,584（疑似平仓）
+16:21:27 [INFO] yhs.trader: 【阶段4·开仓】S20261216-0008 GOOG BUY_CALL | 行权价 257.50 到期 2026-12-18 | 现货 258.47 | 中间价 4.725 → 成本 4.900（按 ask 成交（bid 4.550 / ask 4.900）） | δ=0.564 γ=0.0393 | 定价来源=quote | 目标加速位 262.50
+16:21:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261216-0008 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 66 | Call 墙 262.5(+11.5M) 跑道 1.56% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 256.40 目标 262.50
+16:21:27 [INFO] yhs.baseline: 【baseline·排序】11:21 本轮信号 1 个 → 开仓 GOOG(66)
+16:21:27 [INFO] yhs.main: [11:21:27] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 88107；下一轮 11:25:25；B 盯仓：推送 30 秒
+16:26:21 [INFO] yhs.main: [11:26:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 88047；下一轮 11:30:25；B 盯仓：推送 30 秒
+16:31:21 [INFO] yhs.main: [11:31:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 87994；下一轮 11:35:25；B 盯仓：推送 30 秒
+16:33:47 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:33:54 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:36:21 [INFO] yhs.main: [11:36:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 87907；下一轮 11:40:25；B 盯仓：推送 30 秒
