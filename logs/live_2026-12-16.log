@@ -89,3 +89,34 @@
 14:36:23 [WARNING] yhs.main: PCG 不在 Heatmap 服务范围（404），移出标的池
 14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 48 只，配额剩余 90131；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+14:41:21 [INFO] yhs.main: [09:41:21] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 48 只，配额剩余 89964；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:46:21 [INFO] yhs.main: [09:46:21] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 48 只，配额剩余 89791；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:50:57 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 92 | 天花板 182.5(+2.6M) 距 2.61% · 燃料 175(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 170(+1.7M) 空间 4.42% · R:R 2.94 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 180.52 目标 170.00
+14:50:57 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 92 | 天花板 182.5(+2.6M) 距 2.61% · 燃料 175(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 170(+1.7M) 空间 4.42% · R:R 2.94 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 180.52 目标 170.00
+14:51:22 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR270115P00185000 当日量 208 < OI 5,323（疑似平仓）
+14:51:25 [INFO] yhs.trader: 【阶段4·开仓】P20261216-0001 PLTR BUY_PUT | 行权价 177.50 到期 2026-12-18 | 现货 177.85 | 中间价 4.025 → 成本 4.150（按 ask 成交（bid 3.900 / ask 4.150）） | δ=0.416 γ=0.0381 | 定价来源=quote | 目标加速位 170.00
+14:51:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261216-0001 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 92 | 天花板 182.5(+2.6M) 距 2.61% · 燃料 175(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 170(+1.7M) 空间 4.42% · R:R 2.94 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 180.52 目标 170.00
+14:51:25 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 PLTR(92)
+14:51:26 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR270115P00185000 当日量 208 < OI 5,323（疑似平仓）
+14:51:27 [INFO] yhs.trader: 【阶段4·开仓】S20261216-0001 PLTR BUY_PUT | 行权价 177.50 到期 2026-12-18 | 现货 177.85 | 中间价 4.025 → 成本 4.150（按 ask 成交（bid 3.900 / ask 4.150）） | δ=0.416 γ=0.0381 | 定价来源=quote | 目标加速位 170.00
+14:51:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261216-0001 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 92 | 天花板 182.5(+2.6M) 距 2.61% · 燃料 175(-1.8M) · 路径负 1.8M / 正 0.0M · 目标 = 下方超大正节点 170(+1.7M) 空间 4.42% · R:R 2.94 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 180.52 目标 170.00
+14:51:27 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 PLTR(92)
+14:51:27 [INFO] yhs.main: [09:51:27] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 89671；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:56:21 [INFO] yhs.main: [09:56:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 89525；下一轮 10:00:25；B 盯仓：推送 30 秒
+15:01:21 [INFO] yhs.main: [10:01:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 89441；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:01:55 [INFO] yhs.trader: 【阶段4·平仓】P20261216-0001 PLTR BUY_PUT | 原因 初始止损 −22% | 现货 177.85→179.30 | 期权 4.150→3.150 | ROI -24.1% | 峰值 -3.6% | 最大逆行 -24.1% | 盈亏 $-100.00
+15:01:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-16.csv
+15:01:55 [INFO] yhs.trader: 【阶段4·平仓】S20261216-0001 PLTR BUY_PUT | 原因 初始止损 −22% | 现货 177.85→179.30 | 期权 4.150→3.150 | ROI -24.1% | 峰值 -3.6% | 最大逆行 -24.1% | 盈亏 $-100.00
+15:01:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-16_S.csv
+15:02:41 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:06:10 [INFO] yhs.baseline: 【baseline·信号】BAC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 45(+4.3M) 跑道 2.36% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.61 目标 45.00
+15:06:10 [INFO] yhs.baseline: 【baseline·信号】BAC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 45(+4.3M) 跑道 2.36% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.61 目标 45.00
+15:06:22 [INFO] yhs.trader: 【Flow 记录】BAC 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:06:25 [INFO] yhs.trader: 【阶段4·开仓】P20261216-0002 BAC BUY_CALL | 行权价 44.00 到期 2026-12-18 | 现货 43.96 | 中间价 0.545 → 成本 0.570（按 ask 成交（bid 0.520 / ask 0.570）） | δ=0.521 γ=0.2816 | 定价来源=quote | 目标加速位 45.00
+15:06:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261216-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 45(+4.3M) 跑道 2.36% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.61 目标 45.00
+15:06:26 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 BAC(70)
+15:06:26 [INFO] yhs.trader: 【Flow 记录】BAC 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+15:06:27 [INFO] yhs.trader: 【阶段4·开仓】S20261216-0002 BAC BUY_CALL | 行权价 44.00 到期 2026-12-18 | 现货 43.96 | 中间价 0.545 → 成本 0.570（按 ask 成交（bid 0.520 / ask 0.570）） | δ=0.515 γ=0.3031 | 定价来源=quote | 目标加速位 45.00
+15:06:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261216-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 45(+4.3M) 跑道 2.36% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.61 目标 45.00
+15:06:27 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 BAC(70)
+15:06:27 [INFO] yhs.main: [10:06:27] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 89332；下一轮 10:10:25；B 盯仓：推送 30 秒
