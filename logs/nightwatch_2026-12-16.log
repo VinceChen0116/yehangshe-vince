@@ -12,3 +12,16 @@
 20:24:06 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 · 现价 6986.73 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
 20:24:16 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6986.09 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
 20:25:01 [INFO] nightwatch_run: 【NW健康】units 480 报价覆盖 1.0 成交缺口 False 成交年龄 4.884469747543335s 连接 True 数据就绪 True 成交通道 bucket
+20:25:31 [INFO] nightwatch_run: 【NW倾向】待命 CALL 55 / PUT 0 · 现价 6985.81 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:25:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6985.81 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:27:32 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 · 现价 6986.01 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:27:42 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6985.3 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:27:52 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 · 现价 6986.11 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:27:57 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6986.11 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:28:17 [INFO] nightwatch_run: 【NW倾向】待命 CALL 55 / PUT 0 · 现价 6990.7 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:28:27 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6989.76 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:29:42 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 25 · 现价 6988.98 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:29:47 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 6988.98 | 阻挡：尚未进入美东15:30至收盘的方向观察窗口
+20:30:02 [INFO] nightwatch_run: 【NW倾向】中性 CALL 0 / PUT 0 · 现价 6989.76 | 阻挡：无
+20:30:02 [INFO] nightwatch_run: 【NW健康】units 988 报价覆盖 1.0 成交缺口 False 成交年龄 1.5970535278320312s 连接 True 数据就绪 True 成交通道 bucket
+20:30:07 [INFO] nightwatch_run: 【NW推送】中性 CALL 0 / PUT 0 · 现价 6989.69
