@@ -229,3 +229,30 @@
 16:33:47 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
 16:33:54 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 16:36:21 [INFO] yhs.main: [11:36:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 87907；下一轮 11:40:25；B 盯仓：推送 30 秒
+16:41:21 [INFO] yhs.main: [11:41:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 87853；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:45:52 [INFO] yhs.baseline: 【baseline·信号】CRWV SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 45(+1.5M) 跑道 2.47% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.56 目标 45.00
+16:45:52 [INFO] yhs.baseline: 【baseline·信号】CRWV SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 45(+1.5M) 跑道 2.47% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.56 目标 45.00
+16:46:22 [INFO] yhs.trader: 【Flow 记录】CRWV 无大单：O:CRWV261218C00043000 当日量 1,287 < OI 2,148（疑似平仓）
+16:46:25 [INFO] yhs.trader: 【阶段4·开仓】P20261216-0009 CRWV BUY_CALL | 行权价 44.00 到期 2026-12-18 | 现货 43.91 | 中间价 1.960 → 成本 2.040（按 ask 成交（bid 1.880 / ask 2.040）） | δ=0.553 γ=0.0799 | 定价来源=quote | 目标加速位 45.00
+16:46:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261216-0009 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 45(+1.5M) 跑道 2.47% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.56 目标 45.00
+16:46:25 [INFO] yhs.baseline: 【baseline·排序】11:46 本轮信号 1 个 → 开仓 CRWV(62)
+16:46:26 [INFO] yhs.trader: 【Flow 记录】CRWV 无大单：O:CRWV261218C00043000 当日量 1,287 < OI 2,148（疑似平仓）
+16:46:27 [INFO] yhs.trader: 【阶段4·开仓】S20261216-0009 CRWV BUY_CALL | 行权价 44.00 到期 2026-12-18 | 现货 43.91 | 中间价 1.960 → 成本 2.040（按 ask 成交（bid 1.880 / ask 2.040）） | δ=0.532 γ=0.0835 | 定价来源=quote | 目标加速位 45.00
+16:46:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261216-0009 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 45(+1.5M) 跑道 2.47% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 43.56 目标 45.00
+16:46:27 [INFO] yhs.baseline: 【baseline·排序】11:46 本轮信号 1 个 → 开仓 CRWV(62)
+16:46:27 [INFO] yhs.main: [11:46:27] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 48 只，配额剩余 87790；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:48:17 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:50:33 [INFO] yhs.baseline: 【baseline·信号】ANT CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 82 | 天花板 130(+4.9M) 距 1.03% · 燃料 128(-3.4M) · 路径负 3.4M / 正 1.4M · 目标 = 下方超大正节点 125(+9.2M) 空间 2.86% · R:R 2.16 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 130.39 目标 125.00
+16:50:33 [INFO] yhs.baseline: 【baseline·信号】ANT CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 82 | 天花板 130(+4.9M) 距 1.03% · 燃料 128(-3.4M) · 路径负 3.4M / 正 1.4M · 目标 = 下方超大正节点 125(+9.2M) 空间 2.86% · R:R 2.16 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 130.39 目标 125.00
+16:50:47 [INFO] yhs.baseline: 【baseline·候选未过】AMZN 跳板：几何与触发通过但评分 52 < 55（SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 52 | 踏板 247.5(+11.4M) 距 0.36% · 燃料 250(-22.0M) · 路径负 22.0M / 正 0.0M · 目标 = 上方超大正节点 252.5(+5.5M) 空间 1.65% · R:R 2.06 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 1 · 到期冲突 | 现货止损 246.42 目标 252.50）
+16:51:22 [INFO] yhs.trader: 【Flow 记录】ANT 有大单：Ask 侧大单 $71,500，合约当日量 3,270 ≥ OI 1,133（日内主动建仓）
+16:51:25 [INFO] yhs.trader: 【阶段4·开仓】P20261216-0010 ANT BUY_PUT | 行权价 129.00 到期 2026-12-18 | 现货 128.68 | 中间价 4.950 → 成本 5.000（按 ask 成交（bid 4.900 / ask 5.000）） | δ=0.495 γ=0.0342 | 定价来源=quote | 目标加速位 125.00
+16:51:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261216-0010 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 82 | 天花板 130(+4.9M) 距 1.03% · 燃料 128(-3.4M) · 路径负 3.4M / 正 1.4M · 目标 = 下方超大正节点 125(+9.2M) 空间 2.86% · R:R 2.16 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 130.39 目标 125.00
+16:51:25 [INFO] yhs.baseline: 【baseline·排序】11:51 本轮信号 1 个 → 开仓 ANT(82)
+16:51:26 [INFO] yhs.trader: 【Flow 记录】ANT 有大单：Ask 侧大单 $71,500，合约当日量 3,270 ≥ OI 1,133（日内主动建仓）
+16:51:27 [INFO] yhs.trader: 【阶段4·开仓】S20261216-0010 ANT BUY_PUT | 行权价 129.00 到期 2026-12-18 | 现货 128.68 | 中间价 4.950 → 成本 5.000（按 ask 成交（bid 4.900 / ask 5.000）） | δ=0.495 γ=0.0342 | 定价来源=quote | 目标加速位 125.00
+16:51:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261216-0010 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 82 | 天花板 130(+4.9M) 距 1.03% · 燃料 128(-3.4M) · 路径负 3.4M / 正 1.4M · 目标 = 下方超大正节点 125(+9.2M) 空间 2.86% · R:R 2.16 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 130.39 目标 125.00
+16:51:27 [INFO] yhs.baseline: 【baseline·排序】11:51 本轮信号 1 个 → 开仓 ANT(82)
+16:51:27 [INFO] yhs.main: [11:51:27] 本轮完成：B 持仓 3；S 持仓 3；A 持仓 0；监控 48 只，配额剩余 87690；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:56:21 [INFO] yhs.main: [11:56:21] 本轮完成：B 持仓 3；S 持仓 3；A 持仓 0；监控 48 只，配额剩余 87631；下一轮 12:00:25；B 盯仓：推送 30 秒
+17:01:21 [INFO] yhs.main: [12:01:21] 本轮完成：B 持仓 3；S 持仓 3；A 持仓 0；监控 48 只，配额剩余 87577；下一轮 12:05:25；B 盯仓：推送 30 秒
