@@ -283,3 +283,17 @@
 18:00:38 [INFO] yhs.baseline: 【baseline·候选未过】GOOGL 悬崖：几何与触发通过但评分 46 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 46 | 天花板 265(+7.3M) 距 0.63% · 燃料 262.5(-8.1M) · 路径负 8.1M / 正 0.0M · 目标 = 下方超大正节点 260(+5.5M) 空间 1.27% · R:R 1.37 | 环境 DISORDERED_WHIPSAW · 节点 DECAYING · 墙体 WHIPSAW · 共振 2 | 现货止损 265.79 目标 260.00）
 18:01:21 [INFO] yhs.main: [13:01:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86811；下一轮 13:05:25；B 盯仓：推送 30 秒
 18:06:21 [INFO] yhs.main: [13:06:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86728；下一轮 13:10:25；B 盯仓：推送 30 秒
+18:11:21 [INFO] yhs.main: [13:11:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86675；下一轮 13:15:25；B 盯仓：推送 30 秒
+18:16:21 [INFO] yhs.main: [13:16:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86620；下一轮 13:20:25；B 盯仓：推送 30 秒
+18:21:21 [INFO] yhs.main: [13:21:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86535；下一轮 13:25:25；B 盯仓：推送 30 秒
+18:26:21 [INFO] yhs.main: [13:26:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86482；下一轮 13:30:25；B 盯仓：推送 30 秒
+18:30:38 [INFO] yhs.baseline: 【baseline·信号】GOOGL CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 265(+11.1M) 距 0.63% · 燃料 262.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 260(+5.2M) 空间 1.27% · R:R 1.36 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 265.79 目标 260.00
+18:30:38 [INFO] yhs.baseline: 【baseline·信号】GOOGL CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 265(+11.1M) 距 0.63% · 燃料 262.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 260(+5.2M) 空间 1.27% · R:R 1.36 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 265.79 目标 260.00
+18:31:22 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+18:31:25 [INFO] yhs.trader: 【阶段4·放弃】GOOGL O:GOOGL261216P00262500 买卖价差 11%（bid 0.34 / ask 0.38）> 10%，不开仓
+18:31:25 [INFO] yhs.baseline: 【baseline·排序】13:31 本轮信号 1 个 → 开仓 无
+18:31:26 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+18:31:27 [INFO] yhs.trader: 【阶段4·放弃】GOOGL O:GOOGL261216P00262500 买卖价差 11%（bid 0.34 / ask 0.38）> 10%，不开仓
+18:31:27 [INFO] yhs.baseline: 【baseline·排序】13:31 本轮信号 1 个 → 开仓 无
+18:31:27 [INFO] yhs.main: [13:31:27] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86421；下一轮 13:35:25；B 盯仓：推送 30 秒
+18:36:21 [INFO] yhs.main: [13:36:21] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 48 只，配额剩余 86333；下一轮 13:40:25；B 盯仓：推送 30 秒
