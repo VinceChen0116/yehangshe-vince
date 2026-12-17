@@ -819,3 +819,24 @@
 | 11:46 | CRWV 44C 逼空 | 3 | 13:46 | STRUCTURE_TARGET | +90 | 无存档 |
 
 逼空 B / C / 燃料拦下的信号：当天没有 Heatmap 存档（11/17 起每晚存档暂停），未统计；候选规则列同样不可用。
+
+## 2026-12-17
+
+实盘 12 笔，合计 $-616.00（胜率 42%）
+
+| 开仓 | 交易 | 张数 | 平仓 | 原因 | 盈亏 | 候选规则触发 |
+|---|---|---|---|---|---|---|
+| 09:51 | META 710C 跳板 | 1 | 09:58 | RATCHET_SOFT_STOP | -140 | 无存档 |
+| 09:51 | AMZN 257.5C 逼空 | 3 | 10:03 | TRAILING_STOP | +69 | 无存档 |
+| 09:56 | AVGO 380C 逼空 | 1 | 10:14 | TRAILING_STOP | +25 | 无存档 |
+| 10:01 | GOOGL 275C 逼空 | 2 | 10:15 | TRAILING_STOP | +50 | 无存档 |
+| 10:56 | QCOM 165P 悬崖 | 2 | 11:13 | INITIAL_STOP_LOSS | -124 | 无存档 |
+| 11:16 | JPM 300P 悬崖 | 2 | 11:23 | INITIAL_STOP_LOSS | -130 | 无存档 |
+| 10:56 | GOOGL 277.5C 逼空 | 2 | 11:25 | TRAILING_STOP | +70 | 无存档 |
+| 11:56 | NVDA 136C 跳板 | 2 | 12:14 | DEAD_MOMENTUM_TRUNCATE_10M | -98 | 无存档 |
+| 12:01 | JPM 300P 悬崖 | 3 | 12:29 | THETA_STAGNATION_TRUNCATE_25M | -120 | 无存档 |
+| 13:41 | GOOG 275C 逼空 | 2 | 14:06 | THETA_STAGNATION_TRUNCATE_25M | -104 | 无存档 |
+| 13:51 | AAPL 327.5P 悬崖 | 4 | 14:08 | TRAILING_STOP | +24 | 无存档 |
+| 14:26 | QCOM 165P 悬崖 | 3 | 14:44 | DEAD_MOMENTUM_TRUNCATE_10M | -138 | 无存档 |
+
+逼空 B / C / 燃料拦下的信号：当天没有 Heatmap 存档（11/17 起每晚存档暂停），未统计；候选规则列同样不可用。
