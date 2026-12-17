@@ -90,3 +90,53 @@
 14:36:17 [WARNING] yhs.main: MPT 不在 Heatmap 服务范围（404），移出标的池
 14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 80061；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+14:41:20 [INFO] yhs.main: [09:41:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 79900；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:46:20 [INFO] yhs.main: [09:46:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 79747；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:50:38 [INFO] yhs.baseline: 【baseline·信号】META SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 94 | 踏板 705(+25.5M) 距 0.54% · 燃料 725(-41.1M) · 路径负 137.8M / 正 2.3M · 目标 = 上方超大正节点 735(+15.3M) 空间 3.69% · R:R 4.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 702.87 目标 735.00
+14:50:38 [INFO] yhs.baseline: 【baseline·信号】META SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 94 | 踏板 705(+25.5M) 距 0.54% · 燃料 725(-41.1M) · 路径负 137.8M / 正 2.3M · 目标 = 上方超大正节点 735(+15.3M) 空间 3.69% · R:R 4.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 702.87 目标 735.00
+14:50:39 [INFO] yhs.baseline: 【baseline·信号】AMZN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 260(+29.1M) 跑道 1.27% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 254.68 目标 260.00
+14:50:39 [INFO] yhs.baseline: 【baseline·信号】AMZN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 260(+29.1M) 跑道 1.27% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 254.68 目标 260.00
+14:51:21 [INFO] yhs.trader: 【Flow 记录】META 有大单：Ask 侧大单 $62,535，合约当日量 87 ≥ OI 8（日内主动建仓）
+14:51:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0001 META BUY_CALL | 行权价 710.00 到期 2026-12-18 | 现货 708.85 | 中间价 9.625 → 成本 9.800（按 ask 成交（bid 9.450 / ask 9.800）） | δ=0.383 γ=0.0168 | 定价来源=quote | 目标加速位 735.00
+14:51:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0001 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 94 | 踏板 705(+25.5M) 距 0.54% · 燃料 725(-41.1M) · 路径负 137.8M / 正 2.3M · 目标 = 上方超大正节点 735(+15.3M) 空间 3.69% · R:R 4.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 702.87 目标 735.00
+14:51:25 [INFO] yhs.trader: 【Flow 记录】AMZN 无大单：O:AMZN270319C00250000 当日量 34 < OI 11,340（疑似平仓）
+14:51:27 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0002 AMZN BUY_CALL | 行权价 257.50 到期 2026-12-18 | 现货 256.73 | 中间价 2.185 → 成本 2.250（按 ask 成交（bid 2.120 / ask 2.250）） | δ=0.415 γ=0.0574 | 定价来源=quote | 目标加速位 260.00
+14:51:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 260(+29.1M) 跑道 1.27% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 254.68 目标 260.00
+14:51:27 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 2 个 → 开仓 META(94)、AMZN(84)
+14:51:28 [INFO] yhs.trader: 【Flow 记录】META 有大单：Ask 侧大单 $62,535，合约当日量 87 ≥ OI 8（日内主动建仓）
+14:51:29 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0001 META BUY_CALL | 行权价 710.00 到期 2026-12-18 | 现货 708.85 | 中间价 9.625 → 成本 9.800（按 ask 成交（bid 9.450 / ask 9.800）） | δ=0.383 γ=0.0168 | 定价来源=quote | 目标加速位 735.00
+14:51:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0001 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 94 | 踏板 705(+25.5M) 距 0.54% · 燃料 725(-41.1M) · 路径负 137.8M / 正 2.3M · 目标 = 上方超大正节点 735(+15.3M) 空间 3.69% · R:R 4.38 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 702.87 目标 735.00
+14:51:31 [INFO] yhs.trader: 【Flow 记录】AMZN 无大单：O:AMZN270319C00250000 当日量 34 < OI 11,340（疑似平仓）
+14:51:32 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0002 AMZN BUY_CALL | 行权价 257.50 到期 2026-12-18 | 现货 256.73 | 中间价 2.185 → 成本 2.250（按 ask 成交（bid 2.120 / ask 2.250）） | δ=0.415 γ=0.0574 | 定价来源=quote | 目标加速位 260.00
+14:51:32 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 260(+29.1M) 跑道 1.27% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 254.68 目标 260.00
+14:51:32 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 2 个 → 开仓 META(94)、AMZN(84)
+14:51:32 [INFO] yhs.main: [09:51:32] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 79566；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:55:41 [INFO] yhs.baseline: 【baseline·信号】AVGO SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 385(+25.3M) 跑道 1.66% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 375.67 目标 385.00
+14:55:41 [INFO] yhs.baseline: 【baseline·信号】AVGO SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 385(+25.3M) 跑道 1.66% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 375.67 目标 385.00
+14:56:21 [INFO] yhs.trader: 【Flow 记录】AVGO 无大单：O:AVGO270115C00350000 当日量 181 < OI 10,778（疑似平仓）
+14:56:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0003 AVGO BUY_CALL | 行权价 380.00 到期 2026-12-18 | 现货 378.70 | 中间价 6.750 → 成本 6.950（按 ask 成交（bid 6.550 / ask 6.950）） | δ=0.367 γ=0.0246 | 定价来源=quote | 目标加速位 385.00
+14:56:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 385(+25.3M) 跑道 1.66% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 375.67 目标 385.00
+14:56:24 [INFO] yhs.baseline: 【baseline·排序】09:56 本轮信号 1 个 → 开仓 AVGO(84)
+14:56:25 [INFO] yhs.trader: 【Flow 记录】AVGO 无大单：O:AVGO270115C00350000 当日量 181 < OI 10,778（疑似平仓）
+14:56:26 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0003 AVGO BUY_CALL | 行权价 380.00 到期 2026-12-18 | 现货 378.70 | 中间价 6.750 → 成本 6.950（按 ask 成交（bid 6.550 / ask 6.950）） | δ=0.367 γ=0.0246 | 定价来源=quote | 目标加速位 385.00
+14:56:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 385(+25.3M) 跑道 1.66% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 375.67 目标 385.00
+14:56:26 [INFO] yhs.baseline: 【baseline·排序】09:56 本轮信号 1 个 → 开仓 AVGO(84)
+14:56:26 [INFO] yhs.main: [09:56:26] 本轮完成：B 持仓 3；S 持仓 3；A 持仓 0；监控 47 只，配额剩余 79423；下一轮 10:00:25；B 盯仓：推送 30 秒
+14:58:25 [INFO] yhs.trader: 【阶段4·平仓】P20261217-0001 META BUY_CALL | 原因 棘轮软止损 | 现货 708.85→708.15 | 期权 9.800→8.400 | ROI -14.3% | 峰值 +8.2% | 最大逆行 -14.3% | 盈亏 $-140.00
+14:58:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17.csv
+14:58:25 [INFO] yhs.trader: 【阶段4·平仓】S20261217-0001 META BUY_CALL | 原因 棘轮软止损 | 现货 708.85→708.15 | 期权 9.800→8.400 | ROI -14.3% | 峰值 +7.7% | 最大逆行 -14.3% | 盈亏 $-140.00
+14:58:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17_S.csv
+15:00:35 [INFO] yhs.baseline: 【baseline·信号】GOOGL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 285(+4.4M) 跑道 3.39% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 273.44 目标 285.00
+15:00:35 [INFO] yhs.baseline: 【baseline·信号】GOOGL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 285(+4.4M) 跑道 3.39% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 273.44 目标 285.00
+15:01:21 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：O:GOOGL270617C00270000 当日量 84 < OI 2,282（疑似平仓）
+15:01:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0004 GOOGL BUY_CALL | 行权价 275.00 到期 2026-12-18 | 现货 275.64 | 中间价 3.425 → 成本 3.500（按 ask 成交（bid 3.350 / ask 3.500）） | δ=0.526 γ=0.0486 | 定价来源=quote | 目标加速位 285.00
+15:01:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0004 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 285(+4.4M) 跑道 3.39% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 273.44 目标 285.00
+15:01:24 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 GOOGL(62)
+15:01:25 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：O:GOOGL270617C00270000 当日量 84 < OI 2,282（疑似平仓）
+15:01:26 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0004 GOOGL BUY_CALL | 行权价 275.00 到期 2026-12-18 | 现货 275.64 | 中间价 3.425 → 成本 3.500（按 ask 成交（bid 3.350 / ask 3.500）） | δ=0.526 γ=0.0486 | 定价来源=quote | 目标加速位 285.00
+15:01:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0004 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 62 | Call 墙 285(+4.4M) 跑道 3.39% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 273.44 目标 285.00
+15:01:26 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 GOOGL(62)
+15:01:26 [INFO] yhs.main: [10:01:26] 本轮完成：B 持仓 3；S 持仓 3；A 持仓 0；监控 47 只，配额剩余 79306；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:03:55 [INFO] yhs.trader: 【阶段4·平仓】P20261217-0002 AMZN BUY_CALL | 原因 连续棘轮锁利 | 现货 256.73→257.16 | 期权 2.250→2.480 | ROI +10.2% | 峰值 +21.3% | 最大逆行 -14.7% | 盈亏 $+69.00
+15:03:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17.csv
+15:06:20 [INFO] yhs.main: [10:06:20] 本轮完成：B 持仓 2；S 持仓 3；A 持仓 0；监控 47 只，配额剩余 79169；下一轮 10:10:25；B 盯仓：推送 30 秒
