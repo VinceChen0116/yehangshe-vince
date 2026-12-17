@@ -385,3 +385,49 @@
 19:06:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17.csv
 19:06:56 [INFO] yhs.trader: 【阶段4·平仓】S20261217-0010 GOOG BUY_CALL | 原因 25 分钟滞涨截断 | 现货 275.38→275.16 | 期权 3.200→2.690 | ROI -15.9% | 峰值 -3.1% | 最大逆行 -16.2% | 盈亏 $-102.00
 19:06:56 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17_S.csv
+19:08:55 [INFO] yhs.trader: 【阶段4·平仓】P20261217-0011 AAPL BUY_PUT | 原因 连续棘轮锁利 | 现货 328.74→328.63 | 期权 1.700→1.760 | ROI +3.5% | 峰值 +12.9% | 最大逆行 -9.4% | 盈亏 $+24.00
+19:08:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17.csv
+19:09:25 [INFO] yhs.trader: 【阶段4·平仓】S20261217-0011 AAPL BUY_PUT | 原因 连续棘轮锁利 | 现货 328.74→328.65 | 期权 1.700→1.750 | ROI +2.9% | 峰值 +12.9% | 最大逆行 -9.4% | 盈亏 $+20.00
+19:09:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-17_S.csv
+19:11:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 86 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:11:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 86 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:11:21 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:11:24 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 27%（bid 2.75 / ask 3.60）> 10%，不开仓
+19:11:24 [INFO] yhs.baseline: 【baseline·排序】14:11 本轮信号 1 个 → 开仓 无
+19:11:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:11:26 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 27%（bid 2.75 / ask 3.60）> 10%，不开仓
+19:11:26 [INFO] yhs.baseline: 【baseline·排序】14:11 本轮信号 1 个 → 开仓 无
+19:11:26 [INFO] yhs.main: [14:11:26] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 97586；下一轮 14:15:25；B 盯仓：推送 30 秒
+19:16:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:16:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:16:21 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:16:24 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 27%（bid 2.75 / ask 3.60）> 10%，不开仓
+19:16:24 [INFO] yhs.baseline: 【baseline·排序】14:16 本轮信号 1 个 → 开仓 无
+19:16:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:16:26 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 27%（bid 2.75 / ask 3.60）> 10%，不开仓
+19:16:26 [INFO] yhs.baseline: 【baseline·排序】14:16 本轮信号 1 个 → 开仓 无
+19:16:26 [INFO] yhs.main: [14:16:26] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 97514；下一轮 14:20:25；B 盯仓：推送 30 秒
+19:21:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 86 | 天花板 167.5(+1.4M) 距 1.07% · 燃料 165(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.46% · R:R 2.53 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:21:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 86 | 天花板 167.5(+1.4M) 距 1.07% · 燃料 165(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.46% · R:R 2.53 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:21:21 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:21:24 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00165000 买卖价差 18%（bid 1.85 / ask 2.21）> 10%，不开仓
+19:21:24 [INFO] yhs.baseline: 【baseline·排序】14:21 本轮信号 1 个 → 开仓 无
+19:21:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:21:26 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00165000 买卖价差 18%（bid 1.85 / ask 2.21）> 10%，不开仓
+19:21:26 [INFO] yhs.baseline: 【baseline·排序】14:21 本轮信号 1 个 → 开仓 无
+19:21:26 [INFO] yhs.main: [14:21:26] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 97432；下一轮 14:25:25；B 盯仓：推送 30 秒
+19:24:22 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:24:25 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:26:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 1.10% · 燃料 165(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.43% · R:R 2.45 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:26:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 1.10% · 燃料 165(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.43% · R:R 2.45 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:26:21 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:26:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0012 QCOM BUY_PUT | 行权价 165.00 到期 2026-12-18 | 现货 165.68 | 中间价 2.070 → 成本 2.170（按 ask 成交（bid 1.970 / ask 2.170）） | δ=0.436 γ=0.0651 | 定价来源=quote | 目标加速位 160.00
+19:26:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0012 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 1.10% · 燃料 165(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.43% · R:R 2.45 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:26:24 [INFO] yhs.baseline: 【baseline·排序】14:26 本轮信号 1 个 → 开仓 QCOM(78)
+19:26:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:26:26 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0012 QCOM BUY_PUT | 行权价 165.00 到期 2026-12-18 | 现货 165.68 | 中间价 2.070 → 成本 2.170（按 ask 成交（bid 1.970 / ask 2.170）） | δ=0.436 γ=0.0651 | 定价来源=quote | 目标加速位 160.00
+19:26:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0012 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 167.5(+1.4M) 距 1.10% · 燃料 165(-2.7M) · 路径负 2.7M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.43% · R:R 2.45 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 168.00 目标 160.00
+19:26:26 [INFO] yhs.baseline: 【baseline·排序】14:26 本轮信号 1 个 → 开仓 QCOM(78)
+19:26:26 [INFO] yhs.main: [14:26:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 97365；下一轮 14:30:25；B 盯仓：推送 30 秒
+19:31:20 [INFO] yhs.main: [14:31:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 97287；下一轮 14:35:25；B 盯仓：推送 30 秒
+19:36:20 [INFO] yhs.main: [14:36:20] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 97203；下一轮 14:40:25；B 盯仓：推送 30 秒
