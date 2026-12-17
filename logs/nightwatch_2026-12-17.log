@@ -68,3 +68,20 @@
 20:50:03 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 45 / PUT 0 · 近价参考 7185C · 现价 7182.62 | 阻挡：无
 20:50:03 [INFO] nightwatch_run: 【NW健康】units 2994 报价覆盖 1.0 成交缺口 False 成交年龄 4.325205087661743s 连接 True 数据就绪 True 成交通道 bucket
 20:50:08 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 45 / PUT 0 · 近价参考 7185C · 现价 7182.62
+20:50:13 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7180P · 现价 7177.68 | 阻挡：无
+20:50:18 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 55 · 近价参考 7180P · 现价 7177.68
+20:50:24 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 形态：A形反转 · 近价参考 7175P · 现价 7174.39 | 阻挡：无
+20:50:29 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 形态：A形反转 · 近价参考 7175P · 现价 7174.39 | 阻挡：无
+20:50:34 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 近价参考 7175P · 现价 7175.52 | 阻挡：无
+20:50:49 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 55 · 形态：顺势延续 · 近价参考 7175P · 现价 7175.48 | 阻挡：无
+20:51:39 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 形态：顺势延续 · 近价参考 7175P · 现价 7175.04 | 阻挡：无
+20:52:29 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 30 · 近价参考 7175P · 现价 7174.27 | 阻挡：无
+20:54:10 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 40 / PUT 15 · 证据分歧 · 形态：顺势延续 · 近价参考 7180C · 现价 7179.14 | 阻挡：无
+20:54:15 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 40 / PUT 15 · 证据分歧 · 形态：顺势延续 · 近价参考 7180C · 现价 7179.93
+20:54:25 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 40 / PUT 0 · 形态：顺势延续 · 近价参考 7180C · 现价 7181.35 | 阻挡：无
+20:54:35 [INFO] nightwatch_run: 【NW倾向】偏空 PUT CALL 0 / PUT 40 · 近价参考 7180P · 现价 7179.8 | 阻挡：无
+20:54:40 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 40 · 近价参考 7180P · 现价 7179.8
+20:54:51 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 40 / PUT 15 · 证据分歧 · 形态：顺势延续 · 近价参考 7185C · 现价 7183.13 | 阻挡：无
+20:54:56 [INFO] nightwatch_run: 【NW推送】偏多 CALL CALL 40 / PUT 15 · 证据分歧 · 形态：顺势延续 · 近价参考 7185C · 现价 7183.13
+20:55:01 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 55 / PUT 0 · 近价参考 7180C · 现价 7182.38 | 阻挡：无
+20:55:01 [INFO] nightwatch_run: 【NW健康】units 3503 报价覆盖 1.0 成交缺口 False 成交年龄 4.595980405807495s 连接 True 数据就绪 True 成交通道 bucket
