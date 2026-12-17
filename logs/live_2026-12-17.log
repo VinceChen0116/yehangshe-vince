@@ -168,3 +168,28 @@
 15:36:20 [INFO] yhs.main: [10:36:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 78684；下一轮 10:40:25；B 盯仓：推送 30 秒
 15:41:20 [INFO] yhs.main: [10:41:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 78609；下一轮 10:45:25；B 盯仓：推送 30 秒
 15:43:36 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:46:20 [INFO] yhs.main: [10:46:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 78530；下一轮 10:50:25；B 盯仓：推送 30 秒
+15:51:20 [INFO] yhs.main: [10:51:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 78443；下一轮 10:55:25；B 盯仓：推送 30 秒
+15:55:35 [INFO] yhs.baseline: 【baseline·信号】GOOGL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 94 | Call 墙 285(+6.9M) 跑道 2.61% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 275.52 目标 285.00
+15:55:35 [INFO] yhs.baseline: 【baseline·信号】GOOGL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 94 | Call 墙 285(+6.9M) 跑道 2.61% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 275.52 目标 285.00
+15:56:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.3M) 距 1.46% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.09% · R:R 2.06 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 167.57 目标 160.00
+15:56:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.3M) 距 1.46% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.09% · R:R 2.06 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 167.57 目标 160.00
+15:56:21 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：O:GOOGL261231C00272500 当日量 398 < OI 948（疑似平仓）
+15:56:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0005 GOOGL BUY_CALL | 行权价 277.50 到期 2026-12-18 | 现货 277.75 | 中间价 3.025 → 成本 3.100（按 ask 成交（bid 2.950 / ask 3.100）） | δ=0.463 γ=0.0518 | 定价来源=quote | 目标加速位 285.00
+15:56:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 94 | Call 墙 285(+6.9M) 跑道 2.61% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 275.52 目标 285.00
+15:56:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+15:56:27 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0006 QCOM BUY_PUT | 行权价 165.00 到期 2026-12-18 | 现货 165.09 | 中间价 2.665 → 成本 2.790（按 ask 成交（bid 2.540 / ask 2.790）） | δ=0.436 γ=0.0617 | 定价来源=quote | 目标加速位 160.00
+15:56:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0006 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.3M) 距 1.46% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.09% · R:R 2.06 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 167.57 目标 160.00
+15:56:27 [INFO] yhs.baseline: 【baseline·排序】10:56 本轮信号 2 个 → 开仓 GOOGL(94)、QCOM(64)
+15:56:28 [INFO] yhs.trader: 【Flow 记录】GOOGL 无大单：O:GOOGL261231C00272500 当日量 398 < OI 948（疑似平仓）
+15:56:29 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0005 GOOGL BUY_CALL | 行权价 277.50 到期 2026-12-18 | 现货 277.75 | 中间价 3.025 → 成本 3.100（按 ask 成交（bid 2.950 / ask 3.100）） | δ=0.463 γ=0.0518 | 定价来源=quote | 目标加速位 285.00
+15:56:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 94 | Call 墙 285(+6.9M) 跑道 2.61% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 275.52 目标 285.00
+15:56:31 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+15:56:32 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0006 QCOM BUY_PUT | 行权价 165.00 到期 2026-12-18 | 现货 165.09 | 中间价 2.665 → 成本 2.790（按 ask 成交（bid 2.540 / ask 2.790）） | δ=0.507 γ=0.0627 | 定价来源=quote | 目标加速位 160.00
+15:56:32 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0006 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.3M) 距 1.46% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.7M) 空间 3.09% · R:R 2.06 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 167.57 目标 160.00
+15:56:32 [INFO] yhs.baseline: 【baseline·排序】10:56 本轮信号 2 个 → 开仓 GOOGL(94)、QCOM(64)
+15:56:32 [INFO] yhs.main: [10:56:32] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 78346；下一轮 11:00:25；B 盯仓：推送 30 秒
+15:56:32 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+15:56:34 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:01:20 [INFO] yhs.main: [11:01:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 78274；下一轮 11:05:25；B 盯仓：推送 30 秒
+16:06:20 [INFO] yhs.main: [11:06:20] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 78188；下一轮 11:10:25；B 盯仓：推送 30 秒
