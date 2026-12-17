@@ -265,3 +265,12 @@
 17:01:32 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 22%（bid 3.05 / ask 3.80）> 10%，不开仓
 17:01:32 [INFO] yhs.baseline: 【baseline·排序】12:01 本轮信号 2 个 → 开仓 JPM(74)
 17:01:32 [INFO] yhs.main: [12:01:32] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 99320；下一轮 12:05:25；B 盯仓：推送 30 秒
+17:06:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.4M) 距 0.99% · 燃料 165(-2.4M) · 路径负 2.4M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.53% · R:R 2.72 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 168.00 目标 160.00
+17:06:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.4M) 距 0.99% · 燃料 165(-2.4M) · 路径负 2.4M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.53% · R:R 2.72 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 168.00 目标 160.00
+17:06:21 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:06:24 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 22%（bid 3.05 / ask 3.80）> 10%，不开仓
+17:06:24 [INFO] yhs.baseline: 【baseline·排序】12:06 本轮信号 1 个 → 开仓 无
+17:06:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:06:26 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 22%（bid 3.05 / ask 3.80）> 10%，不开仓
+17:06:26 [INFO] yhs.baseline: 【baseline·排序】12:06 本轮信号 1 个 → 开仓 无
+17:06:26 [INFO] yhs.main: [12:06:26] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 99235；下一轮 12:10:25；B 盯仓：推送 30 秒
