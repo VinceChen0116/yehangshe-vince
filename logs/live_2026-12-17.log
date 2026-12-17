@@ -233,3 +233,35 @@
 16:33:55 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
 16:33:58 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 16:36:20 [INFO] yhs.main: [11:36:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 99675；下一轮 11:40:25；B 盯仓：推送 30 秒
+16:41:20 [INFO] yhs.main: [11:41:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 99617；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:46:20 [INFO] yhs.main: [11:46:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 99563；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:51:20 [INFO] yhs.main: [11:51:20] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 47 只，配额剩余 99469；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:51:48 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:55:27 [INFO] yhs.baseline: 【baseline·信号】NVDA SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 136(+8.4M) 距 0.33% · 燃料 140(-13.1M) · 路径负 14.9M / 正 1.3M · 目标 = 上方超大正节点 141(+8.0M) 空间 3.34% · R:R 4.17 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 135.36 目标 141.00
+16:55:27 [INFO] yhs.baseline: 【baseline·信号】NVDA SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 136(+8.4M) 距 0.33% · 燃料 140(-13.1M) · 路径负 14.9M / 正 1.3M · 目标 = 上方超大正节点 141(+8.0M) 空间 3.34% · R:R 4.17 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 135.36 目标 141.00
+16:56:21 [INFO] yhs.trader: 【Flow 记录】NVDA 有大单：Ask 侧大单 $57,600，合约当日量 51,669 ≥ OI 28,342（日内主动建仓）
+16:56:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0008 NVDA BUY_CALL | 行权价 136.00 到期 2026-12-18 | 现货 136.45 | 中间价 2.850 → 成本 2.860（按 ask 成交（bid 2.840 / ask 2.860）） | δ=0.502 γ=0.0627 | 定价来源=quote | 目标加速位 141.00
+16:56:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0008 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 136(+8.4M) 距 0.33% · 燃料 140(-13.1M) · 路径负 14.9M / 正 1.3M · 目标 = 上方超大正节点 141(+8.0M) 空间 3.34% · R:R 4.17 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 135.36 目标 141.00
+16:56:24 [INFO] yhs.baseline: 【baseline·排序】11:56 本轮信号 1 个 → 开仓 NVDA(66)
+16:56:25 [INFO] yhs.trader: 【Flow 记录】NVDA 有大单：Ask 侧大单 $57,600，合约当日量 51,669 ≥ OI 28,342（日内主动建仓）
+16:56:26 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0008 NVDA BUY_CALL | 行权价 136.00 到期 2026-12-18 | 现货 136.45 | 中间价 2.850 → 成本 2.860（按 ask 成交（bid 2.840 / ask 2.860）） | δ=0.502 γ=0.0627 | 定价来源=quote | 目标加速位 141.00
+16:56:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0008 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 66 | 踏板 136(+8.4M) 距 0.33% · 燃料 140(-13.1M) · 路径负 14.9M / 正 1.3M · 目标 = 上方超大正节点 141(+8.0M) 空间 3.34% · R:R 4.17 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 135.36 目标 141.00
+16:56:26 [INFO] yhs.baseline: 【baseline·排序】11:56 本轮信号 1 个 → 开仓 NVDA(66)
+16:56:26 [INFO] yhs.main: [11:56:26] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 47 只，配额剩余 99405；下一轮 12:00:25；B 盯仓：推送 30 秒
+17:01:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 168.00 目标 160.00
+17:01:15 [INFO] yhs.baseline: 【baseline·信号】QCOM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 167.5(+1.4M) 距 0.98% · 燃料 165(-2.3M) · 路径负 2.3M / 正 0.0M · 目标 = 下方超大正节点 160(+1.6M) 空间 3.54% · R:R 2.77 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 168.00 目标 160.00
+17:01:17 [INFO] yhs.baseline: 【baseline·信号】JPM CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 300(+4.6M) 距 0.11% · 燃料 297.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 295(+3.9M) 空间 1.56% · R:R 1.95 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 302.07 目标 295.00
+17:01:17 [INFO] yhs.baseline: 【baseline·信号】JPM CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 300(+4.6M) 距 0.11% · 燃料 297.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 295(+3.9M) 空间 1.56% · R:R 1.95 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 302.07 目标 295.00
+17:01:21 [INFO] yhs.trader: 【Flow 记录】JPM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:01:24 [INFO] yhs.trader: 【阶段4·开仓】P20261217-0009 JPM BUY_PUT | 行权价 300.00 到期 2026-12-18 | 现货 299.67 | 中间价 2.340 → 成本 2.410（按 ask 成交（bid 2.270 / ask 2.410）） | δ=0.576 γ=0.0701 | 定价来源=quote | 目标加速位 295.00
+17:01:24 [INFO] yhs.baseline: 【baseline·开仓依据】P20261217-0009 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 300(+4.6M) 距 0.11% · 燃料 297.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 295(+3.9M) 空间 1.56% · R:R 1.95 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 302.07 目标 295.00
+17:01:25 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:01:27 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 22%（bid 3.05 / ask 3.80）> 10%，不开仓
+17:01:27 [INFO] yhs.baseline: 【baseline·排序】12:01 本轮信号 2 个 → 开仓 JPM(74)
+17:01:28 [INFO] yhs.trader: 【Flow 记录】JPM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:01:29 [INFO] yhs.trader: 【阶段4·开仓】S20261217-0009 JPM BUY_PUT | 行权价 300.00 到期 2026-12-18 | 现货 299.67 | 中间价 2.340 → 成本 2.410（按 ask 成交（bid 2.270 / ask 2.410）） | δ=0.516 γ=0.0722 | 定价来源=quote | 目标加速位 295.00
+17:01:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261217-0009 CLIFF_STRUCTURE/REJECTION_DROP 评分 74 | 天花板 300(+4.6M) 距 0.11% · 燃料 297.5(-7.6M) · 路径负 7.6M / 正 0.0M · 目标 = 下方超大正节点 295(+3.9M) 空间 1.56% · R:R 1.95 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 302.07 目标 295.00
+17:01:31 [INFO] yhs.trader: 【Flow 记录】QCOM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:01:32 [INFO] yhs.trader: 【阶段4·放弃】QCOM O:QCOM261218P00167500 买卖价差 22%（bid 3.05 / ask 3.80）> 10%，不开仓
+17:01:32 [INFO] yhs.baseline: 【baseline·排序】12:01 本轮信号 2 个 → 开仓 JPM(74)
+17:01:32 [INFO] yhs.main: [12:01:32] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 47 只，配额剩余 99320；下一轮 12:05:25；B 盯仓：推送 30 秒
