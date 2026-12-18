@@ -189,3 +189,4 @@
 20:59:46 [INFO] nightwatch_run: 【NW推送】偏空 PUT CALL 0 / PUT 30 · 近价参考 7305P · 现价 7304.71
 21:00:02 [INFO] nightwatch_run: 【NW倾向】待命 CALL 0 / PUT 0 · 现价 7301.05 | 阻挡：当前不在美股正常交易时段
 21:00:02 [INFO] nightwatch_run: 【NW健康】units 4965 报价覆盖 1.0 成交缺口 False 成交年龄 4.3966169357299805s 连接 True 数据就绪 False 成交通道 bucket
+21:02:03 [INFO] nightwatch_run: 收盘，已停止分享版工作台；本进程 units 4965；最后方向 STAND_BY
