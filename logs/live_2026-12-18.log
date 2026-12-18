@@ -243,3 +243,30 @@
 17:06:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261218-0007 SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 70 | 踏板 790(+48.9M) 距 0.62% · 燃料 800(-92.6M) · 路径负 92.6M / 正 0.0M · 目标 = 上方超大正节点 805(+26.9M) 空间 1.27% · R:R 1.39 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 0 · 到期冲突 | 现货止损 787.62 目标 805.00
 17:06:29 [INFO] yhs.baseline: 【baseline·排序】12:06 本轮信号 1 个 → 开仓 MU(70)
 17:06:29 [INFO] yhs.main: [12:06:29] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89003；下一轮 12:10:25；B 盯仓：推送 30 秒
+17:09:25 [INFO] yhs.trader: 【阶段4·平仓】P20261218-0007 MU BUY_CALL | 原因 初始止损 −22% | 现货 794.89→790.88 | 期权 6.150→4.650 | ROI -24.4% | 峰值 +2.4% | 最大逆行 -24.4% | 盈亏 $-150.00
+17:09:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
+17:09:25 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0007 MU BUY_CALL | 原因 初始止损 −22% | 现货 794.89→790.90 | 期权 6.150→4.650 | ROI -24.4% | 峰值 +2.4% | 最大逆行 -24.4% | 盈亏 $-150.00
+17:09:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+17:10:29 [INFO] yhs.baseline: 【baseline·候选未过】QQQ 悬崖：几何与触发通过但评分 50 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 50 | 天花板 678(+482.3M) 距 0.39% · 燃料 675(-482.1M) · 路径负 1239.8M / 正 364.3M · 目标 = 下方超大正节点 660(+376.4M) 空间 2.28% · R:R 2.85 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_UP · 共振 0 | 现货止损 680.79 目标 660.00）
+17:10:35 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:10:42 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:11:23 [INFO] yhs.main: [12:11:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88938；下一轮 12:15:25；B 盯仓：推送 30 秒
+17:16:23 [INFO] yhs.main: [12:16:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88879；下一轮 12:20:25；B 盯仓：推送 30 秒
+17:20:30 [INFO] yhs.baseline: 【baseline·信号】QQQ CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 678(+547.9M) 距 0.25% · 燃料 675(-406.5M) · 路径负 976.6M / 正 283.9M · 目标 = 下方超大正节点 660(+329.2M) 空间 2.41% · R:R 3.01 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 681.72 目标 660.00
+17:20:30 [INFO] yhs.baseline: 【baseline·信号】QQQ CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 678(+547.9M) 距 0.25% · 燃料 675(-406.5M) · 路径负 976.6M / 正 283.9M · 目标 = 下方超大正节点 660(+329.2M) 空间 2.41% · R:R 3.01 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 681.72 目标 660.00
+17:21:25 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $456,960，合约当日量 300 ≥ OI 48（日内主动建仓）
+17:21:27 [INFO] yhs.trader: 【阶段4·开仓】P20261218-0008 QQQ BUY_PUT | 行权价 673.00 到期 2026-12-18 | 现货 676.31 | 中间价 0.455 → 成本 0.460（按 ask 成交（bid 0.450 / ask 0.460）） | δ=0.223 γ=0.0738 | 定价来源=quote | 目标加速位 660.00
+17:21:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261218-0008 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 678(+547.9M) 距 0.25% · 燃料 675(-406.5M) · 路径负 976.6M / 正 283.9M · 目标 = 下方超大正节点 660(+329.2M) 空间 2.41% · R:R 3.01 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 681.72 目标 660.00
+17:21:28 [INFO] yhs.baseline: 【baseline·排序】12:21 本轮信号 1 个 → 开仓 QQQ(62)
+17:21:28 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $456,960，合约当日量 300 ≥ OI 48（日内主动建仓）
+17:21:30 [INFO] yhs.trader: 【阶段4·开仓】S20261218-0008 QQQ BUY_PUT | 行权价 673.00 到期 2026-12-18 | 现货 676.31 | 中间价 0.455 → 成本 0.460（按 ask 成交（bid 0.450 / ask 0.460）） | δ=0.223 γ=0.0738 | 定价来源=quote | 目标加速位 660.00
+17:21:30 [INFO] yhs.baseline: 【baseline·开仓依据】S20261218-0008 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 678(+547.9M) 距 0.25% · 燃料 675(-406.5M) · 路径负 976.6M / 正 283.9M · 目标 = 下方超大正节点 660(+329.2M) 空间 2.41% · R:R 3.01 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 681.72 目标 660.00
+17:21:30 [INFO] yhs.baseline: 【baseline·排序】12:21 本轮信号 1 个 → 开仓 QQQ(62)
+17:21:30 [INFO] yhs.main: [12:21:30] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88786；下一轮 12:25:25；B 盯仓：推送 30 秒
+17:26:23 [INFO] yhs.main: [12:26:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88703；下一轮 12:30:25；B 盯仓：推送 30 秒
+17:29:55 [INFO] yhs.trader: 【阶段4·平仓】P20261218-0008 QQQ BUY_PUT | 原因 连续棘轮锁利 | 现货 676.31→676.36 | 期权 0.460→0.450 | ROI -2.2% | 峰值 +10.9% | 最大逆行 -21.7% | 盈亏 $-14.00
+17:29:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
+17:29:55 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0008 QQQ BUY_PUT | 原因 连续棘轮锁利 | 现货 676.31→676.37 | 期权 0.460→0.450 | ROI -2.2% | 峰值 +10.9% | 最大逆行 -21.7% | 盈亏 $-14.00
+17:29:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+17:31:23 [INFO] yhs.main: [12:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88643；下一轮 12:35:25；B 盯仓：推送 30 秒
+17:36:23 [INFO] yhs.main: [12:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88562；下一轮 12:40:25；B 盯仓：推送 30 秒
