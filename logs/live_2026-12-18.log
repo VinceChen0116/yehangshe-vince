@@ -298,3 +298,21 @@
 18:01:30 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 QQQ(92)
 18:01:30 [INFO] yhs.main: [13:01:30] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88227；下一轮 13:05:25；B 盯仓：推送 30 秒
 18:06:23 [INFO] yhs.main: [13:06:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88135；下一轮 13:10:25；B 盯仓：推送 30 秒
+18:08:55 [INFO] yhs.trader: 【阶段4·平仓】P20261218-0009 QQQ BUY_PUT | 原因 棘轮软止损 | 现货 674.31→674.86 | 期权 0.340→0.290 | ROI -14.7% | 峰值 +8.8% | 最大逆行 -14.7% | 盈亏 $-95.00
+18:08:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
+18:08:55 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0009 QQQ BUY_PUT | 原因 棘轮软止损 | 现货 674.31→674.93 | 期权 0.340→0.280 | ROI -17.6% | 峰值 +8.8% | 最大逆行 -17.6% | 盈亏 $-114.00
+18:08:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+18:11:23 [INFO] yhs.main: [13:11:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88079；下一轮 13:15:25；B 盯仓：推送 30 秒
+18:16:23 [INFO] yhs.main: [13:16:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88024；下一轮 13:20:25；B 盯仓：推送 30 秒
+18:21:23 [INFO] yhs.main: [13:21:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87968；下一轮 13:25:25；B 盯仓：推送 30 秒
+18:26:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 357.5(+12.6M) 距 0.28% · 燃料 355(-7.4M) · 路径负 7.4M / 正 0.0M · 目标 = 下方超大正节点 350(+17.5M) 空间 1.82% · R:R 2.27 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.34 目标 350.00
+18:26:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 357.5(+12.6M) 距 0.28% · 燃料 355(-7.4M) · 路径负 7.4M / 正 0.0M · 目标 = 下方超大正节点 350(+17.5M) 空间 1.82% · R:R 2.27 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.34 目标 350.00
+18:26:25 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+18:26:27 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 19%（bid 0.76 / ask 0.92）> 10%，不开仓
+18:26:27 [INFO] yhs.baseline: 【baseline·排序】13:26 本轮信号 1 个 → 开仓 无
+18:26:28 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+18:26:29 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 19%（bid 0.76 / ask 0.92）> 10%，不开仓
+18:26:29 [INFO] yhs.baseline: 【baseline·排序】13:26 本轮信号 1 个 → 开仓 无
+18:26:29 [INFO] yhs.main: [13:26:29] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87874；下一轮 13:30:25；B 盯仓：推送 30 秒
+18:31:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.1M) 跑道 2.76% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 130.33 目标 135.00）
+18:31:23 [INFO] yhs.main: [13:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87814；下一轮 13:35:25；B 盯仓：推送 30 秒
