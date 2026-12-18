@@ -327,3 +327,26 @@
 19:01:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.5M) 跑道 2.11% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 131.15 目标 135.00）
 19:01:23 [INFO] yhs.main: [14:01:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87425；下一轮 14:05:25；B 盯仓：推送 30 秒
 19:06:23 [INFO] yhs.main: [14:06:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87369；下一轮 14:10:25；B 盯仓：推送 30 秒
+19:10:46 [INFO] yhs.baseline: 【baseline·候选未过】TLT 悬崖：几何与触发通过但评分 28 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 28 | 天花板 80.5(+14.1M) 距 0.22% · 燃料 80(-32.5M) · 路径负 33.9M / 正 0.0M · 目标 = 下方超大正节点 79(+6.1M) 空间 1.65% · R:R 2.06 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 80.97 目标 79.00）
+19:11:23 [INFO] yhs.main: [14:11:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87288；下一轮 14:15:25；B 盯仓：推送 30 秒
+19:16:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 357.5(+11.8M) 距 0.31% · 燃料 355(-7.6M) · 路径负 7.6M / 正 2.0M · 目标 = 下方超大正节点 350(+16.8M) 空间 1.80% · R:R 2.25 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.26 目标 350.00
+19:16:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 357.5(+11.8M) 距 0.31% · 燃料 355(-7.6M) · 路径负 7.6M / 正 2.0M · 目标 = 下方超大正节点 350(+16.8M) 空间 1.80% · R:R 2.25 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.26 目标 350.00
+19:16:25 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：O:TSM270115P00400000 当日量 101 < OI 16,830（疑似平仓）
+19:16:27 [INFO] yhs.trader: 【阶段4·开仓】P20261218-0010 TSM BUY_PUT | 行权价 355.00 到期 2026-12-18 | 现货 356.41 | 中间价 0.965 → 成本 1.010（按 ask 成交（bid 0.920 / ask 1.010）） | δ=0.322 γ=0.0900 | 定价来源=quote | 目标加速位 350.00
+19:16:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261218-0010 CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 357.5(+11.8M) 距 0.31% · 燃料 355(-7.6M) · 路径负 7.6M / 正 2.0M · 目标 = 下方超大正节点 350(+16.8M) 空间 1.80% · R:R 2.25 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.26 目标 350.00
+19:16:27 [INFO] yhs.baseline: 【baseline·排序】14:16 本轮信号 1 个 → 开仓 TSM(64)
+19:16:28 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：O:TSM270115P00400000 当日量 101 < OI 16,830（疑似平仓）
+19:16:29 [INFO] yhs.trader: 【阶段4·开仓】S20261218-0010 TSM BUY_PUT | 行权价 355.00 到期 2026-12-18 | 现货 356.41 | 中间价 0.965 → 成本 1.010（按 ask 成交（bid 0.920 / ask 1.010）） | δ=0.368 γ=0.0997 | 定价来源=quote | 目标加速位 350.00
+19:16:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261218-0010 CLIFF_STRUCTURE/REJECTION_DROP 评分 64 | 天花板 357.5(+11.8M) 距 0.31% · 燃料 355(-7.6M) · 路径负 7.6M / 正 2.0M · 目标 = 下方超大正节点 350(+16.8M) 空间 1.80% · R:R 2.25 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.26 目标 350.00
+19:16:29 [INFO] yhs.baseline: 【baseline·排序】14:16 本轮信号 1 个 → 开仓 TSM(64)
+19:16:29 [INFO] yhs.main: [14:16:29] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 87223；下一轮 14:20:25；B 盯仓：推送 30 秒
+19:18:55 [INFO] yhs.trader: 【阶段4·平仓】P20261218-0010 TSM BUY_PUT | 原因 初始止损 −22% | 现货 356.41→356.55 | 期权 1.010→0.780 | ROI -22.8% | 峰值 -8.9% | 最大逆行 -22.8% | 盈亏 $-138.00
+19:18:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
+19:18:55 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0010 TSM BUY_PUT | 原因 初始止损 −22% | 现货 356.41→356.55 | 期权 1.010→0.780 | ROI -22.8% | 峰值 -8.9% | 最大逆行 -22.8% | 盈亏 $-138.00
+19:18:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+19:20:46 [INFO] yhs.baseline: 【baseline·候选未过】TLT 悬崖：几何与触发通过但评分 28 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 28 | 天花板 80.5(+10.2M) 距 0.22% · 燃料 80(-26.7M) · 路径负 28.0M / 正 0.0M · 目标 = 下方超大正节点 79(+6.0M) 空间 1.65% · R:R 2.06 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 80.97 目标 79.00）
+19:21:24 [INFO] yhs.main: [14:21:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87164；下一轮 14:25:25；B 盯仓：推送 30 秒
+19:25:46 [INFO] yhs.baseline: 【baseline·候选未过】TLT 悬崖：几何与触发通过但评分 28 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 28 | 天花板 80.5(+8.6M) 距 0.22% · 燃料 80(-25.0M) · 路径负 26.3M / 正 0.0M · 目标 = 下方超大正节点 79(+6.1M) 空间 1.65% · R:R 2.06 | 环境 STACKED_FLIP_ZONE · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 80.97 目标 79.00）
+19:26:24 [INFO] yhs.main: [14:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87069；下一轮 14:30:25；B 盯仓：推送 30 秒
+19:31:23 [INFO] yhs.main: [14:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87011；下一轮 14:35:25；B 盯仓：推送 30 秒
+19:36:23 [INFO] yhs.main: [14:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86939；下一轮 14:40:25；B 盯仓：推送 30 秒
