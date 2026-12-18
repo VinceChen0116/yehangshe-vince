@@ -319,3 +319,11 @@
 18:35:46 [INFO] yhs.baseline: 【baseline·候选未过】TLT 悬崖：几何与触发通过但评分 28 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 28 | 天花板 80.5(+15.2M) 距 0.24% · 燃料 80(-2.8M) · 路径负 5.5M / 正 0.0M · 目标 = 下方超大正节点 79(+9.1M) 空间 1.63% · R:R 2.03 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 80.95 目标 79.00）
 18:36:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.3M) 跑道 2.58% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 130.56 目标 135.00）
 18:36:23 [INFO] yhs.main: [13:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87755；下一轮 13:40:25；B 盯仓：推送 30 秒
+18:41:01 [INFO] yhs.baseline: 【baseline·候选未过】TSM 悬崖：几何与触发通过但评分 6 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 6 | 天花板 357.5(+10.4M) 距 0.30% · 燃料 355(-6.4M) · 路径负 6.4M / 正 0.0M · 目标 = 下方超大正节点 350(+18.5M) 空间 1.80% · R:R 2.26 | 环境 DISORDERED_WHIPSAW · 节点 DECAYING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 359.28 目标 350.00）
+18:41:24 [INFO] yhs.main: [13:41:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87673；下一轮 13:45:25；B 盯仓：推送 30 秒
+18:46:23 [INFO] yhs.main: [13:46:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87618；下一轮 13:50:25；B 盯仓：推送 30 秒
+18:51:23 [INFO] yhs.main: [13:51:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87563；下一轮 13:55:25；B 盯仓：推送 30 秒
+18:56:23 [INFO] yhs.main: [13:56:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87481；下一轮 14:00:25；B 盯仓：推送 30 秒
+19:01:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.5M) 跑道 2.11% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 131.15 目标 135.00）
+19:01:23 [INFO] yhs.main: [14:01:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87425；下一轮 14:05:25；B 盯仓：推送 30 秒
+19:06:23 [INFO] yhs.main: [14:06:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87369；下一轮 14:10:25；B 盯仓：推送 30 秒
