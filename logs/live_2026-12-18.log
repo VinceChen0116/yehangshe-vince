@@ -165,3 +165,9 @@
 15:37:01 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
 15:37:01 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0004 BE BUY_PUT | 原因 初始止损 −22% | 现货 209.47→210.81 | 期权 2.220→1.610 | ROI -27.5% | 峰值 -9.5% | 最大逆行 -27.5% | 盈亏 $-183.00
 15:37:01 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+15:40:08 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+15:40:10 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+15:41:23 [INFO] yhs.main: [10:41:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 90279；下一轮 10:45:25；B 盯仓：推送 30 秒
+15:42:23 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:42:25 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+15:43:25 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
