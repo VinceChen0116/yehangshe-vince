@@ -202,3 +202,21 @@
 16:01:23 [INFO] yhs.main: [11:01:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89937；下一轮 11:05:25；B 盯仓：推送 30 秒
 16:05:33 [INFO] yhs.baseline: 【baseline·候选未过】AMD 悬崖：几何与触发通过但评分 38 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 38 | 天花板 505(+5.2M) 距 0.52% · 燃料 497.5(-3.0M) · 路径负 3.0M / 正 0.0M · 目标 = 下方超大正节点 495(+4.7M) 空间 1.47% · R:R 1.81 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 506.51 目标 495.00）
 16:06:23 [INFO] yhs.main: [11:06:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89857；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:11:23 [INFO] yhs.main: [11:11:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89800；下一轮 11:15:25；B 盯仓：推送 30 秒
+16:13:02 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+16:16:23 [INFO] yhs.main: [11:16:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89740；下一轮 11:20:25；B 盯仓：推送 30 秒
+16:20:53 [INFO] yhs.baseline: 【baseline·候选未过】CRWV 悬崖：几何与触发通过但评分 42 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 42 | 天花板 55(+2.7M) 距 1.64% · 燃料 54(-3.7M) · 路径负 3.7M / 正 0.0M · 目标 = 下方超大正节点 53(+2.3M) 空间 2.06% · R:R 1.37 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 54.93 目标 53.00）
+16:21:23 [INFO] yhs.main: [11:21:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89662；下一轮 11:25:25；B 盯仓：推送 30 秒
+16:26:13 [INFO] yhs.baseline: 【baseline·信号】NOW CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 80(+2.3M) 距 0.89% · 燃料 79(-0.9M) · 路径负 0.9M / 正 0.0M · 目标 = 下方超大正节点 78(+4.7M) 空间 1.63% · R:R 1.37 | 环境 RANGE_BUFFER · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 80.24 目标 78.00
+16:26:13 [INFO] yhs.baseline: 【baseline·信号】NOW CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 64 | 天花板 80(+2.3M) 距 0.89% · 燃料 79(-0.9M) · 路径负 0.9M / 正 0.0M · 目标 = 下方超大正节点 78(+4.7M) 空间 1.63% · R:R 1.37 | 环境 RANGE_BUFFER · 节点 DECAYING · 墙体 STABLE · 共振 0 | 现货止损 80.24 目标 78.00
+16:26:25 [INFO] yhs.trader: 【Flow 记录】NOW 无大单：O:NOW270521P00080000 当日量 56 < OI 1,284（疑似平仓）
+16:26:27 [INFO] yhs.trader: 【阶段4·放弃】NOW O:NOW261218P00079000 买卖价差 38%（bid 0.28 / ask 0.41）> 10%，不开仓
+16:26:27 [INFO] yhs.baseline: 【baseline·排序】11:26 本轮信号 1 个 → 开仓 无
+16:26:28 [INFO] yhs.trader: 【Flow 记录】NOW 无大单：O:NOW270521P00080000 当日量 56 < OI 1,284（疑似平仓）
+16:26:30 [INFO] yhs.trader: 【阶段4·放弃】NOW O:NOW261218P00079000 买卖价差 38%（bid 0.28 / ask 0.41）> 10%，不开仓
+16:26:30 [INFO] yhs.baseline: 【baseline·排序】11:26 本轮信号 1 个 → 开仓 无
+16:26:30 [INFO] yhs.main: [11:26:30] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89594；下一轮 11:30:25；B 盯仓：推送 30 秒
+16:30:32 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:30:34 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+16:31:23 [INFO] yhs.main: [11:31:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89532；下一轮 11:35:25；B 盯仓：推送 30 秒
+16:36:23 [INFO] yhs.main: [11:36:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 89439；下一轮 11:40:25；B 盯仓：推送 30 秒
