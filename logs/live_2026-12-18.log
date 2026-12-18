@@ -270,3 +270,31 @@
 17:29:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
 17:31:23 [INFO] yhs.main: [12:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88643；下一轮 12:35:25；B 盯仓：推送 30 秒
 17:36:23 [INFO] yhs.main: [12:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88562；下一轮 12:40:25；B 盯仓：推送 30 秒
+17:41:23 [INFO] yhs.main: [12:41:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88502；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:46:23 [INFO] yhs.main: [12:46:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88445；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:51:01 [INFO] yhs.baseline: 【baseline·候选未过】TSM 悬崖：几何与触发通过但评分 36 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 36 | 天花板 357.5(+10.8M) 距 0.57% · 燃料 355(-7.9M) · 路径负 7.9M / 正 0.0M · 目标 = 下方超大正节点 350(+22.3M) 空间 1.54% · R:R 1.76 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 358.57 目标 350.00）
+17:51:23 [INFO] yhs.main: [12:51:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88363；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:56:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 70 | 天花板 357.5(+9.5M) 距 0.69% · 燃料 355(-6.9M) · 路径负 6.9M / 正 0.0M · 目标 = 下方超大正节点 350(+24.6M) 空间 1.42% · R:R 1.43 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 358.57 目标 350.00
+17:56:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 70 | 天花板 357.5(+9.5M) 距 0.69% · 燃料 355(-6.9M) · 路径负 6.9M / 正 0.0M · 目标 = 下方超大正节点 350(+24.6M) 空间 1.42% · R:R 1.43 | 环境 TREND_DRIVER · 节点 DECAYING · 墙体 MIGRATING_DOWN · 共振 0 · 到期冲突 | 现货止损 358.57 目标 350.00
+17:56:25 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:56:27 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 15%（bid 1.47 / ask 1.70）> 10%，不开仓
+17:56:27 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:28 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:56:29 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 15%（bid 1.47 / ask 1.70）> 10%，不开仓
+17:56:29 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:29 [INFO] yhs.main: [12:56:29] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 88296；下一轮 13:00:25；B 盯仓：推送 30 秒
+17:57:15 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:57:18 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+17:57:18 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+18:00:29 [INFO] yhs.baseline: 【baseline·信号】QQQ CLIFF_STRUCTURE/REJECTION_DROP 评分 92 | 天花板 675(+412.0M) 距 0.10% · 燃料 670(-310.3M) · 路径负 1020.2M / 正 217.9M · 目标 = 下方超大正节点 665(+252.0M) 空间 1.38% · R:R 1.73 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 679.70 目标 665.00
+18:00:29 [INFO] yhs.baseline: 【baseline·信号】QQQ CLIFF_STRUCTURE/REJECTION_DROP 评分 92 | 天花板 675(+412.0M) 距 0.10% · 燃料 670(-310.3M) · 路径负 1020.2M / 正 217.9M · 目标 = 下方超大正节点 665(+252.0M) 空间 1.38% · R:R 1.73 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 679.70 目标 665.00
+18:01:25 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $525,000，合约当日量 2,100 ≥ OI 164（日内主动建仓）
+18:01:27 [INFO] yhs.trader: 【阶段4·开仓】P20261218-0009 QQQ BUY_PUT | 行权价 671.00 到期 2026-12-18 | 现货 674.31 | 中间价 0.335 → 成本 0.340（按 ask 成交（bid 0.330 / ask 0.340）） | δ=0.169 γ=0.0647 | 定价来源=quote | 目标加速位 665.00
+18:01:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261218-0009 CLIFF_STRUCTURE/REJECTION_DROP 评分 92 | 天花板 675(+412.0M) 距 0.10% · 燃料 670(-310.3M) · 路径负 1020.2M / 正 217.9M · 目标 = 下方超大正节点 665(+252.0M) 空间 1.38% · R:R 1.73 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 679.70 目标 665.00
+18:01:28 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 QQQ(92)
+18:01:28 [INFO] yhs.trader: 【Flow 记录】QQQ 有大单：Ask 侧大单 $525,000，合约当日量 2,100 ≥ OI 164（日内主动建仓）
+18:01:30 [INFO] yhs.trader: 【阶段4·开仓】S20261218-0009 QQQ BUY_PUT | 行权价 671.00 到期 2026-12-18 | 现货 674.31 | 中间价 0.335 → 成本 0.340（按 ask 成交（bid 0.330 / ask 0.340）） | δ=0.169 γ=0.0647 | 定价来源=quote | 目标加速位 665.00
+18:01:30 [INFO] yhs.baseline: 【baseline·开仓依据】S20261218-0009 CLIFF_STRUCTURE/REJECTION_DROP 评分 92 | 天花板 675(+412.0M) 距 0.10% · 燃料 670(-310.3M) · 路径负 1020.2M / 正 217.9M · 目标 = 下方超大正节点 665(+252.0M) 空间 1.38% · R:R 1.73 | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 679.70 目标 665.00
+18:01:30 [INFO] yhs.baseline: 【baseline·排序】13:01 本轮信号 1 个 → 开仓 QQQ(92)
+18:01:30 [INFO] yhs.main: [13:01:30] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88227；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:06:23 [INFO] yhs.main: [13:06:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 88135；下一轮 13:10:25；B 盯仓：推送 30 秒
