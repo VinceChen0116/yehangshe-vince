@@ -86,3 +86,26 @@
 14:26:23 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
 14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 91785；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+14:41:23 [INFO] yhs.main: [09:41:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 91608；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:46:23 [INFO] yhs.main: [09:46:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 91497；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:50:37 [INFO] yhs.baseline: 【baseline·信号】INTC CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 57.5(+8.3M) 距 0.32% · 燃料 57(-1.0M) · 路径负 1.0M / 正 0.0M · 目标 = 下方超大正节点 56(+5.4M) 空间 2.30% · R:R 2.87 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 57.77 目标 56.00
+14:50:37 [INFO] yhs.baseline: 【baseline·信号】INTC CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 57.5(+8.3M) 距 0.32% · 燃料 57(-1.0M) · 路径负 1.0M / 正 0.0M · 目标 = 下方超大正节点 56(+5.4M) 空间 2.30% · R:R 2.87 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 57.77 目标 56.00
+14:51:25 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：O:INTC261218P00058000 当日量 1,245 < OI 6,547（疑似平仓）
+14:51:27 [INFO] yhs.trader: 【阶段4·开仓】P20261218-0001 INTC BUY_PUT | 行权价 57.50 到期 2026-12-18 | 现货 57.32 | 中间价 0.525 → 成本 0.540（按 ask 成交（bid 0.510 / ask 0.540）） | δ=0.593 γ=0.2775 | 定价来源=quote | 目标加速位 56.00
+14:51:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261218-0001 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 57.5(+8.3M) 距 0.32% · 燃料 57(-1.0M) · 路径负 1.0M / 正 0.0M · 目标 = 下方超大正节点 56(+5.4M) 空间 2.30% · R:R 2.87 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 57.77 目标 56.00
+14:51:28 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 INTC(70)
+14:51:28 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：O:INTC261218P00058000 当日量 1,245 < OI 6,547（疑似平仓）
+14:51:29 [INFO] yhs.trader: 【阶段4·开仓】S20261218-0001 INTC BUY_PUT | 行权价 57.50 到期 2026-12-18 | 现货 57.32 | 中间价 0.525 → 成本 0.540（按 ask 成交（bid 0.510 / ask 0.540）） | δ=0.593 γ=0.2775 | 定价来源=quote | 目标加速位 56.00
+14:51:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261218-0001 CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 57.5(+8.3M) 距 0.32% · 燃料 57(-1.0M) · 路径负 1.0M / 正 0.0M · 目标 = 下方超大正节点 56(+5.4M) 空间 2.30% · R:R 2.87 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 57.77 目标 56.00
+14:51:29 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 INTC(70)
+14:51:29 [INFO] yhs.main: [09:51:29] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 91301；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:55:56 [INFO] yhs.baseline: 【baseline·分批止盈】P20261218-0001 INTC 09:55 +85% 卖出 6 张 @ $1.00（+276），剩 6 张
+14:55:56 [INFO] yhs.baseline: 【baseline·分批止盈】S20261218-0001 INTC 09:55 +85% 卖出 6 张 @ $1.00（+276），剩 6 张
+14:56:23 [INFO] yhs.main: [09:56:23] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 50 只，配额剩余 91164；下一轮 10:00:25；B 盯仓：推送 30 秒
+14:57:25 [INFO] yhs.trader: 【阶段4·平仓】P20261218-0001 INTC BUY_PUT | 原因 连续棘轮锁利 | 现货 57.32→56.70 | 期权 0.540→0.960 | ROI +77.8% | 峰值 +100.0% | 最大逆行 -7.4% | 盈亏 $+252.00
+14:57:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18.csv
+14:57:25 [INFO] yhs.trader: 【阶段4·平仓】S20261218-0001 INTC BUY_PUT | 原因 连续棘轮锁利 | 现货 57.32→56.70 | 期权 0.540→0.960 | ROI +77.8% | 峰值 +100.0% | 最大逆行 -7.4% | 盈亏 $+252.00
+14:57:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-18_S.csv
+15:01:23 [INFO] yhs.main: [10:01:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 91030；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:03:50 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:06:23 [INFO] yhs.main: [10:06:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 90940；下一轮 10:10:25；B 盯仓：推送 30 秒
