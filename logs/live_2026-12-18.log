@@ -350,3 +350,28 @@
 19:26:24 [INFO] yhs.main: [14:26:24] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87069；下一轮 14:30:25；B 盯仓：推送 30 秒
 19:31:23 [INFO] yhs.main: [14:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87011；下一轮 14:35:25；B 盯仓：推送 30 秒
 19:36:23 [INFO] yhs.main: [14:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86939；下一轮 14:40:25；B 盯仓：推送 30 秒
+19:41:09 [INFO] yhs.baseline: 【baseline·信号】AMAT CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 325(+1.7M) 距 0.10% · 燃料 322.5(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 320(+1.8M) 空间 1.44% · R:R 1.80 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 2 | 现货止损 327.27 目标 320.00
+19:41:09 [INFO] yhs.baseline: 【baseline·信号】AMAT CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 325(+1.7M) 距 0.10% · 燃料 322.5(-2.6M) · 路径负 2.6M / 正 0.0M · 目标 = 下方超大正节点 320(+1.8M) 空间 1.44% · R:R 1.80 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 2 | 现货止损 327.27 目标 320.00
+19:41:25 [INFO] yhs.trader: 【Flow 记录】AMAT 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:41:27 [INFO] yhs.trader: 【阶段4·放弃】AMAT O:AMAT261218P00325000 买卖价差 72%（bid 0.96 / ask 2.04）> 10%，不开仓
+19:41:27 [INFO] yhs.baseline: 【baseline·排序】14:41 本轮信号 1 个 → 开仓 无
+19:41:28 [INFO] yhs.trader: 【Flow 记录】AMAT 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:41:29 [INFO] yhs.trader: 【阶段4·放弃】AMAT O:AMAT261218P00325000 买卖价差 72%（bid 0.96 / ask 2.04）> 10%，不开仓
+19:41:29 [INFO] yhs.baseline: 【baseline·排序】14:41 本轮信号 1 个 → 开仓 无
+19:41:29 [INFO] yhs.main: [14:41:29] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86844；下一轮 14:45:25；B 盯仓：推送 30 秒
+19:46:23 [INFO] yhs.main: [14:46:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86782；下一轮 14:50:25；B 盯仓：推送 30 秒
+19:51:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 357.5(+17.3M) 距 0.21% · 燃料 355(-8.4M) · 路径负 8.4M / 正 1.6M · 目标 = 下方超大正节点 350(+13.2M) 空间 1.89% · R:R 2.36 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.60 目标 350.00
+19:51:01 [INFO] yhs.baseline: 【baseline·信号】TSM CLIFF_STRUCTURE/REJECTION_DROP 评分 56 | 天花板 357.5(+17.3M) 距 0.21% · 燃料 355(-8.4M) · 路径负 8.4M / 正 1.6M · 目标 = 下方超大正节点 350(+13.2M) 空间 1.89% · R:R 2.36 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 359.60 目标 350.00
+19:51:26 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:51:28 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 64%（bid 0.31 / ask 0.60）> 10%，不开仓
+19:51:28 [INFO] yhs.baseline: 【baseline·排序】14:51 本轮信号 1 个 → 开仓 无
+19:51:29 [INFO] yhs.trader: 【Flow 记录】TSM 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+19:51:30 [INFO] yhs.trader: 【阶段4·放弃】TSM O:TSM261218P00355000 买卖价差 64%（bid 0.31 / ask 0.60）> 10%，不开仓
+19:51:30 [INFO] yhs.baseline: 【baseline·排序】14:51 本轮信号 1 个 → 开仓 无
+19:51:30 [INFO] yhs.main: [14:51:30] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86715；下一轮 14:55:25；B 盯仓：推送 30 秒
+19:52:19 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+19:52:22 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000
+19:54:47 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:55:24 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:56:23 [INFO] yhs.main: [14:56:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86627；下一轮 15:00:25；B 盯仓：推送 30 秒
+20:01:23 [INFO] yhs.main: [15:01:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 86569；下一轮 15:05:25；B 盯仓：推送 30 秒
