@@ -316,3 +316,6 @@
 18:26:29 [INFO] yhs.main: [13:26:29] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87874；下一轮 13:30:25；B 盯仓：推送 30 秒
 18:31:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.1M) 跑道 2.76% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 130.33 目标 135.00）
 18:31:23 [INFO] yhs.main: [13:31:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87814；下一轮 13:35:25；B 盯仓：推送 30 秒
+18:35:46 [INFO] yhs.baseline: 【baseline·候选未过】TLT 悬崖：几何与触发通过但评分 28 < 55（CLIFF_STRUCTURE/REJECTION_DROP 评分 28 | 天花板 80.5(+15.2M) 距 0.24% · 燃料 80(-2.8M) · 路径负 5.5M / 正 0.0M · 目标 = 下方超大正节点 79(+9.1M) 空间 1.63% · R:R 2.03 | 环境 NEUTRAL · 节点 DECAYING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 80.95 目标 79.00）
+18:36:20 [INFO] yhs.baseline: 【baseline·候选未过】SKHY 逼空：几何与触发通过但评分 42 < 55（SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 42 | Call 墙 135(+1.3M) 跑道 2.58% | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 0 · 到期冲突 | 现货止损 130.56 目标 135.00）
+18:36:23 [INFO] yhs.main: [13:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 50 只，配额剩余 87755；下一轮 13:40:25；B 盯仓：推送 30 秒
