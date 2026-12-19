@@ -296,8 +296,8 @@ class GateTest(unittest.TestCase):
     def test_g4_cap(self):
         s = self.g(CALL, sweeps={CALL: 3, PUT: 0}, short_gamma=False, near_node=True, ratio_60s=0.5,
                    call_buy_premium_3m=1, fast_net_60s=1)
-        # sweep 10 + bid 7（near_node 让 put_bid_confirm 成立）+ node 5 = 22 → 20
-        self.assertEqual(s["detail"]["g4_bid"], 7)
+        # sweep 10 + bid 6（near_node 让 put_bid_confirm 成立）+ node 5 = 21 → 20
+        self.assertEqual(s["detail"]["g4_bid"], 6)
         self.assertEqual(s["G4"], 20)
 
     def test_full_tape_thresholds(self):
@@ -311,7 +311,7 @@ class BidConfirmTest(unittest.TestCase):
         c = fp.bid_confirms(f)
         self.assertTrue(c["call_bid_confirm"])
         self.assertTrue(c[PUT])
-        self.assertEqual(fp.gate_scores(f, PUT, SAMPLED)["detail"]["g4_bid"], 6)
+        self.assertEqual(fp.gate_scores(f, PUT, SAMPLED)["detail"]["g4_bid"], 7)
         self.assertEqual(fp.gate_scores(f, CALL, SAMPLED)["detail"]["g4_bid"], 0)
 
     def test_call_selling_needs_size_and_ratio(self):
@@ -326,7 +326,7 @@ class BidConfirmTest(unittest.TestCase):
     def test_bull_bid_safe(self):
         ok = dict(put_sell_premium_3m=300_000, put_buy_premium_3m=100_000, call_buy_premium_3m=1, fast_net_60s=1)
         self.assertTrue(fp.bid_confirms(feat(**ok))[CALL])
-        self.assertEqual(fp.gate_scores(feat(**ok), CALL, SAMPLED)["detail"]["g4_bid"], 7)
+        self.assertEqual(fp.gate_scores(feat(**ok), CALL, SAMPLED)["detail"]["g4_bid"], 6)
         self.assertFalse(fp.bid_confirms(feat(**{**ok, "call_buy_premium_3m": 0}))[CALL])
         self.assertFalse(fp.bid_confirms(feat(**{**ok, "fast_net_60s": 0}))[CALL])
         self.assertFalse(fp.bid_confirms(feat(**ok, short_gamma=True, bounce_pts=1.4))[CALL])
@@ -390,12 +390,12 @@ class IgnitionTest(unittest.TestCase):
         f = call_ignition_feat()
         s = fp.classify(f)
         self.assertGreaterEqual(s.margin, 20)
-        # 让 Put 拿 G4：sweep 10 + bear bid 6 = 16；Call G4 10 → 这一道 Call 不再确认
+        # 让 Put 拿 G4：sweep 10 + bear bid 7 = 17；Call G4 10 → 这一道 Call 不再确认
         f2 = replace(f, sweeps_4m={CALL: 3, PUT: 3}, call_sell_sweeps_3m=2, put_buy_premium_3m=1)
         s2 = fp.classify(f2)
-        self.assertEqual(s2.gates[PUT]["G4"], 16)
+        self.assertEqual(s2.gates[PUT]["G4"], 17)
         self.assertEqual(s2.aligned_gates, 3)
-        self.assertEqual(s2.state, TREND_IGNITION)       # 90 − 30 = 60 仍够
+        self.assertEqual(s2.state, TREND_IGNITION)       # 90 − 31 = 59 仍够
 
     def test_aligned_gates_below_3_blocks(self):
         f = call_ignition_feat(band_count_10m=10, sweeps={CALL: 0, PUT: 0})

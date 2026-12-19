@@ -299,7 +299,7 @@ def bid_confirms(ft: Features) -> dict:
             "call_bid_confirm": call_bid_confirm, "put_bid_confirm": put_bid_confirm}
 
 
-BID_BONUS = {PUT: 6, CALL: 7}   # 「Call bid bonus +6」给 Put 方向、「Put bid bonus +7」给 Call 方向（待确认）
+BID_BONUS = {CALL: 6, PUT: 7}   # 12/19 用户定：Call 方向（bull_bid_safe 成立）+6，Put 方向（bear_bid_ask_confirm 成立）+7
 
 
 def gate_scores(ft: Features, side: str, th: Thresholds) -> dict:

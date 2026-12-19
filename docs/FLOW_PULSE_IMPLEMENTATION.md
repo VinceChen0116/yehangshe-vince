@@ -17,26 +17,26 @@
 
 输入是带时区的 datetime。`compute_features` 自己只取 `time <= t` 的数据，调用方多传了未来数据也不会被读到。
 
-## 待确认（规则没写死，实现先按下表暂定；改一处即可）
+## 规则没写死的地方（12/19 用户逐条定；还剩 2 条待定）
 
-| # | 问题 | 暂定 | 位置 |
-|---|---|---|---|
-| 1 | §4.4 "Call bid bonus +6 / Put bid bonus +7" 给哪个方向 | Call 卖盘重（`bear_bid_ask_confirm`）是看跌证据，给 **Put** 方向 +6；Put 卖盘重（`bull_bid_safe`）是看涨证据，给 **Call** 方向 +7 | `BID_BONUS` |
-| 2 | "spot 靠近 GEX node" 的距离 | \|spot − node\| / spot ≤ **0.15%**（规则里 `g4_node` 0.15 用在 `abs(ratio_60s)` 上，距离没给） | `Params.near_node_pct` |
-| 3 | G1 的金额分、成交量加速分用 `abs(fast_net_60s)`、不分方向 | 照原文：两个方向都拿 | `gate_scores` |
-| 4 | `vol_accel` 的张数用哪个行权价范围 | 60 秒与 5 分钟都用 ±0.6%（快速资金流范围），两个方向的张数都算 | `compute_features` |
-| 5 | G3 的 `band_count_10m >= 20` 数的是笔数还是张数 | 笔数（flow 条数） | `compute_features` |
-| 6 | §8 `fast_rev_lead` 没有定义 | 领先方向总分去掉 G3（G1 + G2 + G4）；对面同理 | `classify` |
-| 7 | §7 负 gamma 加速（net GEX < 0、加速 ≥ 1.15、同向 sweep ≥ 2）只给 Put，还是两个方向都行 | 按 §7 的公式：两个方向都行（§7 后面的文字只举了 Put） | `classify` |
-| 8 | 逆势（`counter_trend`）但反转不成立时，能不能是"点火观察" | 能（规则只说逆势不能点火） | `classify` |
-| 9 | `round` 遇到 .5 | 四舍五入（2.5 → 3），不用 Python 的银行家舍入 | `rnd` |
-| 10 | `anchor_spot` = "5 分钟窗口起点 bar 的 close" | 窗口内第一根已收完的 bar（开始时刻 ≥ t − 300s）的收盘价，也就是 t − 240s 的价格；另一种读法是 t − 300s 收完那根 | `compute_features` |
-| 11 | 窗口边界 | 左开右闭：`t − 60s < time ≤ t` | `window` |
-| 12 | §3 WARMING 的 `generations` / `first_time` / `last_time` | `generations` = 已经跑过的 30 秒时间片数；时间跨度 = 能识别方向的 flow 最早到最晚；另外没有 spot（还没有收完的 1m bar）也算 WARMING | `FlowPulse.step` |
-| 13 | "15:00 ET 之后" 含不含 15:00 | 含 | `Params.tail_hhmm` |
-| 14 | `spot_move` 2.5 / 4 / 6 / 9 / 10、`bounce` 1.5 都是点数；这些数字是哪个标的的口径 | 按点数照搬，看起来是 SPX；用在 SPY / QQQ 上需要另外换算 | `classify` |
-| 15 | Sampled / Full tape 用哪套 | Sampled（我们的 Flow 不是完整逐笔） | `FlowPulse(thresholds=…)` |
-| 16 | 当时没有 GEX 快照 | `short_gamma` 为假、不算靠近节点 | `compute_features` |
+| # | 问题 | 定法 | 状态 | 位置 |
+|---|---|---|---|---|
+| 1 | §4.4 "Call bid bonus +6 / Put bid bonus +7" | **Call 方向 +6**（`bull_bid_safe` 成立时），**Put 方向 +7**（`bear_bid_ask_confirm` 成立时） | 已定 | `BID_BONUS` |
+| 2 | "spot 靠近 GEX node" 的距离 | 暂用 \|spot − node\| / spot ≤ 0.15%（SPX 可能合适；个股行权价间距大，0.15% 可能太小） | **待定** | `Params.near_node_pct` |
+| 3 | G1 金额分、成交量加速分用 abs、不分方向 | 两个方向都拿 | 已定 | `gate_scores` |
+| 4 | §7 负 gamma 加速替代价格结构 | Call、Put 都能用（按 §7 公式） | 已定 | `classify` |
+| 5 | §8 `fast_rev_lead` 没有定义 | 暂用 G1 + G2 + G4（总分去掉 G3），对面同理 | **待定**（用户回复里两种写法都出现了，等确认） | `classify` |
+| 6 | spot_move / bounce 的点数口径 | 按 SPX 点数照搬 | 已定 | `classify` |
+| 7 | `vol_accel` 张数的行权价范围 | 60 秒与 5 分钟都用 ±0.6%，两个方向都算 | 已定 | `compute_features` |
+| 8 | G3 `band_count_10m` 数什么 | 笔数 | 已定 | `compute_features` |
+| 9 | `anchor_spot` | 窗口内第一根已收完的 1m bar（开始 ≥ t − 300s）的收盘价 | 已定 | `compute_features` |
+| 10 | `round` 遇到 .5 | 四舍五入 | 已定 | `rnd` |
+| 11 | 逆势但反转不成立时能否"点火观察" | 能 | 已定 | `classify` |
+| 12 | 窗口边界 | 左开右闭 | 已定 | `window` |
+| 13 | WARMING | generations = 已跑的 30 秒时间片数；跨度 = 可识别 flow 的最早到最晚；没有已收完的 1m bar 也算 WARMING | 已定 | `FlowPulse.step` |
+| 14 | "15:00 ET 之后"含 15:00 | 含 | 已定 | `Params.tail_hhmm` |
+| 15 | 阈值套 | Sampled | 已定 | `FlowPulse(thresholds=…)` |
+| 16 | 没有 GEX 快照时 | 不是负 gamma、不靠近节点 | 已定 | `compute_features` |
 
 ## 数据上的限制（接实盘前要先定）
 
