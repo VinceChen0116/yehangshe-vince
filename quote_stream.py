@@ -20,6 +20,7 @@ quote_stream.py —— 夜航社期权实时报价推送（option-quotes 频道�
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import datetime as dt
 import json
 import logging
@@ -277,3 +278,31 @@ if __name__ == "__main__":   # 手动连通性测试：python3 quote_stream.py S
         print(dt.datetime.now().strftime("%H:%M:%S"), qs.status, "healthy" if qs.healthy() else "-",
               dict(qs._subscribed), qs.get(sys.argv[1] if len(sys.argv) > 1 else "SPXW261127C07200000"))
     stop_background(qs)
+
+
+class QuoteSnapshot:
+    """同一次盯仓里多个账户读同一份报价（2026-12-19 用户定，rules_registry: shadow_same_snapshot）。
+
+    round() 期间第一次读某合约时记下当时的报价，之后同一次盯仓里再读该合约都返回记下的那份；
+    round() 之外直接读实时报价。B 先读，读到的与不加快照时完全一样；S 后读，拿到与 B 相同的价。"""
+
+    def __init__(self, fetch):
+        self._fetch = fetch
+        self._on = False
+        self._q: dict = {}
+
+    def get(self, sym: str):
+        if not self._on:
+            return self._fetch(sym)
+        if sym not in self._q:
+            self._q[sym] = self._fetch(sym)
+        q = self._q[sym]
+        return dict(q) if q else None
+
+    @contextlib.contextmanager
+    def round(self):
+        self._on, self._q = True, {}
+        try:
+            yield self
+        finally:
+            self._on, self._q = False, {}

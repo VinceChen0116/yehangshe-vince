@@ -48,6 +48,8 @@ RULES = [
 CANDIDATES = [
     Rule("shadow_relaxed_lock", "影子组 S：悬崖 / 跳板峰值 < 40% 只保本 +3%，不按棘轮锁利、现货 25% 档不锁涨幅、开盘不锁峰值 85%"
          "（依据 backtests/after_exit/2026-12-02.md，样本内）", D(2026, 12, 2), D(2026, 12, 3), "exit"),
+    Rule("shadow_same_snapshot", "影子组 S 对照口径：同一次盯仓里 S 读 B 读过的同一份推送报价（之前 S 后读，可能读到刷新后的价，"
+         "12/17 AMZN、12/18 GOOGL / QQQ 因此与 B 出场不同）；B 的取价不变", D(2026, 12, 18), D(2026, 12, 21), "execution"),
 ]
 
 

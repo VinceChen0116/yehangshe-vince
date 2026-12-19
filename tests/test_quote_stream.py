@@ -62,6 +62,34 @@ class QuoteStreamTest(unittest.TestCase):
         qs.stopped = True                                     # 4409 等致命错误后 → 不健康
         self.assertIsNone(qs.get(C))
 
+class QuoteSnapshotTest(unittest.TestCase):
+    """2026-12-19：同一次盯仓里 B、S 读同一份报价（shadow_same_snapshot）。"""
+
+    def test_same_quote_within_round(self):
+        from quote_stream import QuoteSnapshot
+        live = {"X": {"bid": 1.0, "ask": 1.1}}
+        snap = QuoteSnapshot(lambda s: dict(live[s]) if s in live else None)
+        with snap.round():
+            b = snap.get("X")                      # B 先读：当时的实时价
+            live["X"] = {"bid": 0.9, "ask": 1.0}   # 推送在两次读取之间刷新
+            s = snap.get("X")                      # S 后读：仍是 B 读到的那份
+            self.assertEqual(b, s)
+            self.assertEqual(s["bid"], 1.0)
+            s["bid"] = 99                          # 返回副本，改了不影响快照
+            self.assertEqual(snap.get("X")["bid"], 1.0)
+            self.assertIsNone(snap.get("Y"))
+        self.assertEqual(snap.get("X")["bid"], 0.9)  # 快照外读实时价
+
+    def test_new_round_rereads(self):
+        from quote_stream import QuoteSnapshot
+        live = {"X": {"bid": 1.0}}
+        snap = QuoteSnapshot(lambda s: dict(live[s]))
+        with snap.round():
+            snap.get("X")
+        live["X"] = {"bid": 2.0}
+        with snap.round():
+            self.assertEqual(snap.get("X")["bid"], 2.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -404,8 +404,22 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     def b_streamed() -> bool:
         return qstream is not None and qstream.healthy()
 
+    # 2026-12-19 用户定（rules_registry: shadow_same_snapshot）：同一次盯仓里 B、S 读同一份推送报价快照。
+    # 盯仓时 B 先算、S 后算，推送报价在后台持续刷新，S 读到的可能已是新价（12/17 AMZN、12/18 GOOGL / QQQ 因此出场不同）。
+    # 做法：盯仓期间第一次读某合约时记下报价，同一次盯仓里后面再读（S）直接用记下的那份。B 先读，读到的和以前完全一样。
+    import quote_stream as _qs
+    snap = _qs.QuoteSnapshot(lambda sym: qstream.get(sym) if qstream is not None else None)
+    stream_get = snap.get
+
+    def mark_accounts(accs, now) -> None:
+        """依次盯仓（B 在前），期间推送报价按同一份快照读取。"""
+        with snap.round():
+            for a in accs:
+                if a.trader.open_positions():
+                    a.engine.mark_open(now)
+
     def b_quote(sym: str):
-        q = qstream.get(sym) if qstream is not None else None
+        q = stream_get(sym)
         return q if q is not None else quotes.get(sym)
 
     def sync_stream() -> None:
@@ -431,7 +445,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
             if a in stream_accs and qstream is not None:
                 a.engine.spot_override = lambda pos, now: parity_spot(
                     pos.contract_symbol,
-                    lambda sym: qstream.get(sym) or quotes.cache.get(sym.split(":")[-1]))
+                    lambda sym: stream_get(sym) or quotes.cache.get(sym.split(":")[-1]))
             else:
                 a.engine.spot_override = lambda pos, now: parity_spot(
                     pos.contract_symbol, lambda sym: quotes.cache.get(sym.split(":")[-1]))
@@ -449,9 +463,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
         if force or last is None or (now - last).total_seconds() >= cfg.bl_stream_mark_s:
             stream_state["b_mark"] = now
             sync_stream()
-            for a in stream_accs:
-                if a.trader.open_positions():
-                    a.engine.mark_open(now)
+            mark_accounts(stream_accs, now)
 
     def note_stream() -> None:
         """推送健康状态变化：写日志；Discord 每天最多提示 6 次，避免刷屏。"""
@@ -585,8 +597,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     tick = next_min
                     if any(a.trader.open_positions() for a in accounts):
                         refresh_quotes()
-                        for a in accounts:
-                            a.engine.mark_open(et_now())
+                        mark_accounts(accounts, et_now())
                 else:                    # 两次分钟检查之间：B 用推送报价每 bl_stream_mark_s 秒盯一次（0 配额；12/3 起 30 秒）
                     mark_b_stream(force=True)
             sleep_until(min(nxt, close_t))
