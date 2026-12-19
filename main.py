@@ -487,7 +487,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     if cfg.flow_stream_record and os.environ.get("YHS_FLOW_OWNER") == "gex":
         # 12/03 用户定：与 yehangshe-vince-2 同机运行（行情走本机中转）时，Flow 推送入口交给对方的 SPXW 逐笔，本实盘不采集
         log.info("【Flow 采集】共用中转模式：Flow 推送入口交给 yehangshe-vince-2，本实盘今天不采集")
-    elif cfg.flow_stream_record:   # 11/25 用户定：WebSocket 采集全市场 Ask 侧 ≥$50k 大单，只记录不参与交易（0 配额）
+    elif cfg.flow_stream_record:   # 11/25 用户定：WebSocket 采集全市场 ≥$50k 单腿大单（12/19 起买卖两侧都采），只记录不参与交易（0 配额）
         try:
             import flow_stream
             flow_rec = flow_stream.start_background(cfg, until_hhmm=session_close_hhmm(day))

@@ -6,7 +6,9 @@ flow_stream.py —— 夜航社 Flow WebSocket 大单采集（只记录、不参
 
 * 通道：POST /v1/stream/token（weight 0）换 10 分钟短期 token → wss://stream.yehangshe.com/v1/flow/stream
   （子协议 "dataplus-v1, <token>"，必须 permessage-deflate）。每个账户同一入口只能 1 条连接（另一个仓库不用这个通道）。
-* 订阅：单腿订单（kind=order）、Ask 侧（A / AA）、权利金 ≥ $50,000（与实盘 Flow 判定口径一致）。不限标的（标的过滤最多 50 只）。
+* 订阅：单腿订单（kind=order）、权利金 ≥ $50,000、不限标的（标的过滤最多 50 只）。
+  2026-12-19 用户定：买卖两侧都采集（不再只要 Ask 侧 A / AA），供新版 Flow Pulse 点火识别用（flow_pulse.py 需要 Call / Put 的卖盘）。
+  订阅里不带 sides 即为全部方向（12/19 实测服务端接受）。实盘 B 的 Flow 开仓确认（main.py 的 REST 查询）仍只认 Ask 侧，不受影响。
 * 心跳：服务端每 25 秒发 {"type":"ping"}，必须回 {"type":"pong"}（应用层 JSON，不是协议层 ping）。
 * 同一 aggregate_id 会被整行替换推送多次：原样追加到 yhs_data/flow_stream/<日期>.jsonl（每行 = 收到时刻 + 原始行），
   收盘后 compact() 只保留每个 aggregate_id 的最后一行，写成 live/flow_stream_<日期>.jsonl.gz（随实盘日志一起提交）。
@@ -39,7 +41,7 @@ from config import SystemConfig, et_now
 log = logging.getLogger("yhs.flow_stream")
 
 TOKEN_PATH = "/v1/stream/token"
-FILTER = {"kind": "order", "sides": ["A", "AA"], "min_premium_usd": 50000}
+FILTER = {"kind": "order", "min_premium_usd": 50000}   # 不带 sides = 买卖两侧都要（12/19 用户定；之前是 ["A", "AA"]）
 STOP_CODES = {4409, 4003}          # 账户已有活跃连接 / 权限失效：不再重连
 RAW_DIR = os.path.join("yhs_data", "flow_stream")
 
@@ -124,7 +126,7 @@ class FlowRecorder:
                     self.status = "已订阅"
                     if self.gaps and self.gaps[-1][1] is None:     # 断线后重新订阅成功：补上恢复时刻
                         self.gaps[-1][1] = et_now().strftime("%H:%M:%S")
-                    log.info("【Flow 采集】已订阅：单腿 Ask 侧 ≥ $50,000")
+                    log.info("【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000")
                 elif t == "flow":
                     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
                     rows = msg.get("rows") or []
