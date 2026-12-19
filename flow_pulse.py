@@ -72,8 +72,8 @@ class Params:
     band_count_min: int = 20
     tail_hhmm: tuple = (15, 0)
     dedup_bucket_s: int = 300
-    # —— 待确认（暂定值）——
-    near_node_pct: float = 0.0015   # "spot 靠近 GEX node" 的距离：|spot − node| / spot ≤ 0.15%（规则没给距离）
+    # —— 规则没写死、12/19 用户定的 ——
+    near_node_pct: float = 0.0015   # "spot 靠近 GEX node"：|spot − node| ≤ max(spot × 0.15%, 一档行权价间距)（12/19 用户定）
     points_mode: str = "points"     # spot_move / bounce 按标的点数（规则数字 2.5 / 4 / 10 点看起来是 SPX 口径）
 
 
@@ -102,7 +102,28 @@ class Bar:
 class GexSnap:
     time: dt.datetime
     net_gex: float
-    nodes: tuple = ()     # 前三大 GEX node 价格
+    nodes: tuple = ()        # 前三大 GEX node 价格
+    strike_step: float = 0.0  # 这个标的现价附近的行权价间距（从 Heatmap 行权价网格读，见 strike_step()；0 = 不知道）
+
+
+def strike_step(strikes, spot: float, band: float = 0.05) -> float:
+    """现价 ±band 内相邻行权价间距的众数（相同时取较小的）；不够两档时用全部行权价；算不出返回 0。"""
+    ks = sorted({float(k) for k in strikes if k is not None})
+    near = [k for k in ks if spot > 0 and abs(k - spot) / spot <= band]
+    for pool in (near, ks):
+        diffs = [round(b - a, 6) for a, b in zip(pool, pool[1:]) if b - a > 1e-9]
+        if diffs:
+            cnt = {}
+            for d in diffs:
+                cnt[d] = cnt.get(d, 0) + 1
+            return min(cnt, key=lambda d: (-cnt[d], d))
+    return 0.0
+
+
+def near_node_limit(spot: float, step: float, pct: float) -> float:
+    """12/19 用户定："靠近节点"的距离上限 = max(现价 × pct, 一档行权价间距)。SPX 0.15% ≈ 9 点 > 5 点一档；
+    $100 个股一档 $1 > $0.15。"""
+    return max(spot * pct, step or 0.0)
 
 
 # ---------------------------------------------------------------------------------------- 基础换算
@@ -234,7 +255,8 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
         ft.net_gex = g.net_gex
         ft.short_gamma = g.net_gex < 0
         if ft.spot > 0:
-            ft.near_node = any(abs(ft.spot - n) / ft.spot <= p.near_node_pct + 1e-12 for n in list(g.nodes)[:3])
+            lim = near_node_limit(ft.spot, g.strike_step, p.near_node_pct)
+            ft.near_node = any(abs(ft.spot - n) <= lim + 1e-9 for n in list(g.nodes)[:3])
 
     if ft.spot <= 0:
         return ft

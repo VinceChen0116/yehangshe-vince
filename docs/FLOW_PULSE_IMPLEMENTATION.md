@@ -17,15 +17,15 @@
 
 输入是带时区的 datetime。`compute_features` 自己只取 `time <= t` 的数据，调用方多传了未来数据也不会被读到。
 
-## 规则没写死的地方（12/19 用户逐条定；还剩 2 条待定）
+## 规则没写死的地方（12/19 用户逐条定）
 
 | # | 问题 | 定法 | 状态 | 位置 |
 |---|---|---|---|---|
 | 1 | §4.4 "Call bid bonus +6 / Put bid bonus +7" | **Call 方向 +6**（`bull_bid_safe` 成立时），**Put 方向 +7**（`bear_bid_ask_confirm` 成立时） | 已定 | `BID_BONUS` |
-| 2 | "spot 靠近 GEX node" 的距离 | 暂用 \|spot − node\| / spot ≤ 0.15%（SPX 可能合适；个股行权价间距大，0.15% 可能太小） | **待定** | `Params.near_node_pct` |
+| 2 | "spot 靠近 GEX node" 的距离 | \|spot − node\| ≤ **max(spot × 0.15%, 一档行权价间距)**；间距从 Heatmap 行权价网格读（`strike_step()`），不知道间距时只用 0.15%。SPX 6000：9 点；$100 个股间距 $1：$1 | 已定 | `near_node_limit`、`GexSnap.strike_step` |
 | 3 | G1 金额分、成交量加速分用 abs、不分方向 | 两个方向都拿 | 已定 | `gate_scores` |
 | 4 | §7 负 gamma 加速替代价格结构 | Call、Put 都能用（按 §7 公式） | 已定 | `classify` |
-| 5 | §8 `fast_rev_lead` 没有定义 | 暂用 G1 + G2 + G4（总分去掉 G3），对面同理 | **待定**（用户回复里两种写法都出现了，等确认） | `classify` |
+| 5 | §8 `fast_rev_lead` 没有定义 | G1 + G2 + G4（总分去掉 G3），对面同理（按用户 12/19 回复的第一种写法；如要"只算 G1"或"G1 + G4"再改） | 已定 | `classify` |
 | 6 | spot_move / bounce 的点数口径 | 按 SPX 点数照搬 | 已定 | `classify` |
 | 7 | `vol_accel` 张数的行权价范围 | 60 秒与 5 分钟都用 ±0.6%，两个方向都算 | 已定 | `compute_features` |
 | 8 | G3 `band_count_10m` 数什么 | 笔数 | 已定 | `compute_features` |

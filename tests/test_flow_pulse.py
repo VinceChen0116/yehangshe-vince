@@ -142,6 +142,32 @@ class WindowTest(unittest.TestCase):
         self.assertFalse(a.short_gamma)        # 用的是 t−30 的快照，不是 t+10 的
         self.assertFalse(a.near_node)
 
+    def test_near_node_uses_strike_step_for_stocks(self):
+        # $100 个股、行权价间距 $1：节点在 $100.8，0.15% 只有 $0.15，按一档 $1 算靠近
+        bars = [Bar(at(-60 * (i + 1)), 100.0, 100.0, 100.0) for i in range(6)]
+        g = [GexSnap(at(-10), net_gex=1, nodes=(100.8,), strike_step=1.0)]
+        self.assertTrue(fp.compute_features(T0, [], bars, g).near_node)
+        g = [GexSnap(at(-10), net_gex=1, nodes=(101.2,), strike_step=1.0)]
+        self.assertFalse(fp.compute_features(T0, [], bars, g).near_node)
+        g = [GexSnap(at(-10), net_gex=1, nodes=(100.8,))]          # 不知道间距 → 只用 0.15%
+        self.assertFalse(fp.compute_features(T0, [], bars, g).near_node)
+
+    def test_near_node_spx_keeps_pct(self):
+        # SPX 6000、间距 5：0.15% = 9 点 > 5 点，按 9 点
+        bars = flat_bars()
+        g = [GexSnap(at(-10), net_gex=1, nodes=(SPOT + 8.9,), strike_step=5.0)]
+        self.assertTrue(fp.compute_features(T0, [], bars, g).near_node)
+        g = [GexSnap(at(-10), net_gex=1, nodes=(SPOT + 9.1,), strike_step=5.0)]
+        self.assertFalse(fp.compute_features(T0, [], bars, g).near_node)
+
+    def test_strike_step(self):
+        self.assertEqual(fp.strike_step([95, 96, 97, 97.5, 98, 99, 100, 101, 102, 105, 110], 100), 1.0)
+        self.assertEqual(fp.strike_step(range(5800, 6205, 5), 6000), 5.0)
+        self.assertEqual(fp.strike_step([50, 60, 70], 100), 10.0)   # 现价附近不够两档：用全部
+        self.assertEqual(fp.strike_step([100], 100), 0.0)
+        self.assertEqual(fp.near_node_limit(6000, 5, 0.0015), 9.0)
+        self.assertEqual(fp.near_node_limit(100, 1, 0.0015), 1.0)
+
     def test_near_node_param(self):
         bars = flat_bars()
         gex = [GexSnap(at(-10), net_gex=1, nodes=(SPOT * 1.002,))]
