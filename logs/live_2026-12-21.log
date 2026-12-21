@@ -185,3 +185,31 @@
 16:59:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
 17:01:22 [INFO] yhs.main: [12:01:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77157；下一轮 12:05:25；B 盯仓：推送 30 秒
 17:06:22 [INFO] yhs.main: [12:06:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77061；下一轮 12:10:25；B 盯仓：推送 30 秒
+17:08:16 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:08:16 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:08:16 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:08:18 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:08:18 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:11:22 [INFO] yhs.main: [12:11:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76946；下一轮 12:15:25；B 盯仓：推送 30 秒
+17:16:22 [INFO] yhs.main: [12:16:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76844；下一轮 12:20:25；B 盯仓：推送 30 秒
+17:21:22 [INFO] yhs.main: [12:21:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76745；下一轮 12:25:25；B 盯仓：推送 30 秒
+17:23:04 [INFO] yhs.main: 实盘监控启动（模拟盘）。API Key=sk_live_…sQTV，节奏：早盘/尾盘 5 分钟、午间 12 分钟，限频 50 RPM / 间隔 1.2s / 并发 3
+17:23:06 [INFO] yhs.main: discover：账户=已识别，本月剩余配额=76706（免费端点，0 配额）
+17:23:06 [INFO] yhs.main: ==============================================================================
+17:23:06 [INFO] yhs.main: 交易日 2026-12-21 开始（标的池模式：both）
+17:23:06 [INFO] yhs.detector: 【阶段1】命中当日标的池缓存 yhs_data/universe_2026-12-21_va0_pcr0.json（68 只），不消耗配额
+17:23:06 [INFO] yhs.main: 【预算守卫】剩余配额 76706，本月剩余交易日 9，日预算约 8356 次 → 今日最多监控 91 只（上限 60）
+17:23:06 [INFO] yhs.main: 【标的池】按用户设定固定监控 50 只（预算守卫建议 60 只，不采用；剩余配额 76706）
+17:23:06 [WARNING] yhs.main: 【重启接续】账户 B 从 live/state_2026-12-21.pkl 恢复 4 笔（持仓中 0），继续盯仓，编号接着排
+17:23:06 [WARNING] yhs.main: 【重启接续】账户 S 从 live/state_2026-12-21_S.pkl 恢复 4 笔（持仓中 0），继续盯仓，编号接着排
+17:23:06 [INFO] yhs.main: 账户 B 监控 50 只：AAPL, AMD, AMZN, ANT, ASTS, AVGO, BA, BABA, BAC, BB, BE, COIN, CRWD, CRWV, CSCO, DELL, GOOG, GOOGL, HOOD, IBM, INTC, IONQ, IREN, META, MRNA, MRVL, MSFT, MSTR, MU, MUU, NBIS, NFLX, NKE, NOW, NVDA, ORCL, PANW, PLTR, QQQ, RIOT, RKLB, SKHY, SMCI, SNDK, SOXL, SPY, TLT, TQQQ, TSLA, TSM
+17:23:06 [INFO] yhs.main: 账户 S 监控 50 只：AAPL, AMD, AMZN, ANT, ASTS, AVGO, BA, BABA, BAC, BB, BE, COIN, CRWD, CRWV, CSCO, DELL, GOOG, GOOGL, HOOD, IBM, INTC, IONQ, IREN, META, MRNA, MRVL, MSFT, MSTR, MU, MUU, NBIS, NFLX, NKE, NOW, NVDA, ORCL, PANW, PLTR, QQQ, RIOT, RKLB, SKHY, SMCI, SNDK, SOXL, SPY, TLT, TQQQ, TSLA, TSM
+17:23:06 [INFO] yhs.main: 账户 A 监控 2 只：MRNA, MUU
+17:23:07 [INFO] yhs.quote_stream: 【报价推送】中转模式：连 ws://127.0.0.1:8765/yhs-live（不直连上游）
+17:23:07 [INFO] yhs.flow_pulse: 【Flow Pulse】新版点火识别启动（不下单；Discord 开）：SPX，K 线 Moomoo → 夜航社 REST（12:30 前 1 分钟 K 线、之后 index-price-now） → 夜航社推送合成，GEX 每 5 分钟，09:30–16:00 ET
+17:23:07 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:23:08 [WARNING] yhs.main: MUU 不在 Heatmap 服务范围（404），移出标的池
+17:23:12 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:24:06 [INFO] yhs.main: [12:24:06] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76647；下一轮 12:25:25；B 盯仓：推送 30 秒
+17:24:06 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+17:26:22 [INFO] yhs.main: [12:26:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76579；下一轮 12:30:25；B 盯仓：推送 30 秒
