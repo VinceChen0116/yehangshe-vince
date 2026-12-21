@@ -73,6 +73,36 @@ class ReplayGateTest(unittest.TestCase):
         self.assertEqual(gate(trades, "GOOG", t("10:30"), cfg), "平仓冷却期中")   # 同底层共享冷却
         self.assertEqual(gate(trades, "AAPL", t("15:01"), cfg), "15:00 后不开日内单（baseline 尾盘为隔夜模式）")
 
+    def test_gate_cutoff_13_by_date(self):
+        """12/21 起 13:00 后不开新仓；复刻历史实盘时，生效日之前仍按当时的 15:00。"""
+        cfg = SystemConfig.load(None)
+        before = dt.date(2026, 12, 18)
+        after = dt.date(2026, 12, 21)
+        self.assertEqual(gate([], "AAPL", et_datetime(before, "13:30"), cfg), "")
+        self.assertEqual(gate([], "AAPL", et_datetime(after, "12:59"), cfg), "")
+        self.assertEqual(gate([], "AAPL", et_datetime(after, "13:00"), cfg), "13:00 后不开新仓")
+
+
+class EngineCutoffTest(unittest.TestCase):
+    def test_can_enter_13(self):
+        import baseline
+        cfg = SystemConfig.load(None)
+        eng = baseline.BaselineEngine.__new__(baseline.BaselineEngine)
+        eng.cfg = cfg
+
+        class T:
+            def open_for(self, t): return None
+            def trades_today(self, t, d): return []
+        eng.trader = T()
+        eng.last_exit_for = lambda t: None
+        d = dt.date(2026, 12, 21)
+        self.assertEqual(eng.can_enter("AAPL", et_datetime(d, "12:59")), (True, ""))
+        self.assertEqual(eng.can_enter("AAPL", et_datetime(d, "13:00")), (False, "13:00 后不开新仓"))
+        self.assertEqual(eng.can_enter("AAPL", et_datetime(d, "15:05"))[0], False)
+        cfg2 = SystemConfig.load(None); cfg2.bl_entry_cutoff = ""      # 关掉就回到 15:00
+        eng.cfg = cfg2
+        self.assertEqual(eng.can_enter("AAPL", et_datetime(d, "14:00")), (True, ""))
+
 
 if __name__ == "__main__":
     unittest.main()

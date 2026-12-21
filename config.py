@@ -288,6 +288,7 @@ class SystemConfig:
     reentry_cooldown_min: int = 30
     no_new_entries_before: str = "09:45"  # 开盘前 15 分钟 Heatmap 噪音大，不开新仓
     no_new_entries_after: str = "15:30"
+    bl_entry_cutoff: str = "13:00"      # baseline B / S：13:00 后不开日内新仓（12/21 用户定，rules_registry: cutoff_13，12/21 生效；之前 15:00）
     # 禁止开新仓的时段（持仓照常盯市与出场），如 (("11:30", "14:30"),)。2026-10-12 用户先剔除午间，
     # 后因信号记录显示午间信号方向并不差，改回允许午间开仓，待回测 big_s05_midday 对比
     no_entry_windows: tuple = ()

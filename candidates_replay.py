@@ -65,6 +65,10 @@ def gate(trades, ticker: str, at: dt.datetime, cfg) -> str:
     hm = at.hour * 60 + at.minute
     if hm >= 15 * 60:
         return "15:00 后不开日内单（baseline 尾盘为隔夜模式）"
+    from baseline import entry_cutoff
+    cut = entry_cutoff(at.date(), cfg, live_history=True)
+    if cut and at.strftime("%H:%M") >= cut:
+        return f"{cut} 后不开新仓"
     if session_close_hhmm(at.date()) == "13:00" and hm >= 12 * 60:
         return "提前收盘日 12:00 后不开新仓"
     mine = [t for t in trades if t["ticker"] == ticker]

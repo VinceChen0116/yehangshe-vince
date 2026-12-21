@@ -20,6 +20,16 @@ import logging
 from dataclasses import dataclass, field, replace
 
 from config import session_close_hhmm
+
+CUTOFF_13_EFFECTIVE = dt.date(2026, 12, 21)      # rules_registry: cutoff_13 生效日（实盘）
+
+
+def entry_cutoff(day: dt.date, cfg, live_history: bool = False) -> str | None:
+    """B / S 当天最晚开仓时刻（HH:MM）。live_history=True 时按"当天实盘实际用的规则"（复刻历史实盘用）：
+    生效日之前没有这条（只有 15:00）。"""
+    if live_history and day < CUTOFF_13_EFFECTIVE:
+        return None
+    return getattr(cfg, "bl_entry_cutoff", None) or None
 from detector import FlowConfirmation, HeatmapSnapshot, StructureSignal, parse_heatmap
 from paper_trader import PaperTrader, Position, SessionEngine
 from strategy_core_spec import (ExitWeights, HeatmapWeights, PositionState, compute_local_gamma_regime,
@@ -1064,6 +1074,11 @@ class BaselineEngine(SessionEngine):
         cfg = self.cfg
         if now_et.hour * 60 + now_et.minute >= 15 * 60:
             return False, "15:00 后不开日内单（baseline 尾盘为隔夜模式）"
+        # 2026-12-21 用户定（rules_registry: cutoff_13）：13:00 后不开日内新仓。实盘逐笔样本外（10/20–12/11）
+        # 13 点 / 14 点开仓归一化 −$2,036 / −$724，13:00 截止 −$1,823 → +$937、9 周全部更好
+        cut = entry_cutoff(now_et.date(), cfg)
+        if cut and now_et.strftime("%H:%M") >= cut:
+            return False, f"{cut} 后不开新仓"
         # 2026-11-27 用户定（rules_registry: halfday_noon）：提前收盘日（13:00 收盘）12:00 后不开新仓
         if session_close_hhmm(now_et.date()) == "13:00" and now_et.hour * 60 + now_et.minute >= 12 * 60:
             return False, "提前收盘日 12:00 后不开新仓"
