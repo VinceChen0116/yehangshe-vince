@@ -183,6 +183,63 @@ class TickTest(unittest.TestCase):
         self.assertEqual(Rec.listeners, [])
 
 
+class RestTest(unittest.TestCase):
+    """12/21 用户定：12:30 前每分钟拉一次夜航社 1 分钟 K 线，之后每个时间片拉一次 index-price-now。"""
+
+    class Y:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, path, params=None):
+            self.calls.append((path, params))
+            if path == fpl.BARS_SPX:
+                start = dt.datetime(2026, 12, 21, 14, 30, tzinfo=dt.timezone.utc)
+                return {"data": {"bars": [{"bar_at": (start + dt.timedelta(minutes=i)).isoformat().replace("+00:00", "Z"),
+                                           "open_usd": 1, "high_usd": 6001 + i, "low_usd": 5999 + i,
+                                           "close_usd": 6000 + i, "volume_shares": None} for i in range(70)]}}
+            return {"data": {"ticker": "SPX", "index_points": 6100.5, "as_of": "2026-12-21T18:00:01Z"}}
+
+    def test_bars_from_rest(self):
+        bars = fpl.bars_from_rest(self.Y().get(fpl.BARS_SPX))
+        self.assertEqual(len(bars), 70)
+        self.assertEqual(bars[0].time, dt.datetime(2026, 12, 21, 14, 30, tzinfo=dt.timezone.utc))
+        self.assertEqual((bars[0].close, bars[0].high, bars[0].low), (6000, 6001, 5999))
+        self.assertEqual(fpl.bars_from_rest({"data": {"bars": [{"bar_at": "x"}]}}), [])
+
+    def test_schedule_and_priority(self):
+        import spx_index_bars as sib
+        y = self.Y()
+        live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), yhs_client=y, index_builder=sib.IndexBarBuilder())
+        t = T0 + dt.timedelta(seconds=30)                 # 10:30:30
+        live.refresh_rest(T0)                             # 10:30:00：分钟刚开始 < 5 秒，不拉
+        self.assertEqual(live.rest_calls["bars"], 0)
+        live.refresh_rest(t)
+        live.refresh_rest(t + dt.timedelta(seconds=10))   # 同一分钟不再拉
+        self.assertEqual(live.rest_calls["bars"], 1)
+        self.assertEqual(y.calls[0][1], {"interval": "1m", "from": "2026-12-21", "to": "2026-12-21", "limit": 1000})
+        live.refresh_bars(t)
+        self.assertEqual(live.bar_source, "yhs_bars")
+        self.assertEqual(live.bars[-1].time + dt.timedelta(minutes=1) <= t, True)   # 只给已收完的
+        self.assertEqual(len(live.bars), 12)
+        # Moomoo 新鲜时优先 Moomoo
+        live.moomoo = FakeMoomoo([fp.Bar(T0 - dt.timedelta(minutes=1), 7, 7, 7)])
+        live.refresh_bars(t)
+        self.assertEqual(live.bar_source, "moomoo")
+        # 12:30 之后：只拉 index-price-now，点位进合成器
+        pm = dt.datetime(2026, 12, 21, 13, 0, 30, tzinfo=fp.ET)
+        live.refresh_rest(pm)
+        self.assertEqual(live.rest_calls, {"bars": 1, "now": 1})
+        self.assertEqual(live.index_builder.points, 1)
+
+    def test_rest_error_counted(self):
+        class Bad:
+            def get(self, *a, **k):
+                raise RuntimeError("503")
+        live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), yhs_client=Bad())
+        live.refresh_rest(T0 + dt.timedelta(seconds=30))
+        self.assertEqual(live.rest_errors, 1)
+
+
 class RecorderListenerTest(unittest.TestCase):
     def test_listener_errors_do_not_break(self):
         import flow_stream

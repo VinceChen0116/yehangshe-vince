@@ -37,6 +37,10 @@ GEX_EVERY_S = 300
 STALE_BAR_S = 150          # 最新 1 分钟 K 线结束时刻落后超过 150 秒 = 过期（延时行情）
 GEX_BAND_PCT = 0.03
 HEATMAP_SPX = "/v1/derived/heatmap/SPX/snapshot"
+BARS_SPX = "/v1/stocks/bars/SPX"              # 夜航社 SPX 1 分钟 K 线（bar_at = 开始时刻 UTC；每 20 根 1 次配额，每次返回当天全部）
+INDEX_NOW_SPX = "/v1/stocks/index-price-now/SPX"   # 夜航社 SPX 最新点位（每次 1 次配额）
+REST_BARS_UNTIL = "12:30"    # 12/21 用户定：12:30 前每分钟拉一次 1 分钟 K 线，之后每 30 秒拉一次 index-price-now
+REST_BAR_DELAY_S = 5         # 分钟收完 5 秒后再拉，给服务端成形时间
 
 
 def _parse_t(s):
@@ -83,6 +87,21 @@ def gex_from_heatmap(payload: dict, today: dt.date, fetched_at: dt.datetime) -> 
                       strike_step=fp.strike_step([k for k, _ in rows], spot))
 
 
+def bars_from_rest(payload: dict) -> list:
+    """/v1/stocks/bars 响应 → flow_pulse.Bar（bar_at 已是开始时刻）。"""
+    d = payload.get("data") if isinstance(payload, dict) else None
+    out = {}
+    for b in (d or {}).get("bars") or []:
+        t = _parse_t(b.get("bar_at"))
+        try:
+            c, h, lo = float(b["close_usd"]), float(b["high_usd"]), float(b["low_usd"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if t is not None and c > 0:
+            out[t] = fp.Bar(time=t, close=c, high=h, low=lo)
+    return [out[k] for k in sorted(out)]
+
+
 def slim(snap: fp.Snapshot) -> dict:
     f = snap.features
     out = {"t": snap.t.isoformat(), "state": snap.state}
@@ -106,6 +125,10 @@ class FlowPulseLive:
         self.index_builder = index_builder     # spx_index_bars.IndexBarBuilder（夜航社 SPX 点位合成的 1 分钟 K 线）
         self.bar_source = None
         self.index_feed = None
+        self.rest_bars: list = []          # 夜航社 /v1/stocks/bars 拿到的当天 1 分钟 K 线
+        self.rest_bar_minute = None        # 上次拉 K 线对应的分钟（每分钟最多一次）
+        self.rest_calls = {"bars": 0, "now": 0}
+        self.rest_errors = 0
         self.out_dir = out_dir
         self.moomoo = moomoo
         self.yhs = yhs_client
@@ -142,6 +165,34 @@ class FlowPulseLive:
                 del self.flows[k]
             return [f for f in self.flows.values() if f.time <= t]
 
+    def refresh_rest(self, now: dt.datetime) -> None:
+        """夜航社 REST（12/21 用户定）：REST_BARS_UNTIL 前每分钟收完后拉一次当天 1 分钟 K 线；之后每个时间片拉一次
+        index-price-now，点位喂进合成器（和推送点位合在一起合成 K 线）。"""
+        if self.yhs is None:
+            return
+        et = now.astimezone(fp.ET)
+        try:
+            if et.strftime("%H:%M") < REST_BARS_UNTIL:
+                minute = et.replace(second=0, microsecond=0)
+                if minute != self.rest_bar_minute and et.second >= REST_BAR_DELAY_S:
+                    self.rest_bar_minute = minute
+                    p = self.yhs.get(BARS_SPX, {"interval": "1m", "from": self.day.isoformat(),
+                                                "to": self.day.isoformat(), "limit": 1000})
+                    self.rest_calls["bars"] += 1
+                    bars = bars_from_rest(p)
+                    if bars:
+                        self.rest_bars = bars
+            elif self.index_builder is not None:
+                p = self.yhs.get(INDEX_NOW_SPX)
+                self.rest_calls["now"] += 1
+                d = p.get("data") if isinstance(p, dict) else None
+                if isinstance(d, dict):
+                    self.index_builder.add(d.get("index_points"), d.get("as_of"))
+        except Exception as e:  # noqa: BLE001
+            self.rest_errors += 1
+            if self.rest_errors <= 5 or self.rest_errors % 50 == 0:
+                log.warning("【Flow Pulse】夜航社 SPX REST 失败（第 %d 次）：%s", self.rest_errors, e)
+
     def _fresh(self, bars, now):
         if not bars:
             return False, None
@@ -163,6 +214,15 @@ class FlowPulseLive:
                 self.bar_errors += 1
                 if self.bar_errors <= 5 or self.bar_errors % 50 == 0:
                     log.warning("【Flow Pulse】Moomoo SPX K 线失败（第 %d 次）：%s", self.bar_errors, e)
+        if self.rest_bars and now is not None:
+            bars = [b for b in self.rest_bars if b.time + dt.timedelta(minutes=1) <= now][-12:]
+            ok, _ = self._fresh(bars, now)
+            if ok:
+                if self.bar_source != "yhs_bars":
+                    log.info("【Flow Pulse】SPX K 线用夜航社 1 分钟 K 线接口（Moomoo 落后 %s 秒）",
+                             "—" if mm_lag is None else f"{mm_lag:.0f}")
+                self.bars, self.bar_source = bars, "yhs_bars"
+                return
         if self.index_builder is not None and now is not None:
             bars = self.index_builder.completed(now)[-12:]
             ok, ix_lag = self._fresh(bars, now)
@@ -210,7 +270,9 @@ class FlowPulseLive:
     def run(self) -> None:
         from config import et_now
         log.info("【Flow Pulse】新版点火识别（只记录）启动：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
-                 " → ".join(x for x in ("Moomoo" if self.moomoo else "", "夜航社指数价合成" if self.index_builder else "") if x),
+                 " → ".join(x for x in ("Moomoo" if self.moomoo else "",
+                                        f"夜航社 REST（{REST_BARS_UNTIL} 前 1 分钟 K 线、之后 index-price-now）" if self.yhs else "",
+                                        "夜航社推送合成" if self.index_feed else "") if x),
                  self.start_hhmm, self.until_hhmm)
         while not self._stop.is_set():
             now = et_now()
@@ -223,13 +285,16 @@ class FlowPulseLive:
             if nxt.strftime("%H:%M") < self.start_hhmm or nxt.strftime("%H:%M") >= self.until_hhmm:
                 continue
             try:
+                self.refresh_rest(nxt)
                 self.refresh_bars(nxt)
                 self.refresh_gex(nxt)
                 self.tick(nxt)
             except Exception as e:  # noqa: BLE001
                 log.warning("【Flow Pulse】时间片 %s 出错：%s", nxt.strftime("%H:%M:%S"), e)
-        log.info("【Flow Pulse】%s：%d 个时间片、%d 个事件（K 线失败 %d 次、K 线过期 %d 次、Heatmap 失败 %d 次）→ %s",
-                 self.day, self.n_slices, self.n_events, self.bar_errors, self.stale_bars, self.gex_errors, self.path)
+        log.info("【Flow Pulse】%s：%d 个时间片、%d 个事件（Moomoo K 线失败 %d 次、K 线过期 %d 次、Heatmap 失败 %d 次；"
+                 "夜航社 K 线接口 %d 次、index-price-now %d 次、REST 失败 %d 次）→ %s",
+                 self.day, self.n_slices, self.n_events, self.bar_errors, self.stale_bars, self.gex_errors,
+                 self.rest_calls["bars"], self.rest_calls["now"], self.rest_errors, self.path)
 
     def stop(self) -> None:
         self._stop.set()
@@ -242,7 +307,8 @@ def _append(path: str, rec: dict) -> None:
 
 
 def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out_dir: str = "live"):
-    """实盘用。SPX K 线两个来源：Moomoo（有密钥时）+ 夜航社 index-price 合成（有本机中转时），至少要有一个；
+    """实盘用。SPX K 线来源按优先级：Moomoo（有密钥且不延时）→ 夜航社 REST（12:30 前 1 分钟 K 线接口，之后
+    index-price-now 每 30 秒）→ 夜航社推送 index-price 合成（有本机中转时）；至少要有一个；
     没有 Flow 采集就不启动（只写一行日志）。"""
     if flow_rec is None:
         log.info("【Flow Pulse】Flow 采集没有启动，今天不跑新版点火识别")
@@ -259,17 +325,20 @@ def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out
         feed = spx_index_bars.start_from_env(until_hhmm=until_hhmm)
     except Exception as e:  # noqa: BLE001
         log.warning("【Flow Pulse】夜航社 SPX 指数价启动失败：%s", e)
-    if mm is None and feed is None:
-        log.warning("【Flow Pulse】SPX K 线两个来源都没有（Moomoo、夜航社指数价），今天不跑")
-        return None
     try:
         from yhs_client import YHSClient
         yc = YHSClient(cfg)
     except Exception as e:  # noqa: BLE001
-        log.warning("【Flow Pulse】夜航社客户端不可用（GEX 缺失）：%s", e)
+        log.warning("【Flow Pulse】夜航社客户端不可用（GEX、夜航社 SPX REST 缺失）：%s", e)
         yc = None
-    fpl = FlowPulseLive(day, out_dir=out_dir, moomoo=mm, yhs_client=yc, until_hhmm=until_hhmm,
-                        index_builder=feed.builder if feed else None)
+    if mm is None and feed is None and yc is None:
+        log.warning("【Flow Pulse】SPX K 线一个来源都没有（Moomoo、夜航社 REST、夜航社推送），今天不跑")
+        return None
+    builder = feed.builder if feed else None
+    if builder is None and yc is not None:
+        import spx_index_bars
+        builder = spx_index_bars.IndexBarBuilder()      # 没有推送时，index-price-now 的点位也要有地方合成
+    fpl = FlowPulseLive(day, out_dir=out_dir, moomoo=mm, yhs_client=yc, until_hhmm=until_hhmm, index_builder=builder)
     fpl.index_feed = feed
     flow_rec.listeners.append(fpl.on_flow_rows)
 
