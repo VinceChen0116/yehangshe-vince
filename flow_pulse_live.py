@@ -54,7 +54,8 @@ def flow_from_row(r: dict) -> fp.Flow | None:
     """flow_stream 原始行 → flow_pulse.Flow；不是 SPX 单腿、缺字段的返回 None。"""
     if str(r.get("ticker") or "").upper() not in SPX_TICKERS:
         return None
-    if r.get("kind") not in (None, "order") or (r.get("leg_count") not in (None, 1)):
+    # 夜航社单腿 order 的 leg_count 实际是 0（12/18、12/21 实盘全部如此）；1 也按单腿，≥ 2 才是多腿
+    if r.get("kind") not in (None, "order") or (r.get("leg_count") not in (None, 0, 1)):
         return None
     t = _parse_t(r.get("occurred_at"))
     k = r.get("min_strike_usd") if r.get("min_strike_usd") is not None else r.get("max_strike_usd")

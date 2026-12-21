@@ -21,7 +21,7 @@ DAY = T0.date()
 
 def row(sec=-10, ticker="SPX", right="C", side="at_ask", strike=6000, prem=100_000, n=10, sweep=False, agg="a1", **kw):
     t = (T0 + dt.timedelta(seconds=sec)).astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
-    r = {"aggregate_id": agg, "kind": "order", "leg_count": 1, "ticker": ticker, "right": right, "side": side,
+    r = {"aggregate_id": agg, "kind": "order", "leg_count": 0, "ticker": ticker, "right": right, "side": side,
          "min_strike_usd": strike, "max_strike_usd": strike, "premium_usd": prem, "contracts": n,
          "has_sweep": sweep, "contract_symbol": f"O:SPXW261221{right}0{strike}000", "occurred_at": t}
     r.update(kw)
@@ -35,6 +35,8 @@ class FlowRowTest(unittest.TestCase):
                          ("P", "at_bid", 6000.0, 100_000.0, 10.0, True))
         self.assertEqual(f.time, T0 - dt.timedelta(seconds=10))
         self.assertIsNotNone(fpl.flow_from_row(row(ticker="SPXW")))
+        for lc in (0, 1, None):   # 夜航社单腿实际是 leg_count=0（12/21 实盘发现）
+            self.assertIsNotNone(fpl.flow_from_row(row(leg_count=lc)), lc)
 
     def test_reject(self):
         for r in (row(ticker="SPY"), row(kind="package"), row(leg_count=2), row(premium_usd=None),
