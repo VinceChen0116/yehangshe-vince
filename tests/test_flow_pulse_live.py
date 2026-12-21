@@ -196,13 +196,13 @@ class TickTest(unittest.TestCase):
         self.assertEqual(calls, [fpl.HEATMAP_SPX])
         self.assertEqual(len(live.gex), 1)
         live.last_gex_at -= fpl.GEX_EVERY_S
+        live.refresh_gex(T0)
+        self.assertEqual(len(calls), 2)
         from unittest import mock
         with mock.patch("time.monotonic", return_value=10.0):      # 开机不久：第一次也要拉
             fresh = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), yhs_client=Y())
             fresh.refresh_gex(T0)
             self.assertEqual(len(fresh.gex), 1)
-        live.refresh_gex(T0)
-        self.assertEqual(len(calls), 2)
 
     def test_start_without_flow_or_keys(self):
         self.assertIsNone(fpl.start_background(None, DAY, None))
