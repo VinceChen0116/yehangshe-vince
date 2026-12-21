@@ -180,7 +180,9 @@ class Features:
     spot: float = 0.0
     anchor_spot: float = 0.0
     spot_move: float = 0.0
-    bounce_pts: float = 0.0
+    bounce_pts: float = 0.0          # max(上弹, 下弹)，只用来记录
+    bounce_up: float = 0.0           # 现价 − 5 分钟最低（Call 方向用；12/21 用户定按方向分开）
+    bounce_down: float = 0.0         # 5 分钟最高 − 现价（Put 方向用）
     fast_net_60s: float = 0.0
     fast_classified_60s: float = 0.0
     ratio_60s: float = 0.0
@@ -191,7 +193,8 @@ class Features:
     ratio_5m_prev_3m: float = 0.0
     delta_3m: float = 0.0
     band_imb_10m: float = 0.0
-    band_count_10m: int = 0
+    band_count_10m: int = 0          # 笔数（记录用）
+    band_contracts_10m: float = 0.0  # 张数：G3 门槛 ≥ 20 张（12/21 用户定）
     call_buy_premium_3m: float = 0.0
     call_sell_premium_3m: float = 0.0
     put_buy_premium_3m: float = 0.0
@@ -244,7 +247,9 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
             ft.spot_move = ft.spot - ft.anchor_spot
             lo = min(b.low for b in win)
             hi = max(b.high for b in win)
-            ft.bounce_pts = max(ft.spot - lo, hi - ft.spot, 0.0)
+            ft.bounce_up = max(ft.spot - lo, 0.0)
+            ft.bounce_down = max(hi - ft.spot, 0.0)
+            ft.bounce_pts = max(ft.bounce_up, ft.bounce_down)
         else:
             ft.anchor_spot = ft.spot
 
@@ -286,6 +291,7 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
     band10 = window(p.band10_s, band=p.band10_band)
     ft.band_count_10m = len(band10)
     tot = sum(f.contracts for f, _ in band10)
+    ft.band_contracts_10m = tot
     bull = sum(f.contracts for f, d in band10 if d > 0)
     bear = sum(f.contracts for f, d in band10 if d < 0)
     ft.band_imb_10m = (bull - bear) / tot if tot > 0 else 0.0
@@ -308,15 +314,18 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
 def bid_confirms(ft: Features) -> dict:
     """§4.4 Bid/Ask 确认。返回 {CALL: bull_bid_safe, PUT: bear_bid_ask_confirm} 以及中间量。
     call_bid_confirm（Call 卖盘重）是看跌证据 → 给 Put 方向；put_bid_confirm（Put 卖盘重）是看涨证据 → 给 Call 方向。"""
-    call_bid_confirm = ((ft.call_sell_premium_3m > 1.2 * ft.call_buy_premium_3m
-                         and ft.call_sell_premium_3m - ft.call_buy_premium_3m >= 120_000)
-                        or ft.call_sell_sweeps_3m >= 2 or ft.near_node)
+    # 12/21 用户定（与 dannycyf9 的 spx_flow_pulse 一致）：卖盘 > 1.2 × 买盘 是必要条件，再满足
+    #（差额 ≥ $120,000 或 卖方 sweep ≥ 2 或 现价靠近 GEX 节点）之一。之前读成"(比例 且 差额) 或 sweep 或 靠近节点"，
+    # 现价靠近节点时 bid 确认自动成立，太宽。
+    call_bid_confirm = (ft.call_sell_premium_3m > 1.2 * ft.call_buy_premium_3m
+                        and (ft.call_sell_premium_3m - ft.call_buy_premium_3m >= 120_000
+                             or ft.call_sell_sweeps_3m >= 2 or ft.near_node))
     bear_bid_ask_confirm = call_bid_confirm and (ft.put_buy_premium_3m > 0 or ft.fast_net_60s < 0)
-    put_bid_confirm = ((ft.put_sell_premium_3m > 1.2 * ft.put_buy_premium_3m
-                        and ft.put_sell_premium_3m - ft.put_buy_premium_3m >= 120_000)
-                       or ft.put_sell_sweeps_3m >= 2 or ft.near_node)
+    put_bid_confirm = (ft.put_sell_premium_3m > 1.2 * ft.put_buy_premium_3m
+                       and (ft.put_sell_premium_3m - ft.put_buy_premium_3m >= 120_000
+                            or ft.put_sell_sweeps_3m >= 2 or ft.near_node))
     bull_bid_safe = (put_bid_confirm and ft.call_buy_premium_3m > 0 and ft.fast_net_60s > 0
-                     and (not ft.short_gamma or ft.bounce_pts >= 1.5))
+                     and (not ft.short_gamma or ft.bounce_up >= 1.5))
     return {CALL: bull_bid_safe, PUT: bear_bid_ask_confirm,
             "call_bid_confirm": call_bid_confirm, "put_bid_confirm": put_bid_confirm}
 
@@ -340,7 +349,7 @@ def gate_scores(ft: Features, side: str, th: Thresholds) -> dict:
     delta_part = rnd(clamp(max(ft.delta_3m * sign, 0) / th.d3m_full * 14, 0, 14))
     g2 = min(25, static_part + delta_part)
     # G3
-    g3 = 0 if ft.band_count_10m < 20 else rnd(clamp(max(ft.band_imb_10m * sign, 0) / th.g3_full * 25, 0, 25))
+    g3 = 0 if ft.band_contracts_10m < 20 else rnd(clamp(max(ft.band_imb_10m * sign, 0) / th.g3_full * 25, 0, 25))
     # G4
     n = ft.sweeps_4m[side]
     sweep = 10 if n >= 3 else 7 if n == 2 else 3 if n == 1 else 0
@@ -403,7 +412,8 @@ def classify(ft: Features, th: Thresholds = SAMPLED) -> Snapshot:
         lead_confirm = bid_confirms(ft)[lead] or lead_sweeps >= 1 or ft.near_node
         fast_rev_confirmed = (g[opp]["G3"] > g[lead]["G3"] and fast_rev_lead >= 46
                               and fast_rev_lead >= fast_rev_opp + 16 and g[lead]["G1"] >= 18 and lead_confirm)
-        if fast_agrees and inflecting and ft.bounce_pts >= 1.5 and fresh_reversal:
+        bounce_lead = ft.bounce_up if lead == CALL else ft.bounce_down     # 12/21 用户定：按领先方向取上弹 / 下弹
+        if fast_agrees and inflecting and bounce_lead >= 1.5 and fresh_reversal:
             reversal = (lead_score >= 60 and margin >= 18) or fast_rev_confirmed
 
     watch = lead_score >= 50 and margin >= 14 and aligned_gates >= 2

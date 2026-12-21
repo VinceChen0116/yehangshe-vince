@@ -36,6 +36,12 @@ def feat(**kw) -> Features:
     """直接构造特征（测 gate / 状态逻辑用）。默认：spot 6000、无 flow、非尾盘、非负 gamma。"""
     base = Features(t=T0, spot=SPOT, anchor_spot=SPOT)
     sweeps = kw.pop("sweeps", None)
+    # 测试里只给 bounce_pts 时，上弹 / 下弹都按它；只给 band_count_10m 时，张数也按它
+    if "bounce_pts" in kw:
+        kw.setdefault("bounce_up", kw["bounce_pts"])
+        kw.setdefault("bounce_down", kw["bounce_pts"])
+    if "band_count_10m" in kw:
+        kw.setdefault("band_contracts_10m", kw["band_count_10m"])
     # 保持 delta_3m = ratio_5m − ratio_5m_prev_3m（与 compute_features 一致）：给了 delta 就反推前 3 分钟基准
     r5 = kw.get("ratio_5m", 0.0)
     if "delta_3m" in kw:
@@ -195,6 +201,7 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(ft.spot, 6003)
         self.assertEqual(ft.spot_move, 3)
         self.assertEqual(ft.bounce_pts, max(6003 - 5995, 6005 - 6003))
+        self.assertEqual((ft.bounce_up, ft.bounce_down), (6003 - 5995, 6005 - 6003))
 
     def test_no_bars_no_flow_features(self):
         ft = fp.compute_features(T0, [flow(-5)], [], [])
@@ -225,6 +232,7 @@ class RawFeatureTest(unittest.TestCase):
         flows = [flow(-100 - i, n=3) for i in range(15)] + [flow(-50 - i, right="P", n=1) for i in range(5)]
         ft = fp.compute_features(T0, flows, bars, [])
         self.assertEqual(ft.band_count_10m, 20)
+        self.assertEqual(ft.band_contracts_10m, 50)
         self.assertAlmostEqual(ft.band_imb_10m, (45 - 5) / 50)
 
     def test_bidask_premiums_and_sell_sweeps(self):
@@ -299,6 +307,11 @@ class GateTest(unittest.TestCase):
         s = self.g(PUT, ratio_5m=-0.125, delta_3m=-0.125)
         self.assertEqual((s["detail"]["g2_static"], s["detail"]["g2_delta"]), (6, 7))   # 5.5 四舍五入 → 6
 
+    def test_g3_contract_gate(self):
+        # 门槛是张数 ≥ 20（不是笔数）
+        self.assertEqual(self.g(CALL, band_count_10m=3, band_contracts_10m=20, band_imb_10m=0.35)["G3"], 25)
+        self.assertEqual(self.g(CALL, band_count_10m=30, band_contracts_10m=19, band_imb_10m=0.35)["G3"], 0)
+
     def test_g3_count_gate(self):
         self.assertEqual(self.g(CALL, band_count_10m=19, band_imb_10m=1)["G3"], 0)
         self.assertEqual(self.g(CALL, band_count_10m=20, band_imb_10m=0.35)["G3"], 25)
@@ -321,8 +334,8 @@ class GateTest(unittest.TestCase):
 
     def test_g4_cap(self):
         s = self.g(CALL, sweeps={CALL: 3, PUT: 0}, short_gamma=False, near_node=True, ratio_60s=0.5,
-                   call_buy_premium_3m=1, fast_net_60s=1)
-        # sweep 10 + bid 6（near_node 让 put_bid_confirm 成立）+ node 5 = 21 → 20
+                   call_buy_premium_3m=1, fast_net_60s=1, put_sell_premium_3m=10)
+        # sweep 10 + bid 6（Put 卖盘 > 1.2 × 买盘 且 靠近节点 → put_bid_confirm）+ node 5 = 21 → 20
         self.assertEqual(s["detail"]["g4_bid"], 6)
         self.assertEqual(s["G4"], 20)
 
@@ -343,11 +356,17 @@ class BidConfirmTest(unittest.TestCase):
     def test_call_selling_needs_size_and_ratio(self):
         self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=219_999, call_buy_premium_3m=100_000))["call_bid_confirm"])
         self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=1_150_000, call_buy_premium_3m=1_000_000))["call_bid_confirm"])
-        self.assertTrue(fp.bid_confirms(feat(call_sell_sweeps_3m=2))["call_bid_confirm"])
+        # 比例是必要条件：sweep ≥ 2 或 靠近节点 只能替代"差额 ≥ 12 万"，不能替代比例
+        self.assertFalse(fp.bid_confirms(feat(call_sell_sweeps_3m=2))["call_bid_confirm"])
+        self.assertFalse(fp.bid_confirms(feat(near_node=True))["call_bid_confirm"])
+        self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=100, call_buy_premium_3m=100, near_node=True))["call_bid_confirm"])
+        self.assertTrue(fp.bid_confirms(feat(call_sell_premium_3m=121, call_buy_premium_3m=100, call_sell_sweeps_3m=2))["call_bid_confirm"])
+        self.assertTrue(fp.bid_confirms(feat(call_sell_premium_3m=121, call_buy_premium_3m=100, near_node=True))["call_bid_confirm"])
+        self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=121, call_buy_premium_3m=100, call_sell_sweeps_3m=1))["call_bid_confirm"])
 
     def test_bear_needs_put_buy_or_negative_fast(self):
-        self.assertFalse(fp.bid_confirms(feat(call_sell_sweeps_3m=2))[PUT])
-        self.assertTrue(fp.bid_confirms(feat(call_sell_sweeps_3m=2, fast_net_60s=-1))[PUT])
+        self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=10, call_sell_sweeps_3m=2))[PUT])
+        self.assertTrue(fp.bid_confirms(feat(call_sell_premium_3m=10, call_sell_sweeps_3m=2, fast_net_60s=-1))[PUT])
 
     def test_bull_bid_safe(self):
         ok = dict(put_sell_premium_3m=300_000, put_buy_premium_3m=100_000, call_buy_premium_3m=1, fast_net_60s=1)
@@ -357,6 +376,8 @@ class BidConfirmTest(unittest.TestCase):
         self.assertFalse(fp.bid_confirms(feat(**{**ok, "fast_net_60s": 0}))[CALL])
         self.assertFalse(fp.bid_confirms(feat(**ok, short_gamma=True, bounce_pts=1.4))[CALL])
         self.assertTrue(fp.bid_confirms(feat(**ok, short_gamma=True, bounce_pts=1.5))[CALL])
+        # 只看上弹（现价 − 5 分钟最低）：下弹再大也不算
+        self.assertFalse(fp.bid_confirms(feat(**ok, short_gamma=True, bounce_up=0.5, bounce_down=9))[CALL])
 
 
 # ============================================================================== §5 领先与 gate 确认
@@ -417,7 +438,7 @@ class IgnitionTest(unittest.TestCase):
         s = fp.classify(f)
         self.assertGreaterEqual(s.margin, 20)
         # 让 Put 拿 G4：sweep 10 + bear bid 7 = 17；Call G4 10 → 这一道 Call 不再确认
-        f2 = replace(f, sweeps_4m={CALL: 3, PUT: 3}, call_sell_sweeps_3m=2, put_buy_premium_3m=1)
+        f2 = replace(f, sweeps_4m={CALL: 3, PUT: 3}, call_sell_sweeps_3m=2, call_sell_premium_3m=10, put_buy_premium_3m=1)
         s2 = fp.classify(f2)
         self.assertEqual(s2.gates[PUT]["G4"], 17)
         self.assertEqual(s2.aligned_gates, 3)
@@ -450,7 +471,7 @@ class WatchAndReversalTest(unittest.TestCase):
         s = fp.classify(f)
         # Call G1 30、G2 11、Put G1 14 → 41/14：不到 50
         self.assertEqual(s.state, NEUTRAL)
-        f = replace(f, band_count_10m=30, band_imb_10m=0.14)   # + G3 10 → 51，领先 37，三道确认
+        f = replace(f, band_count_10m=30, band_contracts_10m=30, band_imb_10m=0.14)   # + G3 10 → 51，领先 37，三道确认
         s = fp.classify(f)
         self.assertEqual((s.lead_score, s.aligned_gates), (51, 3))
         self.assertEqual(s.state, TREND_WATCH)
@@ -470,6 +491,9 @@ class WatchAndReversalTest(unittest.TestCase):
 
     def test_reversal_preconditions(self):
         self.assertNotEqual(fp.classify(self.reversal_feat(bounce_pts=1.4)).state, REVERSAL_CONFIRMED)
+        # Call 方向反转只看上弹：下弹大不算
+        self.assertNotEqual(fp.classify(self.reversal_feat(bounce_up=1.4, bounce_down=5)).state, REVERSAL_CONFIRMED)
+        self.assertEqual(fp.classify(self.reversal_feat(bounce_up=1.5, bounce_down=0)).state, REVERSAL_CONFIRMED)
         self.assertNotEqual(fp.classify(self.reversal_feat(fast_net_60s=-1, ratio_60s=0.5)).state,
                             REVERSAL_CONFIRMED)    # fast_agrees 要求 fast_net 与方向同号
         s = fp.classify(self.reversal_feat(delta_3m=0.09))

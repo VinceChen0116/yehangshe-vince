@@ -106,10 +106,10 @@ def slim(snap: fp.Snapshot) -> dict:
     f = snap.features
     out = {"t": snap.t.isoformat(), "state": snap.state}
     if f is not None:
-        out.update(spot=f.spot, spot_move=round(f.spot_move, 2), bounce=round(f.bounce_pts, 2),
+        out.update(spot=f.spot, spot_move=round(f.spot_move, 2), bounce_up=round(f.bounce_up, 2), bounce_down=round(f.bounce_down, 2),
                    fast_net=round(f.fast_net_60s), ratio_60s=round(f.ratio_60s, 3), vol_accel=round(f.vol_accel, 2),
                    ratio_5m=round(f.ratio_5m, 3), delta_3m=round(f.delta_3m, 3), band_imb=round(f.band_imb_10m, 3),
-                   band_n=f.band_count_10m, sweeps=dict(f.sweeps_4m), net_gex=f.net_gex, short_gamma=f.short_gamma,
+                   band_n=f.band_count_10m, band_cts=f.band_contracts_10m, sweeps=dict(f.sweeps_4m), net_gex=f.net_gex, short_gamma=f.short_gamma,
                    near_node=f.near_node)
     if snap.lead_side:
         out.update(lead=snap.lead_side, lead_score=snap.lead_score, opp_score=snap.opp_score, margin=snap.margin,

@@ -28,7 +28,7 @@
 | 5 | §8 `fast_rev_lead` 没有定义 | G1 + G2 + G4（总分去掉 G3），对面同理（按用户 12/19 回复的第一种写法；如要"只算 G1"或"G1 + G4"再改） | 已定 | `classify` |
 | 6 | spot_move / bounce 的点数口径 | 按 SPX 点数照搬 | 已定 | `classify` |
 | 7 | `vol_accel` 张数的行权价范围 | 60 秒与 5 分钟都用 ±0.6%，两个方向都算 | 已定 | `compute_features` |
-| 8 | G3 `band_count_10m` 数什么 | 笔数 | 已定 | `compute_features` |
+| 8 | G3 `band_count_10m >= 20` 数什么 | **张数**（12/21 改，与 dannycyf9 一致；之前是笔数） | 已定 | `compute_features`、`gate_scores` |
 | 9 | `anchor_spot` | 窗口内第一根已收完的 1m bar（开始 ≥ t − 300s）的收盘价 | 已定 | `compute_features` |
 | 10 | `round` 遇到 .5 | 四舍五入 | 已定 | `rnd` |
 | 11 | 逆势但反转不成立时能否"点火观察" | 能 | 已定 | `classify` |
@@ -37,6 +37,8 @@
 | 14 | "15:00 ET 之后"含 15:00 | 含 | 已定 | `Params.tail_hhmm` |
 | 15 | 阈值套 | Sampled | 已定 | `FlowPulse(thresholds=…)` |
 | 16 | 没有 GEX 快照时 | 不是负 gamma、不靠近节点 | 已定 | `compute_features` |
+| 17 | §4.4 bid 确认的括号 | 卖盘 > 1.2 × 买盘 **且**（差额 ≥ $120,000 **或** 卖方 sweep ≥ 2 **或** 现价靠近节点）（12/21 改，与 dannycyf9 一致；之前读成"(比例且差额) 或 sweep 或 靠近节点"） | 已定 | `bid_confirms` |
+| 18 | §6 bounce | 按方向：Call 用 现价 − 5 分钟最低，Put 用 5 分钟最高 − 现价（`bull_bid_safe`、反转都按领先方向取）（12/21 改，与 dannycyf9 一致） | 已定 | `compute_features`、`classify` |
 
 ## 数据上的限制（接实盘前要先定）
 
