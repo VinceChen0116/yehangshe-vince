@@ -116,6 +116,20 @@ class TickTest(unittest.TestCase):
         self.assertEqual(live.bars, [1, 2])
         self.assertEqual(live.bar_errors, 1)
 
+    def test_stale_bars_rejected(self):
+        fresh = [fp.Bar(T0 - dt.timedelta(minutes=2), 1, 1, 1), fp.Bar(T0 - dt.timedelta(minutes=1), 2, 2, 2)]
+        live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), moomoo=FakeMoomoo(fresh))
+        live.refresh_bars(T0)
+        self.assertEqual(len(live.bars), 2)                      # 最新一根 t 收完，落后 0 秒
+        old = [fp.Bar(T0 - dt.timedelta(minutes=16), 1, 1, 1)]   # 延时 15 分钟
+        live.moomoo = FakeMoomoo(old)
+        live.refresh_bars(T0)
+        self.assertEqual(live.bars, [])
+        self.assertEqual(live.stale_bars, 1)
+        live.moomoo = FakeMoomoo([fp.Bar(T0 - dt.timedelta(seconds=210), 1, 1, 1)])   # 落后 150 秒：还算新
+        live.refresh_bars(T0)
+        self.assertEqual(len(live.bars), 1)
+
     def test_gex_every_5_min(self):
         calls = []
 

@@ -34,6 +34,7 @@ log = logging.getLogger("yhs.flow_pulse")
 SPX_TICKERS = {"SPX", "SPXW"}
 KEEP_FLOW_S = 900            # flow 只留最近 15 分钟（窗口最长 10 分钟）
 GEX_EVERY_S = 300
+STALE_BAR_S = 150          # 最新 1 分钟 K 线结束时刻落后超过 150 秒 = 过期（延时行情）
 GEX_BAND_PCT = 0.03
 HEATMAP_SPX = "/v1/derived/heatmap/SPX/snapshot"
 
@@ -112,7 +113,7 @@ class FlowPulseLive:
         self.bars: list = []
         self.gex: list = []
         self.last_gex_at = 0.0
-        self.n_slices = self.n_events = self.bar_errors = self.gex_errors = 0
+        self.n_slices = self.n_events = self.bar_errors = self.gex_errors = self.stale_bars = 0
         self._stop = threading.Event()
         d = day.isoformat()
         self.path = os.path.join(out_dir, f"flow_pulse_{d}.jsonl")
@@ -138,15 +139,28 @@ class FlowPulseLive:
                 del self.flows[k]
             return [f for f in self.flows.values() if f.time <= t]
 
-    def refresh_bars(self) -> None:
+    def refresh_bars(self, now: dt.datetime | None = None) -> None:
+        """取最近 12 根 SPX 1 分钟 K 线。最新一根的结束时刻比 now 晚了超过 STALE_BAR_S（例如账户只有延时行情）
+        就视为过期：不用这批 K 线（这个时间片会是 WARMING），记日志。"""
         if self.moomoo is None:
             return
         try:
-            self.bars = self.moomoo.spx_bars(12)
+            bars = self.moomoo.spx_bars(12)
         except Exception as e:  # noqa: BLE001
             self.bar_errors += 1
             if self.bar_errors <= 5 or self.bar_errors % 50 == 0:
                 log.warning("【Flow Pulse】Moomoo SPX K 线失败（第 %d 次，沿用上一次）：%s", self.bar_errors, e)
+            return
+        if now is not None and bars:
+            lag = (now - (bars[-1].time + dt.timedelta(minutes=1))).total_seconds()
+            if lag > STALE_BAR_S:
+                self.stale_bars += 1
+                if self.stale_bars <= 3 or self.stale_bars % 60 == 0:
+                    log.warning("【Flow Pulse】SPX K 线落后 %.0f 秒（第 %d 次；可能只有延时行情），本时间片不计算",
+                                lag, self.stale_bars)
+                self.bars = []
+                return
+        self.bars = bars
 
     def refresh_gex(self, now: dt.datetime) -> None:
         if self.yhs is None or time.monotonic() - self.last_gex_at < GEX_EVERY_S:
@@ -188,13 +202,13 @@ class FlowPulseLive:
             if nxt.strftime("%H:%M") < self.start_hhmm or nxt.strftime("%H:%M") >= self.until_hhmm:
                 continue
             try:
-                self.refresh_bars()
+                self.refresh_bars(nxt)
                 self.refresh_gex(nxt)
                 self.tick(nxt)
             except Exception as e:  # noqa: BLE001
                 log.warning("【Flow Pulse】时间片 %s 出错：%s", nxt.strftime("%H:%M:%S"), e)
-        log.info("【Flow Pulse】%s：%d 个时间片、%d 个事件（K 线失败 %d 次、Heatmap 失败 %d 次）→ %s",
-                 self.day, self.n_slices, self.n_events, self.bar_errors, self.gex_errors, self.path)
+        log.info("【Flow Pulse】%s：%d 个时间片、%d 个事件（K 线失败 %d 次、K 线过期 %d 次、Heatmap 失败 %d 次）→ %s",
+                 self.day, self.n_slices, self.n_events, self.bar_errors, self.stale_bars, self.gex_errors, self.path)
 
     def stop(self) -> None:
         self._stop.set()
