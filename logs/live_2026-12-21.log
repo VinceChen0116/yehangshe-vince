@@ -227,3 +227,7 @@
 17:36:28 [INFO] yhs.baseline: 【baseline·排序】12:36 本轮信号 1 个 → 开仓 AMD(100)
 17:36:28 [INFO] yhs.main: [12:36:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76412；下一轮 12:40:25；B 盯仓：推送 30 秒
 17:37:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 91 / 对面 0、4 道 gate、现价 7333.20（5 分钟 +5.12 点）
+17:38:55 [INFO] yhs.trader: 【阶段4·平仓】P20261221-0005 AMD BUY_CALL | 原因 连续棘轮锁利 | 现货 498.63→499.52 | 期权 1.910→2.050 | ROI +7.3% | 峰值 +21.5% | 最大逆行 -6.3% | 盈亏 $+42.00
+17:38:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21.csv
+17:38:55 [INFO] yhs.trader: 【阶段4·平仓】S20261221-0005 AMD BUY_CALL | 原因 连续棘轮锁利 | 现货 498.63→499.52 | 期权 1.910→2.050 | ROI +7.3% | 峰值 +21.5% | 最大逆行 -6.3% | 盈亏 $+42.00
+17:38:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
