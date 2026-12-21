@@ -11,3 +11,5 @@ yhs_data/candidates/
 yhs_data/universe_*.json
 live/state_*.pkl
 live/state_*.pkl.tmp
+# 新版 Flow Pulse 时间片原始记录：收盘压缩为 live/flow_pulse_<日期>.jsonl.gz 再提交（事件文件 flow_pulse_events_* 照常提交）
+live/flow_pulse_2*.jsonl
