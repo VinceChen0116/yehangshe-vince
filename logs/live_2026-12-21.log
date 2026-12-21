@@ -231,3 +231,23 @@
 17:38:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21.csv
 17:38:55 [INFO] yhs.trader: 【阶段4·平仓】S20261221-0005 AMD BUY_CALL | 原因 连续棘轮锁利 | 现货 498.63→499.52 | 期权 1.910→2.050 | ROI +7.3% | 峰值 +21.5% | 最大逆行 -6.3% | 盈亏 $+42.00
 17:38:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
+17:41:22 [INFO] yhs.main: [12:41:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76324；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:41:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 70 / 对面 16、3 道 gate、现价 7341.70（5 分钟 +5.77 点）
+17:45:51 [INFO] yhs.baseline: 【baseline·信号】GOOG SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 300(+4.3M) 跑道 4.65% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 284.38 目标 300.00
+17:45:51 [INFO] yhs.baseline: 【baseline·信号】GOOG SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 300(+4.3M) 跑道 4.65% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 284.38 目标 300.00
+17:46:24 [INFO] yhs.trader: 【Flow 记录】GOOG 无大单：O:GOOG270115C00305000 当日量 1,748 < OI 5,843（疑似平仓）
+17:46:26 [INFO] yhs.trader: 【阶段4·开仓】P20261221-0006 GOOG BUY_CALL | 行权价 287.50 到期 2026-12-24 | 现货 286.67 | 中间价 3.250 → 成本 3.300（按 ask 成交（bid 3.200 / ask 3.300）） | δ=0.481 γ=0.0452 | 定价来源=quote | 目标加速位 300.00
+17:46:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261221-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 300(+4.3M) 跑道 4.65% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 284.38 目标 300.00
+17:46:27 [INFO] yhs.baseline: 【baseline·排序】12:46 本轮信号 1 个 → 开仓 GOOG(74)
+17:46:27 [INFO] yhs.trader: 【Flow 记录】GOOG 无大单：O:GOOG270115C00305000 当日量 1,748 < OI 5,843（疑似平仓）
+17:46:28 [INFO] yhs.trader: 【阶段4·开仓】S20261221-0006 GOOG BUY_CALL | 行权价 287.50 到期 2026-12-24 | 现货 286.67 | 中间价 3.250 → 成本 3.300（按 ask 成交（bid 3.200 / ask 3.300）） | δ=0.479 γ=0.0449 | 定价来源=quote | 目标加速位 300.00
+17:46:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261221-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 300(+4.3M) 跑道 4.65% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 284.38 目标 300.00
+17:46:28 [INFO] yhs.baseline: 【baseline·排序】12:46 本轮信号 1 个 → 开仓 GOOG(74)
+17:46:28 [INFO] yhs.main: [12:46:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76248；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:48:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 86 / 对面 0、4 道 gate、现价 7343.29（5 分钟 +3.60 点）
+17:51:22 [INFO] yhs.main: [12:51:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76179；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:52:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 70 / 对面 0、3 道 gate、现价 7340.33（5 分钟 -2.84 点）
+17:56:22 [INFO] yhs.main: [12:56:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76097；下一轮 13:00:25；B 盯仓：推送 30 秒
+18:01:22 [INFO] yhs.main: [13:01:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76032；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:03:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 74 / 对面 0、4 道 gate、现价 7339.56（5 分钟 -2.55 点）
+18:06:22 [INFO] yhs.main: [13:06:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 75967；下一轮 13:10:25；B 盯仓：推送 30 秒
