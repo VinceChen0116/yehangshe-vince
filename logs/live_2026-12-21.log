@@ -214,3 +214,16 @@
 17:24:06 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
 17:26:22 [INFO] yhs.main: [12:26:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76579；下一轮 12:30:25；B 盯仓：推送 30 秒
 17:29:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 69 / 对面 3、4 道 gate、现价 7324.24（5 分钟 +2.50 点）
+17:31:22 [INFO] yhs.main: [12:31:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 76486；下一轮 12:35:25；B 盯仓：推送 30 秒
+17:35:35 [INFO] yhs.baseline: 【baseline·信号】AMD SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 505(+9.3M) 跑道 1.28% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 494.64 目标 505.00
+17:35:35 [INFO] yhs.baseline: 【baseline·信号】AMD SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 505(+9.3M) 跑道 1.28% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 494.64 目标 505.00
+17:36:24 [INFO] yhs.trader: 【Flow 记录】AMD 有大单：Ask 侧大单 $1,343,020，合约当日量 365 ≥ OI 91（日内主动建仓）
+17:36:26 [INFO] yhs.trader: 【阶段4·开仓】P20261221-0005 AMD BUY_CALL | 行权价 500.00 到期 2026-12-21 | 现货 498.63 | 中间价 1.850 → 成本 1.910（按 ask 成交（bid 1.790 / ask 1.910）） | δ=0.398 γ=0.0630 | 定价来源=quote | 目标加速位 505.00
+17:36:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261221-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 505(+9.3M) 跑道 1.28% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 494.64 目标 505.00
+17:36:26 [INFO] yhs.baseline: 【baseline·排序】12:36 本轮信号 1 个 → 开仓 AMD(100)
+17:36:27 [INFO] yhs.trader: 【Flow 记录】AMD 有大单：Ask 侧大单 $1,343,020，合约当日量 365 ≥ OI 91（日内主动建仓）
+17:36:28 [INFO] yhs.trader: 【阶段4·开仓】S20261221-0005 AMD BUY_CALL | 行权价 500.00 到期 2026-12-21 | 现货 498.63 | 中间价 1.850 → 成本 1.910（按 ask 成交（bid 1.790 / ask 1.910）） | δ=0.398 γ=0.0630 | 定价来源=quote | 目标加速位 505.00
+17:36:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261221-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 505(+9.3M) 跑道 1.28% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 1 | 现货止损 494.64 目标 505.00
+17:36:28 [INFO] yhs.baseline: 【baseline·排序】12:36 本轮信号 1 个 → 开仓 AMD(100)
+17:36:28 [INFO] yhs.main: [12:36:28] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 76412；下一轮 12:40:25；B 盯仓：推送 30 秒
+17:37:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 91 / 对面 0、4 道 gate、现价 7333.20（5 分钟 +5.12 点）

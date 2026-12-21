@@ -70,6 +70,11 @@
 16. PINNING_MAGNET 只限 SPX/SPXW 且没有方向，不开仓。
 ```
 
+**影子组 W（2026-12-21 用户定，12/22 起跑；rules_registry: shadow_no_mig_aligned）**：与 B 完全同规则、同标的池、同一份快照与报价，
+只多一条——墙体迁移同向（看涨 + MIGRATING_UP / 看跌 + MIGRATING_DOWN，即评分 `weight_wall_migration_aligned` +10 的情形）不开仓；
+日志"【baseline·W 跳过】"，交易明细 `live/trades_<日>_W.csv`，编号前缀 W，不推 Discord，不影响 B。
+依据 backtests/hypotheses/2026-12-21_cooldown_and_score.md（样本内，10/20–12/18 去掉这类单 +$349 → +$2,347），所以只观察样本外。
+
 ## 4. 测试
 
 * `python3 -m unittest tests.test_baseline tests.test_baseline_live -v`

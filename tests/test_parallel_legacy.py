@@ -29,6 +29,7 @@ class ParallelLegacyTest(unittest.TestCase):
         cfg = SystemConfig.load(None)
         cfg.live_parallel_legacy = True          # 11/30 起默认关；这里测打开时的行为
         cfg.live_shadow_relaxed_lock = False     # 影子组另测
+        cfg.live_shadow_no_mig_aligned = False   # 影子组 W 另测
         cfg.trades_csv = "live/trades_2026-11-16.csv"
         for k, v in over.items():
             setattr(cfg, k, v)
@@ -89,6 +90,23 @@ class ParallelLegacyTest(unittest.TestCase):
         self.assertIsNone(b.cfg.bl_exit_overrides_by_structure)
         self.assertEqual(sorted(s.trader.ew_by_struct), sorted(B.SHADOW_STRUCTURES))
         self.assertEqual(s.trader.ew_by_struct["CLIFF_STRUCTURE"].tier3_base_lock, 3.0)
+
+    def test_shadow_w_account(self):         # 12/21 用户定：影子组 W，墙体迁移同向不开仓，不推 Discord
+        from notify import DiscordNotifier
+        self._notifier = DiscordNotifier("")
+        try:
+            acc = {a.name: a for a in self.build(live_parallel_legacy=False, live_shadow_no_mig_aligned=True)}
+        finally:
+            self._notifier = None
+        self.assertEqual(sorted(acc), ["A", "B", "W"])
+        w, b = acc["W"], acc["B"]
+        self.assertIsNone(w.trader.notifier)
+        self.assertEqual(w.tickers, b.tickers)
+        self.assertEqual(w.cfg.trades_csv, "live/trades_2026-11-16_W.csv")
+        self.assertEqual(w.cfg.position_id_prefix, "W")
+        self.assertTrue(w.cfg.bl_skip_migration_aligned)
+        self.assertFalse(b.cfg.bl_skip_migration_aligned)
+        self.assertIsNone(w.cfg.bl_exit_overrides_by_structure)   # 出场与 B 相同
 
     def test_switch_off(self):
         self.assertEqual(sorted(a.name for a in self.build(live_parallel_legacy=False)), ["A", "B"])

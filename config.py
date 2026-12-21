@@ -120,6 +120,8 @@ class SystemConfig:
     flow_pulse_discord: bool = True   # 新版 Flow Pulse 点火 / 反转确认推 Discord（环境变量 DISCORD_SIGNAL_WEBHOOK_URL，Spidey Bot 频道；没配不推；12/21 用户定）
     live_persist_state: bool = True         # 12/03 用户要求：实盘随时存盘（live/state_<日期>[_账户].pkl），进程重启后自动接续持仓、编号与当日交易
     live_shadow_relaxed_lock: bool = True   # 影子组 S（12/02 用户定，12/03 起跑约半个月）：与 B 同信号同标的池，只把悬崖 / 跳板的锁利放宽；不推 Discord，不影响 B
+    live_shadow_no_mig_aligned: bool = True  # 影子组 W（12/21 用户定，12/22 起跑）：与 B 完全同规则，只多一条——墙体迁移同向（看涨 + MIGRATING_UP / 看跌 + MIGRATING_DOWN）不开仓；不推 Discord，不影响 B
+    bl_skip_migration_aligned: bool = False  # 墙体迁移同向的信号不开仓（只给影子组 W 打开；B / S 不设）
     position_id_prefix: str = "P"            # 持仓编号前缀（影子组 S 用 "S"，日志里好区分）
     bl_exit_overrides_by_structure: dict | None = None   # {结构名: ExitWeights 覆盖}；只给影子组 S 用（B 不设）
     legacy_notional_sizing: bool = False  # 旧规则也按 bl_target_notional_usd 开仓（只在 L 账户打开；旧规则原来每笔 contracts_per_trade 张）

@@ -30,7 +30,7 @@ NOTIONAL = 650.0
 
 
 def b_trades(n_days: int) -> list[dict]:
-    files = sorted(f for f in glob.glob("live/trades_2026-*.csv") if not f.endswith(("_A.csv", "_S.csv", "_L.csv")))[-n_days:]
+    files = sorted(f for f in glob.glob("live/trades_2026-*.csv") if not f.endswith(("_A.csv", "_S.csv", "_L.csv", "_W.csv")))[-n_days:]
     out = []
     for f in files:
         with open(f, encoding="utf-8-sig") as fh:

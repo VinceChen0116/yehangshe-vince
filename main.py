@@ -28,7 +28,7 @@ from config import (SystemConfig, entry_blocked_window, session_close_hhmm, et_d
 from detector import (HEATMAP_PATH, FLOW_TRADES_PATH, SignalDetector, UniverseEntry, UniverseFilter,
                       extract_rows, is_strict, pick, pick_num)
 from archive import get_heatmap_rows, rows_to_frames
-from notify import TAG_A, TAG_B, TAG_L, TAG_S, DiscordNotifier, from_config as notify_from_config
+from notify import TAG_A, TAG_B, TAG_L, TAG_S, TAG_W, DiscordNotifier, from_config as notify_from_config
 from paper_trader import CHAIN_PATH, PaperTrader, SessionEngine, bs_price_greeks
 from yhs_client import QuotaExhausted, YHSApiError, YHSClient
 
@@ -332,6 +332,12 @@ def build_live_accounts(cfg: SystemConfig, client: YHSClient, day: dt.date, noti
             scfg.trades_csv = _with_suffix(cfg.trades_csv, "_S")
             scfg.position_id_prefix = "S"
             accounts.append(LiveAccount("S", scfg, client, universe, None, TAG_S))
+        if cfg.live_shadow_no_mig_aligned and cfg.intraday_rules == "baseline":
+            wcfg = copy.copy(bcfg)    # 影子组 W（12/21 用户定）：与 B 完全同规则，只是墙体迁移同向不开仓；不推 Discord
+            wcfg.bl_skip_migration_aligned = True
+            wcfg.trades_csv = _with_suffix(cfg.trades_csv, "_W")
+            wcfg.position_id_prefix = "W"
+            accounts.append(LiveAccount("W", wcfg, client, universe, None, TAG_W))
         if cfg.live_parallel_legacy and cfg.intraday_rules == "baseline":
             lcfg = copy.copy(bcfg)
             lcfg.intraday_rules = "legacy"
@@ -383,7 +389,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     # 推送不健康时 B 自动退回每分钟 REST。A / L 不变。
     b_acc = next((a for a in accounts if a.name == "B"), None)
     # 影子组 S（12/02 用户定）与 B 同口径：同一条推送、同样频率盯仓（0 配额）；B 的行为不变
-    stream_accs = [a for a in accounts if a.name in ("B", "S")]
+    stream_accs = [a for a in accounts if a.name in ("B", "S", "W")]
     # 2026-11-30 用户要求：B 每轮每只标的的候选判定 / 淘汰原因落盘（只记录，不影响开仓）→ 收盘压缩为 live/candidates_<日期>.jsonl.gz
     cand_log = None
     if b_acc is not None and cfg.bl_candidate_log and hasattr(b_acc.engine, "cand_log"):

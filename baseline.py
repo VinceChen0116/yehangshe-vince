@@ -1120,6 +1120,11 @@ class BaselineEngine(SessionEngine):
         self.judge.last_reasons.pop(ticker, None)
         sig = self.judge.evaluate(ticker, snap, now_et)
         reasons = list(self.judge.last_reasons.get(ticker) or [])
+        if sig is not None and getattr(self.cfg, "bl_skip_migration_aligned", False) and migration_aligned(sig):
+            # 影子组 W（12/21 用户定，rules_registry: shadow_no_mig_aligned）：墙体迁移同向不开仓
+            log.info("【baseline·W 跳过】%s 墙体 %s 与方向同向，不开仓（评分 %.0f）", ticker, sig.migration, sig.score)
+            self._cand(ticker, frame_t, now_et, "blocked", why=f"墙体迁移同向（{sig.migration}）不开仓", score=round(sig.score, 1))
+            return
         if sig is not None:
             log.info("【baseline·信号】%s %s", ticker, sig.describe())
             self.pending[ticker] = sig
@@ -1164,6 +1169,12 @@ class BaselineEngine(SessionEngine):
                            why="执行层放弃（价差 / 单价上限 / 无报价等，见日志【阶段4·放弃】）")
         log.info("【baseline·排序】%s 本轮信号 %d 个 → 开仓 %s%s", now_et.strftime("%H:%M"), len(ranked),
                  "、".join(opened) or "无", ("；未开：" + "、".join(skipped[:8])) if skipped else "")
+
+
+def migration_aligned(sig) -> bool:
+    """墙体迁移与方向同向：看涨 + MIGRATING_UP，或看跌 + MIGRATING_DOWN（即 strategy_core_spec 里 weight_wall_migration_aligned 加分的情形）。"""
+    d = getattr(sig.cand, "direction", "")
+    return (d == "BULLISH" and sig.migration == "MIGRATING_UP") or (d == "BEARISH" and sig.migration == "MIGRATING_DOWN")
 
 
 def pair_symbol(sym: str) -> str:

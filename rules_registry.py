@@ -52,6 +52,9 @@ CANDIDATES = [
          "（依据 backtests/after_exit/2026-12-02.md，样本内）", D(2026, 12, 2), D(2026, 12, 3), "exit"),
     Rule("shadow_same_snapshot", "影子组 S 对照口径：同一次盯仓里 S 读 B 读过的同一份推送报价（之前 S 后读，可能读到刷新后的价，"
          "12/17 AMZN、12/18 GOOGL / QQQ 因此与 B 出场不同）；B 的取价不变", D(2026, 12, 18), D(2026, 12, 21), "execution"),
+    Rule("shadow_no_mig_aligned", "影子组 W：与 B 同规则，墙体迁移同向（看涨 + MIGRATING_UP / 看跌 + MIGRATING_DOWN）不开仓"
+         "（依据 backtests/hypotheses/2026-12-21_cooldown_and_score.md，样本内：10/20–12/18 去掉后 +$349 → +$2,347）",
+         D(2026, 12, 18), D(2026, 12, 22), "signal"),
 ]
 
 

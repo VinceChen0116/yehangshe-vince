@@ -29,7 +29,7 @@ PARALLEL_START = dt.date(2026, 11, 16)   # 旧规则 L 账户与 baseline B 并�
 def load(pattern: str) -> list[dict]:
     rows = []
     for f in sorted(glob.glob(pattern)):
-        if f.endswith(("_A.csv", "_L.csv", "_S.csv")):
+        if f.endswith(("_A.csv", "_L.csv", "_S.csv", "_W.csv")):
             continue            # A 账户（严格异动）与 B 重复；L 是并行的旧规则账户、S 是影子组（单独统计）。只算 B
         with open(f, encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
