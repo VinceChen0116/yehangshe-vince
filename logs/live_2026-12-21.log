@@ -139,3 +139,23 @@
 16:02:55 [INFO] yhs.trader: 【阶段4·平仓】S20261221-0001 PLTR BUY_PUT | 原因 连续棘轮锁利 | 现货 207.23→206.57 | 期权 3.650→3.750 | ROI +2.7% | 峰值 +28.8% | 最大逆行 -8.2% | 盈亏 $+20.00
 16:02:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
 16:06:22 [INFO] yhs.main: [11:06:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 78252；下一轮 11:10:25；B 盯仓：推送 30 秒
+16:11:22 [INFO] yhs.main: [11:11:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 78145；下一轮 11:15:25；B 盯仓：推送 30 秒
+16:13:39 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:13:41 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+16:15:34 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 207.5(+3.3M) 距 0.80% · 燃料 205(-4.0M) · 路径负 4.0M / 正 0.0M · 目标 = 下方超大正节点 200(+4.0M) 空间 2.84% · R:R 2.57 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 208.12 目标 200.00
+16:16:24 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+16:16:26 [INFO] yhs.trader: 【阶段4·开仓】P20261221-0003 PLTR BUY_PUT | 行权价 205.00 到期 2026-12-24 | 现货 205.84 | 中间价 3.000 → 成本 3.050（按 ask 成交（bid 2.950 / ask 3.050）） | δ=0.458 γ=0.0473 | 定价来源=quote | 目标加速位 200.00
+16:16:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261221-0003 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 207.5(+3.3M) 距 0.80% · 燃料 205(-4.0M) · 路径负 4.0M / 正 0.0M · 目标 = 下方超大正节点 200(+4.0M) 空间 2.84% · R:R 2.57 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 208.12 目标 200.00
+16:16:26 [INFO] yhs.baseline: 【baseline·排序】11:16 本轮信号 1 个 → 开仓 PLTR(74)
+16:16:26 [INFO] yhs.main: [11:16:26] 本轮完成：B 持仓 1；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 78050；下一轮 11:20:25；B 盯仓：推送 30 秒
+16:21:22 [INFO] yhs.main: [11:21:22] 本轮完成：B 持仓 1；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77963；下一轮 11:25:25；B 盯仓：推送 30 秒
+16:25:31 [INFO] yhs.baseline: 【baseline·候选未过】TSLA 悬崖：几何与触发通过但评分 54 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 54 | 天花板 397.5(+12.0M) 距 0.81% · 燃料 390(-16.4M) · 路径负 23.4M / 正 0.0M · 目标 = 下方超大正节点 387.5(+10.6M) 空间 1.72% · R:R 1.55 | 环境 DISORDERED_WHIPSAW · 节点 DECAYING · 墙体 WHIPSAW · 共振 2 | 现货止损 398.68 目标 387.50）
+16:26:22 [INFO] yhs.main: [11:26:22] 本轮完成：B 持仓 1；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77858；下一轮 11:30:25；B 盯仓：推送 30 秒
+16:30:31 [INFO] yhs.baseline: 【baseline·候选未过】TSLA 悬崖：几何与触发通过但评分 52 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 52 | 天花板 397.5(+13.4M) 距 0.80% · 燃料 390(-16.6M) · 路径负 20.4M / 正 0.0M · 目标 = 下方超大正节点 387.5(+10.5M) 空间 1.73% · R:R 1.57 | 环境 DISORDERED_WHIPSAW · 节点 FLAT · 墙体 WHIPSAW · 共振 2 | 现货止损 398.68 目标 387.50）
+16:31:22 [INFO] yhs.main: [11:31:22] 本轮完成：B 持仓 1；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77771；下一轮 11:35:25；B 盯仓：推送 30 秒
+16:35:34 [INFO] yhs.baseline: 【baseline·信号】PLTR CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 207.5(+3.3M) 距 1.01% · 燃料 205(-4.2M) · 路径负 4.2M / 正 0.0M · 目标 = 下方超大正节点 200(+4.1M) 空间 2.65% · R:R 2.03 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 208.12 目标 200.00
+16:36:24 [INFO] yhs.trader: 【Flow 记录】PLTR 无大单：O:PLTR280121P00180000 当日量 62 < OI 1,118（疑似平仓）
+16:36:25 [INFO] yhs.trader: 【阶段4·开仓】S20261221-0003 PLTR BUY_PUT | 行权价 205.00 到期 2026-12-24 | 现货 205.43 | 中间价 3.300 → 成本 3.350（按 ask 成交（bid 3.250 / ask 3.350）） | δ=0.474 γ=0.0483 | 定价来源=quote | 目标加速位 200.00
+16:36:25 [INFO] yhs.baseline: 【baseline·开仓依据】S20261221-0003 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 207.5(+3.3M) 距 1.01% · 燃料 205(-4.2M) · 路径负 4.2M / 正 0.0M · 目标 = 下方超大正节点 200(+4.1M) 空间 2.65% · R:R 2.03 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 208.12 目标 200.00
+16:36:25 [INFO] yhs.baseline: 【baseline·排序】11:36 本轮信号 1 个 → 开仓 PLTR(74)
+16:36:25 [INFO] yhs.main: [11:36:25] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 77679；下一轮 11:40:25；B 盯仓：推送 30 秒
