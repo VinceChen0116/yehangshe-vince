@@ -1,5 +1,5 @@
 """
-flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（记录 + 点火 / 反转推 Discord captain-hook；不下单；用户 12/21 定）
+flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（记录 + 点火 / 反转推 Discord（FLOW_PULSE_WEBHOOK_URL）；不下单；用户 12/21 定）
 =========================================================================================
 每 30 秒一个时间片（整 :00 / :30），用 flow_pulse.FlowPulse 算一次状态，写入
     live/flow_pulse_<日期>.jsonl          每个时间片一行（状态、领先方向、分数、四道 gate、关键量）
@@ -168,7 +168,7 @@ class FlowPulseLive:
         self.yhs = yhs_client
         self.start_hhmm, self.until_hhmm = start_hhmm, until_hhmm
         self.engine = fp.FlowPulse("SPX", params=fp.Params(close_hhmm=until_hhmm))   # 尾盘 = 收盘前 30 分钟
-        self.notifier = None               # notify.DiscordNotifier（12/21 用户定：点火 / 反转推 captain-hook 频道）
+        self.notifier = None               # notify.DiscordNotifier（12/21 用户定：点火 / 反转推单独的 Webhook）
         self.n_pushed = 0
         self.lock = threading.Lock()
         self.flows: dict = {}          # aggregate_id → Flow
@@ -312,7 +312,7 @@ class FlowPulseLive:
     def run(self) -> None:
         from config import et_now
         log.info("【Flow Pulse】新版点火识别启动（不下单；Discord %s）：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
-                 "captain-hook" if self.notifier else "关",
+                 "开" if self.notifier else "关",
                  " → ".join(x for x in ("Moomoo" if self.moomoo else "",
                                         f"夜航社 REST（{REST_BARS_UNTIL} 前 1 分钟 K 线、之后 index-price-now）" if self.yhs else "",
                                         "夜航社推送合成" if self.index_feed else "") if x),
@@ -386,9 +386,12 @@ def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out
     if getattr(cfg, "flow_pulse_discord", True):
         try:
             from notify import DiscordNotifier
-            url = os.environ.get("DISCORD_WEBHOOK_URL") or getattr(cfg, "discord_webhook_url", "")
-            n = DiscordNotifier(url, username="Flow Pulse · SPX")
+            # 12/21 用户定：推到单独的 Webhook（环境变量 FLOW_PULSE_WEBHOOK_URL），不和 B 通知 / 样本外报告混在
+            # captain-hook；没配就不推（不退回 DISCORD_WEBHOOK_URL）
+            n = DiscordNotifier(os.environ.get("FLOW_PULSE_WEBHOOK_URL", ""), username="Flow Pulse · SPX")
             fpl.notifier = n if n.enabled else None
+            if fpl.notifier is None:
+                log.info("【Flow Pulse】没有 FLOW_PULSE_WEBHOOK_URL，今天不推 Discord（照常记录）")
         except Exception as e:  # noqa: BLE001
             log.warning("【Flow Pulse】Discord 不可用：%s", e)
     flow_rec.listeners.append(fpl.on_flow_rows)
