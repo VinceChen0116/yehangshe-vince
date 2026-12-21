@@ -55,7 +55,7 @@ def feat(**kw) -> Features:
 
 
 def call_ignition_feat(**kw) -> Features:
-    """Call 方向四道 gate 都打满附近：G1 30、G2 25、G3 25、G4 10；Put 只有 G1 的金额 + 加速 14 分。"""
+    """Call 方向四道 gate 都打满附近：G1 30、G2 25、G3 25、G4 10；Put 0 分（金额 / 加速只给同向一边）。"""
     d = dict(ratio_60s=0.5, fast_net_60s=200_000, fast_classified_60s=400_000, vol_accel=1.6,
              ratio_5m=0.3, delta_3m=0.3, band_count_10m=30, band_imb_10m=0.4,
              sweeps={CALL: 3, PUT: 0}, spot_move=3.0, bounce_pts=3.0)
@@ -286,13 +286,19 @@ class GateTest(unittest.TestCase):
         self.assertEqual(s["G1"], 17)
         # Put 方向：比例分 0，金额与加速照拿（规则用 abs）
         p = self.g(PUT, ratio_60s=0.225, fast_net_60s=60_000, vol_accel=1.15)
-        self.assertEqual((p["detail"]["g1_base"], p["G1"]), (0, 9))
+        self.assertEqual((p["detail"]["g1_base"], p["G1"]), (0, 0))    # 逆向：金额、加速也不给
 
     def test_g1_amount_and_accel_tiers(self):
-        for net, want in ((0, 0), (1, 1), (19_999, 1), (20_000, 3), (60_000, 5), (150_000, 8), (-150_000, 8)):
-            self.assertEqual(self.g(CALL, fast_net_60s=net)["detail"]["g1_amount"], want, net)
+        for net, want in ((1, 1), (19_999, 1), (20_000, 3), (60_000, 5), (150_000, 8)):
+            self.assertEqual(self.g(CALL, fast_net_60s=net, ratio_60s=0.1)["detail"]["g1_amount"], want, net)
         for v, want in ((0.89, 0), (0.9, 2), (1.15, 4), (1.5, 6)):
-            self.assertEqual(self.g(CALL, vol_accel=v)["detail"]["g1_accel"], want, v)
+            self.assertEqual(self.g(CALL, vol_accel=v, fast_net_60s=1, ratio_60s=0.1)["detail"]["g1_accel"], want, v)
+        # 金额 / 加速只给同向一边：净流看跌 → Call 的 G1 全为 0，Put 拿
+        self.assertEqual(self.g(CALL, fast_net_60s=-150_000, ratio_60s=-0.5, vol_accel=2)["G1"], 0)
+        p = self.g(PUT, fast_net_60s=-150_000, ratio_60s=-0.5, vol_accel=2)
+        self.assertEqual((p["detail"]["g1_amount"], p["detail"]["g1_accel"]), (8, 6))
+        # 净额为正但比例 ≤ 0（理论上同号，防御）→ 0
+        self.assertEqual(self.g(CALL, fast_net_60s=0, ratio_60s=0.5)["G1"], 0)
 
     def test_g1_cap(self):
         self.assertEqual(self.g(CALL, ratio_60s=1, fast_net_60s=1e6, vol_accel=9)["G1"], 30)
@@ -323,14 +329,18 @@ class GateTest(unittest.TestCase):
             self.assertEqual(self.g(CALL, sweeps={CALL: n, PUT: 0})["detail"]["g4_sweep"], want, n)
 
     def test_g4_gamma_and_node(self):
-        s = self.g(CALL, short_gamma=True)
-        self.assertEqual(s["detail"]["g4_gamma"], 5)
-        s = self.g(PUT, short_gamma=True)
-        self.assertEqual(s["detail"]["g4_gamma"], 5)
-        # 节点分要求 abs(ratio_60s) ≥ g4_node
-        self.assertEqual(self.g(CALL, near_node=True, ratio_60s=0.14)["detail"]["g4_node"], 0)
-        self.assertEqual(self.g(CALL, near_node=True, ratio_60s=-0.15)["detail"]["g4_node"], 5)
-        self.assertEqual(self.g(CALL, near_node=False, ratio_60s=0.9)["detail"]["g4_node"], 0)
+        # 负 gamma、靠近节点只给 60 秒净资金流同向的一边
+        self.assertEqual(self.g(CALL, short_gamma=True, fast_net_60s=1)["detail"]["g4_gamma"], 5)
+        self.assertEqual(self.g(PUT, short_gamma=True, fast_net_60s=1)["detail"]["g4_gamma"], 0)
+        self.assertEqual(self.g(PUT, short_gamma=True, fast_net_60s=-1)["detail"]["g4_gamma"], 5)
+        self.assertEqual(self.g(CALL, short_gamma=True, fast_net_60s=0)["detail"]["g4_gamma"], 0)
+        # 节点分还要求 abs(ratio_60s) ≥ g4_node
+        self.assertEqual(self.g(CALL, near_node=True, ratio_60s=0.14, fast_net_60s=1)["detail"]["g4_node"], 0)
+        self.assertEqual(self.g(CALL, near_node=True, ratio_60s=0.15, fast_net_60s=1)["detail"]["g4_node"], 5)
+        self.assertEqual(self.g(PUT, near_node=True, ratio_60s=0.9, fast_net_60s=1)["detail"]["g4_node"], 0)
+        self.assertEqual(self.g(CALL, near_node=False, ratio_60s=0.9, fast_net_60s=1)["detail"]["g4_node"], 0)
+        # sweep 分不看资金流方向
+        self.assertEqual(self.g(PUT, sweeps={CALL: 0, PUT: 3}, fast_net_60s=1)["detail"]["g4_sweep"], 10)
 
     def test_g4_cap(self):
         s = self.g(CALL, sweeps={CALL: 3, PUT: 0}, short_gamma=False, near_node=True, ratio_60s=0.5,
@@ -340,18 +350,22 @@ class GateTest(unittest.TestCase):
         self.assertEqual(s["G4"], 20)
 
     def test_full_tape_thresholds(self):
-        s = fp.gate_scores(feat(ratio_60s=0.30), CALL, FULL_TAPE)
+        s = fp.gate_scores(feat(ratio_60s=0.30, fast_net_60s=1), CALL, FULL_TAPE)
         self.assertEqual(s["detail"]["g1_base"], 16)
 
 
 class BidConfirmTest(unittest.TestCase):
     def test_bear_confirm_from_call_selling(self):
-        f = feat(call_sell_premium_3m=300_000, call_buy_premium_3m=100_000, put_buy_premium_3m=1)
+        f = feat(call_sell_premium_3m=300_000, call_buy_premium_3m=100_000, put_buy_premium_3m=1, fast_net_60s=-1)
         c = fp.bid_confirms(f)
         self.assertTrue(c["call_bid_confirm"])
         self.assertTrue(c[PUT])
         self.assertEqual(fp.gate_scores(f, PUT, SAMPLED)["detail"]["g4_bid"], 7)
         self.assertEqual(fp.gate_scores(f, CALL, SAMPLED)["detail"]["g4_bid"], 0)
+        # 60 秒净资金流不是看跌方向：确认成立也不给 Put 加分
+        f2 = replace(f, fast_net_60s=1)
+        self.assertTrue(fp.bid_confirms(f2)[PUT])
+        self.assertEqual(fp.gate_scores(f2, PUT, SAMPLED)["detail"]["g4_bid"], 0)
 
     def test_call_selling_needs_size_and_ratio(self):
         self.assertFalse(fp.bid_confirms(feat(call_sell_premium_3m=219_999, call_buy_premium_3m=100_000))["call_bid_confirm"])
@@ -389,7 +403,7 @@ class LeadAndGatesTest(unittest.TestCase):
     def test_aligned_gates_need_threshold_and_beat_opp(self):
         s = fp.classify(call_ignition_feat())
         self.assertEqual(s.aligned_gates, 4)
-        # G1 双方都 ≥12：Call 30 > Put 14 仍算；把 Call 的比例去掉后 Call G1 = 14 = Put G1，不算
+        # 比例去掉后 Call G1 = 0 = Put G1：这一道不算确认（要严格大于对面）
         s = fp.classify(call_ignition_feat(ratio_60s=0.0))
         self.assertEqual(s.gates[CALL]["G1"], s.gates[PUT]["G1"])
         self.assertEqual(s.aligned_gates, 3)
@@ -397,7 +411,7 @@ class LeadAndGatesTest(unittest.TestCase):
     def test_scores(self):
         s = fp.classify(call_ignition_feat())
         self.assertEqual([s.gates[CALL][k] for k in ("G1", "G2", "G3", "G4")], [30, 25, 25, 10])
-        self.assertEqual((s.lead_score, s.opp_score, s.margin), (90, 14, 76))
+        self.assertEqual((s.lead_score, s.opp_score, s.margin), (90, 0, 90))   # 对面不再拿金额 / 加速分
 
 
 # ============================================================================== §7 点火
@@ -437,12 +451,17 @@ class IgnitionTest(unittest.TestCase):
         f = call_ignition_feat()
         s = fp.classify(f)
         self.assertGreaterEqual(s.margin, 20)
-        # 让 Put 拿 G4：sweep 10 + bear bid 7 = 17；Call G4 10 → 这一道 Call 不再确认
+        # 让 Put 拿 G4 sweep 10（净流看涨，Put 拿不到 bid 加分）；Call G4 10 = Put 10 → 这一道 Call 不再确认
         f2 = replace(f, sweeps_4m={CALL: 3, PUT: 3}, call_sell_sweeps_3m=2, call_sell_premium_3m=10, put_buy_premium_3m=1)
         s2 = fp.classify(f2)
-        self.assertEqual(s2.gates[PUT]["G4"], 17)
+        self.assertEqual(s2.gates[PUT]["G4"], 10)
         self.assertEqual(s2.aligned_gates, 3)
-        self.assertEqual(s2.state, TREND_IGNITION)       # 90 − 31 = 59 仍够
+        self.assertEqual(s2.state, TREND_IGNITION)       # 90 − 10 = 80 仍够
+        # 领先不到 20：对面拿 G2 / G3 / G4
+        f3 = replace(f, ratio_5m=0.0, delta_3m=0.0, band_imb_10m=0.0, sweeps_4m={CALL: 0, PUT: 3})
+        f3 = replace(f3, ratio_5m_prev_3m=0.0)
+        s3 = fp.classify(f3)
+        self.assertLess(s3.margin, 65)
 
     def test_aligned_gates_below_3_blocks(self):
         f = call_ignition_feat(band_count_10m=10, sweeps={CALL: 0, PUT: 0})
@@ -469,7 +488,7 @@ class WatchAndReversalTest(unittest.TestCase):
     def test_watch(self):
         f = feat(ratio_60s=0.5, fast_net_60s=200_000, vol_accel=1.6, ratio_5m=0.3, delta_3m=0.0)
         s = fp.classify(f)
-        # Call G1 30、G2 11、Put G1 14 → 41/14：不到 50
+        # Call G1 30、G2 11、Put 0 → 41：不到 50
         self.assertEqual(s.state, NEUTRAL)
         f = replace(f, band_count_10m=30, band_contracts_10m=30, band_imb_10m=0.14)   # + G3 10 → 51，领先 37，三道确认
         s = fp.classify(f)
@@ -486,7 +505,7 @@ class WatchAndReversalTest(unittest.TestCase):
     def test_reversal_confirmed(self):
         s = fp.classify(self.reversal_feat())
         self.assertTrue(s.flags["counter_trend"])
-        self.assertEqual((s.lead_side, s.lead_score, s.margin), (CALL, 65, 51))
+        self.assertEqual((s.lead_side, s.lead_score, s.margin), (CALL, 65, 65))
         self.assertEqual(s.state, REVERSAL_CONFIRMED)
 
     def test_reversal_preconditions(self):

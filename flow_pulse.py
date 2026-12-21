@@ -335,13 +335,19 @@ BID_BONUS = {CALL: 6, PUT: 7}   # 12/19 用户定：Call 方向（bull_bid_safe 
 
 def gate_scores(ft: Features, side: str, th: Thresholds) -> dict:
     sign = SIGN[side]
+    # 12/21 用户定（与 dannycyf9 的 spx_flow_pulse 一致）：60 秒净资金流与本方向同向（净额和比例都 > 0）才计 G1；
+    # 金额分、成交量加速分只给同向一边（之前按 abs 两边都拿，会把对面分数抬高、点火偏少）。
+    fast_with = ft.fast_net_60s * sign > 0
     # G1
     aligned = max(ft.ratio_60s * sign, 0.0)
-    base = rnd(clamp(aligned / th.g1_full * 16, 0, 16))
-    a = abs(ft.fast_net_60s)
-    amount = 8 if a >= 150_000 else 5 if a >= 60_000 else 3 if a >= 20_000 else 1 if a > 0 else 0
-    v = ft.vol_accel
-    accel = 6 if v >= 1.5 else 4 if v >= 1.15 else 2 if v >= 0.9 else 0
+    if fast_with and aligned > 0:
+        base = rnd(clamp(aligned / th.g1_full * 16, 0, 16))
+        a = ft.fast_net_60s * sign
+        amount = 8 if a >= 150_000 else 5 if a >= 60_000 else 3 if a >= 20_000 else 1
+        v = ft.vol_accel
+        accel = 6 if v >= 1.5 else 4 if v >= 1.15 else 2 if v >= 0.9 else 0
+    else:
+        base = amount = accel = 0
     g1 = min(30, base + amount + accel)
     # G2
     cap = 5 if ft.tail_session else 11
@@ -353,9 +359,10 @@ def gate_scores(ft: Features, side: str, th: Thresholds) -> dict:
     # G4
     n = ft.sweeps_4m[side]
     sweep = 10 if n >= 3 else 7 if n == 2 else 3 if n == 1 else 0
-    bid = BID_BONUS[side] if bid_confirms(ft)[side] else 0
-    gamma = 5 if ft.short_gamma else 0
-    node = 5 if (ft.near_node and abs(ft.ratio_60s) >= th.g4_node) else 0
+    # 12/21 用户定：bid 加分、负 gamma +5、靠近节点 +5 也只给 60 秒净资金流同向的一边（sweep 分各算各的）
+    bid = BID_BONUS[side] if (fast_with and bid_confirms(ft)[side]) else 0
+    gamma = 5 if (fast_with and ft.short_gamma) else 0
+    node = 5 if (fast_with and ft.near_node and abs(ft.ratio_60s) >= th.g4_node) else 0
     g4 = min(20, sweep + bid + gamma + node)
     return {"G1": g1, "G2": g2, "G3": g3, "G4": g4,
             "detail": {"g1_base": base, "g1_amount": amount, "g1_accel": accel, "g2_static": static_part,

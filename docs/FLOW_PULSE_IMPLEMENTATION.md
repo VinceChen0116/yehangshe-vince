@@ -23,7 +23,8 @@
 |---|---|---|---|---|
 | 1 | §4.4 "Call bid bonus +6 / Put bid bonus +7" | **Call 方向 +6**（`bull_bid_safe` 成立时），**Put 方向 +7**（`bear_bid_ask_confirm` 成立时） | 已定 | `BID_BONUS` |
 | 2 | "spot 靠近 GEX node" 的距离 | \|spot − node\| ≤ **max(spot × 0.15%, 一档行权价间距)**；间距从 Heatmap 行权价网格读（`strike_step()`），不知道间距时只用 0.15%。SPX 6000：9 点；$100 个股间距 $1：$1 | 已定 | `near_node_limit`、`GexSnap.strike_step` |
-| 3 | G1 金额分、成交量加速分用 abs、不分方向 | 两个方向都拿 | 已定 | `gate_scores` |
+| 3 | G1 金额分、成交量加速分用 abs、不分方向 | **只给 60 秒净资金流同向的一边**；逆向一边 G1 整道 0 分（12/21 改，与 dannycyf9 一致；之前两边都拿，对面分数虚高、点火偏少） | 已定 | `gate_scores` |
+| 3b | G4 的 bid 加分、负 gamma +5、靠近节点 +5 | 同样只给 60 秒净资金流同向的一边；sweep 分各算各的（12/21 改，与 dannycyf9 一致） | 已定 | `gate_scores` |
 | 4 | §7 负 gamma 加速替代价格结构 | Call、Put 都能用（按 §7 公式） | 已定 | `classify` |
 | 5 | §8 `fast_rev_lead` 没有定义 | G1 + G2 + G4（总分去掉 G3），对面同理（按用户 12/19 回复的第一种写法；如要"只算 G1"或"G1 + G4"再改） | 已定 | `classify` |
 | 6 | spot_move / bounce 的点数口径 | 按 SPX 点数照搬 | 已定 | `classify` |
