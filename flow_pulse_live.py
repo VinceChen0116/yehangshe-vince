@@ -311,7 +311,8 @@ class FlowPulseLive:
 
     def run(self) -> None:
         from config import et_now
-        log.info("【Flow Pulse】新版点火识别（只记录）启动：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
+        log.info("【Flow Pulse】新版点火识别启动（不下单；Discord %s）：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
+                 "captain-hook" if self.notifier else "关",
                  " → ".join(x for x in ("Moomoo" if self.moomoo else "",
                                         f"夜航社 REST（{REST_BARS_UNTIL} 前 1 分钟 K 线、之后 index-price-now）" if self.yhs else "",
                                         "夜航社推送合成" if self.index_feed else "") if x),
