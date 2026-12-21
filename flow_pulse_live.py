@@ -174,7 +174,7 @@ class FlowPulseLive:
         self.flows: dict = {}          # aggregate_id → Flow
         self.bars: list = []
         self.gex: list = []
-        self.last_gex_at = 0.0
+        self.last_gex_at = None            # time.monotonic() 刻度；None = 还没拉过（开机不久 monotonic 可能 < 300）
         self.n_slices = self.n_events = self.bar_errors = self.gex_errors = self.stale_bars = 0
         self._stop = threading.Event()
         d = day.isoformat()
@@ -277,7 +277,7 @@ class FlowPulseLive:
         self.bars, self.bar_source = [], None
 
     def refresh_gex(self, now: dt.datetime) -> None:
-        if self.yhs is None or time.monotonic() - self.last_gex_at < GEX_EVERY_S:
+        if self.yhs is None or (self.last_gex_at is not None and time.monotonic() - self.last_gex_at < GEX_EVERY_S):
             return
         self.last_gex_at = time.monotonic()
         try:
