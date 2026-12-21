@@ -493,6 +493,14 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
             flow_rec = flow_stream.start_background(cfg, until_hhmm=session_close_hhmm(day))
         except Exception as e:  # noqa: BLE001
             log.warning("【Flow 采集】启动失败（不影响交易）：%s", e)
+    fp_live = None
+    if cfg.flow_pulse_record and flow_rec is not None:   # 12/21 用户定：新版 Flow Pulse 点火识别，只记录（SPX；K 线 Moomoo）
+        try:
+            import flow_pulse_live
+            fp_live = flow_pulse_live.start_background(cfg, day, flow_rec, until_hhmm=session_close_hhmm(day),
+                                                       out_dir=os.path.dirname(cfg.trades_csv) or "live")
+        except Exception as e:  # noqa: BLE001
+            log.warning("【Flow Pulse】启动失败（不影响交易）：%s", e)
     pool = [e.ticker for e in universe]
     last_poll: dict[str, dt.datetime] = {}
     open_t = et_datetime(day, cfg.session_open)
@@ -613,6 +621,12 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
         if qstream is not None:
             import quote_stream
             quote_stream.stop_background(qstream)
+        if fp_live is not None:
+            try:
+                import flow_pulse_live
+                flow_pulse_live.finish_background(fp_live)
+            except Exception as e:  # noqa: BLE001
+                log.warning("【Flow Pulse】收尾失败：%s", e)
         if flow_rec is not None:
             import flow_stream
             flow_stream.finish_background(flow_rec)

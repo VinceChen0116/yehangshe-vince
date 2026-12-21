@@ -48,3 +48,17 @@
    要按规则完整计算，需要把订阅改成**两侧都要、门槛降低**。Flow 推送本身不花配额，但数据量会大很多。
 2. **SPX 1 分钟 K 线**和 **GEX 快照**（net GEX、前三大节点）从哪里取，规则没有规定。Heatmap / GEX 接口每次调用都占配额，30 秒一个时间片的话需要先算清楚配额。
 3. 点火事件出来以后怎么用（只记录、推送 Discord、还是进交易），等用户定。
+
+## 实盘接入（12/21 起，只记录）
+
+`flow_pulse_live.py`，由 `main.py --live` 在 Flow 采集启动后自动拉起（`config.flow_pulse_record`，默认开；没有 Moomoo 密钥就不启动，不影响交易）。
+
+| 输入 | 来源 | 频率 / 配额 |
+|---|---|---|
+| 期权 Flow | flow_stream 采集线程回调：单腿、买卖两侧、≥ $50,000，只取 SPX / SPXW；同一 aggregate_id 留最后一版 | 实时，0 配额 |
+| SPX 1 分钟 K 线 | Moomoo OpenAPI `US..SPX` cur-kline（`moomoo_client.py`），time_key 是 bar 结束时刻，换成开始时刻 | 每 30 秒 1 次（限频 100 次 / 分钟） |
+| GEX 快照 | 夜航社 `/v1/derived/heatmap/SPX/snapshot`：最近到期（0DTE）那一档；net GEX = 该档全部行权价之和；前三大节点 = 现价 ±3% 内 \|GEX\| 前 3；行权价间距 = `strike_step()`；时间记为拿到的时刻 | 每 5 分钟 1 次，约 78 次配额 / 天 |
+
+输出（收盘随实盘日志提交）：`live/flow_pulse_<日期>.jsonl.gz`（每 30 秒一行）、`live/flow_pulse_events_<日期>.jsonl`（点火 / 反转确认事件）。
+
+GEX 快照的三处口径（最近到期、net 为全档合计、节点限 ±3%）沿用旧 Flow Pulse，规则原文没写，可再定。

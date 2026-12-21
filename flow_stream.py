@@ -94,6 +94,7 @@ class FlowRecorder:
         self.gaps: list[list[str]] = []
         self.status = "未启动"
         self._stop = threading.Event()
+        self.listeners: list = []          # 12/21：收到的每批 flow 原始行同时交给这些回调（新版 Flow Pulse 用）；回调出错不影响采集
 
     # ------------------------------------------------------------ 写盘线程
     def _writer(self):
@@ -132,6 +133,11 @@ class FlowRecorder:
                     rows = msg.get("rows") or []
                     self.rows_in += len(rows)
                     self.q.put("".join(json.dumps({"recv": now, "row": r}, ensure_ascii=False) + "\n" for r in rows))
+                    for fn in list(self.listeners):
+                        try:
+                            fn(rows)
+                        except Exception as e:  # noqa: BLE001
+                            log.warning("【Flow 采集】回调出错（不影响采集）：%s", e)
                 elif t == "resync":
                     self.resyncs += 1
                 elif t in ("subscribe_rejected", "error"):
