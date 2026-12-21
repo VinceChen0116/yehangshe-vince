@@ -101,8 +101,11 @@ def slim(snap: fp.Snapshot) -> dict:
 
 class FlowPulseLive:
     def __init__(self, day: dt.date, out_dir: str = "live", moomoo=None, yhs_client=None,
-                 start_hhmm: str = "09:30", until_hhmm: str = "16:00"):
+                 start_hhmm: str = "09:30", until_hhmm: str = "16:00", index_builder=None):
         self.day = day
+        self.index_builder = index_builder     # spx_index_bars.IndexBarBuilder（夜航社 SPX 点位合成的 1 分钟 K 线）
+        self.bar_source = None
+        self.index_feed = None
         self.out_dir = out_dir
         self.moomoo = moomoo
         self.yhs = yhs_client
@@ -139,28 +142,43 @@ class FlowPulseLive:
                 del self.flows[k]
             return [f for f in self.flows.values() if f.time <= t]
 
+    def _fresh(self, bars, now):
+        if not bars:
+            return False, None
+        lag = (now - (bars[-1].time + dt.timedelta(minutes=1))).total_seconds() if now is not None else 0.0
+        return lag <= STALE_BAR_S, lag
+
     def refresh_bars(self, now: dt.datetime | None = None) -> None:
-        """取最近 12 根 SPX 1 分钟 K 线。最新一根的结束时刻比 now 晚了超过 STALE_BAR_S（例如账户只有延时行情）
-        就视为过期：不用这批 K 线（这个时间片会是 WARMING），记日志。"""
-        if self.moomoo is None:
-            return
-        try:
-            bars = self.moomoo.spx_bars(12)
-        except Exception as e:  # noqa: BLE001
-            self.bar_errors += 1
-            if self.bar_errors <= 5 or self.bar_errors % 50 == 0:
-                log.warning("【Flow Pulse】Moomoo SPX K 线失败（第 %d 次，沿用上一次）：%s", self.bar_errors, e)
-            return
-        if now is not None and bars:
-            lag = (now - (bars[-1].time + dt.timedelta(minutes=1))).total_seconds()
-            if lag > STALE_BAR_S:
-                self.stale_bars += 1
-                if self.stale_bars <= 3 or self.stale_bars % 60 == 0:
-                    log.warning("【Flow Pulse】SPX K 线落后 %.0f 秒（第 %d 次；可能只有延时行情），本时间片不计算",
-                                lag, self.stale_bars)
-                self.bars = []
+        """SPX 1 分钟 K 线：先用 Moomoo（最近 12 根）；Moomoo 失败或最新一根落后超过 STALE_BAR_S（账户只有延时行情）
+        就改用夜航社 index-price 推送合成的 K 线（spx_index_bars）；两边都不新鲜 → 这个时间片不给 K 线（WARMING）。"""
+        mm_lag = None
+        if self.moomoo is not None:
+            try:
+                bars = self.moomoo.spx_bars(12)
+                ok, mm_lag = self._fresh(bars, now)
+                if ok:
+                    self.bars, self.bar_source = bars, "moomoo"
+                    return
+            except Exception as e:  # noqa: BLE001
+                self.bar_errors += 1
+                if self.bar_errors <= 5 or self.bar_errors % 50 == 0:
+                    log.warning("【Flow Pulse】Moomoo SPX K 线失败（第 %d 次）：%s", self.bar_errors, e)
+        if self.index_builder is not None and now is not None:
+            bars = self.index_builder.completed(now)[-12:]
+            ok, ix_lag = self._fresh(bars, now)
+            if ok:
+                if self.bar_source != "yhs_index":
+                    log.info("【Flow Pulse】SPX K 线改用夜航社指数价合成（Moomoo 落后 %s 秒）",
+                             "—" if mm_lag is None else f"{mm_lag:.0f}")
+                self.bars, self.bar_source = bars, "yhs_index"
                 return
-        self.bars = bars
+        if self.moomoo is None and self.index_builder is None:
+            return
+        self.stale_bars += 1
+        if self.stale_bars <= 3 or self.stale_bars % 60 == 0:
+            log.warning("【Flow Pulse】SPX K 线不新鲜（Moomoo 落后 %s 秒、夜航社合成无新 bar；第 %d 次），本时间片不计算",
+                        "—" if mm_lag is None else f"{mm_lag:.0f}", self.stale_bars)
+        self.bars, self.bar_source = [], None
 
     def refresh_gex(self, now: dt.datetime) -> None:
         if self.yhs is None or time.monotonic() - self.last_gex_at < GEX_EVERY_S:
@@ -178,7 +196,9 @@ class FlowPulseLive:
     def tick(self, t: dt.datetime) -> fp.Snapshot:
         snap = self.engine.step(t, self._flows_upto(t), self.bars, self.gex)
         self.n_slices += 1
-        _append(self.path, slim(snap))
+        rec = slim(snap)
+        rec["bar_src"] = self.bar_source
+        _append(self.path, rec)
         for ev in snap.events:
             self.n_events += 1
             _append(self.events_path, ev)
@@ -189,7 +209,8 @@ class FlowPulseLive:
 
     def run(self) -> None:
         from config import et_now
-        log.info("【Flow Pulse】新版点火识别（只记录）启动：SPX，K 线 Moomoo，GEX 每 5 分钟，%s–%s ET",
+        log.info("【Flow Pulse】新版点火识别（只记录）启动：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
+                 " → ".join(x for x in ("Moomoo" if self.moomoo else "", "夜航社指数价合成" if self.index_builder else "") if x),
                  self.start_hhmm, self.until_hhmm)
         while not self._stop.is_set():
             now = et_now()
@@ -221,15 +242,25 @@ def _append(path: str, rec: dict) -> None:
 
 
 def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out_dir: str = "live"):
-    """实盘用：没有 Moomoo 密钥或没有 Flow 采集就不启动（只写一行日志）。"""
+    """实盘用。SPX K 线两个来源：Moomoo（有密钥时）+ 夜航社 index-price 合成（有本机中转时），至少要有一个；
+    没有 Flow 采集就不启动（只写一行日志）。"""
     if flow_rec is None:
         log.info("【Flow Pulse】Flow 采集没有启动，今天不跑新版点火识别")
         return None
+    mm = None
     try:
         from moomoo_client import MoomooClient
         mm = MoomooClient()
     except Exception as e:  # noqa: BLE001
-        log.warning("【Flow Pulse】Moomoo 客户端不可用，今天不跑：%s", e)
+        log.warning("【Flow Pulse】Moomoo 客户端不可用（只用夜航社指数价合成 K 线）：%s", e)
+    feed = None
+    try:
+        import spx_index_bars
+        feed = spx_index_bars.start_from_env(until_hhmm=until_hhmm)
+    except Exception as e:  # noqa: BLE001
+        log.warning("【Flow Pulse】夜航社 SPX 指数价启动失败：%s", e)
+    if mm is None and feed is None:
+        log.warning("【Flow Pulse】SPX K 线两个来源都没有（Moomoo、夜航社指数价），今天不跑")
         return None
     try:
         from yhs_client import YHSClient
@@ -237,7 +268,9 @@ def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out
     except Exception as e:  # noqa: BLE001
         log.warning("【Flow Pulse】夜航社客户端不可用（GEX 缺失）：%s", e)
         yc = None
-    fpl = FlowPulseLive(day, out_dir=out_dir, moomoo=mm, yhs_client=yc, until_hhmm=until_hhmm)
+    fpl = FlowPulseLive(day, out_dir=out_dir, moomoo=mm, yhs_client=yc, until_hhmm=until_hhmm,
+                        index_builder=feed.builder if feed else None)
+    fpl.index_feed = feed
     flow_rec.listeners.append(fpl.on_flow_rows)
 
     def _go():
@@ -254,6 +287,8 @@ def finish_background(fpl, timeout_s: float = 40) -> None:
     if fpl is None:
         return
     fpl.stop()
+    if getattr(fpl, "index_feed", None) is not None:
+        fpl.index_feed.stop()
     if fpl.thread is not None:
         fpl.thread.join(timeout=timeout_s)
     for p in (fpl.path,):          # 时间片记录压缩（~780 行）；事件文件很小，保持原样

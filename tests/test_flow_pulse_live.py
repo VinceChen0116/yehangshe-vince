@@ -108,13 +108,38 @@ class TickTest(unittest.TestCase):
         with gzip.open(live.path + ".gz", "rt") as g:
             self.assertEqual(len(g.read().splitlines()), 2)
 
-    def test_bar_failure_keeps_last(self):
+    def test_bar_failure_without_fallback_clears(self):
         live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), moomoo=FakeMoomoo([1, 2]))
         live.refresh_bars()
+        self.assertEqual(live.bars, [1, 2])
         live.moomoo = FakeMoomoo(fail=True)
         live.refresh_bars()
-        self.assertEqual(live.bars, [1, 2])
+        self.assertEqual(live.bars, [])          # 失败又没有夜航社合成：不沿用旧 K 线（宁缺毋滥）
         self.assertEqual(live.bar_errors, 1)
+
+    def test_fallback_to_yhs_index_bars(self):
+        import spx_index_bars as sib
+        b = sib.IndexBarBuilder()
+        for i in range(12 * 6):                  # t−12 分钟到 t，每 10 秒一个点
+            ts = T0 - dt.timedelta(seconds=720 - 10 * i)
+            b.add(6000 + i * 0.1, ts.isoformat())
+        stale = [fp.Bar(T0 - dt.timedelta(minutes=16), 1, 1, 1)]
+        live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), moomoo=FakeMoomoo(stale), index_builder=b)
+        live.refresh_bars(T0 + dt.timedelta(seconds=5))
+        self.assertEqual(live.bar_source, "yhs_index")
+        self.assertEqual(live.bars[-1].time, (T0 - dt.timedelta(minutes=1)).astimezone(dt.timezone.utc))
+        live.moomoo = FakeMoomoo(fail=True)      # Moomoo 直接失败也切
+        live.refresh_bars(T0 + dt.timedelta(seconds=5))
+        self.assertEqual(live.bar_source, "yhs_index")
+        fresh = [fp.Bar(T0 - dt.timedelta(minutes=1), 7, 7, 7)]
+        live.moomoo = FakeMoomoo(fresh)          # Moomoo 新鲜就优先 Moomoo
+        live.refresh_bars(T0 + dt.timedelta(seconds=5))
+        self.assertEqual((live.bar_source, live.bars[-1].close), ("moomoo", 7))
+        live.moomoo = None                       # 只有夜航社
+        live.refresh_bars(T0 + dt.timedelta(seconds=5))
+        self.assertEqual(live.bar_source, "yhs_index")
+        live.refresh_bars(T0 + dt.timedelta(minutes=10))   # 推送断了 10 分钟：合成的也不新鲜
+        self.assertEqual((live.bars, live.bar_source), ([], None))
 
     def test_stale_bars_rejected(self):
         fresh = [fp.Bar(T0 - dt.timedelta(minutes=2), 1, 1, 1), fp.Bar(T0 - dt.timedelta(minutes=1), 2, 2, 2)]
@@ -153,7 +178,7 @@ class TickTest(unittest.TestCase):
 
         class Rec:
             listeners = []
-        with mock.patch.dict(os.environ, {"MOOMOO_APP_KEY": "", "MOOMOO_PRIVATE_KEY": ""}):
+        with mock.patch.dict(os.environ, {"MOOMOO_APP_KEY": "", "MOOMOO_PRIVATE_KEY": "", "YHS_STREAM_HUB_URL": ""}):
             self.assertIsNone(fpl.start_background(None, DAY, Rec()))
         self.assertEqual(Rec.listeners, [])
 

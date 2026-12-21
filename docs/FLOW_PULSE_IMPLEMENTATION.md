@@ -56,7 +56,7 @@
 | 输入 | 来源 | 频率 / 配额 |
 |---|---|---|
 | 期权 Flow | flow_stream 采集线程回调：单腿、买卖两侧、≥ $50,000，只取 SPX / SPXW；同一 aggregate_id 留最后一版 | 实时，0 配额 |
-| SPX 1 分钟 K 线 | Moomoo OpenAPI `US..SPX` cur-kline（`moomoo_client.py`），time_key 是 bar 结束时刻，换成开始时刻 | 每 30 秒 1 次（限频 100 次 / 分钟） |
+| SPX 1 分钟 K 线 | ① Moomoo OpenAPI `US..SPX` cur-kline（`moomoo_client.py`，time_key 是 bar 结束时刻，换成开始时刻）；② Moomoo 失败或最新一根落后 > 150 秒（账户 `us_index` 权限为 NONE，盘中可能是延时）时，自动改用夜航社 `/v1/stream` `index-price` 的 SPX 点位经本机中转合成的 1 分钟 K 线（`spx_index_bars.py`，0 配额）；两边都不新鲜 → 该时间片 WARMING。每行记录 `bar_src` | Moomoo 每 30 秒 1 次（限频 100 次 / 分钟）；夜航社推送 0 配额 |
 | GEX 快照 | 夜航社 `/v1/derived/heatmap/SPX/snapshot`：最近到期（0DTE）那一档；net GEX = 该档全部行权价之和；前三大节点 = 现价 ±3% 内 \|GEX\| 前 3；行权价间距 = `strike_step()`；时间记为拿到的时刻 | 每 5 分钟 1 次，约 78 次配额 / 天 |
 
 输出（收盘随实盘日志提交）：`live/flow_pulse_<日期>.jsonl.gz`（每 30 秒一行）、`live/flow_pulse_events_<日期>.jsonl`（点火 / 反转确认事件）。
