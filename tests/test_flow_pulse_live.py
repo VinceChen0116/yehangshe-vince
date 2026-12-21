@@ -108,6 +108,33 @@ class TickTest(unittest.TestCase):
         with gzip.open(live.path + ".gz", "rt") as g:
             self.assertEqual(len(g.read().splitlines()), 2)
 
+    def test_event_pushed_to_discord(self):
+        sent = []
+
+        class N:
+            def send(self, content="", embeds=None):
+                sent.append(embeds)
+                return True
+
+        bars = [fp.Bar(T0 - dt.timedelta(minutes=11 - i), 6000 + 0.8 * i, 6000 + 0.8 * i + 0.2, 6000 + 0.8 * i - 0.2)
+                for i in range(11)]
+        live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), moomoo=FakeMoomoo(bars))
+        live.notifier = N()
+        live.on_flow_rows([row(sec=-5 - 15 * i, n=20, prem=60_000, sweep=(i < 3), agg=f"x{i}") for i in range(40)])
+        live.refresh_bars()
+        live.tick(T0 - dt.timedelta(seconds=30))
+        live.tick(T0)
+        live.tick(T0 + dt.timedelta(seconds=30))          # 同一个 5 分钟桶：不重复推
+        self.assertEqual(len(sent), 1)
+        e = sent[0][0]
+        self.assertEqual(e["title"], "【Flow Pulse】⚡ 点火 SPX 多头")
+        self.assertEqual(e["color"], 0x22C55E)
+        names = [f["name"] for f in e["fields"]]
+        self.assertEqual(names[0], "现价 · 时间")
+        self.assertIn("10:30:00 ET", e["fields"][0]["value"])
+        self.assertIn("仅供观察，未下单", e["footer"]["text"])
+        self.assertEqual(live.n_pushed, 1)
+
     def test_bar_failure_without_fallback_clears(self):
         live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), moomoo=FakeMoomoo([1, 2]))
         live.refresh_bars()

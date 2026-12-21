@@ -70,7 +70,8 @@ class Params:
     sweep_s: int = 240
     price_s: int = 300
     band_count_min: int = 20
-    tail_hhmm: tuple = (15, 0)
+    close_hhmm: str = "16:00"       # 当天收盘（半日市 13:00；实盘由 flow_pulse_live 按 session_close_hhmm 传入）
+    tail_minutes: int = 30          # 12/21 用户定：尾盘 = 收盘前 30 分钟（规则原文"15:00 ET 之后"，半日市不对）
     dedup_bucket_s: int = 300
     # —— 规则没写死、12/19 用户定的 ——
     near_node_pct: float = 0.0015   # "spot 靠近 GEX node"：|spot − node| ≤ max(spot × 0.15%, 一档行权价间距)（12/19 用户定）
@@ -235,7 +236,9 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
     T = _ts(t)
     ft = Features(t=t)
     et = t.astimezone(ET)
-    ft.tail_session = (et.hour, et.minute) >= p.tail_hhmm
+    ch, cm = (int(x) for x in p.close_hhmm.split(":"))
+    close_et = et.replace(hour=ch, minute=cm, second=0, microsecond=0)
+    ft.tail_session = et >= close_et - dt.timedelta(minutes=p.tail_minutes)
 
     # —— 价格（§6）：只用已经收完的 1m bar（开始时刻 + 60s ≤ t）——
     done = sorted((b for b in bars if _ts(b.time) + 60 <= T + 1e-9), key=lambda b: _ts(b.time))

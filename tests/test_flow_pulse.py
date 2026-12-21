@@ -209,8 +209,14 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(ft.fast_classified_60s, 0)
 
     def test_tail_session(self):
-        self.assertFalse(fp.compute_features(at(0).replace(hour=14, minute=59), [], [], []).tail_session)
-        self.assertTrue(fp.compute_features(at(0).replace(hour=15, minute=0), [], [], []).tail_session)
+        # 12/21 用户定：收盘前 30 分钟（含 15:30 整）
+        self.assertFalse(fp.compute_features(at(0).replace(hour=15, minute=29, second=59), [], [], []).tail_session)
+        self.assertTrue(fp.compute_features(at(0).replace(hour=15, minute=30), [], [], []).tail_session)
+        self.assertFalse(fp.compute_features(at(0).replace(hour=15, minute=0), [], [], []).tail_session)
+        # 半日市 13:00 收盘：12:30 起算尾盘
+        half = Params(close_hhmm="13:00")
+        self.assertFalse(fp.compute_features(at(0).replace(hour=12, minute=29), [], [], [], half).tail_session)
+        self.assertTrue(fp.compute_features(at(0).replace(hour=12, minute=30), [], [], [], half).tail_session)
 
 
 # ============================================================================== §3 原始量

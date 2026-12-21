@@ -1,5 +1,5 @@
 """
-flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（只记录，不推送、不下单；用户 12/21 定）
+flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（记录 + 点火 / 反转推 Discord captain-hook；不下单；用户 12/21 定）
 =========================================================================================
 每 30 秒一个时间片（整 :00 / :30），用 flow_pulse.FlowPulse 算一次状态，写入
     live/flow_pulse_<日期>.jsonl          每个时间片一行（状态、领先方向、分数、四道 gate、关键量）
@@ -102,6 +102,40 @@ def bars_from_rest(payload: dict) -> list:
     return [out[k] for k in sorted(out)]
 
 
+def discord_embed(ev: dict, snap: fp.Snapshot, bar_src: str | None) -> dict:
+    """点火 / 反转确认 → Discord embed（参照 dannycyf9 的【V2 点火】格式：标题带方向、现价 · 时间、分数、依据、仅供观察）。"""
+    bull = ev["direction"] == fp.CALL
+    side = "多头" if bull else "空头"
+    kind = "⚡ 点火" if ev["state"] == fp.TREND_IGNITION else "↺ 反转确认"
+    f = snap.features
+    t = dt.datetime.fromisoformat(ev["time"]).astimezone(fp.ET)
+    g = ev["gates"]
+    lead, opp = (fp.CALL, fp.PUT) if bull else (fp.PUT, fp.CALL)
+    gates = " · ".join(f"{k} {g[lead][k]}/{g[opp][k]}" for k in ("G1", "G2", "G3", "G4"))
+    why = [f"5 分钟 {ev['spot_move']:+.2f} 点"]
+    if f is not None:
+        why.append("负 gamma" if f.short_gamma else ("正 gamma" if f.net_gex is not None else "无 GEX"))
+        if f.near_node:
+            why.append("靠近 GEX 节点")
+        why.append(f"同向 sweep {f.sweeps_4m[lead]}")
+        why.append(f"60 秒净流 ${f.fast_net_60s / 1000:+,.0f}k")
+        why.append(f"量能加速 {f.vol_accel:.2f}×")
+    src = {"moomoo": "Moomoo", "yhs_bars": "夜航社 1 分钟 K 线", "yhs_index": "夜航社指数价合成"}.get(bar_src or "", "—")
+    return {
+        "title": f"【Flow Pulse】{kind} SPX {side}",
+        "color": 0x22C55E if bull else 0xEF4444,
+        "fields": [
+            {"name": "现价 · 时间", "value": f"{ev['spot']:.2f} ｜ {t:%H:%M:%S} ET"},
+            {"name": "分数", "value": f"领先 {ev['lead_score']} / 对面 {ev['opp_score']} · 差 {ev['margin']} · "
+                                      f"{ev['aligned_gates']} 道 gate 确认", "inline": True},
+            {"name": f"四道 gate（{side} / 对面）", "value": gates, "inline": True},
+            {"name": "触发依据", "value": " · ".join(why)},
+        ],
+        "footer": {"text": f"新版 Flow Pulse v1.0 · K 线 {src} · 仅供观察，未下单"},
+        "timestamp": t.astimezone(dt.timezone.utc).isoformat(),
+    }
+
+
 def slim(snap: fp.Snapshot) -> dict:
     f = snap.features
     out = {"t": snap.t.isoformat(), "state": snap.state}
@@ -133,7 +167,9 @@ class FlowPulseLive:
         self.moomoo = moomoo
         self.yhs = yhs_client
         self.start_hhmm, self.until_hhmm = start_hhmm, until_hhmm
-        self.engine = fp.FlowPulse("SPX")
+        self.engine = fp.FlowPulse("SPX", params=fp.Params(close_hhmm=until_hhmm))   # 尾盘 = 收盘前 30 分钟
+        self.notifier = None               # notify.DiscordNotifier（12/21 用户定：点火 / 反转推 captain-hook 频道）
+        self.n_pushed = 0
         self.lock = threading.Lock()
         self.flows: dict = {}          # aggregate_id → Flow
         self.bars: list = []
@@ -262,6 +298,12 @@ class FlowPulseLive:
         for ev in snap.events:
             self.n_events += 1
             _append(self.events_path, ev)
+            if self.notifier is not None:
+                try:
+                    if self.notifier.send(embeds=[discord_embed(ev, snap, self.bar_source)]):
+                        self.n_pushed += 1
+                except Exception as e:  # noqa: BLE001
+                    log.warning("【Flow Pulse】Discord 推送失败：%s", e)
             log.info("【Flow Pulse】%s %s 领先 %d / 对面 %d、%d 道 gate、现价 %.2f（5 分钟 %+.2f 点）",
                      "点火" if ev["state"] == fp.TREND_IGNITION else "反转确认", ev["direction"], ev["lead_score"],
                      ev["opp_score"], ev["aligned_gates"], ev["spot"], ev["spot_move"])
@@ -292,9 +334,9 @@ class FlowPulseLive:
             except Exception as e:  # noqa: BLE001
                 log.warning("【Flow Pulse】时间片 %s 出错：%s", nxt.strftime("%H:%M:%S"), e)
         log.info("【Flow Pulse】%s：%d 个时间片、%d 个事件（Moomoo K 线失败 %d 次、K 线过期 %d 次、Heatmap 失败 %d 次；"
-                 "夜航社 K 线接口 %d 次、index-price-now %d 次、REST 失败 %d 次）→ %s",
+                 "夜航社 K 线接口 %d 次、index-price-now %d 次、REST 失败 %d 次；Discord 推送 %d 条）→ %s",
                  self.day, self.n_slices, self.n_events, self.bar_errors, self.stale_bars, self.gex_errors,
-                 self.rest_calls["bars"], self.rest_calls["now"], self.rest_errors, self.path)
+                 self.rest_calls["bars"], self.rest_calls["now"], self.rest_errors, self.n_pushed, self.path)
 
     def stop(self) -> None:
         self._stop.set()
@@ -340,6 +382,14 @@ def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out
         builder = spx_index_bars.IndexBarBuilder()      # 没有推送时，index-price-now 的点位也要有地方合成
     fpl = FlowPulseLive(day, out_dir=out_dir, moomoo=mm, yhs_client=yc, until_hhmm=until_hhmm, index_builder=builder)
     fpl.index_feed = feed
+    if getattr(cfg, "flow_pulse_discord", True):
+        try:
+            from notify import DiscordNotifier
+            url = os.environ.get("DISCORD_WEBHOOK_URL") or getattr(cfg, "discord_webhook_url", "")
+            n = DiscordNotifier(url, username="Flow Pulse · SPX")
+            fpl.notifier = n if n.enabled else None
+        except Exception as e:  # noqa: BLE001
+            log.warning("【Flow Pulse】Discord 不可用：%s", e)
     flow_rec.listeners.append(fpl.on_flow_rows)
 
     def _go():
