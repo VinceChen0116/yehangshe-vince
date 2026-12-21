@@ -159,3 +159,28 @@
 16:36:25 [INFO] yhs.baseline: 【baseline·开仓依据】S20261221-0003 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 74 | 天花板 207.5(+3.3M) 距 1.01% · 燃料 205(-4.2M) · 路径负 4.2M / 正 0.0M · 目标 = 下方超大正节点 200(+4.1M) 空间 2.65% · R:R 2.03 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 2 | 现货止损 208.12 目标 200.00
 16:36:25 [INFO] yhs.baseline: 【baseline·排序】11:36 本轮信号 1 个 → 开仓 PLTR(74)
 16:36:25 [INFO] yhs.main: [11:36:25] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 77679；下一轮 11:40:25；B 盯仓：推送 30 秒
+16:41:22 [INFO] yhs.main: [11:41:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 77563；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:45:31 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 397.5(+13.4M) 距 0.88% · 燃料 390(-13.2M) · 路径负 17.9M / 正 0.0M · 目标 = 下方超大正节点 387.5(+8.4M) 空间 1.66% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 398.68 目标 387.50
+16:45:31 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 397.5(+13.4M) 距 0.88% · 燃料 390(-13.2M) · 路径负 17.9M / 正 0.0M · 目标 = 下方超大正节点 387.5(+8.4M) 空间 1.66% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 398.68 目标 387.50
+16:46:24 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $51,840，合约当日量 3,231 ≥ OI 385（日内主动建仓）
+16:46:26 [INFO] yhs.trader: 【阶段4·开仓】P20261221-0004 TSLA BUY_PUT | 行权价 392.50 到期 2026-12-21 | 现货 394.03 | 中间价 0.945 → 成本 0.950（按 ask 成交（bid 0.940 / ask 0.950）） | δ=0.364 γ=0.0981 | 定价来源=quote | 目标加速位 387.50
+16:46:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261221-0004 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 397.5(+13.4M) 距 0.88% · 燃料 390(-13.2M) · 路径负 17.9M / 正 0.0M · 目标 = 下方超大正节点 387.5(+8.4M) 空间 1.66% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 398.68 目标 387.50
+16:46:26 [INFO] yhs.baseline: 【baseline·排序】11:46 本轮信号 1 个 → 开仓 TSLA(84)
+16:46:27 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $51,840，合约当日量 3,231 ≥ OI 385（日内主动建仓）
+16:46:28 [INFO] yhs.trader: 【阶段4·开仓】S20261221-0004 TSLA BUY_PUT | 行权价 392.50 到期 2026-12-21 | 现货 394.03 | 中间价 0.945 → 成本 0.950（按 ask 成交（bid 0.940 / ask 0.950）） | δ=0.364 γ=0.0981 | 定价来源=quote | 目标加速位 387.50
+16:46:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261221-0004 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 84 | 天花板 397.5(+13.4M) 距 0.88% · 燃料 390(-13.2M) · 路径负 17.9M / 正 0.0M · 目标 = 下方超大正节点 387.5(+8.4M) 空间 1.66% · R:R 1.40 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 MIGRATING_DOWN · 共振 2 | 现货止损 398.68 目标 387.50
+16:46:28 [INFO] yhs.baseline: 【baseline·排序】11:46 本轮信号 1 个 → 开仓 TSLA(84)
+16:46:28 [INFO] yhs.main: [11:46:28] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 49 只，配额剩余 77464；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:51:22 [INFO] yhs.main: [11:51:22] 本轮完成：B 持仓 2；S 持仓 2；A 持仓 0；监控 49 只，配额剩余 77368；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:52:25 [INFO] yhs.trader: 【阶段4·平仓】P20261221-0004 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 394.03→393.55 | 期权 0.950→1.010 | ROI +6.3% | 峰值 +26.3% | 最大逆行 -1.1% | 盈亏 $+42.00
+16:52:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21.csv
+16:52:55 [INFO] yhs.trader: 【阶段4·平仓】S20261221-0004 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 394.03→393.60 | 期权 0.950→0.950 | ROI +0.0% | 峰值 +26.3% | 最大逆行 -1.1% | 盈亏 $+0.00
+16:52:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
+16:53:43 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+16:53:50 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+16:56:22 [INFO] yhs.main: [11:56:22] 本轮完成：B 持仓 1；S 持仓 1；A 持仓 0；监控 49 只，配额剩余 77252；下一轮 12:00:25；B 盯仓：推送 30 秒
+16:59:55 [INFO] yhs.trader: 【阶段4·平仓】P20261221-0003 PLTR BUY_PUT | 原因 棘轮软止损 | 现货 205.84→206.10 | 期权 3.050→2.670 | ROI -12.5% | 峰值 +6.6% | 最大逆行 -12.5% | 盈亏 $-76.00
+16:59:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21.csv
+16:59:55 [INFO] yhs.trader: 【阶段4·平仓】S20261221-0003 PLTR BUY_PUT | 原因 18 分钟零动能截断 | 现货 205.43→206.10 | 期权 3.350→2.670 | ROI -20.3% | 峰值 -3.0% | 最大逆行 -20.3% | 盈亏 $-136.00
+16:59:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-21_S.csv
+17:01:22 [INFO] yhs.main: [12:01:22] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 77157；下一轮 12:05:25；B 盯仓：推送 30 秒
