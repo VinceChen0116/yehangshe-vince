@@ -85,3 +85,8 @@
 14:26:22 [INFO] yhs.main: 等待至 12-21 09:35 ET（等待开盘后第一个 Heatmap 快照），约 9 分钟
 14:26:22 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
 14:26:22 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+14:30:00 [WARNING] yhs.flow_pulse: 【Flow Pulse】SPX K 线不新鲜（Moomoo 落后 235800 秒、夜航社合成无新 bar；第 1 次），本时间片不计算
+14:30:31 [WARNING] yhs.flow_pulse: 【Flow Pulse】SPX K 线不新鲜（Moomoo 落后 235830 秒、夜航社合成无新 bar；第 2 次），本时间片不计算
+14:35:26 [WARNING] yhs.main: MUU 不在 Heatmap 服务范围（404），移出标的池
+14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；A 持仓 0；监控 49 只，配额剩余 80472；下一轮 09:40:25；B 盯仓：推送 30 秒
+14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
