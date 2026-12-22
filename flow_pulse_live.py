@@ -202,7 +202,7 @@ class FlowPulseLive:
 
     def restore(self, raw_path: str, now: dt.datetime) -> tuple[int, int]:
         """盘中重启：从 Flow 采集的原始文件读回最近 15 分钟的 flow，从事件文件读回已推送过的事件。
-        不读回的话 5 / 10 分钟窗口从 0 开始积累，会出假点火（12/21 12:29），同一个 5 分钟桶也可能重复推送。"""
+        不读回的话 5 / 10 分钟窗口从 0 开始积累，会出假点火（12/21 12:29），5 分钟内的同向事件也可能重复推送。"""
         n_flow = n_ev = 0
         if os.path.exists(raw_path):
             lo = now - dt.timedelta(seconds=KEEP_FLOW_S)
@@ -229,7 +229,8 @@ class FlowPulseLive:
                 for ln in f:
                     try:
                         e = json.loads(ln)
-                        self.engine._emitted.add((e["bucket"], e["state"], e["direction"]))
+                        key, at = (e["state"], e["direction"]), dt.datetime.fromisoformat(e["time"]).timestamp()
+                        self.engine._emitted[key] = max(at, self.engine._emitted.get(key, 0.0))
                         n_ev += 1
                     except (ValueError, KeyError, TypeError):
                         continue

@@ -605,17 +605,28 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(len(s.events), 1)
         ev = s.events[0]
         self.assertEqual((ev["state"], ev["direction"]), (TREND_IGNITION, CALL))
-        # 同一个 5 分钟桶（10:30:00–10:34:59）再点火不重复发
-        flows2, bars2 = self.strong_call_tape(30)
-        s2 = eng.step(at(30), flows2, bars2, [])
-        self.assertEqual(s2.state, TREND_IGNITION)
-        self.assertEqual(s2.events, [])
-        # 下一个桶重新可发
+        # 滚动 5 分钟内再点火不重复发（12/22 用户定）
+        for sec in (30, 270):
+            flows2, bars2 = self.strong_call_tape(sec)
+            s2 = eng.step(at(sec), flows2, bars2, [])
+            self.assertEqual(s2.state, TREND_IGNITION)
+            self.assertEqual(s2.events, [])
+        # 满 5 分钟重新可发
         flows3, bars3 = self.strong_call_tape(300)
         s3 = eng.step(at(300), flows3, bars3, [])
         self.assertEqual(s3.state, TREND_IGNITION)
         self.assertEqual(len(s3.events), 1)
         self.assertEqual(len(eng.events), 2)
+
+    def test_rolling_dedup_across_bucket_boundary(self):
+        """12/22 13:04:30 和 13:05:00 连推两条：滚动去重不能再出现。"""
+        eng = FlowPulse()
+        n = []
+        for sec in (240, 270, 300, 330, 540, 570, 600):      # 10:34:00 … 10:40:00
+            flows, bars = self.strong_call_tape(sec)
+            s = eng.step(at(sec), flows, bars, [])
+            n += [sec] if s.events else []
+        self.assertEqual(n, [270, 570])                      # 第一片是 WARMING
 
     def test_watch_produces_no_event(self):
         eng = FlowPulse()

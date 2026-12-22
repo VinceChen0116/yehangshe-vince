@@ -84,11 +84,11 @@ class FlowPulseRestoreTest(unittest.TestCase):
             x = fpl.FlowPulseLive(dt.date(2026, 12, 21), out_dir=d)
             x.on_flow_rows([flow_row("live", now, prem=70000)])
             with open(x.events_path, "w") as f:
-                f.write(json.dumps({"bucket": 5992913, "state": "TREND_IGNITION", "direction": "CALL"}) + "\n")
+                f.write(json.dumps({"time": "2026-12-21T12:20:00-05:00", "state": "TREND_IGNITION", "direction": "CALL"}) + "\n")
             self.assertEqual(x.restore(raw, now), (1, 1))
             self.assertEqual(sorted(x.flows), ["a", "live"])
             self.assertEqual((x.flows["a"].premium_usd, x.flows["live"].premium_usd), (90000, 70000))
-            self.assertIn((5992913, "TREND_IGNITION", "CALL"), x.engine._emitted)
+            self.assertEqual(x.engine._emitted, {("TREND_IGNITION", "CALL"): dt.datetime(2026, 12, 21, 17, 20, tzinfo=UTC).timestamp()})
             self.assertEqual(fpl.FlowPulseLive(dt.date(2026, 12, 22), out_dir=d).restore(raw + "x", now), (0, 0))
 
     def test_rest_bars_drop_forming_bar(self):

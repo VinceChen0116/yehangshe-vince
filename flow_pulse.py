@@ -72,7 +72,7 @@ class Params:
     band_count_min: int = 20
     close_hhmm: str = "16:00"       # 当天收盘（半日市 13:00；实盘由 flow_pulse_live 按 session_close_hhmm 传入）
     tail_minutes: int = 30          # 12/21 用户定：尾盘 = 收盘前 30 分钟（规则原文"15:00 ET 之后"，半日市不对）
-    dedup_bucket_s: int = 300
+    dedup_s: int = 300              # 12/22 用户定：滚动 5 分钟去重（规则原文是固定 5 分钟时段，跨界会连推两条）
     # —— 规则没写死、12/19 用户定的 ——
     near_node_pct: float = 0.0015   # "spot 靠近 GEX node"：|spot − node| ≤ max(spot × 0.15%, 一档行权价间距)（12/19 用户定）
     points_mode: str = "points"     # spot_move / bounce 按标的点数（规则数字 2.5 / 4 / 10 点看起来是 SPX 口径）
@@ -455,7 +455,7 @@ class FlowPulse:
         self.th = thresholds
         self.p = params
         self.generations = 0
-        self._emitted: set = set()
+        self._emitted: dict = {}        # (状态, 方向) → 上次产生事件的时刻（epoch 秒）
         self.events: list = []
 
     def step(self, t: dt.datetime, flows, bars, gex) -> Snapshot:
@@ -468,11 +468,11 @@ class FlowPulse:
             return Snapshot(t=t, state=WARMING, features=ft)
         snap = classify(ft, self.th)
         if snap.state in EVENT_STATES:
-            bucket = int(T // self.p.dedup_bucket_s)
-            key = (bucket, snap.state, snap.lead_side)
-            if key not in self._emitted:
-                self._emitted.add(key)
-                ev = {"ticker": self.ticker, "time": t.isoformat(), "bucket": bucket, "state": snap.state,
+            key = (snap.state, snap.lead_side)
+            last = self._emitted.get(key)
+            if last is None or T - last >= self.p.dedup_s - 1e-6:      # 距上一条同状态、同方向的事件满 5 分钟才再发
+                self._emitted[key] = T
+                ev = {"ticker": self.ticker, "time": t.isoformat(), "state": snap.state,
                       "direction": snap.lead_side, "lead_score": snap.lead_score, "opp_score": snap.opp_score,
                       "margin": snap.margin, "aligned_gates": snap.aligned_gates, "spot": ft.spot,
                       "spot_move": round(ft.spot_move, 2),
