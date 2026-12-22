@@ -377,3 +377,39 @@
 20:07:15 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
 20:07:15 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
 20:07:18 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+20:08:27 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:08:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:09:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:10:27 [WARNING] yhs.client: 429 /v1/derived/heatmap/ANT/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:10:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:11:27 [WARNING] yhs.client: 429 /v1/derived/heatmap/ANT/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:11:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:12:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:13:28 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:13:31 [WARNING] yhs.flow_pulse: 【Flow Pulse】SPX Heatmap 失败（第 1 次）：HTTP 429 RATE_LIMITED: Per-user rate limit exceeded (/v1/derived/heatmap/SPX/snapshot)
+20:14:28 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:14:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:15:28 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:15:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:16:28 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:16:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:17:28 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:17:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:18:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:19:29 [WARNING] yhs.client: 429 /v1/derived/heatmap/TSLA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:19:31 [WARNING] yhs.flow_pulse: 【Flow Pulse】夜航社 SPX REST 失败（第 1 次）：HTTP 429 RATE_LIMITED: Per-user rate limit exceeded (/v1/stocks/index-price-now/SPX)
+20:20:29 [WARNING] yhs.client: 429 /v1/derived/heatmap/TSLA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:20:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:21:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:22:30 [WARNING] yhs.client: 429 /v1/derived/heatmap/META/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:22:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:23:30 [WARNING] yhs.client: 429 /v1/derived/heatmap/META/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:24:30 [WARNING] yhs.client: 429 /v1/derived/heatmap/META/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:24:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:25:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:26:31 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:29:16 [INFO] yhs.main: [15:29:16] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 81393；下一轮 15:10:25；B 盯仓：推送 30 秒
+20:30:13 [INFO] yhs.main: [15:30:13] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 81249；下一轮 15:30:25；B 盯仓：推送 30 秒
+20:31:21 [INFO] yhs.main: [15:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 81085；下一轮 15:35:25；B 盯仓：推送 30 秒
+20:31:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 70 / 对面 0、3 道 gate、现价 7308.55（5 分钟 +3.49 点）
+20:36:21 [INFO] yhs.main: [15:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 80391；下一轮 15:40:25；B 盯仓：推送 30 秒
