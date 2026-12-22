@@ -57,6 +57,10 @@ CANDIDATES = [
          D(2026, 12, 18), D(2026, 12, 22), "signal"),
 ]
 
+# 不计入样本外统计的实盘单：程序故障造成、按当时规则本来不会开的单（逐笔由用户决定；原始交易明细保留不改）
+_RESTART_1221 = "12/21 12:23 重启丢了当天 Heatmap 历史，当天跌约 2% 的票被当成上涨突破开了逼空（12/22 已修；用户 12/22 定剔除）"
+EXCLUDED_TRADES = {f"{acc}20261221-{n}": _RESTART_1221 for acc in ("P", "S") for n in ("0005", "0006")}   # AMD、GOOG
+
 
 def last_decided(rules=RULES) -> dt.date:
     return max(r.decided for r in rules)

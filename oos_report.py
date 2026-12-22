@@ -20,19 +20,21 @@ import re
 import sys
 from zoneinfo import ZoneInfo
 
-from rules_registry import RULES, active_on
+from rules_registry import EXCLUDED_TRADES, RULES, active_on
 
 UNIT = 650.0
 PARALLEL_START = dt.date(2026, 11, 16)   # 旧规则 L 账户与 baseline B 并行实盘起始日（用户 11/16 定；11/30 起停掉 L，最后一天 11/27）
 
 
-def load(pattern: str) -> list[dict]:
+def load(pattern: str, exclude=()) -> list[dict]:
     rows = []
     for f in sorted(glob.glob(pattern)):
         if f.endswith(("_A.csv", "_L.csv", "_S.csv", "_W.csv")):
             continue            # A 账户（严格异动）与 B 重复；L 是并行的旧规则账户、S 是影子组（单独统计）。只算 B
         with open(f, encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
+                if r.get("position_id") in exclude:
+                    continue
                 try:
                     roi = float(r["realized_roi_pct"])
                 except (KeyError, ValueError):
@@ -44,7 +46,7 @@ def load(pattern: str) -> list[dict]:
 def load_live() -> list[dict]:
     """实盘逐笔收益率。某天没有交易明细（进程异常退出没导出 CSV，如 10/29）就从 logs/live_<日期>.log 的平仓记录重建；
     A、B 账户同一信号同一秒平仓会各记一行，按（标的、方向、平仓分钟、ROI）去重。"""
-    rows = load(os.path.join("live", "trades_*.csv"))
+    rows = load(os.path.join("live", "trades_*.csv"), exclude=EXCLUDED_TRADES)
     have = {r["day"] for r in rows}
     for f in sorted(glob.glob(os.path.join("logs", "live_????-??-??.log"))):
         day = dt.date.fromisoformat(os.path.basename(f)[5:15])
@@ -98,7 +100,21 @@ def _trades(path: str) -> list[dict]:
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8-sig") as fh:
-        return list(csv.DictReader(fh))
+        return [r for r in csv.DictReader(fh) if r.get("position_id") not in EXCLUDED_TRADES]
+
+
+def excluded_section() -> list[str]:
+    """被剔除的单逐笔列出（不藏起来）。"""
+    rows = []
+    for d in sorted({i[1:5] + "-" + i[5:7] + "-" + i[7:9] for i in EXCLUDED_TRADES}):
+        for f in sorted(glob.glob(os.path.join("live", f"trades_{d}*.csv"))):
+            with open(f, encoding="utf-8-sig") as fh:
+                rows += [r for r in csv.DictReader(fh) if r.get("position_id") in EXCLUDED_TRADES]
+    if not rows:
+        return []
+    return ["## 已剔除、不计入以上统计的单", "", "| 编号 | 标的 | 开仓 | ROI | 实际盈亏 | 原因 |", "|---|---|---|---|---|---|"] + [
+        f"| {r['position_id']} | {r['ticker']} | {r['entry_time'][11:16]} | {float(r['realized_roi_pct']):+.1f}% | "
+        f"{float(r['realized_pnl']):+,.0f} | {EXCLUDED_TRADES[r['position_id']]} |" for r in rows] + [""]
 
 
 def shadow_section() -> list[str]:
@@ -146,6 +162,33 @@ def shadow_section() -> list[str]:
                 "、".join(f"{r['entry_time'][5:16].replace('T', ' ')} {r['ticker']}（B {float(r['realized_roi_pct']):+.0f}%）" for r in only_b) +
                 ("；" if only_b and only_s else "") +
                 "、".join(f"{r['entry_time'][5:16].replace('T', ' ')} {r['ticker']}（S {float(r['realized_roi_pct']):+.0f}%）" for r in only_s)]
+    return out
+
+
+SHADOW_W_START = dt.date(2026, 12, 22)   # 影子组 W（墙体迁移同向不开仓）起始日（用户 12/21 定）
+
+
+def _aligned(r: dict) -> bool:
+    return (r.get("action"), r.get("bl_migration")) in (("BUY_CALL", "MIGRATING_UP"), ("BUY_PUT", "MIGRATING_DOWN"))
+
+
+def shadow_w_section(live_dir: str = "live") -> list[str]:
+    """B vs W（同规则，墙体迁移同向不开仓）。W 当天没有平仓就没有明细文件，按 0 笔算，所以交易日按 B、W 任一有明细计。"""
+    days = sorted({os.path.basename(f)[7:17] for f in glob.glob(os.path.join(live_dir, "trades_????-??-??*.csv"))
+                   if os.path.basename(f)[17:] in (".csv", "_W.csv") and os.path.basename(f)[7:17] >= str(SHADOW_W_START)})
+    out = ["", f"## 影子组 W vs B（{SHADOW_W_START} 起；W 只多一条：墙体迁移同向不开仓）", ""]
+    if not days:
+        return out + ["> 还没有影子组 W 交易日。"]
+    b = [r for d in days for r in _trades(os.path.join(live_dir, f"trades_{d}.csv"))]
+    w = [r for d in days for r in _trades(os.path.join(live_dir, f"trades_{d}_W.csv"))]
+    skipped = [r for r in b if _aligned(r)]
+    out += [HEAD.replace("| 段 |", "| 账户 |", 1)]
+    for name, rs in (("B 全部", b), ("W 全部", w), ("B 里墙体迁移同向的（W 不开）", skipped)):
+        out.append(f"| {name}（实际 ${sum(float(r['realized_pnl']) for r in rs):+,.0f}） " + stats(
+            [dict(day=dt.date.fromisoformat(r["entry_time"][:10]), roi=float(r["realized_roi_pct"])) for r in rs]))
+    if skipped:
+        out += ["", "W 没开的：" + "、".join(f"{r['entry_time'][5:16].replace('T', ' ')} {r['ticker']}（B {float(r['realized_roi_pct']):+.0f}%，"
+                                       f"{float(r['realized_pnl']):+,.0f}）" for r in skipped)]
     return out
 
 
@@ -199,6 +242,9 @@ def main(argv=None) -> int:
     rebuilt = sorted({str(r["day"]) for r in live if r.get("rebuilt")})
     if rebuilt:
         out += [f"> {'、'.join(rebuilt)} 没有交易明细（进程异常退出），收益率由实盘日志的平仓记录重建。", ""]
+    n_ex = sum(k.startswith("P") for k in EXCLUDED_TRADES)
+    if n_ex:
+        out += [f"> 剔除 {n_ex} 笔程序故障造成的单，见文末「已剔除」。", ""]
     out += [HEAD]
     eras = sorted({r.effective for r in RULES})
     for i, start in enumerate(eras):
@@ -217,6 +263,7 @@ def main(argv=None) -> int:
     spread = next(r for r in RULES if r.key == "spread_8")
     out += parallel_section()
     out += shadow_section()
+    out += shadow_w_section()
     s10 = next((r for r in RULES if r.key == "spread_10"), None)
     out += ["", f"## 价差上限挡掉的信号（实盘日志，{spread.effective} 起为 8%" + (f"，{s10.effective} 起为 10%" if s10 else "") + "）", "", "| 日期 | 次数 | 合约 |", "|---|---|---|"]
     for f in sorted(glob.glob(os.path.join("logs", "live_????-??-??.log"))):
@@ -237,6 +284,7 @@ def main(argv=None) -> int:
                 seen.add((et, m.group(2)))
                 hits.append(f"{et} {m.group(2).split(':')[-1]}（{m.group(3)}%）")
         out.append(f"| {day} | {len(hits)} | {'、'.join(hits) or '—'} |")
+    out += [""] + excluded_section()
     text = "\n".join(out) + "\n"
     os.makedirs(os.path.join("backtests", "oos"), exist_ok=True)
     with open(os.path.join("backtests", "oos", f"{args.name or 'live'}.md"), "w", encoding="utf-8") as fh:
