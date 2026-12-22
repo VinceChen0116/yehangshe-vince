@@ -193,15 +193,26 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(ft.spot, 6002)        # t−30 开始的 bar 要到 t+30 才收完，不能用
 
     def test_move_and_bounce(self):
-        closes = [6000, 5996, 5998, 6004, 6003]
-        bars = [Bar(at(-300 + 60 * i), c, c + 1, c - 1) for i, c in enumerate(closes)]
-        bars = [Bar(at(-360), 5990, 5991, 5989)] + bars   # 窗口外的 bar 不算
+        # 12/22 用户定：足 5 分钟——6003（10:29 那根）对比 5990（10:24 那根）；反弹只看其后 5 根
+        closes = [5990, 6000, 5996, 5998, 6004, 6003]
+        bars = [Bar(at(-360 + 60 * i), c, c + 1, c - 1) for i, c in enumerate(closes)]
+        bars = [Bar(at(-420), 5900, 6100, 5800)] + bars   # 更早的 bar 不算
+        for t in (at(0), at(30)):                         # 整分钟、半分钟量的是同一段
+            ft = fp.compute_features(t, [], bars, [])
+            self.assertEqual((ft.anchor_spot, ft.spot, ft.spot_move), (5990, 6003, 13))
+            self.assertEqual((ft.bounce_up, ft.bounce_down), (6003 - 5995, 6005 - 6003))
+            self.assertEqual(ft.bounce_pts, 8)
+
+    def test_anchor_at_open_does_not_use_yesterday(self):
+        old = [Bar(at(-86400 - 60 * i), 5000, 5001, 4999) for i in range(12)]
+        bars = old + [Bar(at(-120), 6000, 6001, 5999), Bar(at(-60), 6004, 6005, 6003)]
         ft = fp.compute_features(T0, [], bars, [])
-        self.assertEqual(ft.anchor_spot, 6000)
-        self.assertEqual(ft.spot, 6003)
-        self.assertEqual(ft.spot_move, 3)
-        self.assertEqual(ft.bounce_pts, max(6003 - 5995, 6005 - 6003))
-        self.assertEqual((ft.bounce_up, ft.bounce_down), (6003 - 5995, 6005 - 6003))
+        self.assertEqual((ft.anchor_spot, ft.spot_move), (6000, 4))     # 不足 5 分钟：窗口内第一根
+        self.assertEqual(fp.compute_features(T0, [], bars[-1:], []).spot_move, 0)
+
+    def test_anchor_bar_missing(self):
+        bars = [Bar(at(-60 * k), 6000 + k, 6010, 5990) for k in (7, 5, 4, 3, 2, 1)]    # 缺 t−360s 那根
+        self.assertEqual(fp.compute_features(T0, [], bars, []).anchor_spot, 6007)      # 用再早 1 分钟的
 
     def test_no_bars_no_flow_features(self):
         ft = fp.compute_features(T0, [flow(-5)], [], [])

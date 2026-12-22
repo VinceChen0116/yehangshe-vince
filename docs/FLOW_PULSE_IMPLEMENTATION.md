@@ -30,7 +30,7 @@
 | 6 | spot_move / bounce 的点数口径 | 按 SPX 点数照搬 | 已定 | `classify` |
 | 7 | `vol_accel` 张数的行权价范围 | 60 秒与 5 分钟都用 ±0.6%，两个方向都算 | 已定 | `compute_features` |
 | 8 | G3 `band_count_10m >= 20` 数什么 | **张数**（12/21 改，与 dannycyf9 一致；之前是笔数） | 已定 | `compute_features`、`gate_scores` |
-| 9 | `anchor_spot` | 窗口内第一根已收完的 1m bar（开始 ≥ t − 300s）的收盘价 | 已定 | `compute_features` |
+| 9 | `anchor_spot`（5 分钟涨跌的起点） | **足 5 分钟**：比现价那根 1m bar 早整 5 分钟的 bar 收盘价；反弹看其后 5 根；开盘不足 5 分钟时用窗口内第一根（12/22 用户改；之前取开始 ≥ t − 300s 的第一根，实际只量 3–4 分钟） | 已定 | `compute_features` |
 | 10 | `round` 遇到 .5 | 四舍五入 | 已定 | `rnd` |
 | 11 | 逆势但反转不成立时能否"点火观察" | 能 | 已定 | `classify` |
 | 12 | 窗口边界 | 左开右闭 | 已定 | `window` |

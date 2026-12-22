@@ -244,9 +244,18 @@ def compute_features(t: dt.datetime, flows, bars, gex, p: Params = Params()) -> 
     done = sorted((b for b in bars if _ts(b.time) + 60 <= T + 1e-9), key=lambda b: _ts(b.time))
     if done:
         ft.spot = done[-1].close
-        win = [b for b in done if _ts(b.time) >= T - p.price_s - 1e-9]
-        if win:
-            ft.anchor_spot = win[0].close
+        # 12/22 用户定：足 5 分钟——起点 = 比现价那根早整 5 分钟的 bar 收盘价，反弹看其后的 5 根。
+        # （之前取"开始 ≥ t − 300s 的第一根"的收盘价，整分钟只量 4 分钟、半分钟只量 3 分钟。）
+        # 那根恰好缺失时用再早 1 分钟的；都没有（开盘不足 5 分钟，不能跨到昨天）退回窗口内第一根。
+        want = _ts(done[-1].time) - p.price_s
+        i = next((j for j in range(len(done) - 1, -1, -1) if want - 60 - 1e-9 <= _ts(done[j].time) <= want + 1e-9), None)
+        if i is not None:
+            anchor, win = done[i], done[i + 1:]
+        else:
+            win = [b for b in done if _ts(b.time) >= T - p.price_s - 1e-9]
+            anchor = win[0] if win else None
+        if anchor is not None:
+            ft.anchor_spot = anchor.close
             ft.spot_move = ft.spot - ft.anchor_spot
             lo = min(b.low for b in win)
             hi = max(b.high for b in win)
