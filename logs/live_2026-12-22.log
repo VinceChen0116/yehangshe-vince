@@ -159,3 +159,12 @@
 15:37:30 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 CALL 领先 69 / 对面 0、4 道 gate、现价 7306.43（5 分钟 -10.31 点）
 15:40:40 [INFO] yhs.baseline: 【baseline·候选未过】PLTR 悬崖：几何与触发通过但评分 46 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 46 | 天花板 207.5(+5.0M) 距 1.19% · 燃料 205(-3.9M) · 路径负 3.9M / 正 0.0M · 目标 = 下方超大正节点 200(+5.7M) 空间 2.47% · R:R 1.66 | 环境 DISORDERED_WHIPSAW · 节点 FLAT · 墙体 WHIPSAW · 共振 1 | 现货止损 208.12 目标 200.00）
 15:41:21 [INFO] yhs.main: [10:41:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97919；下一轮 10:45:25；B 盯仓：推送 30 秒
+15:46:21 [INFO] yhs.main: [10:46:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97817；下一轮 10:50:25；B 盯仓：推送 30 秒
+15:46:35 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:46:35 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+15:46:36 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+15:49:01 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 PUT 领先 60 / 对面 17、3 道 gate、现价 7311.65（5 分钟 +4.28 点）
+15:51:21 [INFO] yhs.main: [10:51:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97622；下一轮 10:55:25；B 盯仓：推送 30 秒
+15:56:21 [INFO] yhs.main: [10:56:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97541；下一轮 11:00:25；B 盯仓：推送 30 秒
+16:01:21 [INFO] yhs.main: [11:01:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97461；下一轮 11:05:25；B 盯仓：推送 30 秒
+16:06:21 [INFO] yhs.main: [11:06:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 97261；下一轮 11:10:25；B 盯仓：推送 30 秒
