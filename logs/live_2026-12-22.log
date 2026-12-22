@@ -349,3 +349,19 @@
 19:37:09 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
 19:38:10 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
 19:38:32 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:39:11 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:39:33 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:40:12 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:40:34 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:41:13 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:42:24 [INFO] yhs.main: [14:42:24] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 87795；下一轮 14:40:25；B 盯仓：推送 30 秒
+19:43:21 [INFO] yhs.main: [14:43:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 87744；下一轮 14:45:25；B 盯仓：推送 30 秒
+19:46:21 [INFO] yhs.main: [14:46:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 87685；下一轮 14:50:25；B 盯仓：推送 30 秒
+19:49:46 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+19:49:46 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+19:49:49 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+19:51:21 [INFO] yhs.main: [14:51:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 87498；下一轮 14:55:25；B 盯仓：推送 30 秒
+19:56:21 [INFO] yhs.main: [14:56:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 87435；下一轮 15:00:25；B 盯仓：推送 30 秒
+20:01:21 [INFO] yhs.main: [15:01:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 86825；下一轮 15:05:25；B 盯仓：推送 30 秒
+20:02:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:03:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
