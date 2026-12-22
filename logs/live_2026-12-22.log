@@ -246,3 +246,59 @@
 17:04:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 88 / 对面 0、4 道 gate、现价 7286.73（5 分钟 -11.88 点）
 17:05:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 86 / 对面 0、4 道 gate、现价 7284.92（5 分钟 -13.14 点）
 17:06:21 [INFO] yhs.main: [12:06:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 95750；下一轮 12:10:25；B 盯仓：推送 30 秒
+17:07:57 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:07:59 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:08:35 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 CALL 领先 54 / 对面 30、3 道 gate、现价 7289.36（5 分钟 -7.27 点）
+17:08:53 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:08:53 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:08:55 [INFO] yhs.main: 【报价推送】⚠️ 实时报价推送不可用（已连接），B 退回每分钟 REST 盯仓
+17:08:55 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:09:05 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+17:11:21 [INFO] yhs.main: [12:11:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 95531；下一轮 12:15:25；B 盯仓：推送 30 秒
+17:15:31 [INFO] yhs.baseline: 【baseline·信号】TSLA SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 76 | 踏板 387.5(+25.6M) 距 0.45% · 燃料 392.5(-24.4M) · 路径负 27.6M / 正 0.0M · 目标 = 上方超大正节点 395(+17.0M) 空间 1.47% · R:R 1.84 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 386.16 目标 395.00
+17:15:39 [INFO] yhs.baseline: 【baseline·信号】AMZN CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:15:39 [INFO] yhs.baseline: 【baseline·信号】AMZN CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:15:39 [INFO] yhs.baseline: 【baseline·信号】AMZN CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:16:22 [INFO] yhs.trader: 【Flow 记录】AMZN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:16:25 [INFO] yhs.trader: 【阶段4·开仓】P20261222-0006 AMZN BUY_PUT | 行权价 270.00 到期 2026-12-23 | 现货 270.82 | 中间价 1.410 → 成本 1.440（按 ask 成交（bid 1.380 / ask 1.440）） | δ=0.427 γ=0.0880 | 定价来源=quote | 目标加速位 265.00
+17:16:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261222-0006 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:16:25 [INFO] yhs.baseline: 【baseline·排序】12:16 本轮信号 1 个 → 开仓 AMZN(78)
+17:16:26 [INFO] yhs.trader: 【Flow 记录】AMZN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:16:27 [INFO] yhs.trader: 【阶段4·开仓】S20261222-0006 AMZN BUY_PUT | 行权价 270.00 到期 2026-12-23 | 现货 270.82 | 中间价 1.410 → 成本 1.440（按 ask 成交（bid 1.380 / ask 1.440）） | δ=0.427 γ=0.0880 | 定价来源=quote | 目标加速位 265.00
+17:16:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261222-0006 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:16:27 [INFO] yhs.baseline: 【baseline·排序】12:16 本轮信号 1 个 → 开仓 AMZN(78)
+17:16:28 [INFO] yhs.trader: 【Flow 记录】AMZN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+17:16:30 [INFO] yhs.trader: 【阶段4·开仓】W20261222-0005 AMZN BUY_PUT | 行权价 270.00 到期 2026-12-23 | 现货 270.82 | 中间价 1.410 → 成本 1.440（按 ask 成交（bid 1.380 / ask 1.440）） | δ=0.427 γ=0.0880 | 定价来源=quote | 目标加速位 265.00
+17:16:30 [INFO] yhs.baseline: 【baseline·开仓依据】W20261222-0005 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 272.5(+2.4M) 距 0.62% · 燃料 270(-2.5M) · 路径负 2.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.8M) 空间 2.15% · R:R 2.34 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 273.31 目标 265.00
+17:16:31 [INFO] yhs.trader: 【Flow 记录】TSLA 无大单：O:TSLA270115C00385000 当日量 1,014 < OI 1,435（疑似平仓）
+17:16:34 [INFO] yhs.trader: 【阶段4·开仓】W20261222-0006 TSLA BUY_CALL | 行权价 390.00 到期 2026-12-23 | 现货 389.27 | 中间价 3.325 → 成本 3.400（按 ask 成交（bid 3.250 / ask 3.400）） | δ=0.472 γ=0.0440 | 定价来源=quote | 目标加速位 395.00
+17:16:34 [INFO] yhs.baseline: 【baseline·开仓依据】W20261222-0006 SPRINGBOARD_STRUCTURE/REJECTION_BOUNCE 评分 76 | 踏板 387.5(+25.6M) 距 0.45% · 燃料 392.5(-24.4M) · 路径负 27.6M / 正 0.0M · 目标 = 上方超大正节点 395(+17.0M) 空间 1.47% · R:R 1.84 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 386.16 目标 395.00
+17:16:34 [INFO] yhs.baseline: 【baseline·排序】12:16 本轮信号 2 个 → 开仓 AMZN(78)、TSLA(76)
+17:16:34 [INFO] yhs.main: [12:16:34] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 3；A 持仓 0；监控 48 只，配额剩余 95399；下一轮 12:20:25；B 盯仓：推送 30 秒
+17:17:39 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:17:41 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:19:33 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:19:36 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:20:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 71 / 对面 0、3 道 gate、现价 7283.02（5 分钟 -5.46 点）
+17:21:21 [INFO] yhs.main: [12:21:21] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 3；A 持仓 0；监控 48 只，配额剩余 95309；下一轮 12:25:25；B 盯仓：推送 30 秒
+17:22:25 [INFO] yhs.trader: 【阶段4·平仓】P20261222-0005 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 85.57→85.47 | 期权 3.300→2.800 | ROI -15.2% | 峰值 -6.1% | 最大逆行 -15.2% | 盈亏 $-100.00
+17:22:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22.csv
+17:22:25 [INFO] yhs.trader: 【阶段4·平仓】S20261222-0005 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 85.57→85.47 | 期权 3.300→2.800 | ROI -15.2% | 峰值 -6.1% | 最大逆行 -15.2% | 盈亏 $-100.00
+17:22:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_S.csv
+17:22:25 [INFO] yhs.trader: 【阶段4·平仓】W20261222-0004 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 85.57→85.47 | 期权 3.300→2.800 | ROI -15.2% | 峰值 -6.1% | 最大逆行 -15.2% | 盈亏 $-100.00
+17:22:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_W.csv
+17:26:21 [INFO] yhs.main: [12:26:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 2；A 持仓 0；监控 48 只，配额剩余 95093；下一轮 12:30:25；B 盯仓：推送 30 秒
+17:28:55 [INFO] yhs.trader: 【阶段4·平仓】P20261222-0006 AMZN BUY_PUT | 原因 连续棘轮锁利 | 现货 270.82→270.50 | 期权 1.440→1.500 | ROI +4.2% | 峰值 +11.8% | 最大逆行 -4.2% | 盈亏 $+30.00
+17:28:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22.csv
+17:28:55 [INFO] yhs.trader: 【阶段4·平仓】W20261222-0005 AMZN BUY_PUT | 原因 连续棘轮锁利 | 现货 270.82→270.50 | 期权 1.440→1.500 | ROI +4.2% | 峰值 +11.8% | 最大逆行 -4.2% | 盈亏 $+30.00
+17:28:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_W.csv
+17:29:25 [INFO] yhs.trader: 【阶段4·平仓】S20261222-0006 AMZN BUY_PUT | 原因 连续棘轮锁利 | 现货 270.82→270.57 | 期权 1.440→1.470 | ROI +2.1% | 峰值 +11.8% | 最大逆行 -4.2% | 盈亏 $+15.00
+17:29:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_S.csv
+17:30:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 80 / 对面 0、3 道 gate、现价 7279.10（5 分钟 -4.05 点）
+17:30:26 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:30:27 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:31:13 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:31:13 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:31:16 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:32:17 [INFO] yhs.main: [12:32:17] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 94959；下一轮 12:35:25；B 盯仓：推送 30 秒
+17:36:21 [INFO] yhs.main: [12:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 94863；下一轮 12:40:25；B 盯仓：推送 30 秒
