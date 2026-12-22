@@ -102,3 +102,27 @@
 14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 99696；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
 14:36:30 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 CALL 领先 53 / 对面 1、3 道 gate、现价 7309.83（5 分钟 -5.73 点）
+14:41:21 [INFO] yhs.main: [09:41:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 99535；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:41:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 66 / 对面 2、3 道 gate、现价 7303.78（5 分钟 -6.05 点）
+14:46:21 [INFO] yhs.main: [09:46:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 99410；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:51:21 [INFO] yhs.main: [09:51:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 99230；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:56:21 [INFO] yhs.main: [09:56:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 99163；下一轮 10:00:25；B 盯仓：推送 30 秒
+14:57:01 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 CALL 领先 60 / 对面 4、3 道 gate、现价 7305.42（5 分钟 -4.78 点）
+15:00:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 68 / 对面 3、4 道 gate、现价 7303.09（5 分钟 +2.72 点）
+15:00:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:00:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:00:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:01:22 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：O:SNDK290119C00105000 当日量 31 < OI 585（疑似平仓）
+15:01:25 [INFO] yhs.trader: 【阶段4·开仓】P20261222-0001 SNDK BUY_CALL | 行权价 86.50 到期 2026-12-24 | 现货 86.12 | 中间价 2.225 → 成本 2.300（按 ask 成交（bid 2.150 / ask 2.300）） | δ=0.481 γ=0.0621 | 定价来源=quote | 目标加速位 87.50
+15:01:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261222-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:01:25 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 SNDK(84)
+15:01:26 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：O:SNDK290119C00105000 当日量 31 < OI 585（疑似平仓）
+15:01:27 [INFO] yhs.trader: 【阶段4·开仓】S20261222-0001 SNDK BUY_CALL | 行权价 86.50 到期 2026-12-24 | 现货 86.12 | 中间价 2.225 → 成本 2.300（按 ask 成交（bid 2.150 / ask 2.300）） | δ=0.481 γ=0.0621 | 定价来源=quote | 目标加速位 87.50
+15:01:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261222-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:01:27 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 SNDK(84)
+15:01:28 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：O:SNDK290119C00105000 当日量 31 < OI 585（疑似平仓）
+15:01:30 [INFO] yhs.trader: 【阶段4·开仓】W20261222-0001 SNDK BUY_CALL | 行权价 86.50 到期 2026-12-24 | 现货 86.12 | 中间价 2.225 → 成本 2.300（按 ask 成交（bid 2.150 / ask 2.300）） | δ=0.481 γ=0.0621 | 定价来源=quote | 目标加速位 87.50
+15:01:30 [INFO] yhs.baseline: 【baseline·开仓依据】W20261222-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 84 | Call 墙 87.5(+4.0M) 跑道 1.60% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 85.43 目标 87.50
+15:01:30 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 SNDK(84)
+15:01:30 [INFO] yhs.main: [10:01:30] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 99081；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:06:21 [INFO] yhs.main: [10:06:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98808；下一轮 10:10:25；B 盯仓：推送 30 秒
