@@ -214,3 +214,33 @@
 16:36:29 [INFO] yhs.baseline: 【baseline·开仓依据】W20261222-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 272.5(+2.6M) 距 0.56% · 燃料 270(-5.5M) · 路径负 5.5M / 正 0.0M · 目标 = 下方超大正节点 265(+1.9M) 空间 2.21% · R:R 2.56 | 环境 DISORDERED_WHIPSAW · 节点 GROWING · 墙体 WHIPSAW · 共振 1 | 现货止损 273.31 目标 265.00
 16:36:29 [INFO] yhs.baseline: 【baseline·排序】11:36 本轮信号 1 个 → 开仓 AMZN(62)
 16:36:29 [INFO] yhs.main: [11:36:29] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 96551；下一轮 11:40:25；B 盯仓：推送 30 秒
+16:39:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 82 / 对面 14、3 道 gate、现价 7299.66（5 分钟 +6.05 点）
+16:40:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:40:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:40:38 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:41:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 76 / 对面 14、3 道 gate、现价 7301.55（5 分钟 +6.06 点）
+16:41:22 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:25 [INFO] yhs.trader: 【阶段4·开仓】P20261222-0005 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-24 | 现货 85.57 | 中间价 3.150 → 成本 3.300（按 ask 成交（bid 3.000 / ask 3.300）） | δ=0.605 γ=0.0647 | 定价来源=quote | 目标加速位 87.50
+16:41:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261222-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:41:25 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 SNDK(76)
+16:41:26 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:27 [INFO] yhs.trader: 【阶段4·开仓】S20261222-0005 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-24 | 现货 85.57 | 中间价 3.150 → 成本 3.300（按 ask 成交（bid 3.000 / ask 3.300）） | δ=0.605 γ=0.0647 | 定价来源=quote | 目标加速位 87.50
+16:41:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261222-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:41:27 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 SNDK(76)
+16:41:29 [INFO] yhs.trader: 【Flow 记录】SNDK 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:29 [INFO] yhs.trader: 【阶段4·开仓】W20261222-0004 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-24 | 现货 85.57 | 中间价 3.150 → 成本 3.300（按 ask 成交（bid 3.000 / ask 3.300）） | δ=0.605 γ=0.0647 | 定价来源=quote | 目标加速位 87.50
+16:41:29 [INFO] yhs.baseline: 【baseline·开仓依据】W20261222-0004 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 76 | Call 墙 87.5(+4.3M) 跑道 2.26% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 84.89 目标 87.50
+16:41:29 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 SNDK(76)
+16:41:30 [INFO] yhs.main: [11:41:30] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 2；A 持仓 0；监控 48 只，配额剩余 96338；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:43:55 [INFO] yhs.trader: 【阶段4·平仓】P20261222-0004 AMZN BUY_PUT | 原因 初始止损 −22% | 现货 270.98→271.55 | 期权 1.460→1.130 | ROI -22.6% | 峰值 -2.1% | 最大逆行 -22.6% | 盈亏 $-132.00
+16:43:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22.csv
+16:43:55 [INFO] yhs.trader: 【阶段4·平仓】S20261222-0004 AMZN BUY_PUT | 原因 初始止损 −22% | 现货 270.98→271.55 | 期权 1.460→1.130 | ROI -22.6% | 峰值 -2.1% | 最大逆行 -22.6% | 盈亏 $-132.00
+16:43:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_S.csv
+16:43:55 [INFO] yhs.trader: 【阶段4·平仓】W20261222-0003 AMZN BUY_PUT | 原因 初始止损 −22% | 现货 270.98→271.55 | 期权 1.460→1.130 | ROI -22.6% | 峰值 -2.1% | 最大逆行 -22.6% | 盈亏 $-132.00
+16:43:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_W.csv
+16:46:21 [INFO] yhs.main: [11:46:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 96244；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:51:21 [INFO] yhs.main: [11:51:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 96154；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:53:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 81 / 对面 0、3 道 gate、现价 7302.33（5 分钟 +3.20 点）
+16:56:21 [INFO] yhs.main: [11:56:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 95942；下一轮 12:00:25；B 盯仓：推送 30 秒
+17:01:21 [INFO] yhs.main: [12:01:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 95849；下一轮 12:05:25；B 盯仓：推送 30 秒
+17:04:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 88 / 对面 0、4 道 gate、现价 7286.73（5 分钟 -11.88 点）
