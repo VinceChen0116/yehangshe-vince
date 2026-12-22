@@ -347,3 +347,4 @@
 19:31:21 [INFO] yhs.main: [14:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 89072；下一轮 14:35:25；B 盯仓：推送 30 秒
 19:36:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
 19:37:09 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+19:38:10 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRM/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
