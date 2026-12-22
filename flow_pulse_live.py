@@ -40,6 +40,7 @@ HEATMAP_SPX = "/v1/derived/heatmap/SPX/snapshot"
 BARS_SPX = "/v1/stocks/bars/SPX"              # 夜航社 SPX 1 分钟 K 线（bar_at = 开始时刻 UTC；每 20 根 1 次配额，每次返回当天全部）
 INDEX_NOW_SPX = "/v1/stocks/index-price-now/SPX"   # 夜航社 SPX 最新点位（每次 1 次配额）
 REST_BARS_UNTIL = "12:30"    # 12/21 用户定：12:30 前每分钟拉一次 1 分钟 K 线，之后每 30 秒拉一次 index-price-now
+REST_WAIT_S = 3.0            # 备用 K 线请求最多让时间片等几秒
 REST_BAR_DELAY_S = 5         # 分钟收完 5 秒后再拉，给服务端成形时间
 
 
@@ -185,6 +186,7 @@ class FlowPulseLive:
         self.path = os.path.join(out_dir, f"flow_pulse_{d}.jsonl")
         self.events_path = os.path.join(out_dir, f"flow_pulse_events_{d}.jsonl")
         self.thread = None
+        self._jobs: dict = {}          # 后台请求：名字 → 线程
 
     # ------------------------------------------------------------ 数据进来
     def on_flow_rows(self, rows) -> None:
@@ -240,16 +242,24 @@ class FlowPulseLive:
                 del self.flows[k]
             return [f for f in self.flows.values() if f.time <= t]
 
+    def _bg(self, name: str, fn, *args) -> threading.Thread:
+        """夜航社请求放后台线程，同名的上一次没回来就不再发：限频时不能卡住时间片（12/22 因此漏了 68 片）。"""
+        th = self._jobs.get(name)
+        if th is None or not th.is_alive():
+            th = self._jobs[name] = threading.Thread(target=fn, args=args, name=f"fp-{name}", daemon=True)
+            th.start()
+        return th
+
     def refresh_rest(self, now: dt.datetime) -> None:
         """夜航社 REST（12/21 用户定）：REST_BARS_UNTIL 前每分钟收完后拉一次当天 1 分钟 K 线；之后每个时间片拉一次
-        index-price-now，点位喂进合成器（和推送点位合在一起合成 K 线）。"""
+        index-price-now，点位喂进合成器（和推送点位合在一起合成 K 线）。12/22 起只在 Moomoo 不可用时才调用。"""
         if self.yhs is None:
             return
         et = now.astimezone(fp.ET)
         try:
             if et.strftime("%H:%M") < REST_BARS_UNTIL:
                 minute = et.replace(second=0, microsecond=0)
-                if minute != self.rest_bar_minute and et.second >= REST_BAR_DELAY_S:
+                if minute != self.rest_bar_minute and (et.second >= REST_BAR_DELAY_S or not self.rest_bars):
                     self.rest_bar_minute = minute
                     p = self.yhs.get(BARS_SPX, {"interval": "1m", "from": self.day.isoformat(),
                                                 "to": self.day.isoformat(), "limit": 1000})
@@ -275,7 +285,7 @@ class FlowPulseLive:
         lag = (now - (bars[-1].time + dt.timedelta(minutes=1))).total_seconds() if now is not None else 0.0
         return lag <= STALE_BAR_S, lag
 
-    def refresh_bars(self, now: dt.datetime | None = None) -> None:
+    def refresh_bars(self, now: dt.datetime | None = None, fetch_rest: bool = False) -> None:
         """SPX 1 分钟 K 线：先用 Moomoo（最近 12 根）；Moomoo 失败或最新一根落后超过 STALE_BAR_S（账户只有延时行情）
         就改用夜航社 index-price 推送合成的 K 线（spx_index_bars）；两边都不新鲜 → 这个时间片不给 K 线（WARMING）。"""
         mm_lag = None
@@ -290,6 +300,8 @@ class FlowPulseLive:
                 self.bar_errors += 1
                 if self.bar_errors <= 5 or self.bar_errors % 50 == 0:
                     log.warning("【Flow Pulse】Moomoo SPX K 线失败（第 %d 次）：%s", self.bar_errors, e)
+        if fetch_rest and self.yhs is not None:
+            self._bg("rest", self.refresh_rest, now).join(REST_WAIT_S)     # 最多等几秒，没回来就先用推送合成的
         if self.rest_bars and now is not None:
             bars = [b for b in self.rest_bars if b.time + dt.timedelta(minutes=1) <= now][-12:]
             ok, _ = self._fresh(bars, now)
@@ -368,9 +380,8 @@ class FlowPulseLive:
             if nxt.strftime("%H:%M") < self.start_hhmm or nxt.strftime("%H:%M") >= self.until_hhmm:
                 continue
             try:
-                self.refresh_rest(nxt)
-                self.refresh_bars(nxt)
-                self.refresh_gex(nxt)
+                self.refresh_bars(nxt, fetch_rest=True)
+                self._bg("gex", self.refresh_gex, nxt)
                 self.tick(nxt)
             except Exception as e:  # noqa: BLE001
                 log.warning("【Flow Pulse】时间片 %s 出错：%s", nxt.strftime("%H:%M:%S"), e)

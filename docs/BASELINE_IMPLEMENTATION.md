@@ -75,6 +75,11 @@
 日志"【baseline·W 跳过】"，交易明细 `live/trades_<日>_W.csv`，编号前缀 W，不推 Discord，不影响 B。
 依据 backtests/hypotheses/2026-12-21_cooldown_and_score.md（样本内，10/20–12/18 去掉这类单 +$349 → +$2,347），所以只观察样本外。
 
+**限频保护（12/22 用户定，12/23 起；不改交易规则）**：夜航社限频由同账户所有程序共用。
+等 Heatmap / 开仓请求期间，B / S / W 照样每 30 秒用推送报价盯仓；推送没覆盖到的持仓满 1 分钟插队用 REST 盯；
+一轮扫描超过 5 分钟就停下（日志"【扫描超时】"），先处理已有信号再从头扫，有持仓的标的先扫；
+信号所用快照超过 `max_snapshot_age_min`（15 分钟）不开仓；实盘每次限频最多等 5 秒（`rate_wait_cap_s`），不再整分钟干等。
+
 ## 4. 测试
 
 * `python3 -m unittest tests.test_baseline tests.test_baseline_live -v`

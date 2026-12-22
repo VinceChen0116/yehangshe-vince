@@ -943,12 +943,11 @@ class BaselineTrader(PaperTrader):
 
     def open_position(self, client, sig, now_et: dt.datetime) -> Position | None:
         n = self.notifier
-        if isinstance(sig, BaselineSignal):
-            self.notifier = None          # 用下面 baseline 专用格式推送
+        self._quiet_open = isinstance(sig, BaselineSignal)     # 用下面 baseline 专用格式推送
         try:
             p = super().open_position(client, sig, now_et)
         finally:
-            self.notifier = n
+            self._quiet_open = False
         if p is None or not isinstance(sig, BaselineSignal):
             return p
         p.base_strike = sig.cand.acting_strike
@@ -1186,6 +1185,9 @@ class BaselineEngine(SessionEngine):
         opened, skipped = [], []
         for sig in ranked:
             ok, why = self.can_enter(sig.ticker, now_et)
+            fr_t = self._pending_frame.get(sig.ticker)
+            if ok and fr_t is not None and (now_et - fr_t).total_seconds() > self.cfg.max_snapshot_age_min * 60:
+                ok, why = False, "扫描太慢，信号用的快照已过时"      # 限频时一轮可能拖很久（12/22 有一轮 28 分钟）
             if not ok:
                 skipped.append(f"{sig.ticker}({sig.score:.0f},{why})")
                 self._cand(sig.ticker, self._pending_frame.get(sig.ticker, sig.time_et), now_et, "skipped", score=round(sig.score, 1), why=why)

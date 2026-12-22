@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import contextlib
 import copy
 import json
 import datetime as dt
@@ -120,6 +121,7 @@ def finish_day(cfg: SystemConfig, engine: SessionEngine, trader: PaperTrader, cl
 # =============================================================================
 def run_live(cfg: SystemConfig, one_day: bool = False) -> None:
     """one_day=True：只跑今天这一个交易日，收盘（或判定休市）后退出——给云端每日定时任务用。"""
+    cfg.rate_wait_cap_s = 5.0     # 12/22：同账户别的程序占满限频时，原来每个请求整整等 1 分钟
     client = YHSClient(cfg)
     log.info("实盘监控启动（模拟盘）。API Key=%s，节奏：早盘/尾盘 %d 分钟、午间 %d 分钟，限频 %d RPM / 间隔 %.1fs / 并发 %d",
              cfg.masked_key(), cfg.fast_poll_min, cfg.slow_poll_min, cfg.safe_rpm, cfg.min_request_interval_s,
@@ -438,6 +440,8 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     snap = _qs.QuoteSnapshot(lambda sym: qstream.get(sym) if qstream is not None else None)
     stream_get = snap.get
 
+    stream_only = {"on": False}      # 请求等待期间盯仓：只用推送报价，不能再发 REST（会卡在限频锁上）
+
     def mark_accounts(accs, now) -> None:
         """依次盯仓（B 在前），期间推送报价按同一份快照读取。"""
         with snap.round():
@@ -447,7 +451,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
 
     def b_quote(sym: str):
         q = stream_get(sym)
-        return q if q is not None else quotes.get(sym)
+        return q if q is not None or stream_only["on"] else quotes.get(sym)
 
     def sync_stream() -> None:
         if qstream is not None and b_acc is not None:
@@ -479,7 +483,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     if qstream is not None:
         for a in stream_accs:
             a.trader.quote_provider = b_quote
-    stream_state = {"last": None, "notes": 0, "b_mark": None}
+    stream_state = {"last": None, "notes": 0, "b_mark": None, "rest_mark": et_now()}
 
     def mark_b_stream(force: bool = False) -> None:
         """推送健康且 B 有持仓时，距上次 ≥ bl_stream_mark_s 秒就用推送报价盯一次 B（扫描 Heatmap 期间也照盯）。"""
@@ -491,6 +495,32 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
             stream_state["b_mark"] = now
             sync_stream()
             mark_accounts(stream_accs, now)
+
+    @contextlib.contextmanager
+    def marking_while_waiting():
+        """12/22 用户定：Heatmap / 开仓请求被限频卡住时，B / S / W 照样每 bl_stream_mark_s 秒用推送报价盯仓。
+        只包住"没有在盯仓或平仓"的请求，避免同一笔持仓被重复处理。"""
+        def cb():
+            stream_only["on"] = True
+            try:
+                mark_b_stream()
+            finally:
+                stream_only["on"] = False
+        client.on_wait = cb
+        try:
+            yield
+        finally:
+            client.on_wait = None
+
+    def mark_rest_if_due() -> None:
+        """扫描拖过 1 分钟时，推送没覆盖到的持仓（A；推送断开时的 B / S / W）插队用 REST 盯一次。"""
+        accs = [a for a in accounts if not (b_streamed() and a in stream_accs) and a.trader.open_positions()]
+        if not accs or not cfg.live_quotes or not cfg.position_mark_min \
+                or (et_now() - stream_state["rest_mark"]).total_seconds() < 60 * cfg.position_mark_min:
+            return
+        refresh_quotes()
+        stream_state["rest_mark"] = et_now()
+        mark_accounts(accs, et_now())
 
     def note_stream() -> None:
         """推送健康状态变化：写日志；Discord 每天最多提示 6 次，避免刷屏。"""
@@ -555,8 +585,11 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
             # baseline：全天 5 分钟一根（与回放一致：节点 15 分钟演化 / 5、15 分钟涨跌 / 起始点衰减都按 5 分钟一根设计）
             interval = cfg.fast_poll_min if baseline_rules else poll_interval_min(cfg, grid)
             refresh_quotes()   # 本轮盯市用的持仓报价：一次批量请求
+            stream_state["rest_mark"] = et_now()
+            scan_until = grid + dt.timedelta(minutes=5, seconds=cfg.poll_offset_s)
             no_entry = entry_blocked_window(cfg, grid) is not None
-            for t in list(pool):
+            # 有持仓的标的先扫（限频扫不完时，起始点衰减等依赖新快照的出场不受影响）
+            for t in sorted(pool, key=lambda x: all(a.trader.open_for(x) is None for a in accounts)):
                 if any(t in a.detector.rejected_spot for a in accounts):
                     pool.remove(t)
                     continue
@@ -569,8 +602,14 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     continue
                 if lp is not None and lp >= grid:
                     continue
+                if et_now() >= min(scan_until, close_t):     # 正常一轮约 1 分钟；限频时不拖到下一轮，先处理已有信号，再从头扫新快照
+                    log.warning("【扫描超时】本轮 5 分钟没扫完（夜航社限频？），还剩 %d 只没扫，直接进下一轮",
+                                sum(1 for x in pool if last_poll.get(x) != grid))
+                    break
+                mark_rest_if_due()
                 try:
-                    payload = client.get(HEATMAP_PATH.format(ticker=t))
+                    with marking_while_waiting():
+                        payload = client.get(HEATMAP_PATH.format(ticker=t))
                 except QuotaExhausted:
                     raise
                 except YHSApiError as e:
@@ -599,8 +638,9 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     for a in accounts:   # 同一份快照喂给每个账户，A 不额外消耗配额
                         if t in a.tickers:
                             a.engine.on_snapshot(t, payload, ts)
-            for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
-                a.engine.flush(et_now())
+            with marking_while_waiting():
+                for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
+                    a.engine.flush(et_now())
             save_frames()
             nxt = grid + dt.timedelta(minutes=5, seconds=cfg.poll_offset_s)
             log.info("[%s] 本轮完成：%s；监控 %d 只，配额剩余 %s；下一轮 %s%s", et_now().strftime("%H:%M:%S"),
@@ -634,6 +674,7 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     tick = next_min
                     if any(a.trader.open_positions() for a in accounts):
                         refresh_quotes()
+                        stream_state["rest_mark"] = et_now()
                         mark_accounts(accounts, et_now())
                 else:                    # 两次分钟检查之间：B 用推送报价每 bl_stream_mark_s 秒盯一次（0 配额；12/3 起 30 秒）
                     mark_b_stream(force=True)

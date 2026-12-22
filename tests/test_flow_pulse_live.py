@@ -247,7 +247,8 @@ class RestTest(unittest.TestCase):
         y = self.Y()
         live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp(), yhs_client=y, index_builder=sib.IndexBarBuilder())
         t = T0 + dt.timedelta(seconds=30)                 # 10:30:30
-        live.refresh_rest(T0)                             # 10:30:00：分钟刚开始 < 5 秒，不拉
+        live.rest_bars = [fp.Bar(T0 - dt.timedelta(minutes=2), 1, 1, 1)]
+        live.refresh_rest(T0)                             # 10:30:00：分钟刚开始 < 5 秒，不拉（一根都没有时才立刻拉）
         self.assertEqual(live.rest_calls["bars"], 0)
         live.refresh_rest(t)
         live.refresh_rest(t + dt.timedelta(seconds=10))   # 同一分钟不再拉

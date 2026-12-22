@@ -88,6 +88,7 @@ class SystemConfig:
     min_request_interval_s: float = 1.2   # 串行请求最小间隔
     max_in_flight: int = 3                # 平台并发 5，系统上限 3
     rate_remaining_floor: int = 3         # X-RateLimit-Remaining ≤ 此值时等待窗口重置
+    rate_wait_cap_s: float = 61.0         # 剩余次数过低时最多等多久；实盘设 5 秒（main.run_live）：同账户别的程序占满时不必整分钟干等
     max_202_retries: int = 8              # 202 免费重试轮数（指数退避）
     max_503_retries: int = 3
     max_network_retries: int = 3

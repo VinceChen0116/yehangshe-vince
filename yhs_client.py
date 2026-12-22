@@ -61,9 +61,27 @@ class YHSClient:
         self.rate_remaining: int | None = None
         self.rate_reset_epoch: float | None = None
         # 统计
+        self.on_wait = None               # 可选 callable()：见 _sleep
         self.billed_calls = 0
         self.free_calls = 0
         self.billed_by_endpoint: collections.Counter[str] = collections.Counter()
+
+    def _sleep(self, seconds: float) -> None:
+        """限频 / 重试等待。设了 on_wait（实盘扫描期间）就每 ≤1 秒回调一次，让持仓盯仓不被等待卡住。
+        回调里不能再用本客户端发请求（等待时可能持有限频锁）。"""
+        end = time.monotonic() + seconds
+        while True:
+            left = end - time.monotonic()
+            if left <= 0:
+                return
+            if self.on_wait is None:
+                time.sleep(left)
+                return
+            time.sleep(min(left, 1.0))
+            try:
+                self.on_wait()
+            except Exception as e:  # noqa: BLE001
+                log.warning("等待期间盯仓出错：%s", e)
 
     # ------------------------------------------------------------------ 限频
     def _throttle(self) -> None:
@@ -79,14 +97,14 @@ class YHSClient:
                         and self.rate_reset_epoch):
                     w = self.rate_reset_epoch - time.time() + 0.5
                     if w > 0:
-                        waits.append(min(w, 61.0))
+                        waits.append(min(w, self.cfg.rate_wait_cap_s))
                     self.rate_remaining = None  # 等待一次后重新以响应头为准
                 wait = max(waits)
                 if wait <= 0:
                     break
                 if wait > 2:
                     log.debug("限频保护：等待 %.1fs", wait)
-                time.sleep(wait)
+                self._sleep(wait)
             t = time.monotonic()
             self._last_send = t
             self._window.append(t)
@@ -166,7 +184,7 @@ class YHSClient:
                     raise YHSApiError(0, "NETWORK_ERROR", str(e), path) from e
                 w = self._backoff(nnet)
                 log.warning("网络异常 %s：%s，%.1fs 后第 %d 次重试", path, e, w, nnet)
-                time.sleep(w)
+                self._sleep(w)
                 continue
 
             if hdrs:
@@ -195,7 +213,7 @@ class YHSClient:
                 hint = meta.get("retry_after_seconds") or _float(hdrs.get("Retry-After") if hdrs else None)
                 w = self._backoff(n202, hint)
                 log.info("202 数据准备中 %s，%.1fs 后免费重试（第 %d 轮）", path, w, n202)
-                time.sleep(w)
+                self._sleep(w)
                 continue
 
             if status == 429:
@@ -206,7 +224,7 @@ class YHSClient:
                     raise YHSApiError(429, code or "RATE_LIMITED", msg, path)
                 ra = _float(hdrs.get("Retry-After") if hdrs else None) or self._backoff(n429)
                 log.warning("429 %s（%s），按 Retry-After 等待 %.1fs", path, code or "RATE_LIMITED", ra)
-                time.sleep(ra + 0.2)
+                self._sleep(ra + 0.2)
                 continue
 
             if status in (500, 502, 503, 504):
@@ -219,7 +237,7 @@ class YHSClient:
                 hint = (err or {}).get("retry_after_seconds") if isinstance(err, dict) else None
                 w = self._backoff(n503, _float(hint))
                 log.warning("%d %s（%s），%.1fs 后重试", status, path, code or "SERVER_ERROR", w)
-                time.sleep(w)
+                self._sleep(w)
                 continue
 
             # 400/401/402/403/404 等：不重试

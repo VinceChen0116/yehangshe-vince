@@ -350,7 +350,7 @@ class PaperTrader:
                  " | δ=%.3f γ=%.4f | 定价来源=%s | 目标加速位 %.2f",
                  p.position_id, p.ticker, p.action, strike, exp, spot, mid, cost, cost_note,
                  delta, gamma, src, p.target_strike)
-        if self.notifier:
+        if self.notifier and not getattr(self, "_quiet_open", False):
             self.notifier.position_opened(p)
         return p
 
