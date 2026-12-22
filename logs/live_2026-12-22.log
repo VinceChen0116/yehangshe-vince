@@ -365,3 +365,15 @@
 20:01:21 [INFO] yhs.main: [15:01:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 86825；下一轮 15:05:25；B 盯仓：推送 30 秒
 20:02:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
 20:03:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:04:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:05:25 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPY/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:05:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:05:49 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+20:05:50 [WARNING] yhs.flow_stream: 【Flow 采集】连接异常：RuntimeError: stream/token HTTP 429: {"error":{"code":"RATE_LIMITED","tags":["rate_limit"],"message":"Per-user rate limit exceeded","docs_url":"https://docs.yehangshe.com/errors#RATE_LIMITED","request_id":"req_5212
+20:05:53 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+20:06:30 [WARNING] yhs.client: 429 /v1/stocks/index-price-now/SPX（RATE_LIMITED），按 Retry-After 等待 1.0s
+20:07:13 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+20:07:13 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+20:07:15 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+20:07:15 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+20:07:18 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
