@@ -126,3 +126,33 @@
 15:01:30 [INFO] yhs.baseline: 【baseline·排序】10:01 本轮信号 1 个 → 开仓 SNDK(84)
 15:01:30 [INFO] yhs.main: [10:01:30] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 99081；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:06:21 [INFO] yhs.main: [10:06:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98808；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:10:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 65 / 对面 3、4 道 gate、现价 7291.59（5 分钟 -3.21 点）
+15:10:31 [INFO] yhs.baseline: 【baseline·信号】TSLA SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 395(+8.8M) 跑道 1.51% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 386.03 目标 395.00
+15:10:31 [INFO] yhs.baseline: 【baseline·信号】TSLA SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 395(+8.8M) 跑道 1.51% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 386.03 目标 395.00
+15:10:31 [INFO] yhs.baseline: 【baseline·W 跳过】TSLA 墙体 MIGRATING_UP 与方向同向，不开仓（评分 100）
+15:11:22 [INFO] yhs.trader: 【Flow 记录】TSLA 无大单：O:TSLA270617C00450000 当日量 802 < OI 11,833（疑似平仓）
+15:11:25 [INFO] yhs.trader: 【阶段4·开仓】P20261222-0002 TSLA BUY_CALL | 行权价 390.00 到期 2026-12-23 | 现货 389.14 | 中间价 3.600 → 成本 3.650（按 ask 成交（bid 3.550 / ask 3.650）） | δ=0.467 γ=0.0407 | 定价来源=quote | 目标加速位 395.00
+15:11:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261222-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 395(+8.8M) 跑道 1.51% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 386.03 目标 395.00
+15:11:25 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 TSLA(100)
+15:11:26 [INFO] yhs.trader: 【Flow 记录】TSLA 无大单：O:TSLA270617C00450000 当日量 802 < OI 11,833（疑似平仓）
+15:11:27 [INFO] yhs.trader: 【阶段4·开仓】S20261222-0002 TSLA BUY_CALL | 行权价 390.00 到期 2026-12-23 | 现货 389.14 | 中间价 3.600 → 成本 3.650（按 ask 成交（bid 3.550 / ask 3.650）） | δ=0.467 γ=0.0407 | 定价来源=quote | 目标加速位 395.00
+15:11:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261222-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 100 | Call 墙 395(+8.8M) 跑道 1.51% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 2 | 现货止损 386.03 目标 395.00
+15:11:27 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 TSLA(100)
+15:11:27 [INFO] yhs.main: [10:11:27] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98683；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:16:21 [INFO] yhs.main: [10:16:21] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98580；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:19:25 [INFO] yhs.trader: 【阶段4·平仓】P20261222-0002 TSLA BUY_CALL | 原因 连续棘轮锁利 | 现货 389.14→390.68 | 期权 3.650→4.250 | ROI +16.4% | 峰值 +37.0% | 最大逆行 -9.6% | 盈亏 $+120.00
+15:19:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22.csv
+15:19:25 [INFO] yhs.trader: 【阶段4·平仓】S20261222-0002 TSLA BUY_CALL | 原因 连续棘轮锁利 | 现货 389.14→390.68 | 期权 3.650→4.250 | ROI +16.4% | 峰值 +37.0% | 最大逆行 -9.6% | 盈亏 $+120.00
+15:19:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_S.csv
+15:21:21 [INFO] yhs.main: [10:21:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98389；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:22:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 67 / 对面 3、4 道 gate、现价 7317.25（5 分钟 +4.99 点）
+15:26:21 [INFO] yhs.main: [10:26:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 98319；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:26:25 [INFO] yhs.trader: 【阶段4·平仓】P20261222-0001 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 86.12→86.00 | 期权 2.300→1.950 | ROI -15.2% | 峰值 +2.2% | 最大逆行 -19.6% | 盈亏 $-105.00
+15:26:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22.csv
+15:26:55 [INFO] yhs.trader: 【阶段4·平仓】S20261222-0001 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 86.12→86.02 | 期权 2.300→1.950 | ROI -15.2% | 峰值 +2.2% | 最大逆行 -19.6% | 盈亏 $-105.00
+15:26:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_S.csv
+15:26:55 [INFO] yhs.trader: 【阶段4·平仓】W20261222-0001 SNDK BUY_CALL | 原因 25 分钟滞涨截断 | 现货 86.12→86.02 | 期权 2.300→1.950 | ROI -15.2% | 峰值 +2.2% | 最大逆行 -19.6% | 盈亏 $-105.00
+15:26:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-22_W.csv
+15:31:21 [INFO] yhs.main: [10:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 98249；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:35:40 [INFO] yhs.baseline: 【baseline·候选未过】PLTR 悬崖：几何与触发通过但评分 54 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 54 | 天花板 207.5(+5.0M) 距 1.20% · 燃料 205(-3.9M) · 路径负 3.9M / 正 0.0M · 目标 = 下方超大正节点 200(+5.5M) 空间 2.45% · R:R 1.64 | 环境 DISORDERED_WHIPSAW · 节点 FLAT · 墙体 WHIPSAW · 共振 1 | 现货止损 208.11 目标 200.00）
+15:36:21 [INFO] yhs.main: [10:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 98044；下一轮 10:40:25；B 盯仓：推送 30 秒
