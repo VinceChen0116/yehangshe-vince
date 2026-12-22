@@ -43,6 +43,7 @@ log = logging.getLogger("yhs.flow_stream")
 TOKEN_PATH = "/v1/stream/token"
 FILTER = {"kind": "order", "min_premium_usd": 50000}   # 不带 sides = 买卖两侧都要（12/19 用户定；之前是 ["A", "AA"]）
 STOP_CODES = {4409, 4003}          # 账户已有活跃连接 / 权限失效：不再重连
+SILENT_S = 75.0                    # 服务端每 25 秒 ping 一次；75 秒什么都没收到 = 连接已死（没有关闭帧），主动断开重连
 RAW_DIR = os.path.join("yhs_data", "flow_stream")
 
 
@@ -116,7 +117,8 @@ class FlowRecorder:
         url = tok.get("flow_url") or "wss://stream.yehangshe.com/v1/flow/stream"
         async with websockets.connect(url, subprotocols=["dataplus-v1", tok["token"]], compression="deflate",
                                       ping_interval=None, max_size=2 ** 24, open_timeout=30) as ws:
-            async for raw in ws:
+            while True:
+                raw = await asyncio.wait_for(ws.recv(), SILENT_S)
                 msg = json.loads(raw)
                 t = msg.get("type")
                 if t == "ping":
@@ -147,7 +149,6 @@ class FlowRecorder:
                 if self._past_until() or self._stop.is_set():
                     await ws.close(1000)
                     return 1000
-        return None
 
     async def _run(self):
         import websockets

@@ -390,6 +390,27 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
     b_acc = next((a for a in accounts if a.name == "B"), None)
     # 影子组 S（12/02 用户定）与 B 同口径：同一条推送、同样频率盯仓（0 配额）；B 的行为不变
     stream_accs = [a for a in accounts if a.name in ("B", "S", "W")]
+    # 当天 Heatmap 快照历史：每轮存盘，重启时读回（12/21 重启后没有历史，误开 AMD / GOOG 两笔逼空）
+    frames_path = os.path.join(os.path.dirname(cfg.trades_csv) or "live", f"frames_{day.isoformat()}.pkl")
+    for a in bl_accounts:
+        a.engine.first_frame_by = et_datetime(day, cfg.session_open) + dt.timedelta(minutes=20)
+        try:
+            n_fr = a.engine.judge.load_frames(frames_path, day)
+            if n_fr:
+                log.warning("【重启接续】账户 %s 恢复 %d 只标的的当天 Heatmap 历史", a.name, n_fr)
+            elif et_now() > a.engine.first_frame_by:
+                log.warning("【重启接续】账户 %s 没有当天开盘以来的 Heatmap 历史：走势不完整，今天不开新仓（只盯已有持仓）", a.name)
+                if notifier and a is bl_accounts[0]:
+                    notifier.text("⚠️ 盘中启动且没有开盘以来的 Heatmap 历史：当天走势不完整，今天不开新仓。")
+        except Exception as e:  # noqa: BLE001
+            log.warning("【重启接续】当天 Heatmap 历史读取失败（走势不完整的标的不开新仓）：%s", e)
+
+    def save_frames() -> None:
+        if bl_accounts:      # 各账户标的池相同（A 是子集），存标的最多的那个
+            try:
+                max(bl_accounts, key=lambda a: len(a.engine.judge.frames)).engine.judge.save_frames(frames_path)
+            except Exception as e:  # noqa: BLE001
+                log.warning("【存盘】当天 Heatmap 历史写入失败（不影响交易）：%s", e)
     # 2026-11-30 用户要求：B 每轮每只标的的候选判定 / 淘汰原因落盘（只记录，不影响开仓）→ 收盘压缩为 live/candidates_<日期>.jsonl.gz
     cand_log = None
     if b_acc is not None and cfg.bl_candidate_log and hasattr(b_acc.engine, "cand_log"):
@@ -574,11 +595,13 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     session_verified = True
                 mark_b_stream()   # 扫描 Heatmap 期间 B 持仓照样每 bl_stream_mark_s 秒盯一次
                 ts = et_now()
-                for a in accounts:   # 同一份快照喂给每个账户，A 不额外消耗配额
-                    if t in a.tickers:
-                        a.engine.on_snapshot(t, payload, ts)
+                with snap.round():   # 扫描时顺带盯仓：B / S / W 也读同一份报价（shadow_same_snapshot 漏掉的一处）
+                    for a in accounts:   # 同一份快照喂给每个账户，A 不额外消耗配额
+                        if t in a.tickers:
+                            a.engine.on_snapshot(t, payload, ts)
             for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
                 a.engine.flush(et_now())
+            save_frames()
             nxt = grid + dt.timedelta(minutes=5, seconds=cfg.poll_offset_s)
             log.info("[%s] 本轮完成：%s；监控 %d 只，配额剩余 %s；下一轮 %s%s", et_now().strftime("%H:%M:%S"),
                      "；".join(f"{a.name} 持仓 {len(a.trader.open_positions())}" for a in accounts), len(pool),

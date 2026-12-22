@@ -41,6 +41,7 @@ CLIENT_PRIORITY = {"yhs-live": 0}
 CLIENT_IDLE_S = 90.0
 CLIENT_QUEUE_MAX = 5000
 PING_EVERY_S = 25.0
+UP_SILENT_S = 75.0        # 上游 75 秒没有任何消息（含 25 秒一次的 ping）= 连接已死，断开重连
 STOP_CODES = {4003, 4009}
 
 
@@ -422,7 +423,8 @@ class Hub:
             for ch in TICKER_CHANNELS:
                 self.up_tickers[ch].clear(); self.up_tick_acked[ch].clear()
             try:
-                async for raw in ws:
+                while True:      # 上游静默死掉时必须断开：否则本机照常 ping，实盘以为报价健康、拿旧价盯仓
+                    raw = await asyncio.wait_for(ws.recv(), UP_SILENT_S)
                     await self.on_upstream(json.loads(raw))
                     if self._past_until():      # 12/03：收盘后上游不断线时也要按时退出
                         break

@@ -35,7 +35,7 @@
 | 11 | 逆势但反转不成立时能否"点火观察" | 能 | 已定 | `classify` |
 | 12 | 窗口边界 | 左开右闭 | 已定 | `window` |
 | 13 | WARMING | generations = 已跑的 30 秒时间片数；跨度 = 可识别 flow 的最早到最晚；没有已收完的 1m bar 也算 WARMING | 已定 | `FlowPulse.step` |
-| 14 | "15:00 ET 之后"含 15:00 | 含 | 已定 | `Params.tail_hhmm` |
+| 14 | 尾盘时段 | 收盘前 30 分钟（含起点；12/21 改，原文"15:00 ET 之后"） | 已定 | `Params.close_hhmm`、`tail_minutes` |
 | 15 | 阈值套 | Sampled | 已定 | `FlowPulse(thresholds=…)` |
 | 16 | 没有 GEX 快照时 | 不是负 gamma、不靠近节点 | 已定 | `compute_features` |
 | 17 | §4.4 bid 确认的括号 | 卖盘 > 1.2 × 买盘 **且**（差额 ≥ $120,000 **或** 卖方 sweep ≥ 2 **或** 现价靠近节点）（12/21 改，与 dannycyf9 一致；之前读成"(比例且差额) 或 sweep 或 靠近节点"） | 已定 | `bid_confirms` |
@@ -54,7 +54,7 @@
 
 ## 实盘接入（12/21 起，只记录）
 
-`flow_pulse_live.py`，由 `main.py --live` 在 Flow 采集启动后自动拉起（`config.flow_pulse_record`，默认开；没有 Moomoo 密钥就不启动，不影响交易）。
+`flow_pulse_live.py`，由 `main.py --live` 在 Flow 采集启动后自动拉起（`config.flow_pulse_record`，默认开；没有 Moomoo 密钥就只用夜航社的 K 线）。
 
 | 输入 | 来源 | 频率 / 配额 |
 |---|---|---|
@@ -67,3 +67,6 @@
 输出（收盘随实盘日志提交）：`live/flow_pulse_<日期>.jsonl.gz`（每 30 秒一行）、`live/flow_pulse_events_<日期>.jsonl`（点火 / 反转确认事件）。
 
 GEX 快照的三处口径（最近到期、net 为全档合计、节点限 ±3%）沿用旧 Flow Pulse，规则原文没写，可再定。
+
+盘中重启（12/22 起）：从 `yhs_data/flow_stream/<日期>.jsonl` 读回最近 15 分钟的 SPX flow、从事件文件读回已推送的事件，窗口不再从 0 积累。
+12/21 12:23 重启时没有这一步，12:29 的 CALL 点火是数据没攒满造成的（用完整数据重放没有这一条）。

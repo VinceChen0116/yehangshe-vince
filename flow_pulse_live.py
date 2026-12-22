@@ -9,7 +9,7 @@ flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（记录 + 点火 / 反
 数据来源：
 * 期权 Flow：flow_stream 采集线程的回调（单腿、买卖两侧、≥ $50,000，0 配额），只取 SPX / SPXW；
   同一 aggregate_id 多次推送只留最后一版。
-* SPX 1 分钟 K 线：Moomoo OpenAPI（moomoo_client，US..SPX），每个时间片取最近 12 根；失败就沿用上一次。
+* SPX 1 分钟 K 线：Moomoo OpenAPI（moomoo_client，US..SPX）→ 夜航社 REST → 夜航社推送合成，见 refresh_bars()；都不新鲜就 WARMING。
 * GEX 快照：夜航社 Heatmap /v1/derived/heatmap/SPX/snapshot，每 5 分钟一次（约 78 次配额 / 天）。
   口径沿用旧 Flow Pulse：最近到期（有 0DTE 用 0DTE）那一档；net GEX = 这一档全部行权价净 GEX 之和；
   前三大节点 = 现价 ±3% 内 |GEX| 最大的 3 个行权价；行权价间距 = flow_pulse.strike_step()。
@@ -195,6 +195,41 @@ class FlowPulseLive:
                 for k, f in got:
                     self.flows[k] = f
 
+    def restore(self, raw_path: str, now: dt.datetime) -> tuple[int, int]:
+        """盘中重启：从 Flow 采集的原始文件读回最近 15 分钟的 flow，从事件文件读回已推送过的事件。
+        不读回的话 5 / 10 分钟窗口从 0 开始积累，会出假点火（12/21 12:29），同一个 5 分钟桶也可能重复推送。"""
+        n_flow = n_ev = 0
+        if os.path.exists(raw_path):
+            lo = now - dt.timedelta(seconds=KEEP_FLOW_S)
+            rows = {}
+            with open(raw_path, encoding="utf-8") as f:
+                for ln in f:
+                    try:
+                        o = json.loads(ln)
+                        r = o["row"]
+                    except (ValueError, KeyError, TypeError):
+                        continue           # 进程被停时可能留下半行
+                    t = _parse_t(r.get("occurred_at"))
+                    if t is not None and t >= lo:
+                        rows[r.get("aggregate_id") or ln] = r
+            before = len(self.flows)
+            with self.lock:
+                live = dict(self.flows)
+            self.on_flow_rows(rows.values())
+            with self.lock:
+                self.flows.update(live)    # 已经实时收到的版本更新，优先
+            n_flow = len(self.flows) - before
+        if os.path.exists(self.events_path):
+            with open(self.events_path, encoding="utf-8") as f:
+                for ln in f:
+                    try:
+                        e = json.loads(ln)
+                        self.engine._emitted.add((e["bucket"], e["state"], e["direction"]))
+                        n_ev += 1
+                    except (ValueError, KeyError, TypeError):
+                        continue
+        return n_flow, n_ev
+
     def _flows_upto(self, t: dt.datetime):
         lo = t - dt.timedelta(seconds=KEEP_FLOW_S)
         with self.lock:
@@ -216,7 +251,8 @@ class FlowPulseLive:
                     p = self.yhs.get(BARS_SPX, {"interval": "1m", "from": self.day.isoformat(),
                                                 "to": self.day.isoformat(), "limit": 1000})
                     self.rest_calls["bars"] += 1
-                    bars = bars_from_rest(p)
+                    # 只留拉取时已收完的：正在走的那根会在下一个时间片被当成已收完的 bar（价格其实是半分钟时的）
+                    bars = [b for b in bars_from_rest(p) if b.time + dt.timedelta(minutes=1) <= now]
                     if bars:
                         self.rest_bars = bars
             elif self.index_builder is not None:
@@ -396,6 +432,12 @@ def start_background(cfg, day: dt.date, flow_rec, until_hhmm: str = "16:00", out
         except Exception as e:  # noqa: BLE001
             log.warning("【Flow Pulse】Discord 不可用：%s", e)
     flow_rec.listeners.append(fpl.on_flow_rows)
+    try:
+        nf, ne = fpl.restore(flow_rec.raw_path, dt.datetime.now(dt.timezone.utc))
+        if nf or ne:
+            log.info("【Flow Pulse】重启接续：读回最近 15 分钟 %d 笔 SPX flow、今天已推送的 %d 个事件", nf, ne)
+    except Exception as e:  # noqa: BLE001
+        log.warning("【Flow Pulse】重启接续失败（窗口要重新积累约 10 分钟）：%s", e)
 
     def _go():
         try:

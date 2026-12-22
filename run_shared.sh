@@ -42,7 +42,11 @@ export YHS_STREAM_HUB_URL="ws://127.0.0.1:${PORT}"
 # Flow 推送（/v1/flow/stream）每个账户只能 1 条连接：对方程序在跑时归它，本实盘不采集；GEX_RUNNER=none 时本实盘自己采集（12/04 用户定）
 if [ -n "${GEX_MOD}" ] && [ -d "${GEX_DIR}" ]; then export YHS_FLOW_OWNER=gex; else unset YHS_FLOW_OWNER; fi
 
+# 盘中补启动时，还活着的进程不再起第二份（两个实盘会重复开仓；第二个中转抢不到端口，还会盖掉 hub.pid）
+alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null && tr '\0' ' ' < "/proc/$(cat "$1")/cmdline" 2>/dev/null | grep -q "$2"; }
+
 # 1) 中转：崩了就重启，到 UNTIL 为止
+if alive live/hub.pid stream_hub.py; then echo "中转已在跑（$(cat live/hub.pid)），不重复启动"; else
 setsid nohup bash -c "
   while :; do
     python3 stream_hub.py --port ${PORT} --until ${UNTIL} --log-file logs/stream_hub_${DAY}.log
@@ -52,6 +56,7 @@ setsid nohup bash -c "
     sleep 5
   done" > /dev/null 2>&1 &
 echo $! > live/hub.pid
+fi
 
 # 等中转端口就绪（最多 30 秒）
 for _ in $(seq 1 30); do
@@ -62,9 +67,11 @@ python3 -c "import socket,sys; s=socket.socket(); s.settimeout(1); sys.exit(s.co
   || echo "⚠️ 中转端口 ${PORT} 30 秒内没起来；本仓库实盘会退回每分钟 REST 盯仓"
 
 # 2) 本仓库实盘（与原来的启动命令相同，只多了 YHS_STREAM_HUB_URL）
+if alive live/live.pid "main.py --live"; then echo "实盘已在跑（$(cat live/live.pid)），不重复启动"; else
 setsid nohup python3 main.py --live --one-day --log-file "logs/live_${DAY}.log" --csv "live/trades_${DAY}.csv" \
   > /dev/null 2>&1 &
 echo $! > live/live.pid
+fi
 
 # 3) yehangshe-vince-2 程序（默认 Flow Pulse 观察页）：与它自己的 run_flowpulse.sh / run_session.sh 相同的命令，
 #    每段最多 110 分钟；退出码 2 = 收盘 / 休市；非 0 非 2 视为崩溃，一天最多重启 3 次

@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import os
+import pickle
 from dataclasses import dataclass, field, replace
 
 from config import session_close_hhmm
@@ -688,6 +690,30 @@ class BaselineJudge:
         self.last_reason: dict = {}
         self.last_reasons: dict = {}    # 标的 → 每个结构没通过的原因列表（候选淘汰记录用）
 
+    # 12/21 实盘发现：重启后当天快照历史丢失，"当天涨跌 / VWAP / 15 分钟 / 墙体迁移"都从重启时刻算起，
+    # 当天跌 2% 的 AMD、GOOG 被当成上涨突破开了逼空。每轮扫描后存盘，重启时读回。
+    def save_frames(self, path: str) -> None:
+        """当天快照历史原子写盘。by_exp（全部到期）只有最新一根判定时用得到，不存。"""
+        data = {k: [(f.t, f.spot, f.exp, f.cells) for f in v] for k, v in self.frames.items()}
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as f:
+            pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, path)
+
+    def load_frames(self, path: str, day: dt.date) -> int:
+        """读回 day 当天的快照历史；返回恢复的标的数（文件不存在返回 0）。"""
+        if not os.path.exists(path):
+            return 0
+        with open(path, "rb") as f:
+            data = pickle.load(f)       # 本程序自己写的本地文件
+        n = 0
+        for k, v in data.items():
+            fr = [Frame(t=t, spot=s, exp=e, cells=c, by_exp={}) for t, s, e, c in v if t.date() == day]
+            if fr and not self.frames.get(k):
+                self.frames[k] = fr
+                n += 1
+        return n
+
     def observe(self, ticker: str, payload: dict, frame_t: dt.datetime, ref_date: dt.date):
         """记录一根快照。返回 (Frame, HeatmapSnapshot, 是否新快照)；同一根快照重复喂入时不重复记录、也不再出信号。"""
         fr, snap = make_frame(payload, ref_date, self.cfg, frame_t)
@@ -1056,6 +1082,7 @@ class BaselineEngine(SessionEngine):
         self.judge = BaselineJudge(cfg)
         self.spot_override = None     # 可选 callable(position, now) -> 实时现价（实盘 Call/Put 平价反推；回放 1 分钟真实标的价）
         self._pending_frame: dict = {}
+        self.first_frame_by = None    # 实盘设：当天第一根快照不能晚于这个时刻，否则当天走势不完整 → 不开仓（回放不设）
         self.cand_log = None          # 可选 candidate_log.CandidateLog：逐条记录候选判定 / 淘汰原因（只记录，不影响开仓）
 
     def _cand(self, ticker: str, frame_t: dt.datetime, now_et: dt.datetime, outcome: str, **kw) -> None:
@@ -1116,6 +1143,10 @@ class BaselineEngine(SessionEngine):
         ok, why = self.can_enter(ticker, now_et)
         if not ok:
             self._cand(ticker, frame_t, now_et, "blocked", why=why)
+            return
+        hist = self.judge.frames.get(ticker) or []
+        if self.first_frame_by is not None and hist and hist[0].t > self.first_frame_by:
+            self._cand(ticker, frame_t, now_et, "blocked", why="当天走势不完整（缺开盘后的快照），不开新仓")
             return
         self.judge.last_reasons.pop(ticker, None)
         sig = self.judge.evaluate(ticker, snap, now_et)
