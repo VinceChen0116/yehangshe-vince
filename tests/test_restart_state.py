@@ -68,7 +68,7 @@ class FramesTest(unittest.TestCase):
 
 def flow_row(agg, t, ticker="SPX", prem=60000):
     return {"aggregate_id": agg, "kind": "order", "leg_count": 0, "ticker": ticker, "right": "C", "side": "at_ask",
-            "min_strike_usd": 7300, "premium_usd": prem, "contracts": 10, "occurred_at": t.isoformat()}
+            "min_strike_usd": 7300, "premium_usd": prem, "contracts": 10, "expiration": "2026-12-21", "occurred_at": t.isoformat()}
 
 
 class FlowPulseRestoreTest(unittest.TestCase):

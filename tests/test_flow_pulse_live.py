@@ -23,25 +23,27 @@ def row(sec=-10, ticker="SPX", right="C", side="at_ask", strike=6000, prem=100_0
     t = (T0 + dt.timedelta(seconds=sec)).astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
     r = {"aggregate_id": agg, "kind": "order", "leg_count": 0, "ticker": ticker, "right": right, "side": side,
          "min_strike_usd": strike, "max_strike_usd": strike, "premium_usd": prem, "contracts": n,
-         "has_sweep": sweep, "contract_symbol": f"O:SPXW261221{right}0{strike}000", "occurred_at": t}
+         "has_sweep": sweep, "expiration": DAY.isoformat(), "contract_symbol": f"O:SPXW261221{right}0{strike}000", "occurred_at": t}
     r.update(kw)
     return r
 
 
 class FlowRowTest(unittest.TestCase):
     def test_convert(self):
-        f = fpl.flow_from_row(row(side="at_bid", right="P", sweep=True))
+        f = fpl.flow_from_row(row(side="at_bid", right="P", sweep=True), DAY)
         self.assertEqual((f.right, f.side, f.strike, f.premium_usd, f.contracts, f.has_sweep),
                          ("P", "at_bid", 6000.0, 100_000.0, 10.0, True))
         self.assertEqual(f.time, T0 - dt.timedelta(seconds=10))
-        self.assertIsNotNone(fpl.flow_from_row(row(ticker="SPXW")))
+        self.assertIsNotNone(fpl.flow_from_row(row(ticker="SPXW"), DAY))
         for lc in (0, 1, None):   # 夜航社单腿实际是 leg_count=0（12/21 实盘发现）
-            self.assertIsNotNone(fpl.flow_from_row(row(leg_count=lc)), lc)
+            self.assertIsNotNone(fpl.flow_from_row(row(leg_count=lc), DAY), lc)
 
     def test_reject(self):
         for r in (row(ticker="SPY"), row(kind="package"), row(leg_count=2), row(premium_usd=None),
-                  row(occurred_at="bad"), row(right="X"), row(min_strike_usd=None, max_strike_usd=None)):
-            self.assertIsNone(fpl.flow_from_row(r), r)
+                  row(occurred_at="bad"), row(right="X"),
+                  row(expiration="2026-12-22"), row(expiration="2027-12-17"), row(expiration=None),   # 只算 0DTE（12/22 用户定）
+                  row(min_strike_usd=None, max_strike_usd=None)):
+            self.assertIsNone(fpl.flow_from_row(r, DAY), r)
 
     def test_dedup_by_aggregate_and_prune(self):
         live = fpl.FlowPulseLive(DAY, out_dir=tempfile.mkdtemp())

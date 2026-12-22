@@ -7,7 +7,7 @@ flow_pulse_live.py —— 新版 Flow Pulse 实盘接入（记录 + 点火 / 反
 收盘随实盘日志一起提交。
 
 数据来源：
-* 期权 Flow：flow_stream 采集线程的回调（单腿、买卖两侧、≥ $50,000，0 配额），只取 SPX / SPXW；
+* 期权 Flow：flow_stream 采集线程的回调（单腿、买卖两侧、≥ $50,000，0 配额），只取 SPX / SPXW 当天到期（0DTE，12/22 用户定）；
   同一 aggregate_id 多次推送只留最后一版。
 * SPX 1 分钟 K 线：Moomoo OpenAPI（moomoo_client，US..SPX）→ 夜航社 REST → 夜航社推送合成，见 refresh_bars()；都不新鲜就 WARMING。
 * GEX 快照：夜航社 Heatmap /v1/derived/heatmap/SPX/snapshot，每 5 分钟一次（约 78 次配额 / 天）。
@@ -50,9 +50,12 @@ def _parse_t(s):
         return None
 
 
-def flow_from_row(r: dict) -> fp.Flow | None:
-    """flow_stream 原始行 → flow_pulse.Flow；不是 SPX 单腿、缺字段的返回 None。"""
+def flow_from_row(r: dict, day: dt.date) -> fp.Flow | None:
+    """flow_stream 原始行 → flow_pulse.Flow；不是 SPX 单腿、不是 day 当天到期（0DTE）、缺字段的返回 None。"""
     if str(r.get("ticker") or "").upper() not in SPX_TICKERS:
+        return None
+    # 12/22 用户定：只算 0DTE（之前全部到期都算；12/21 实测超过 45 天到期的占 SPX 大单权利金约 67%，0DTE 只占约 11%）
+    if str(r.get("expiration") or "")[:10] != day.isoformat():
         return None
     # 夜航社单腿 order 的 leg_count 实际是 0（12/18、12/21 实盘全部如此）；1 也按单腿，≥ 2 才是多腿
     if r.get("kind") not in (None, "order") or (r.get("leg_count") not in (None, 0, 1)):
@@ -132,7 +135,7 @@ def discord_embed(ev: dict, snap: fp.Snapshot, bar_src: str | None) -> dict:
             {"name": f"四道 gate（{side} / 对面）", "value": gates, "inline": True},
             {"name": "触发依据", "value": " · ".join(why)},
         ],
-        "footer": {"text": f"新版 Flow Pulse v1.0 · K 线 {src} · 仅供观察，未下单"},
+        "footer": {"text": f"新版 Flow Pulse v1.0 · 只算 0DTE · K 线 {src} · 仅供观察，未下单"},
         "timestamp": t.astimezone(dt.timezone.utc).isoformat(),
     }
 
@@ -187,7 +190,7 @@ class FlowPulseLive:
     def on_flow_rows(self, rows) -> None:
         got = []
         for r in rows:
-            f = flow_from_row(r)
+            f = flow_from_row(r, self.day)
             if f is not None:
                 got.append((str(r.get("aggregate_id") or id(r)), f))
         if got:
@@ -348,7 +351,7 @@ class FlowPulseLive:
 
     def run(self) -> None:
         from config import et_now
-        log.info("【Flow Pulse】新版点火识别启动（不下单；Discord %s）：SPX，K 线 %s，GEX 每 5 分钟，%s–%s ET",
+        log.info("【Flow Pulse】新版点火识别启动（不下单；Discord %s）：SPX 0DTE，K 线 %s，GEX 每 5 分钟，%s–%s ET",
                  "开" if self.notifier else "关",
                  " → ".join(x for x in ("Moomoo" if self.moomoo else "",
                                         f"夜航社 REST（{REST_BARS_UNTIL} 前 1 分钟 K 线、之后 index-price-now）" if self.yhs else "",

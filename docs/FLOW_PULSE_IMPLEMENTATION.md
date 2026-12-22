@@ -40,6 +40,7 @@
 | 16 | 没有 GEX 快照时 | 不是负 gamma、不靠近节点 | 已定 | `compute_features` |
 | 17 | §4.4 bid 确认的括号 | 卖盘 > 1.2 × 买盘 **且**（差额 ≥ $120,000 **或** 卖方 sweep ≥ 2 **或** 现价靠近节点）（12/21 改，与 dannycyf9 一致；之前读成"(比例且差额) 或 sweep 或 靠近节点"） | 已定 | `bid_confirms` |
 | 18 | §6 bounce | 按方向：Call 用 现价 − 5 分钟最低，Put 用 5 分钟最高 − 现价（`bull_bid_safe`、反转都按领先方向取）（12/21 改，与 dannycyf9 一致） | 已定 | `compute_features`、`classify` |
+| 19 | Flow 算哪些到期 | **只算 0DTE**（到期日 = 当天）（12/22 用户定；之前全部到期都算） | 已定 | `flow_pulse_live.flow_from_row` |
 
 ## 数据上的限制（接实盘前要先定）
 
@@ -58,7 +59,7 @@
 
 | 输入 | 来源 | 频率 / 配额 |
 |---|---|---|
-| 期权 Flow | flow_stream 采集线程回调：单腿、买卖两侧、≥ $50,000，只取 SPX / SPXW；同一 aggregate_id 留最后一版 | 实时，0 配额 |
+| 期权 Flow | flow_stream 采集线程回调：单腿、买卖两侧、≥ $50,000，只取 SPX / SPXW 当天到期（0DTE）；同一 aggregate_id 留最后一版 | 实时，0 配额 |
 | SPX 1 分钟 K 线 | 每个时间片按优先级取最新、已收完、落后 ≤ 150 秒的一组：① Moomoo `US..SPX` cur-kline（账户 `us_index` 权限为 NONE，盘中可能延时）；② 夜航社 REST（12/21 用户定）：12:30 前每分钟拉一次 `/v1/stocks/bars/SPX?interval=1m`（`bar_at` = 开始时刻），12:30 后每 30 秒拉一次 `/v1/stocks/index-price-now/SPX`，点位并入③的合成器；③ 夜航社推送 `index-price` 经本机中转合成（`spx_index_bars.py`）。都不新鲜 → WARMING。每行记 `bar_src`（moomoo / yhs_bars / yhs_index） | 1 分钟 K 线接口：每次返回当天全部，每 20 根 1 次配额，09:30–12:30 合计约 900 次；index-price-now 每次 1 次，12:30–16:00 约 420 次；推送 0 配额 |
 | GEX 快照 | 夜航社 `/v1/derived/heatmap/SPX/snapshot`：最近到期（0DTE）那一档；net GEX = 该档全部行权价之和；前三大节点 = 现价 ±3% 内 \|GEX\| 前 3；行权价间距 = `strike_step()`；时间记为拿到的时刻 | 每 5 分钟 1 次，约 78 次配额 / 天 |
 
