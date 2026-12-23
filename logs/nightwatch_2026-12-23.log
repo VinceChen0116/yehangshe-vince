@@ -119,3 +119,4 @@
 20:59:32 [INFO] nightwatch_run: 【NW倾向】偏多 CALL CALL 70 / PUT 0 · 近价参考 7375C · 现价 7375.63 | 阻挡：无
 21:00:03 [INFO] nightwatch_run: 【NW倾向】待命 CALL 40 / PUT 0 · 现价 7375.84 | 阻挡：当前不在美股正常交易时段；GEX 内容已 47 秒，超过 45 秒门槛（收到时 36 秒，收包后又过了 11 秒）
 21:00:03 [INFO] nightwatch_run: 【NW健康】units 3814 报价覆盖 0.7 成交缺口 False 成交年龄 5.244828462600708s 连接 True 数据就绪 False 成交通道 bucket
+21:02:03 [INFO] nightwatch_run: 收盘，已停止分享版工作台；本进程 units 3814；最后方向 STAND_BY
