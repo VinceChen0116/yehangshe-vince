@@ -449,9 +449,18 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                 if a.trader.open_positions():
                     a.engine.mark_open(now)
 
+    open_quotes: dict | None = None      # 开仓阶段：合约 → 本轮 B 读到的那份报价
+
     def b_quote(sym: str):
+        if stream_only["on"]:
+            return stream_get(sym)
+        if open_quotes is not None and sym in open_quotes:     # 同一信号 S / W 按 B 的开仓报价成交（12/23：B 开完就订阅了推送，S / W 读到了更新的价）
+            return dict(open_quotes[sym])
         q = stream_get(sym)
-        return q if q is not None or stream_only["on"] else quotes.get(sym)
+        q = q if q is not None else quotes.get(sym)
+        if open_quotes is not None and q:
+            open_quotes[sym] = dict(q)
+        return q
 
     def sync_stream() -> None:
         if qstream is not None and b_acc is not None:
@@ -638,9 +647,13 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                     for a in accounts:   # 同一份快照喂给每个账户，A 不额外消耗配额
                         if t in a.tickers:
                             a.engine.on_snapshot(t, payload, ts)
-            with marking_while_waiting():
-                for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
-                    a.engine.flush(et_now())
+            open_quotes = {}
+            try:
+                with marking_while_waiting():
+                    for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
+                        a.engine.flush(et_now())
+            finally:
+                open_quotes = None
             save_frames()
             nxt = grid + dt.timedelta(minutes=5, seconds=cfg.poll_offset_s)
             log.info("[%s] 本轮完成：%s；监控 %d 只，配额剩余 %s；下一轮 %s%s", et_now().strftime("%H:%M:%S"),

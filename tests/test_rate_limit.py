@@ -105,6 +105,35 @@ class SlowScanTest(unittest.TestCase):
         self.assertEqual(cl.rest_in_wait, 0)
 
 
+class SameOpenQuoteTest(unittest.TestCase):
+    def test_accounts_open_on_the_same_quote(self):
+        """12/23 TSLA：B 1.26、S 1.28、W 1.30——同一信号必须按同一份报价开仓；期间盯仓仍用最新推送价。"""
+        cfg = SystemConfig.load(None)
+        cfg.flow_stream_record, cfg.discord_heartbeat_min, cfg.force_close_time = False, 0, "09:41"
+        clock = Clock(et_datetime(DAY, "09:20"))
+        accs = [FakeAcc(x, clock) for x in ("B", "S", "W")]
+        n, got, live = [0], [], []
+        class Stream(FakeStream):
+            def get(self, sym):
+                n[0] += 1
+                return {"bid": 1.0, "ask": 1.0 + n[0] / 100, "mid": 1.0}
+        for a in accs:
+            a.engine.flush = lambda now, _a=a: got.append(_a.trader.quote_provider("O:NVDA261130C00150000")["ask"])
+            a.engine.mark_open = lambda now, _a=a: live.append(_a.trader.quote_provider("O:NVDA261130C00150000")["ask"])
+        with mock.patch.object(main, "et_now", clock.now), mock.patch.object(main.time, "sleep", clock.sleep), \
+                mock.patch.object(main, "build_live_accounts", return_value=([mock.Mock(ticker="NVDA")], accs)), \
+                mock.patch.object(main, "is_strict", return_value=False), mock.patch.object(main, "finish_day"), \
+                mock.patch("quote_stream.start_background", return_value=Stream()), \
+                mock.patch("quote_stream.stop_background"), tempfile.TemporaryDirectory() as d:
+            cfg.trades_csv, cfg.data_dir = os.path.join(d, "trades_x.csv"), d
+            main.run_live_day(cfg, SlowClient(clock, 1), DAY, None)
+        rounds = [got[i:i + 3] for i in range(0, len(got), 3)]
+        self.assertGreaterEqual(len(rounds), 2)
+        self.assertTrue(all(len(set(r)) == 1 for r in rounds), rounds)
+        self.assertEqual(len({r[0] for r in rounds}), len(rounds))       # 每轮重新读，不跨轮沿用
+        self.assertGreater(len(set(live)), 3)                            # 盯仓不受影响
+
+
 class StaleSignalTest(unittest.TestCase):
     def test_flush_skips_old_signal(self):
         for late, n in ((10, 1), (16, 0)):
