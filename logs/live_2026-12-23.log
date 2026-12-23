@@ -270,3 +270,30 @@
 16:31:21 [INFO] yhs.main: [11:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 74001；下一轮 11:35:25；B 盯仓：推送 30 秒
 16:33:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 81 / 对面 0、4 道 gate、现价 7330.71（5 分钟 +4.24 点）
 16:36:21 [INFO] yhs.main: [11:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 73944；下一轮 11:40:25；B 盯仓：推送 30 秒
+16:41:02 [INFO] yhs.baseline: 【baseline·信号】COIN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:02 [INFO] yhs.baseline: 【baseline·信号】COIN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:02 [INFO] yhs.baseline: 【baseline·信号】COIN SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:22 [INFO] yhs.trader: 【Flow 记录】COIN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:25 [INFO] yhs.trader: 【阶段4·开仓】P20261223-0007 COIN BUY_CALL | 行权价 98.00 到期 2026-12-24 | 现货 97.66 | 中间价 1.215 → 成本 1.260（按 ask 成交（bid 1.170 / ask 1.260）） | δ=0.399 γ=0.1030 | 定价来源=quote | 目标加速位 100.00
+16:41:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261223-0007 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:25 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 COIN(64)
+16:41:26 [INFO] yhs.trader: 【Flow 记录】COIN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:27 [INFO] yhs.trader: 【阶段4·开仓】S20261223-0007 COIN BUY_CALL | 行权价 98.00 到期 2026-12-24 | 现货 97.66 | 中间价 1.215 → 成本 1.260（按 ask 成交（bid 1.170 / ask 1.260）） | δ=0.399 γ=0.1030 | 定价来源=quote | 目标加速位 100.00
+16:41:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261223-0007 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:27 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 COIN(64)
+16:41:28 [INFO] yhs.trader: 【Flow 记录】COIN 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+16:41:29 [INFO] yhs.trader: 【阶段4·开仓】W20261223-0006 COIN BUY_CALL | 行权价 98.00 到期 2026-12-24 | 现货 97.66 | 中间价 1.215 → 成本 1.260（按 ask 成交（bid 1.170 / ask 1.260）） | δ=0.399 γ=0.1030 | 定价来源=quote | 目标加速位 100.00
+16:41:29 [INFO] yhs.baseline: 【baseline·开仓依据】W20261223-0006 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 100(+1.4M) 跑道 2.40% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 96.88 目标 100.00
+16:41:29 [INFO] yhs.baseline: 【baseline·排序】11:41 本轮信号 1 个 → 开仓 COIN(64)
+16:41:30 [INFO] yhs.main: [11:41:30] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 73755；下一轮 11:45:25；B 盯仓：推送 30 秒
+16:46:21 [INFO] yhs.main: [11:46:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 73680；下一轮 11:50:25；B 盯仓：推送 30 秒
+16:51:21 [INFO] yhs.main: [11:51:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 73624；下一轮 11:55:25；B 盯仓：推送 30 秒
+16:55:55 [INFO] yhs.trader: 【阶段4·平仓】P20261223-0007 COIN BUY_CALL | 原因 初始止损 −22% | 现货 97.66→97.38 | 期权 1.260→0.970 | ROI -23.0% | 峰值 -6.3% | 最大逆行 -23.0% | 盈亏 $-145.00
+16:55:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-23.csv
+16:55:55 [INFO] yhs.trader: 【阶段4·平仓】S20261223-0007 COIN BUY_CALL | 原因 初始止损 −22% | 现货 97.66→97.38 | 期权 1.260→0.970 | ROI -23.0% | 峰值 -6.3% | 最大逆行 -23.0% | 盈亏 $-145.00
+16:55:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-23_S.csv
+16:55:55 [INFO] yhs.trader: 【阶段4·平仓】W20261223-0006 COIN BUY_CALL | 原因 初始止损 −22% | 现货 97.66→97.38 | 期权 1.260→0.970 | ROI -23.0% | 峰值 -6.3% | 最大逆行 -23.0% | 盈亏 $-145.00
+16:55:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-23_W.csv
+16:56:21 [INFO] yhs.main: [11:56:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 73450；下一轮 12:00:25；B 盯仓：推送 30 秒
+17:01:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 70 / 对面 14、3 道 gate、现价 7332.44（5 分钟 +4.13 点）
+17:01:21 [INFO] yhs.main: [12:01:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 73390；下一轮 12:05:25；B 盯仓：推送 30 秒
