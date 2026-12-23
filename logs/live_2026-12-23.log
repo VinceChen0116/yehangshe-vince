@@ -305,3 +305,45 @@
 17:26:21 [INFO] yhs.main: [12:26:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72991；下一轮 12:30:25；B 盯仓：推送 30 秒
 17:31:21 [INFO] yhs.main: [12:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72816；下一轮 12:35:25；B 盯仓：推送 30 秒
 17:36:21 [INFO] yhs.main: [12:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72762；下一轮 12:40:25；B 盯仓：推送 30 秒
+17:38:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 75 / 对面 0、3 道 gate、现价 7341.16（5 分钟 +2.97 点）
+17:41:21 [INFO] yhs.main: [12:41:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72708；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:41:27 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:41:29 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:42:14 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:42:14 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:42:16 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:43:17 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:43:17 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:43:20 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:43:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 80 / 对面 11、3 道 gate、现价 7345.61（5 分钟 +4.45 点）
+17:46:21 [INFO] yhs.main: [12:46:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72514；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:46:30 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:46:33 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:51:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.1M) 跑道 4.01% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 352.89 目标 370.00
+17:51:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.1M) 跑道 4.01% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 352.89 目标 370.00
+17:51:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.1M) 跑道 4.01% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 352.89 目标 370.00
+17:51:22 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+17:51:25 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 18%（bid 3.10 / ask 3.70）> 10%，不开仓
+17:51:25 [INFO] yhs.baseline: 【baseline·排序】12:51 本轮信号 1 个 → 开仓 无
+17:51:26 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+17:51:27 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 18%（bid 3.10 / ask 3.70）> 10%，不开仓
+17:51:27 [INFO] yhs.baseline: 【baseline·排序】12:51 本轮信号 1 个 → 开仓 无
+17:51:28 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Call大单
+17:51:29 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 18%（bid 3.10 / ask 3.70）> 10%，不开仓
+17:51:29 [INFO] yhs.baseline: 【baseline·排序】12:51 本轮信号 1 个 → 开仓 无
+17:51:30 [INFO] yhs.main: [12:51:30] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72448；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:56:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.2M) 跑道 3.89% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 353.29 目标 370.00
+17:56:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.2M) 跑道 3.89% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 353.29 目标 370.00
+17:56:07 [INFO] yhs.baseline: 【baseline·信号】DELL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 74 | Call 墙 370(+2.2M) 跑道 3.89% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 353.29 目标 370.00
+17:56:22 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：O:DELL280121C00500000 当日量 12 < OI 1,105（疑似平仓）
+17:56:25 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 14%（bid 3.25 / ask 3.75）> 10%，不开仓
+17:56:25 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:26 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：O:DELL280121C00500000 当日量 12 < OI 1,105（疑似平仓）
+17:56:27 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 14%（bid 3.25 / ask 3.75）> 10%，不开仓
+17:56:27 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:28 [INFO] yhs.trader: 【Flow 记录】DELL 无大单：O:DELL280121C00500000 当日量 12 < OI 1,105（疑似平仓）
+17:56:29 [INFO] yhs.trader: 【阶段4·放弃】DELL O:DELL261224C00357500 买卖价差 14%（bid 3.25 / ask 3.75）> 10%，不开仓
+17:56:29 [INFO] yhs.baseline: 【baseline·排序】12:56 本轮信号 1 个 → 开仓 无
+17:56:30 [INFO] yhs.main: [12:56:30] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72372；下一轮 13:00:25；B 盯仓：推送 30 秒
+18:01:21 [INFO] yhs.main: [13:01:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72193；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:06:21 [INFO] yhs.main: [13:06:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 72138；下一轮 13:10:25；B 盯仓：推送 30 秒
