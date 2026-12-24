@@ -120,3 +120,28 @@
 15:01:23 [INFO] yhs.main: [10:01:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63902；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:04:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 77 / 对面 0、4 道 gate、现价 7424.44（5 分钟 +3.03 点）
 15:06:24 [INFO] yhs.main: [10:06:24] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63704；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:11:24 [INFO] yhs.main: [10:11:24] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63623；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:14:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 84 / 对面 3、4 道 gate、现价 7429.63（5 分钟 +3.44 点）
+15:16:23 [INFO] yhs.main: [10:16:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63539；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:21:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 72 / 对面 22、3 道 gate、现价 7426.24（5 分钟 -5.08 点）
+15:21:23 [INFO] yhs.main: [10:21:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63345；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:26:23 [INFO] yhs.main: [10:26:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63219；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:27:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 79 / 对面 0、4 道 gate、现价 7428.87（5 分钟 +4.65 点）
+15:31:23 [INFO] yhs.main: [10:31:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 63162；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:35:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 78 / 对面 0、4 道 gate、现价 7432.87（5 分钟 +2.95 点）
+15:35:44 [INFO] yhs.baseline: 【baseline·信号】MSTR SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 66.5(+1.2M) 跑道 1.46% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 65.02 目标 66.50
+15:35:44 [INFO] yhs.baseline: 【baseline·信号】MSTR SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 66.5(+1.2M) 跑道 1.46% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 65.02 目标 66.50
+15:35:44 [INFO] yhs.baseline: 【baseline·W 跳过】MSTR 墙体 MIGRATING_UP 与方向同向，不开仓（评分 98）
+15:36:25 [INFO] yhs.trader: 【Flow 记录】MSTR 有大单：Ask 侧大单 $800,000，合约当日量 524 ≥ OI 422（日内主动建仓）
+15:36:27 [INFO] yhs.trader: 【阶段4·开仓】P20261224-0002 MSTR BUY_CALL | 行权价 65.00 到期 2026-12-24 | 现货 65.54 | 中间价 0.785 → 成本 0.800（按 ask 成交（bid 0.770 / ask 0.800）） | δ=0.508 γ=0.2772 | 定价来源=quote | 目标加速位 66.50
+15:36:27 [INFO] yhs.baseline: 【baseline·开仓依据】P20261224-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 66.5(+1.2M) 跑道 1.46% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 65.02 目标 66.50
+15:36:28 [INFO] yhs.baseline: 【baseline·排序】10:36 本轮信号 1 个 → 开仓 MSTR(98)
+15:36:29 [INFO] yhs.trader: 【Flow 记录】MSTR 有大单：Ask 侧大单 $800,000，合约当日量 524 ≥ OI 422（日内主动建仓）
+15:36:30 [INFO] yhs.trader: 【阶段4·开仓】S20261224-0002 MSTR BUY_CALL | 行权价 65.00 到期 2026-12-24 | 现货 65.54 | 中间价 0.785 → 成本 0.800（按 ask 成交（bid 0.770 / ask 0.800）） | δ=0.508 γ=0.2772 | 定价来源=quote | 目标加速位 66.50
+15:36:30 [INFO] yhs.baseline: 【baseline·开仓依据】S20261224-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 98 | Call 墙 66.5(+1.2M) 跑道 1.46% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 MIGRATING_UP · 共振 0 | 现货止损 65.02 目标 66.50
+15:36:30 [INFO] yhs.baseline: 【baseline·排序】10:36 本轮信号 1 个 → 开仓 MSTR(98)
+15:36:30 [INFO] yhs.main: [10:36:30] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 62957；下一轮 10:40:25；B 盯仓：推送 30 秒
+15:37:25 [INFO] yhs.trader: 【阶段4·平仓】P20261224-0002 MSTR BUY_CALL | 原因 初始止损 −22% | 现货 65.54→65.16 | 期权 0.800→0.620 | ROI -22.5% | 峰值 -3.7% | 最大逆行 -22.5% | 盈亏 $-144.00
+15:37:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-24.csv
+15:37:25 [INFO] yhs.trader: 【阶段4·平仓】S20261224-0002 MSTR BUY_CALL | 原因 初始止损 −22% | 现货 65.54→65.16 | 期权 0.800→0.620 | ROI -22.5% | 峰值 -3.7% | 最大逆行 -22.5% | 盈亏 $-144.00
+15:37:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-24_S.csv
