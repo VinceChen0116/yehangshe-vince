@@ -76,3 +76,29 @@
 17:27:45 [INFO] yhs.stream_hub: 【中转】上游已连接（session 4abf8fb5-1b50-4f26-a8c0-71bcbd347e8c）
 17:28:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 19243 行｜上游重连 2 次
 17:33:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 19528 行｜上游重连 2 次
+17:38:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 19814 行｜上游重连 2 次
+17:43:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 20105 行｜上游重连 2 次
+17:44:29 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+17:44:29 [INFO] websockets.server: connection closed
+17:44:29 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连接结束：ConnectionClosedError
+17:44:29 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 断开
+17:44:29 [INFO] websockets.server: connection closed
+17:44:29 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+17:44:29 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+17:44:30 [INFO] websockets.server: connection open
+17:44:30 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连入（优先级 1）
+17:44:31 [INFO] yhs.stream_hub: 【中转】上游已连接（session 466d2e96-ca84-4106-9f17-d6e6f40834ec）
+17:44:31 [INFO] websockets.server: connection open
+17:44:31 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+17:48:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 20397 行｜上游重连 3 次
+17:53:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 20690 行｜上游重连 3 次
+17:58:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 20987 行｜上游重连 3 次
+18:00:00 [INFO] websockets.server: connection closed
+18:00:00 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+18:00:00 [INFO] websockets.server: connection closed
+18:00:00 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 断开
+18:03:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 无｜上游合约 0（已确认 0）｜指数 []｜收到 21080 行｜上游重连 3 次
+18:05:06 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=1000 reason=hub until reached
+18:05:06 [INFO] websockets.server: server closing
+18:05:06 [INFO] websockets.server: server closed
+18:05:06 [INFO] yhs.stream_hub: 【中转】结束：收到 21080 行，上游重连 4 次，客户端连入 8 次
