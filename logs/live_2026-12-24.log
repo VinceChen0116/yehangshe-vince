@@ -145,3 +145,4 @@
 15:37:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-24.csv
 15:37:25 [INFO] yhs.trader: 【阶段4·平仓】S20261224-0002 MSTR BUY_CALL | 原因 初始止损 −22% | 现货 65.54→65.16 | 期权 0.800→0.620 | ROI -22.5% | 峰值 -3.7% | 最大逆行 -22.5% | 盈亏 $-144.00
 15:37:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-24_S.csv
+15:41:23 [INFO] yhs.main: [10:41:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 50 只，配额剩余 62832；下一轮 10:45:25；B 盯仓：推送 30 秒
