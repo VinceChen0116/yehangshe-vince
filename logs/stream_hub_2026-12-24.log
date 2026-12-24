@@ -30,3 +30,19 @@
 15:33:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 9428 行｜上游重连 0 次
 15:38:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 12981 行｜上游重连 0 次
 15:43:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 13268 行｜上游重连 0 次
+15:45:40 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+15:45:40 [INFO] websockets.server: connection closed
+15:45:40 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+15:45:40 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+15:45:40 [INFO] websockets.server: connection closed
+15:45:40 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连接结束：ConnectionClosedError
+15:45:40 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 断开
+15:45:41 [INFO] websockets.server: connection open
+15:45:41 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连入（优先级 1）
+15:45:41 [INFO] yhs.stream_hub: 【中转】上游已连接（session 40f027b2-6978-4736-b755-8eb603c08b3d）
+15:45:42 [INFO] websockets.server: connection open
+15:45:42 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+15:48:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 13555 行｜上游重连 1 次
+15:53:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 13837 行｜上游重连 1 次
+15:58:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 14116 行｜上游重连 1 次
+16:03:26 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 14406 行｜上游重连 1 次
