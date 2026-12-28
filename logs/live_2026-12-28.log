@@ -145,3 +145,24 @@
 15:07:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_S.csv
 15:07:25 [INFO] yhs.trader: 【阶段4·平仓】W20261228-0002 SOXL BUY_CALL | 原因 现货止损 | 现货 37.98→37.64 | 期权 1.950→1.850 | ROI -5.1% | 峰值 -3.6% | 最大逆行 -5.1% | 盈亏 $-30.00
 15:07:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_W.csv
+15:11:22 [INFO] yhs.main: [10:11:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 58665；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:15:46 [INFO] yhs.baseline: 【baseline·信号】INTC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:15:46 [INFO] yhs.baseline: 【baseline·信号】INTC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:15:46 [INFO] yhs.baseline: 【baseline·信号】INTC SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:16:24 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：O:INTC280121C00050000 当日量 161 < OI 13,721（疑似平仓）
+15:16:26 [INFO] yhs.trader: 【阶段4·开仓】P20261228-0003 INTC BUY_CALL | 行权价 57.00 到期 2026-12-31 | 现货 57.30 | 中间价 1.620 → 成本 1.640（按 ask 成交（bid 1.600 / ask 1.640）） | δ=0.466 γ=0.1094 | 定价来源=quote | 目标加速位 59.00
+15:16:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261228-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:16:26 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 INTC(64)
+15:16:27 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：O:INTC280121C00050000 当日量 161 < OI 13,721（疑似平仓）
+15:16:28 [INFO] yhs.trader: 【阶段4·开仓】S20261228-0003 INTC BUY_CALL | 行权价 57.00 到期 2026-12-31 | 现货 57.30 | 中间价 1.620 → 成本 1.640（按 ask 成交（bid 1.600 / ask 1.640）） | δ=0.550 γ=0.1091 | 定价来源=quote | 目标加速位 59.00
+15:16:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261228-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:16:28 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 INTC(64)
+15:16:30 [INFO] yhs.trader: 【Flow 记录】INTC 无大单：O:INTC280121C00050000 当日量 161 < OI 13,721（疑似平仓）
+15:16:31 [INFO] yhs.trader: 【阶段4·开仓】W20261228-0003 INTC BUY_CALL | 行权价 57.00 到期 2026-12-31 | 现货 57.30 | 中间价 1.620 → 成本 1.640（按 ask 成交（bid 1.600 / ask 1.640）） | δ=0.550 γ=0.1091 | 定价来源=quote | 目标加速位 59.00
+15:16:31 [INFO] yhs.baseline: 【baseline·开仓依据】W20261228-0003 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 64 | Call 墙 59(+2.3M) 跑道 2.96% | 环境 NEUTRAL · 节点 GROWING · 墙体 STABLE · 共振 0 · 到期冲突 | 现货止损 56.85 目标 59.00
+15:16:31 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 INTC(64)
+15:16:31 [INFO] yhs.main: [10:16:31] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58569；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:21:22 [INFO] yhs.main: [10:21:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58371；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:26:22 [INFO] yhs.main: [10:26:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58285；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:31:22 [INFO] yhs.main: [10:31:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58229；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:36:22 [INFO] yhs.main: [10:36:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58031；下一轮 10:40:25；B 盯仓：推送 30 秒
