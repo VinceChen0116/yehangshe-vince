@@ -96,3 +96,52 @@
 14:35:28 [WARNING] yhs.main: GPRO 不在 Heatmap 服务范围（404），移出标的池
 14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 59695；下一轮 09:40:25；B 盯仓：推送 30 秒
 14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
+14:41:22 [INFO] yhs.main: [09:41:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 59542；下一轮 09:45:25；B 盯仓：推送 30 秒
+14:46:22 [INFO] yhs.main: [09:46:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 59423；下一轮 09:50:25；B 盯仓：推送 30 秒
+14:50:40 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:50:40 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:50:40 [INFO] yhs.baseline: 【baseline·信号】SNDK SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:51:24 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $410,615，合约当日量 2,154 ≥ OI 766（日内主动建仓）
+14:51:26 [INFO] yhs.trader: 【阶段4·开仓】P20261228-0001 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-31 | 现货 84.40 | 中间价 3.075 → 成本 3.200（按 ask 成交（bid 2.950 / ask 3.200）） | δ=0.543 γ=0.0561 | 定价来源=quote | 目标加速位 88.75
+14:51:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261228-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:51:26 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 SNDK(70)
+14:51:27 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $410,615，合约当日量 2,154 ≥ OI 766（日内主动建仓）
+14:51:28 [INFO] yhs.trader: 【阶段4·开仓】S20261228-0001 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-31 | 现货 84.40 | 中间价 3.075 → 成本 3.200（按 ask 成交（bid 2.950 / ask 3.200）） | δ=0.543 γ=0.0561 | 定价来源=quote | 目标加速位 88.75
+14:51:28 [INFO] yhs.baseline: 【baseline·开仓依据】S20261228-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:51:28 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 SNDK(70)
+14:51:30 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $410,615，合约当日量 2,154 ≥ OI 766（日内主动建仓）
+14:51:31 [INFO] yhs.trader: 【阶段4·开仓】W20261228-0001 SNDK BUY_CALL | 行权价 84.00 到期 2026-12-31 | 现货 84.40 | 中间价 3.075 → 成本 3.200（按 ask 成交（bid 2.950 / ask 3.200）） | δ=0.543 γ=0.0561 | 定价来源=quote | 目标加速位 88.75
+14:51:31 [INFO] yhs.baseline: 【baseline·开仓依据】W20261228-0001 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 70 | Call 墙 88.75(+3.3M) 跑道 5.15% | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 83.72 目标 88.75
+14:51:31 [INFO] yhs.baseline: 【baseline·排序】09:51 本轮信号 1 个 → 开仓 SNDK(70)
+14:51:31 [INFO] yhs.main: [09:51:31] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 59197；下一轮 09:55:25；B 盯仓：推送 30 秒
+14:56:22 [INFO] yhs.main: [09:56:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 59081；下一轮 10:00:25；B 盯仓：推送 30 秒
+14:58:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 71 / 对面 0、3 道 gate、现价 7391.13（5 分钟 +3.32 点）
+15:01:22 [INFO] yhs.main: [10:01:22] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 59022；下一轮 10:05:25；B 盯仓：推送 30 秒
+15:05:50 [INFO] yhs.baseline: 【baseline·信号】SOXL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:05:50 [INFO] yhs.baseline: 【baseline·信号】SOXL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:05:50 [INFO] yhs.baseline: 【baseline·信号】SOXL SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:06:24 [INFO] yhs.trader: 【Flow 记录】SOXL 有大单：Ask 侧大单 $198,650，合约当日量 2,307 ≥ OI 1,543（日内主动建仓）
+15:06:26 [INFO] yhs.trader: 【阶段4·平仓】P20261228-0001 SNDK BUY_CALL | 原因 连续棘轮锁利 | 现货 84.40→86.12 | 期权 3.200→3.800 | ROI +18.7% | 峰值 +25.0% | 最大逆行 -7.8% | 盈亏 $+120.00
+15:06:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28.csv
+15:06:26 [INFO] yhs.trader: 【阶段4·平仓】S20261228-0001 SNDK BUY_CALL | 原因 连续棘轮锁利 | 现货 84.40→86.12 | 期权 3.200→3.800 | ROI +18.7% | 峰值 +25.0% | 最大逆行 -7.8% | 盈亏 $+120.00
+15:06:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_S.csv
+15:06:26 [INFO] yhs.trader: 【阶段4·平仓】W20261228-0001 SNDK BUY_CALL | 原因 连续棘轮锁利 | 现货 84.40→86.12 | 期权 3.200→3.800 | ROI +18.7% | 峰值 +25.0% | 最大逆行 -7.8% | 盈亏 $+120.00
+15:06:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_W.csv
+15:06:26 [INFO] yhs.trader: 【阶段4·开仓】P20261228-0002 SOXL BUY_CALL | 行权价 38.00 到期 2026-12-31 | 现货 37.98 | 中间价 1.900 → 成本 1.950（按 ask 成交（bid 1.850 / ask 1.950）） | δ=0.456 γ=0.0746 | 定价来源=quote | 目标加速位 40.00
+15:06:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261228-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:06:26 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 SOXL(88)
+15:06:27 [INFO] yhs.trader: 【Flow 记录】SOXL 有大单：Ask 侧大单 $198,650，合约当日量 2,307 ≥ OI 1,543（日内主动建仓）
+15:06:29 [INFO] yhs.trader: 【阶段4·开仓】S20261228-0002 SOXL BUY_CALL | 行权价 38.00 到期 2026-12-31 | 现货 37.98 | 中间价 1.900 → 成本 1.950（按 ask 成交（bid 1.850 / ask 1.950）） | δ=0.504 γ=0.0780 | 定价来源=quote | 目标加速位 40.00
+15:06:29 [INFO] yhs.baseline: 【baseline·开仓依据】S20261228-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:06:29 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 SOXL(88)
+15:06:30 [INFO] yhs.trader: 【Flow 记录】SOXL 有大单：Ask 侧大单 $198,650，合约当日量 2,307 ≥ OI 1,543（日内主动建仓）
+15:06:31 [INFO] yhs.trader: 【阶段4·开仓】W20261228-0002 SOXL BUY_CALL | 行权价 38.00 到期 2026-12-31 | 现货 37.98 | 中间价 1.900 → 成本 1.950（按 ask 成交（bid 1.850 / ask 1.950）） | δ=0.504 γ=0.0780 | 定价来源=quote | 目标加速位 40.00
+15:06:31 [INFO] yhs.baseline: 【baseline·开仓依据】W20261228-0002 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 88 | Call 墙 40(+2.2M) 跑道 5.32% | 环境 TREND_DRIVER · 节点 GROWING · 墙体 STABLE · 共振 0 | 现货止损 37.67 目标 40.00
+15:06:31 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 SOXL(88)
+15:06:31 [INFO] yhs.main: [10:06:31] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 58754；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:07:25 [INFO] yhs.trader: 【阶段4·平仓】P20261228-0002 SOXL BUY_CALL | 原因 现货止损 | 现货 37.98→37.64 | 期权 1.950→1.850 | ROI -5.1% | 峰值 -3.6% | 最大逆行 -5.1% | 盈亏 $-30.00
+15:07:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28.csv
+15:07:25 [INFO] yhs.trader: 【阶段4·平仓】S20261228-0002 SOXL BUY_CALL | 原因 现货止损 | 现货 37.98→37.64 | 期权 1.950→1.850 | ROI -5.1% | 峰值 -3.6% | 最大逆行 -5.1% | 盈亏 $-30.00
+15:07:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_S.csv
+15:07:25 [INFO] yhs.trader: 【阶段4·平仓】W20261228-0002 SOXL BUY_CALL | 原因 现货止损 | 现货 37.98→37.64 | 期权 1.950→1.850 | ROI -5.1% | 峰值 -3.6% | 最大逆行 -5.1% | 盈亏 $-30.00
+15:07:25 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-28_W.csv

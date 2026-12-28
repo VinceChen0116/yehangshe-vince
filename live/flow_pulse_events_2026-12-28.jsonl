@@ -1,0 +1,1 @@
+{"ticker": "SPX", "time": "2026-12-28T09:58:30-05:00", "state": "TREND_IGNITION", "direction": "CALL", "lead_score": 71, "opp_score": 0, "margin": 71, "aligned_gates": 3, "spot": 7391.13, "spot_move": 3.32, "gates": {"CALL": {"G1": 28, "G2": 24, "G3": 8, "G4": 11}, "PUT": {"G1": 0, "G2": 0, "G3": 0, "G4": 0}}}
