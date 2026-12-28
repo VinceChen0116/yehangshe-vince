@@ -94,3 +94,33 @@
 18:53:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 356663 行｜上游重连 2 次
 18:58:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 363659 行｜上游重连 2 次
 19:03:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 372848 行｜上游重连 2 次
+19:08:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 380907 行｜上游重连 2 次
+19:11:24 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:11:24 [INFO] websockets.server: connection closed
+19:11:24 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连接结束：ConnectionClosedError
+19:11:24 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 断开
+19:11:24 [INFO] websockets.server: connection closed
+19:11:24 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:11:24 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:11:25 [INFO] websockets.server: connection open
+19:11:25 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连入（优先级 1）
+19:11:26 [INFO] websockets.server: connection open
+19:11:26 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:11:26 [INFO] yhs.stream_hub: 【中转】上游已连接（session 57ccb8e8-e967-4ba5-9c65-a873e492f04a）
+19:13:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 389259 行｜上游重连 3 次
+19:18:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 400366 行｜上游重连 3 次
+19:19:01 [WARNING] yhs.stream_hub: 【中转】上游连接关闭 code=None reason=
+19:19:01 [INFO] websockets.server: connection closed
+19:19:01 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连接结束：ConnectionClosedError
+19:19:01 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 断开
+19:19:01 [INFO] websockets.server: connection closed
+19:19:01 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连接结束：ConnectionClosedError
+19:19:01 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 断开
+19:19:02 [INFO] websockets.server: connection open
+19:19:02 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连入（优先级 1）
+19:19:03 [INFO] websockets.server: connection open
+19:19:03 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
+19:19:03 [INFO] yhs.stream_hub: 【中转】上游已连接（session 75b773c1-acaf-4cc9-93a1-d8f831476491）
+19:23:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 413020 行｜上游重连 4 次
+19:28:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 424421 行｜上游重连 4 次
+19:33:18 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:2｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 436630 行｜上游重连 4 次
