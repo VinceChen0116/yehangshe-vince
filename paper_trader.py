@@ -134,6 +134,7 @@ class PaperTrader:
         # 可选的实时报价源（仅实盘）：callable(contract_symbol) -> {"bid","ask","mid"} | None。
         # 设置后按 ask 开仓、按 bid 盯市与平仓，不再加滑点估算
         self.quote_provider = None
+        self.chain_cache: dict | None = None    # 实盘开仓阶段由 main 设置，各账户共用同一份期权链
         # 回放可选：callable(contract_symbol, now_et) -> (bid, ask) | None，用当时真实 NBBO 定单边滑点、bid 为 0 不开仓
         self.spread_provider = None
         self.notifier = None         # 可选：notify.DiscordNotifier（仅实盘模式设置）
@@ -177,8 +178,7 @@ class PaperTrader:
             return min(ok, key=lambda k: (abs(k - node), abs(k - spot))), True
         return (min(node, limit) if is_call else max(node, limit)), False
 
-    def _price_from_chain(self, client, sig: FullSignal, want_strike: float):
-        """单次期权链调用。返回 (symbol, strike, mid, |delta|, gamma) 或 None。"""
+    def _fetch_chain(self, client, sig: FullSignal) -> list | None:
         try:
             self.chain_calls += 1
             payload = client.get(CHAIN_PATH.format(ticker=sig.ticker),
@@ -190,10 +190,27 @@ class PaperTrader:
                 self.chain_calls -= 1
                 log.debug("历史回放不调用实时期权链（0 配额）")
             else:
-                log.warning("期权链获取失败（%s），改用 BS 现货换算", e)
+                log.warning("期权链获取失败（%s），改用 Heatmap 挂牌行权价", e)
             return None
-        rows = extract_rows(payload)
+        return extract_rows(payload)
+
+    def _price_from_chain(self, client, sig: FullSignal, want_strike: float):
+        """单次期权链调用。返回 (symbol, strike, mid, |delta|, gamma) 或 None。
+        cfg.strike_from_chain（12/28 用户定，只对 target_node）：在期权链全部挂牌行权价里，取虚值 ≤ max_otm_pct 且离目标
+        节点最近的；Heatmap 只列部分行权价，从那里挑会漏掉更近的。want_strike 只在 strike_from_chain 关闭时使用。"""
+        cache, key = self.chain_cache, (sig.ticker, sig.snapshot.expiration)
+        if cache is not None and key in cache:
+            rows = cache[key]
+        else:
+            rows = self._fetch_chain(client, sig)
+            if cache is not None:
+                cache[key] = rows      # 失败（None）也记下：S / W 与 B 走同一条路，不会因为一次限频挑到不同合约
+        if rows is None:
+            return None
         spot = sig.snapshot.spot
+        by_node = self.cfg.strike_from_chain and self.cfg.strike_mode == "target_node"
+        node = sig.structure.neg_strike
+        rank = (lambda k: (abs(k - node), abs(k - spot))) if by_node else (lambda k: (abs(k - want_strike), 0.0))
         best = None
         for r in rows:
             right = str(pick(r, "right", "option_type", "type", "put_call", "contract.right", default="")).upper()[:1]
@@ -208,7 +225,7 @@ class PaperTrader:
             if self.cfg.strike_mode != "atm" and abs(k - spot) / spot > self.cfg.max_otm_pct + 1e-9 and \
                     ((right == "C" and k > spot) or (right == "P" and k < spot)):
                 continue   # 超出虚值上限
-            if best is None or abs(k - want_strike) < abs(best[0] - want_strike):
+            if best is None or rank(k) < rank(best[0]):
                 best = (k, r, sym)
         if best is None:
             log.warning("期权链中未找到 %s %s 合约（%d 行），改用 BS 换算", sig.ticker, sig.structure.right, len(rows))
@@ -222,8 +239,10 @@ class PaperTrader:
         if mid is None:
             mid = pick_num(r, "last", "last_price", "close", "price")
         if mid is None or mid <= 0:
-            log.warning("期权链合约 %s 无有效报价，改用 BS 换算", sym)
-            return None
+            if not (by_node and self.quote_provider and self.cfg.require_live_quote):
+                log.warning("期权链合约 %s 无有效报价，改用 BS 换算", sym)
+                return None
+            mid = 0.0      # 合约不换：由随后的实时报价决定能不能开（没有报价就不开仓）
         delta = pick_num(r, "delta", "greeks.delta")
         gamma = pick_num(r, "gamma", "greeks.gamma")
         if not isinstance(sym, str) or not sym:
@@ -251,6 +270,9 @@ class PaperTrader:
         if quote:
             sym, strike, mid, delta, gamma = quote
             src = "chain"
+            if listed and abs(strike - want) > 1e-6:
+                log.info("【行权价】%s %s 目标节点 %g：期权链挑 %g（只看 Heatmap 会是 %g）", sig.ticker,
+                         sig.structure.right, sig.structure.neg_strike, strike, want)
         else:
             if listed:
                 # 来自 Heatmap 的挂牌行权价，不能再取整（如 192.5 取整成 192 会生成不存在的合约）

@@ -648,12 +648,17 @@ def run_live_day(cfg: SystemConfig, client: YHSClient, day: dt.date, notifier=No
                         if t in a.tickers:
                             a.engine.on_snapshot(t, payload, ts)
             open_quotes = {}
+            chains: dict = {}              # 同一信号各账户共用一份期权链（省配额，也保证挑到同一张合约）
+            for a in accounts:
+                a.trader.chain_cache = chains
             try:
                 with marking_while_waiting():
                     for a in accounts:   # 本轮所有标的处理完，再按信号分数排序开仓
                         a.engine.flush(et_now())
             finally:
                 open_quotes = None
+                for a in accounts:
+                    a.trader.chain_cache = None
             save_frames()
             nxt = grid + dt.timedelta(minutes=5, seconds=cfg.poll_offset_s)
             log.info("[%s] 本轮完成：%s；监控 %d 只，配额剩余 %s；下一轮 %s%s", et_now().strftime("%H:%M:%S"),

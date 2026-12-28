@@ -209,6 +209,7 @@ class SystemConfig:
     strike_mode: str = "target_node"      # "target_node"：买负 GEX 节点行权价（受 max_otm_pct 限制）；"atm"：买最近平值；"itm"：买价内约 itm_depth_pct 的挂牌行权价
     itm_depth_pct: float = 0.01           # strike_mode="itm"（实验）：买价内约 1% 的挂牌行权价
     max_otm_pct: float = 0.005            # 行权价最多虚值 0.5%：负节点更远时，改买 Heatmap 挂牌行权价中虚值 ≤0.5% 且离节点最近的
+    strike_from_chain: bool = True        # 12/28 用户定（12/29 起）：target_node 从期权链全部挂牌行权价里挑（之前只在 Heatmap 列出的行权价里挑）；期权链拿不到时仍用 Heatmap 的
     use_chain_greeks: bool = True         # 期权链若返回 delta/gamma 则使用，否则用默认值
     default_delta: float = 0.45
     default_gamma: float = 0.04
