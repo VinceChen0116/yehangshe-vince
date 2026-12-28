@@ -241,3 +241,4 @@
 17:01:31 [INFO] yhs.baseline: 【baseline·开仓依据】W20261228-0005 SHORT_GAMMA_VACUUM_SQUEEZE/EFFECTIVE_BREAKOUT 评分 86 | Call 墙 350(+1.6M) 跑道 1.57% | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 | 现货止损 341.83 目标 350.00
 17:01:31 [INFO] yhs.baseline: 【baseline·排序】12:01 本轮信号 1 个 → 开仓 TSM(86)
 17:01:31 [INFO] yhs.main: [12:01:31] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 2；A 持仓 0；监控 49 只，配额剩余 56208；下一轮 12:05:25；B 盯仓：推送 30 秒
+17:06:22 [INFO] yhs.main: [12:06:22] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 2；A 持仓 0；监控 49 只，配额剩余 56146；下一轮 12:10:25；B 盯仓：推送 30 秒
