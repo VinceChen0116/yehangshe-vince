@@ -93,3 +93,11 @@
 14:26:31 [INFO] yhs.main: 等待至 12-29 09:35 ET（等待开盘后第一个 Heatmap 快照），约 9 分钟
 14:26:31 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
 14:26:31 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+14:30:01 [INFO] yhs.client: 202 数据准备中 /v1/stocks/bars/SPX，5.1s 后免费重试（第 1 轮）
+14:30:03 [WARNING] yhs.flow_pulse: 【Flow Pulse】SPX K 线不新鲜（Moomoo 落后 63000 秒、夜航社合成无新 bar；第 1 次），本时间片不计算
+14:30:30 [WARNING] yhs.flow_pulse: 【Flow Pulse】SPX K 线不新鲜（Moomoo 落后 63030 秒、夜航社合成无新 bar；第 2 次），本时间片不计算
+14:32:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 71 / 对面 0、3 道 gate、现价 7415.12（5 分钟 +4.93 点）
+14:35:25 [WARNING] yhs.main: TSLR 不在 Heatmap 服务范围（404），移出标的池
+14:36:00 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 PUT 领先 80 / 对面 0、3 道 gate、现价 7414.21（5 分钟 +4.02 点）
+14:36:23 [INFO] yhs.main: [09:36:23] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 47189；下一轮 09:40:25；B 盯仓：推送 30 秒
+14:36:23 [INFO] yhs.main: 【报价推送】✅ 实时报价推送已连上：B 持仓每 30 秒盯一次
