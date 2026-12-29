@@ -120,3 +120,26 @@
 15:36:22 [INFO] yhs.main: [10:36:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 45367；下一轮 10:40:25；B 盯仓：推送 30 秒
 15:40:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 77 / 对面 0、3 道 gate、现价 7406.08（5 分钟 +2.50 点）
 15:41:22 [INFO] yhs.main: [10:41:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 45262；下一轮 10:45:25；B 盯仓：推送 30 秒
+15:46:22 [INFO] yhs.main: [10:46:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 45158；下一轮 10:50:25；B 盯仓：推送 30 秒
+15:48:07 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+15:48:07 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+15:48:14 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+15:51:22 [INFO] yhs.main: [10:51:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 44943；下一轮 10:55:25；B 盯仓：推送 30 秒
+15:56:22 [INFO] yhs.main: [10:56:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 44843；下一轮 11:00:25；B 盯仓：推送 30 秒
+16:01:22 [INFO] yhs.main: [11:01:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 44752；下一轮 11:05:25；B 盯仓：推送 30 秒
+16:05:38 [INFO] yhs.baseline: 【baseline·信号】AVGO SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:05:38 [INFO] yhs.baseline: 【baseline·信号】AVGO SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:05:38 [INFO] yhs.baseline: 【baseline·信号】AVGO SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:06:24 [INFO] yhs.trader: 【Flow 记录】AVGO 有大单：Ask 侧大单 $105,000，合约当日量 139 ≥ OI 135（日内主动建仓）
+16:06:26 [INFO] yhs.trader: 【阶段4·开仓】P20261229-0001 AVGO BUY_CALL | 行权价 405.00 到期 2026-12-30 | 现货 404.00 | 中间价 2.655 → 成本 2.680（按 ask 成交（bid 2.630 / ask 2.680）） | δ=0.441 γ=0.0487 | 定价来源=quote | 目标加速位 415.00
+16:06:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261229-0001 SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:06:26 [INFO] yhs.baseline: 【baseline·排序】11:06 本轮信号 1 个 → 开仓 AVGO(64)
+16:06:27 [INFO] yhs.trader: 【Flow 记录】AVGO 有大单：Ask 侧大单 $105,000，合约当日量 139 ≥ OI 135（日内主动建仓）
+16:06:27 [INFO] yhs.trader: 【阶段4·开仓】S20261229-0001 AVGO BUY_CALL | 行权价 405.00 到期 2026-12-30 | 现货 404.00 | 中间价 2.655 → 成本 2.680（按 ask 成交（bid 2.630 / ask 2.680）） | δ=0.441 γ=0.0487 | 定价来源=quote | 目标加速位 415.00
+16:06:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261229-0001 SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:06:27 [INFO] yhs.baseline: 【baseline·排序】11:06 本轮信号 1 个 → 开仓 AVGO(64)
+16:06:28 [INFO] yhs.trader: 【Flow 记录】AVGO 有大单：Ask 侧大单 $105,000，合约当日量 139 ≥ OI 135（日内主动建仓）
+16:06:28 [INFO] yhs.trader: 【阶段4·开仓】W20261229-0001 AVGO BUY_CALL | 行权价 405.00 到期 2026-12-30 | 现货 404.00 | 中间价 2.655 → 成本 2.680（按 ask 成交（bid 2.630 / ask 2.680）） | δ=0.441 γ=0.0487 | 定价来源=quote | 目标加速位 415.00
+16:06:28 [INFO] yhs.baseline: 【baseline·开仓依据】W20261229-0001 SPRINGBOARD_STRUCTURE/TREND_PULLBACK_HOLD 评分 64 | 踏板 397.5(+3.0M) 距 1.61% · 燃料 405(-7.4M) · 路径负 10.7M / 正 0.0M · 目标 = 上方超大正节点 415(+1.7M) 空间 2.72% · R:R 1.82 | 环境 TREND_DRIVER · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 397.94 目标 415.00
+16:06:28 [INFO] yhs.baseline: 【baseline·排序】11:06 本轮信号 1 个 → 开仓 AVGO(64)
+16:06:28 [INFO] yhs.main: [11:06:28] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 44541；下一轮 11:10:25；B 盯仓：推送 30 秒
