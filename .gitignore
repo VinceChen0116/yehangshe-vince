@@ -15,3 +15,8 @@ live/frames_*.pkl
 live/frames_*.pkl.tmp
 # 新版 Flow Pulse 时间片原始记录：收盘压缩为 live/flow_pulse_<日期>.jsonl.gz 再提交（事件文件 flow_pulse_events_* 照常提交）
 live/flow_pulse_2*.jsonl
+# 选股引擎日线缓存（qulla_scan.py），每个交易日重建
+yhs_data/qulla_cache/
+# 选股报告只提交 .md；.html / .json 可由同一天的扫描重建
+reports/qulla_*.html
+reports/qulla_*.json

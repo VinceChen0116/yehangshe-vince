@@ -117,11 +117,20 @@ class MoomooClient:
 
     def get(self, path: str, params: dict | None = None, signed: bool = True) -> dict:
         query = urllib.parse.urlencode([(k, v) for k, v in (params or {}).items() if v is not None])
+        return self._request("GET", path, query, None, signed)
+
+    def post(self, path: str, obj: dict) -> dict:
+        """JSON 请求体的 POST（全市场筛选 /quote/stock-screen 用）。只用于行情查询，不下单。"""
+        return self._request("POST", path, "", json.dumps(obj, separators=(",", ":")).encode(), True)
+
+    def _request(self, method: str, path: str, query: str, body: bytes | None, signed: bool) -> dict:
         url = self.base_url + path + (("?" + query) if query else "")
         delay = 1.0
         for attempt in range(self.max_retries + 1):
-            hdr = self.headers("GET", path, query) if signed else {"Accept": "application/json"}
-            req = urllib.request.Request(url, headers=hdr, method="GET")
+            hdr = self.headers(method, path, query, body) if signed else {"Accept": "application/json"}
+            if body is not None:
+                hdr["Content-Type"] = "application/json"
+            req = urllib.request.Request(url, data=body, headers=hdr, method=method)
             self.calls += 1
             try:
                 with self._open(req) as r:

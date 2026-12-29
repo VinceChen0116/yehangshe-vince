@@ -101,6 +101,7 @@ Flow 的 `sides=ask` / `rights=C` 枚举值同样未公开：若服务端返回 
 | `main.py` | `--live` / `--replay` / `--check` / `--premarket` 入口、预算守卫、历史回放 |
 | `premarket_workflow.py` | 盘前研究工作流：NYSE 日历、候选池、价格可信度、Wall/负节点分析、setup 分类、Flow 复核、开盘确认、审计重放 |
 | `premarket_report.py` | 中文 Markdown 报告与审计 JSON |
+| `qulla_scan.py` / `qulla_setups.py` / `qulla_report.py` | Qullamaggie 三种形态（突破 / EP / 抛物线）选股，只选股不开仓；数据用 Moomoo，说明见 `docs/QULLA_SCREENER.md` |
 | `test_premarket.py` | 盘前工作流离线测试（假客户端，覆盖 A/B/C/E/F、Flow 403 降级、开盘确认） |
 
 输出：`trades_history.csv`（实盘按日追加），`yhs_data/universe_YYYY-MM-DD.json`（当日标的池缓存，重启不重复扣费）。
