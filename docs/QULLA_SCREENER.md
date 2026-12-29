@@ -11,7 +11,7 @@ PDF 里 FSLR、BB、LAZR、AIG、AMTD、GBTC 的图没有存进去（网页懒�
 python3 qulla_scan.py                      # 三种形态全扫，写 reports/qulla_<日期>.md / .json / .html
 python3 qulla_scan.py --setup breakout     # 只找突破
 python3 qulla_scan.py --tickers NVDA,PLTR  # 查指定股票：符合哪种，不符合卡在哪一条
-python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%）
+python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%，查新闻和并购），写 reports/qulla_pre_<日期>.md
 ```
 
 * 收盘 15 分钟后跑最合适：名单给第二天用（原文："You need to have a watchlist ready before the market open"）。
@@ -24,6 +24,33 @@ python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%�
 `qulla_watchlist.txt` 里的股票每次全市场扫描都会单独列一节，不管有没有进涨幅前 2%：
 当天状态（符合哪种形态，或突破卡在哪一条）、近 42 天高点、高点后的低点、离 10 / 20 日线多远。
 状态和前一天不同时，备注里写"昨天：……"。增删股票直接改这个文件，一行一个代码。
+
+### 只提示、不参与筛选的信息
+
+2026-12-29 用户同意加的。对照他的直播课（sozai.app 上的自动字幕）和公开的同类项目后补的缺口，**不改变谁能入选**：
+
+| 提示 | 怎么算 | 他怎么说 |
+|---|---|---|
+| QQQ 回撤时 | 近 42 天里 QQQ 收盘价从高到低跌得最多的一段（至少 3%），股票同期的涨跌 | "the best ones are the ones that show relative strength" |
+| 板块扎堆 | 突破类名单里同一板块 ≥ 3 只就写出来；另列涨幅前 2% 里最多的板块（只数个数，没按板块大小折算） | "if everything is running in a sector … increased probability of success" |
+| 下次财报约 | 去年同期 + 52 周推算；查不到或推出来超过 100 天写"未知" | "never buy stocks … within 3 days of earnings" |
+| 当天涨幅超过 ADR | 当天涨幅 > 20 日 ADR 就写备注 | "I usually don't buy the stock if it's up more on the day than its average true range" |
+| 只看纳指的大盘口径 | QQQ 的 10 / 20 日线。和现有口径并排写，不放宽 | "I couldn't care less about S&P 500 … for me the market is NASDAQ" |
+
+### 盘前 EP
+
+`--premarket` 在盘前时段（04:00–09:30 ET）跑：流动性股票池里盘前跳空 ≥ 10% 的，查财报、新闻和并购。
+查不到原因的、正在被收购的单列为"先别碰"。新闻能不能算催化剂要人判断。
+
+### 名单后续表现（样本外记录）
+
+* `reports/qulla_history.jsonl`：每天的收盘名单和盘前名单，开盘前就写好，入库。只有默认参数的扫描才写。
+* `reports/qulla_trades.jsonl`：每条名单的结果，由 `qulla_history.py` 按原文打法量，每次收盘扫描更新。
+* 突破只量"临近触发"，而且只看下一个交易日；EP 只量盘前名单里查得到消息的。
+* 进场和当日低点用真实 5 分钟线；拿不到就写"行情没拿到"，下次补（接口只给约 4 个交易日），不用日线估。
+* 进场那根 5 分钟线里高低先后看不出来，止损按含这一根的当日低点算。
+* 没算原文的分批止盈（"3–5 天后卖 1/3–1/2"是个范围）、手续费和滑点。R 是信号质量的量尺，不是账户收益。
+* 了结不到 30 笔之前，报告里会写"还不能下结论"。改了选股参数要在这里记日期，前后分开看。
 
 ## 三种形态怎么翻译成条件
 
@@ -76,7 +103,7 @@ python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%�
 ### 大盘
 
 SPY、QQQ 的 10 日线都高于 20 日线且都上行才算"支持做多"。这条不在这篇文章里，来自 Schwager 新书第 1 章的第三方摘要；
-不满足时名单照列，但只供观察。
+不满足时名单照列，但只供观察。他本人在直播课里只看纳斯达克，所以我们的口径比他严；报告里两种都写。
 
 ### 正在被收购的剔除（自定）
 
@@ -109,11 +136,11 @@ LAZR 2020、AMTD 1999 在 Moomoo 没有历史日线，没法校验。
 ## 已知局限
 
 * 初筛股票没有当天日线（停牌、取数失败）的不检测，报告开头会列出代码。
-* `--premarket` 在盘前时段（04:00–09:30 ET）以外拿到的是上一次盘前的旧数据，输出里会写明。
+* `--premarket` 在盘前时段以外拿到的是上一次盘前的旧数据，输出里会写明，也不留底。
 * 只有日线。开盘区间高点、VWAP、开盘 15 分钟的量都要当天看盘。
 * 分数只用于同一形态内排序，权重是自定的，没有验证过。
 * 财报增速来自 Moomoo 筛选器的最近一季，恰好为 0 的按没有数据处理。
-* 下次财报日是按去年同期 + 52 周推算的，接口不给未来日期。
+* 下次财报日是推算的。Moomoo 的期权财报筛选器有真实日期，但要实时行情权限（2026-12-29 返回 −9），没有用。
 * 上市不足约 70 个交易日的新股因历史不够，不判突破。
 
 ## Moomoo 接口踩过的坑（2026-12-29）

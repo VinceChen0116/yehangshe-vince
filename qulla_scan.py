@@ -6,14 +6,15 @@ qulla_scan.py —— Qullamaggie 三种形态的美股选股引擎（只选股�
   2. 初筛：突破 = 1 / 3 / 6 个月涨幅各取前 2%（原文 "the 1 or 2% of stocks that are up the most"）；
            EP = 最近几天涨过；抛物线 = 短期暴涨 / 暴跌
   3. 拉候选的日线，逐个过形态检测
-  4. 入选的再查财报日、当天新闻、行业
+  4. 入选的再查财报日、当天新闻、行业；附上 QQQ 回撤时的相对强弱、板块扎堆（只提示，不参与筛选）
   5. 写 reports/qulla_<数据日>.json / .md / .html（html 带 K 线图）
+  6. 名单留底，并量前几天名单的后续表现（qulla_history.py）
 
 用法：
   python3 qulla_scan.py                         # 三种形态全扫（首次约 5 分钟：Moomoo 日线接口每分钟 30 次；当天重跑走缓存）
   python3 qulla_scan.py --setup breakout        # 只找突破；可选 breakout / ep / parabolic，逗号分隔
   python3 qulla_scan.py --tickers NVDA,PLTR     # 查指定股票：符合哪种形态，不符合卡在哪一条
-  python3 qulla_scan.py --premarket             # 盘前找 EP：盘前跳空 ≥10%，按盘前量 / 日均量排序
+  python3 qulla_scan.py --premarket             # 盘前找 EP：盘前跳空 ≥10% + 新闻，写 reports/qulla_pre_<日期>.md 并留底
 
 收盘后或盘前跑：盘中全市场扫描默认拒绝，因为实盘 Flow Pulse 也用 cur-kline，共用每分钟 30 次的限额。
 数据全部来自 Moomoo 行情接口（MOOMOO_APP_KEY / MOOMOO_PRIVATE_KEY），不用夜航社配额。
@@ -32,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import qulla_history as qh
 import qulla_setups as qs
 from config import et_datetime, et_now, is_trading_day, prev_trading_day, session_close_hhmm
 from moomoo_client import MoomooClient, MoomooError
@@ -52,6 +54,11 @@ SETUPS = ("breakout", "ep", "parabolic")
 NAME_CN = {"breakout": "突破", "ep": "EP 跳空", "parabolic_short": "抛物线做空", "parabolic_long": "抛物线反弹做多"}
 STATUS_CN = {"triggered": "已突破", "ready": "临近触发", "building": "构筑中", "new": "当天", "holding": "已发生，守住低点",
              "running": "还在涨，等", "cracked": "刚出现裂缝", "watch": "观察"}
+PULLBACK_DAYS, PULLBACK_MIN = 42, 0.03   # [自定] 近两个月里 QQQ 从高到低最大的一段，至少 3% 才拿来比相对强弱
+THEMES = (("软件", ("软件",)), ("半导体", ("半导体",)), ("生物医药", ("生物技术", "药品制造商")), ("医疗器械", ("医疗设备",)),
+          ("油气", ("油气",)), ("贵金属", ("黄金", "白银", "贵金属")), ("服装鞋帽", ("服装", "鞋类")), ("房地产", ("REITs", "房地产")),
+          ("银行", ("银行",)), ("保险", ("保险",)), ("公用事业", ("公用事业", "受监管", "独立电力")))   # [自定] 把 Moomoo 过细的行业并起来
+CROWD_MIN = 3               # [自定] 突破类名单里同一板块 ≥ 3 只就提示
 STATUS_ORDER = {s: i for i, s in enumerate(("triggered", "ready", "new", "holding", "cracked", "running", "watch", "building"))}
 
 
@@ -171,6 +178,44 @@ class Data:
         r = self.get(f"/api/v1.0/quote/{code}/financials/earnings-price-history").get("records") or []
         return sorted({x["trading_day_str"] for x in r if x.get("trading_day_str")})
 
+    def intraday(self, code: str, day: int) -> list[Bar]:
+        """day 那天常规时段的 5 分钟线，按时间升序；拿不到返回 []。接口一次最多 370 根，约 4 个完整交易日，漏跑更久就补不回来。"""
+        try:
+            self.pace["cur-kline"].wait()
+            ks = self.c.cur_kline(code, num=370, ktype=6, autype=1)
+        except (MoomooError, OSError, ValueError, KeyError) as e:
+            log.warning("%s 5 分钟线取不到：%s", code, e)
+            return []
+        ks = sorted((k for k in ks if int(k["date"]) == day), key=lambda k: int(k["time_key"]))
+        first = et_datetime(dt.date(day // 10000, day // 100 % 100, day % 100), "09:35").timestamp() * 1000
+        if not ks or int(ks[0]["time_key"]) != first:            # 缺开头就不知道开盘区间高点
+            return []
+        return [Bar(int(k["date"]), *(float(k[f]) for f in ("open_price", "high_price", "low_price", "close_price", "volume"))) for k in ks]
+
+    def industries(self, codes) -> dict[str, str]:
+        """行业很少变，存在缓存目录里；第一次要逐只查。"""
+        f = os.path.join(self.cache_dir, "industry.json")
+        known = {}
+        if os.path.exists(f):
+            with open(f) as fh:
+                known = json.load(fh)
+
+        def one(code):
+            try:
+                return code, self.industry(code)
+            except (MoomooError, OSError, ValueError, KeyError) as e:
+                log.info("%s 行业取不到：%s", code, e)
+                return code, ""
+        with ThreadPoolExecutor(4) as ex:
+            new = {c: n for c, n in ex.map(one, [c for c in codes if c not in known]) if n}
+        if new:
+            known.update(new)
+            os.makedirs(self.cache_dir, exist_ok=True)
+            with open(f + ".tmp", "w") as fh:
+                json.dump(known, fh, ensure_ascii=False)
+            os.replace(f + ".tmp", f)
+        return {c: known.get(c, "") for c in codes}
+
     def industry(self, code: str) -> str:
         r = self.get(f"/api/v1.0/quote/{code}/owner-plate").get("sectors") or []
         junk = ("定投", "碎股", "券商", "可交易", "特供", "列表", "科技股", "新经济", "持仓", "ARK", "昨日")
@@ -206,11 +251,15 @@ class Data:
         a = et_datetime(prev_trading_day(d), "16:00").timestamp() * 1000
         z = et_datetime(d, "16:00").timestamp() * 1000
         items = self.search_news(code, 50)
-        items = [x for x in items if a <= float(x.get("publish_time") or 0) <= z]
+        items = [x for x in items if a <= float(x.get("publish_time") or 0) <= z and x.get("news_type") != "NOTICE"]
         if not items:
             return None
-        x = next((i for i in items if i.get("news_type") != "FLASH"), items[0])
-        return {"title": x.get("title", ""), "url": x.get("url", ""), "source": x.get("source", "")}
+        noise = lambda i: bool(NOISE.search(i.get("title") or ""))   # noqa: E731
+        x = min(items, key=lambda i: (noise(i), i.get("news_type") == "FLASH"))
+        return {"title": x.get("title", ""), "url": x.get("url", ""), "source": x.get("source", ""), "noise": noise(x)}
+
+
+NOISE = re.compile(r"美股(收盘|盘前|开盘|异动|早报|晚报)|隔夜美股|收评|成交额\s*TOP|期权(聚焦|异动)|盘[前中后]异动|option alert", re.I)   # 行情播报，没说为什么涨
 
 
 def takeover(code: str, name: str, titles: list[str]) -> tuple[str, str] | None:
@@ -295,6 +344,42 @@ def detect(bars: list[Bar], row: dict, setups) -> tuple[list[Hit], dict[str, str
 
 
 # ------------------------------------------------------------------------------------------- 主流程
+def pullback(bars: list[Bar], days: int = PULLBACK_DAYS, least: float = PULLBACK_MIN) -> dict | None:
+    """近 days 天里收盘价从高到低跌得最多的一段 {from, to, chg}；没跌到 least 返回 None。
+    出处：直播里说最好的股票是大盘走弱时跌不下去的。"""
+    w = bars[-(days + 1):]
+    best, hi = (0.0, None, None), w[0]
+    for b in w:
+        if b.c > hi.c:
+            hi = b
+        if b.c / hi.c - 1 < best[0]:
+            best = (b.c / hi.c - 1, hi.date, b.date)
+    return {"from": best[1], "to": best[2], "chg": best[0]} if best[0] <= -least else None
+
+
+def change_in(bars: list[Bar], seg: dict | None) -> float | None:
+    if not seg:
+        return None
+    c = {b.date: b.c for b in bars}
+    return c[seg["to"]] / c[seg["from"]] - 1 if seg["from"] in c and seg["to"] in c else None
+
+
+def theme(industry: str) -> str:
+    return next((t for t, keys in THEMES if any(k in industry for k in keys)), industry)
+
+
+def crowding(picks: list[dict], leader_ind: dict[str, str]) -> dict:
+    """突破类名单里扎堆的板块，和涨幅榜（前 2%）里最多的板块。涨幅榜只是数个数，没按板块大小折算。"""
+    by = collections.defaultdict(list)
+    for x in picks:
+        if x["hit"].setup == "breakout" and x.get("theme"):
+            by[x["theme"]].append(x["code"][3:])
+    lead = collections.Counter(theme(n) for n in leader_ind.values() if n)
+    return {"n": sum(x["hit"].setup == "breakout" for x in picks), "n_leaders": len(leader_ind),
+            "crowded": sorted(((t, c) for t, c in by.items() if len(c) >= CROWD_MIN), key=lambda x: -len(x[1])),
+            "leaders": lead.most_common(5)}
+
+
 def load_watchlist(path: str = WATCHLIST) -> list[str]:
     if not os.path.exists(path):
         return []
@@ -360,7 +445,11 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
     leaders = rank_leaders(univ, top_pct)
     want = pick(univ, setups, top_pct)
     log.info("全市场 %d 只，初筛 %d 只，开始拉日线", len(univ), len(want))
-    bars = data.bars_many(sorted(set(want) | set(watch)))
+    seg = pullback(index["QQQ"])
+    with ThreadPoolExecutor(1) as ex:                            # 行业和日线是两个接口、各自限速，同时取不多花时间
+        ind = ex.submit(data.industries, sorted(set(leaders) | set(watch)))
+        bars = data.bars_many(sorted(set(want) | set(watch)))
+        leader_ind = {c: n for c, n in ind.result().items() if c in leaders}
     picks, reasons, no_data = [], collections.Counter(), []
     for code, which in want.items():
         b = bars.get(code) or []
@@ -381,6 +470,9 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
     gone = {x["code"] for x in excluded}
     picks = [x for x in picks if x["code"] not in gone]
     picks.sort(key=lambda x: (STATUS_ORDER[x["hit"].status], -x["hit"].score))
+    for x in picks + watched:
+        x["rs"] = change_in(x["bars"], seg)
+        x["theme"] = theme(x.get("industry") or leader_ind.get(x["code"], ""))
     setups_of = collections.defaultdict(list)
     for x in picks:
         setups_of[x["code"]].append(x["hit"].setup)
@@ -388,20 +480,22 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
         x["also"] = [s for s in setups_of[x["code"]] if s != x["hit"].setup]
     return {"data_day": data_day, "live": data.live, "run_at": data.now.strftime("%Y-%m-%d %H:%M ET"), "regime": regime,
             "n_universe": len(univ), "n_leaders": len(leaders), "n_candidates": len(want), "no_data": no_data, "excluded": excluded,
-            "breakout_rejects": reasons.most_common(), "picks": picks, "watch": watched, "setups": list(setups),
+            "breakout_rejects": reasons.most_common(), "pullback": seg, "crowd": crowding(picks, leader_ind), "perf": None, "picks": picks, "watch": watched, "setups": list(setups),
             "params": {"min_price": MIN_PRICE, "min_dollar_vol": MIN_DOLLAR_VOL, "top_pct": top_pct}}
 
 
 def enrich(data: Data, picks: list[dict]) -> None:
     """财报日 / 行业 / EP 新闻。只查入选的；任何一项失败都只是留空。"""
+    ind = data.industries(sorted({x["code"] for x in picks}))
+
     def one(x):
         code, h = x["code"], x["hit"]
-        for key, fn in (("industry", lambda: data.industry(code)), ("earnings", lambda: data.earnings_days(code))):
-            try:
-                x[key] = fn()
-            except (MoomooError, OSError, ValueError, KeyError) as e:
-                log.info("%s %s 取不到：%s", code, key, e)
-                x[key] = "" if key == "industry" else []
+        x["industry"] = ind[code]
+        try:
+            x["earnings"] = data.earnings_days(code)
+        except (MoomooError, OSError, ValueError, KeyError) as e:
+            log.info("%s 财报日取不到：%s", code, e)
+            x["earnings"] = []
         iso = lambda d: f"{d // 10000}-{d // 100 % 100:02d}-{d % 100:02d}"   # noqa: E731
         x["next_earnings"] = guess_next_earnings(x["earnings"], iso(h.date))
         if h.setup in ("breakout", "ep"):
@@ -425,20 +519,31 @@ def enrich(data: Data, picks: list[dict]) -> None:
                 x["news"] = None
                 h.notes.append("新闻接口出错，催化剂没查到，自己搜")
             else:
-                if not x["catalyst"] and not x["news"]:
-                    h.notes.append("没查到财报或新闻，不知道为什么跳空，按原文不算 EP，先别碰")
-        elif h.setup == "breakout" and x["next_earnings"]:
-            days = (dt.date.fromisoformat(x["next_earnings"]) - dt.date.fromisoformat(iso(h.date))).days
-            if days <= 14:
+                if not x["catalyst"] and (not x["news"] or x["news"]["noise"]):
+                    h.notes.append(f"{'只有行情播报' if x['news'] else '没查到财报或新闻'}，不知道为什么跳空，按原文不算 EP，先别碰")
+        elif h.setup == "breakout":
+            days = (dt.date.fromisoformat(x["next_earnings"]) - dt.date.fromisoformat(iso(h.date))).days if x["next_earnings"] else None
+            if days is None:
+                h.notes.append("下次财报日查不到，买之前自己查")
+            elif days <= 7:                                      # 推算有误差，3 天放宽到一周提示
+                h.notes.append(f"约 {x['next_earnings']} 财报（推算，自己核对）：他建议财报前 3 天内不要买")
+            elif days <= 14:
                 h.notes.append(f"约 {x['next_earnings']} 财报（按去年同期推算，自己核对），没有利润垫别拿过去")
+        if h.setup == "breakout":
+            b = x["bars"]
+            x["chg1"], a = b[-1].c / b[-2].c - 1, h.metrics["adr"]
+            if x["chg1"] > a:
+                h.notes.append(f"当天已涨 {pct(x['chg1'], 1)}，超过 ADR {pct(a, 1)}，他一般不追")
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(one, picks))
 
 
 def guess_next_earnings(days: list[str], today: str) -> str | None:
-    """接口没有未来财报日：用去年同期 + 52 周推算，只当提醒用。"""
+    """接口没有未来财报日（期权财报筛选器有，但要实时行情权限）：用去年同期 + 52 周推算，只当提醒用。
+    推出来超过 100 天的不算数：美股按季报，说明中间缺了记录（刚上市或只有半年报），宁可写查不到。"""
     guess = [str(dt.date.fromisoformat(d) + dt.timedelta(days=364)) for d in days[-5:]]
-    return next((g for g in guess if g > today), None)
+    g = next((g for g in guess if g > today), None)
+    return g if g and (dt.date.fromisoformat(g) - dt.date.fromisoformat(today)).days <= 100 else None
 
 
 def premarket_when(now: dt.datetime) -> str:
@@ -451,7 +556,7 @@ def premarket_when(now: dt.datetime) -> str:
 
 
 def premarket(data: Data) -> list[dict]:
-    """盘前 EP 候选：跳空 ≥10%。催化剂和开盘后的量要人再确认。"""
+    """盘前 EP 候选：跳空 ≥10%，按"有消息 → 盘前量 / 日均量"排。worth = 查得到消息且不是被收购；催化剂好坏要人看。"""
     out, flag = [], ""
     for _ in range(5):
         data.pace["us-pre-market"].wait()
@@ -463,17 +568,79 @@ def premarket(data: Data) -> list[dict]:
         if pg.get("completed") or not flag or not items or float(items[-1]["pre_market_change_ratio"]) < qs.P.ep_min_gap * 100:
             break
     by = {r["code"]: r for r in data.universe()}
-    rows = []
+    rows = {}
     for x in out:
         gap, u = float(x["pre_market_change_ratio"]) / 100, by.get(x["code"])
         if gap < qs.P.ep_min_gap or not u:                      # 不在流动性股票池里的不要
             continue
         vol = float(x["pre_market_volume"])
         adv = (u["volume20"] or 0) / 20
-        rows.append({"code": x["code"], "name": u["name"], "gap": gap, "price": float(x["pre_market_price"]),
-                     "pm_vol_ratio": vol / adv if adv else 0.0, "pm_turnover": float(x["pre_market_turnover"]),
-                     "prior_3m": u["chg63"], "eps_growth": u["eps_growth"], "rev_growth": u["rev_growth"]})
-    return sorted(rows, key=lambda r: -r["pm_vol_ratio"])
+        rows[x["code"]] = {"code": x["code"], "name": u["name"], "gap": gap, "price": float(x["pre_market_price"]),
+                           "pm_vol_ratio": vol / adv if adv else 0.0, "pm_turnover": float(x["pre_market_turnover"]),
+                           "prior_3m": u["chg63"], "eps_growth": u["eps_growth"], "rev_growth": u["rev_growth"]}
+    bars = data.bars_many(sorted(rows))
+    ind = data.industries(sorted(rows))
+    day = int(f"{data.now.date():%Y%m%d}")
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda r: premarket_check(data, r, bars.get(r["code"]) or [], ind[r["code"]], day), rows.values()))
+    return sorted(rows.values(), key=lambda r: (not r["worth"], -r["pm_vol_ratio"]))
+
+
+def premarket_check(data: Data, r: dict, bars: list[Bar], industry: str, day: int) -> None:
+    """补上 ADR、板块、催化剂；说不清为什么跳空的、正在被收购的不列入"值得看"。"""
+    r.update(notes=[], worth=True, catalyst="", news=None, theme=theme(industry), adr=qs.adr(bars) if len(bars) > qs.P.adr_len else None,
+             ref_day=bars[-1].date if bars else None, ref_close=bars[-1].c if bars else None)
+    try:
+        if str(dt.date(day // 10000, day // 100 % 100, day % 100)) in data.earnings_days(r["code"]):
+            r["catalyst"] = "财报"
+    except (MoomooError, OSError, ValueError, KeyError) as e:
+        log.info("%s 财报日取不到：%s", r["code"], e)
+    try:
+        r["news"] = data.headline(r["code"], day)
+        deal = takeover(r["code"], r["name"], data.deal_titles(r["code"], r["name"], day))
+    except (MoomooError, OSError, ValueError, KeyError) as e:
+        log.info("%s 新闻取不到：%s", r["code"], e)
+        r["worth"] = False
+        r["notes"].append("新闻接口出错，催化剂和并购都没查到，自己搜")
+        return
+    if deal and deal[0] == "target":
+        r["worth"] = False
+        r["notes"].append(f"正在被收购，不是 EP：{deal[1][:70]}")
+    elif deal:
+        r["notes"].append(f"新闻提到并购，先核实：{deal[1][:70]}")
+    if not r["catalyst"] and (not r["news"] or r["news"]["noise"]):
+        r["worth"] = False
+        r["notes"].append(f"只有行情播报，没说为什么跳空（{r['news']['title'][:60]}）" if r["news"] else "没查到财报或新闻，不知道为什么跳空")
+    if not bars:
+        r["worth"] = False
+        r["notes"].append("日线没拿到，算不出 ADR")
+    if r["prior_3m"] is not None and r["prior_3m"] > qs.P.ep_quiet_rally:
+        r["notes"].append("之前 3 个月已经涨过一段，惊喜程度打折")
+
+
+def premarket_history(rows: list[dict], day: int) -> list[dict]:
+    """盘前名单 → 留底。没有候选也记一行空的，免得分不清"没有"和"没跑"。"""
+    keep = ("code", "gap", "price", "pm_vol_ratio", "prior_3m", "eps_growth", "rev_growth", "catalyst", "theme", "adr", "ref_day", "ref_close", "worth")
+    out = [{"day": day, "src": "premarket", **{k: r[k] for k in keep}, "level": None, "news": (r["news"] or {}).get("title", "")} for r in rows]
+    return out or [{"day": day, "src": "premarket", "code": "", "worth": False}]
+
+
+def premarket_md(rows: list[dict], when: str) -> str:
+    cell = lambda t: str(t).replace("|", "/")   # noqa: E731
+    good, bad = [r for r in rows if r["worth"]], [r for r in rows if not r["worth"]]
+    L = [f"# 盘前 EP 候选（{when}）", "", f"流动性股票池里盘前跳空 ≥10% 的 {len(rows)} 只，查得到消息的 {len(good)} 只。", ""]
+    if good:
+        L += ["| 代码 | 盘前涨幅 | 盘前价 | 盘前量 / 日均量 | ADR | 前 3 个月 | 上季净利 / 营收增速 | 板块 | 消息 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in good:
+            news = "；".join(t for t in (r["catalyst"], (r["news"] or {}).get("title", "")) if t)
+            L.append(f"| {r['code'][3:]} | {pct(r['gap'], 1, True)} | {price(r['price'])} | {pct(r['pm_vol_ratio'])} | {pct(r['adr'], 1)} | {pct(r['prior_3m'], 0, True)} | "
+                     f"{pct(r['eps_growth'])} / {pct(r['rev_growth'])} | {r['theme']} | {cell(news)[:90]} | {cell('；'.join(r['notes']))} |")
+        L.append("")
+    if bad:
+        L += ["## 先别碰", ""] + [f"- {r['code'][3:]} {r['name']} {pct(r['gap'], 1, True)}：{'；'.join(r['notes'])}" for r in bad] + [""]
+    L += ["原文的做法：等开盘后量出来（好的 15–30 分钟就成交完日均量），升破开盘区间高点才进，止损当日低点。"
+          "上季增速来自筛选器，可能还没包含刚公布的这一季。", ""]
+    return "\n".join(L)
 
 
 # ------------------------------------------------------------------------------------------- 输出
@@ -492,7 +659,61 @@ def regime_text(regime: dict) -> tuple[str, str]:
     return "ok" if all(oks) else "mixed" if any(oks) else "bad", "；".join(part)
 
 
+def nasdaq_text(regime: dict) -> str:
+    """他本人的口径：直播里说只看纳斯达克，"couldn't care less about S&P 500"。这里用 QQQ 代替。只写出来，不放宽。"""
+    return f"只看纳指（他本人的口径，用 QQQ 代替）：{'支持做多' if regime['QQQ']['ok'] else '不支持做多'}"
+
+
+def context_lines(res: dict) -> list[str]:
+    """相对强弱的参照段、板块扎堆。"""
+    md = lambda d: f"{d // 100 % 100:02d}-{d % 100:02d}"   # noqa: E731
+    seg, c, out = res["pullback"], res["crowd"], []
+    out.append(f"相对强弱：近两个月 QQQ 最大一次回撤是 {md(seg['from'])} 到 {md(seg['to'])}，跌 {pct(-seg['chg'], 1)}。"
+               "每只写的“QQQ 回撤时”是同一段的涨跌，跌得少或还在涨的更强" if seg else
+               f"相对强弱：近两个月 QQQ 没有跌过 {pct(PULLBACK_MIN)}，没有可比的回撤")
+    if c["crowded"]:
+        out.append("板块扎堆：突破类 {} 只里，{}。同时买几只等于重仓一个板块".format(
+            c["n"], "；".join(f"{t} {len(v)} 只（{'、'.join(v)}）" for t, v in c["crowded"])))
+    if c["leaders"]:
+        out.append(f"涨幅前 2% 的 {c['n_leaders']} 只里最多的板块：" + "、".join(f"{t} {n}" for t, n in c["leaders"]))
+    return out
+
+
 REGIME_CN = {"ok": "支持做多", "mixed": "信号不一致，突破 / EP 先只观察", "bad": "不支持做多，突破 / EP 只观察"}
+
+
+def perf_rows(trades: list[dict], day: int) -> list[dict]:
+    """报告里列出来的单子：今天有结果的 + 还没了结的，新的在前。"""
+    xs = [t for t in trades if t["result"] == "trade" and (t["status"] == "open" or t["exit_day"] == day)]
+    return sorted(xs, key=lambda t: (-t["trade_day"], t["code"]))
+
+
+def perf_today(trades: list[dict], day: int) -> list[str]:
+    """上一份名单今天怎么样，一类一行。"""
+    out = []
+    for kind, what in (("breakout", "上一份名单的临近突破"), ("ep", "今早的盘前 EP")):
+        ts = [t for t in trades if t["kind"] == kind and t["trade_day"] == day and t["result"] != "held"]
+        if ts:
+            by = collections.defaultdict(list)
+            for t in ts:
+                by["当天就止损" if t["result"] == "trade" and t.get("exit_day") == day else qh.RESULT_CN[t["result"]]].append(t["code"][3:])
+            out.append(f"{what} {len(ts)} 只：" + "；".join(f"{k} {len(v)}（{'、'.join(v)}）" for k, v in by.items()))
+    return out
+
+
+def perf_lines(trades: list[dict], day: int) -> list[str]:
+    return perf_today(trades, day) + qh.summary_text(trades) or ["还没有结果：名单从下一个交易日开始量。"]
+
+
+def perf_md(trades: list[dict], day: int) -> list[str]:
+    L = ["## 名单后续表现（2026-12-28 的名单起记录）", ""] + [f"- {x}" for x in perf_lines(trades, day)] + [""]
+    if xs := perf_rows(trades, day):
+        L += ["| 代码 | 形态 | 进场日 | 进场价 | 止损 | 现价 / 离场价 | 涨跌 | R | 状态 |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"| {t['code'][3:]} | {qh.KIND_CN[t['kind']]} | {t['trade_day']} | {price(t['entry'])} | {price(t['stop'])} | {price(t['last'])} | "
+              f"{pct(t['pct'], 1, True)} | {t['r']:+.2f} | {t['why'] or '还拿着'} |" for t in xs]
+        L.append("")
+    L += ["按原文的打法量：升破突破位（EP 是开盘 5 分钟高点）进，止损当日低点，收盘跌破 10 日线走。没算分批止盈、手续费和滑点。", ""]
+    return L
 
 
 def to_markdown(res: dict) -> str:
@@ -500,7 +721,7 @@ def to_markdown(res: dict) -> str:
     L = [f"# Qullamaggie 选股 {res['data_day']}", "",
          f"运行：{res['run_at']}{'（盘中，当天这根日线还没走完）' if res['live'] else ''}",
          f"股票池：{res['n_universe']} 只（价格 ≥ ${MIN_PRICE:g}、日均成交额 ≥ ${MIN_DOLLAR_VOL / 1e6:g}M），初筛 {res['n_candidates']} 只",
-         f"大盘：{REGIME_CN[ok]}（{txt}）", ""]
+         f"大盘：{REGIME_CN[ok]}（{txt}）", nasdaq_text(res["regime"]), *context_lines(res), ""]
     if res["no_data"]:
         L[-1:] = [f"**{len(res['no_data'])} 只初筛股票没有当天日线（停牌或取数失败），没有检测：{'、'.join(c[3:] for c in res['no_data'])}**", ""]
     groups = [("breakout", "triggered"), ("breakout", "ready"), ("ep", None), ("parabolic_short", None),
@@ -514,17 +735,17 @@ def to_markdown(res: dict) -> str:
             L += ["没有符合条件的。", ""]
             continue
         if status == "triggered":
-            L += ["| 代码 | 分 | 突破日 | 现价 | 突破位 | 高出 | 止损参考（突破日低点） | 止损宽 / ADR | 平台 | 行业 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+            L += ["| 代码 | 分 | 突破日 | 现价 | 突破位 | 高出 | 止损参考（突破日低点） | 止损宽 / ADR | 平台 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for x in xs:
                 m = x["hit"].metrics
                 L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {m['trigger_date']} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['close'] / m['pivot'] - 1, 1)} | "
-                         f"{price(m['stop'])} | {pct(m['stop_width'], 1)} / {pct(m['adr'], 1)} | {m['base_len']} 天 | {x['industry']} | {'；'.join(x['hit'].notes)} |")
+                         f"{price(m['stop'])} | {pct(m['stop_width'], 1)} / {pct(m['adr'], 1)} | {m['base_len']} 天 | {pct(x['rs'], 0, True)} | {x['industry']} | {x['next_earnings'] or '未知'} | {'；'.join(x['hit'].notes)} |")
         elif setup == "breakout":
-            L += ["| 代码 | 分 | 现价 | 突破位 | 距离 | ADR | 之前涨幅 | 平台 | 深度→收窄 | 行业 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+            L += ["| 代码 | 分 | 现价 | 突破位 | 距离 | ADR | 之前涨幅 | 平台 | 深度→收窄 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for x in xs:
                 m = x["hit"].metrics
                 L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['pivot'] / m['close'] - 1, 1, True)} | "
-                         f"{pct(m['adr'], 1)} | {pct(m['move'])} | {m['base_len']} 天 | {pct(m['depth'])}→{pct(m['tight'])} | {x['industry']} | {'；'.join(x['hit'].notes)} |")
+                         f"{pct(m['adr'], 1)} | {pct(m['move'])} | {m['base_len']} 天 | {pct(m['depth'])}→{pct(m['tight'])} | {pct(x['rs'], 0, True)} | {x['industry']} | {x['next_earnings'] or '未知'} | {'；'.join(x['hit'].notes)} |")
         elif setup == "ep":
             L += ["| 代码 | 分 | 日期 | 跳空 | 量比 | 现价 | 止损参考 | 前 3 个月 | 净利 / 营收增速 | 催化剂 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
             for x in xs:
@@ -545,17 +766,19 @@ def to_markdown(res: dict) -> str:
                 L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {pct(m['drop'])} | {m['days_since_top']} 天 | {price(m['close'])} | {price(m['low'])} | {'；'.join(x['hit'].notes)} |")
         L.append("")
     if res["watch"]:
-        L += [f"## 我的跟踪（{len(res['watch'])}）", "", "| 代码 | 现价 | 当天 | 状态 | 近期高点 | 离高点 | 平台 / 高点后低点 | 离 10 / 20 日线 | 量比 | 备注 |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## 我的跟踪（{len(res['watch'])}）", "", "| 代码 | 现价 | 当天 | 状态 | 近期高点 | 离高点 | 平台 / 高点后低点 | 离 10 / 20 日线 | 量比 | QQQ 回撤时 | 备注 |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
         for w in res["watch"]:
             m, note = w["metrics"], "；".join(([f"昨天：{w['prev']}"] if w.get("prev") else []) + w["notes"]).replace("|", "/")
             if not m:
-                L.append(f"| {w['code'][3:]} | — | — | {w['state']} | — | — | — | — | — | {note} |")
+                L.append(f"| {w['code'][3:]} | — | — | {w['state']} | — | — | — | — | — | — | {note} |")
                 continue
             L.append(f"| {w['code'][3:]} | {price(m['close'])} | {pct(m['chg1'], 1, True)} | {w['state']} | {price(m['high'])}（{m['days']} 天前） | "
                      f"{pct(m['dist'], 1, True)} | {price(m['low']) if m['low'] else '—'} | {pct(m['close'] / m['sma10'] - 1, 1, True)} / "
-                     f"{pct(m['close'] / m['sma20'] - 1, 1, True)} | {m['rvol']:.1f} | {note} |")
+                     f"{pct(m['close'] / m['sma20'] - 1, 1, True)} | {m['rvol']:.1f} | {pct(w['rs'], 0, True)} | {note} |")
         L.append("")
+    if res["perf"] is not None:
+        L += perf_md(res["perf"], res["data_day"])
     if res["breakout_rejects"]:
         L += ["## 突破候选被淘汰的原因", ""] + [f"- {w}：{n}" for w, n in res["breakout_rejects"]] + [""]
     if res["excluded"]:
@@ -571,16 +794,19 @@ def to_json(res: dict, bars_keep: int = 130) -> dict:
                 "metrics": h.metrics, "notes": h.notes, "also": x["also"], "industry": x.get("industry", ""),
                 "mktcap": x["row"].get("mktcap"), "adv": x["row"].get("adv"), "leader": x["leader"],
                 "catalyst": x.get("catalyst", ""), "news": x.get("news"), "next_earnings": x.get("next_earnings"),
+                "rs": x["rs"], "theme": x["theme"], "chg1": x.get("chg1"),
                 "chg": {d: x["row"].get(f"chg{d}") for d in RANK_DAYS},
                 "bars": [[b.date, *(round(v, 4) for v in b[1:5]), int(b.v)] for b in x["bars"][-(bars_keep + 50):]]}
     def tracked(w):
         return {"code": w["code"][3:], "name": w["name"], "setup": "track", "status": "track", "label": w["state"], "metrics": w["metrics"],
-                "notes": ([f"昨天：{w['prev']}"] if w.get("prev") else []) + w["notes"], "also": [], "leader": w["leader"],
+                "notes": ([f"昨天：{w['prev']}"] if w.get("prev") else []) + w["notes"], "also": [], "leader": w["leader"], "rs": w["rs"],
                 "bars": [[b.date, *(round(v, 4) for v in b[1:5]), int(b.v)] for b in w["bars"][-(bars_keep + 50):]]}
     ok, txt = regime_text(res["regime"])
     return {"watch": [tracked(w) for w in res["watch"]], **{k: res[k] for k in ("data_day", "live", "run_at", "n_universe", "n_leaders", "n_candidates", "no_data", "excluded",
-                                   "breakout_rejects", "params", "setups")},
-            "regime": res["regime"], "regime_state": ok, "regime_text": f"大盘{REGIME_CN[ok]}。{txt}。", "picks": [one(x) for x in res["picks"]]}
+                                   "breakout_rejects", "params", "setups", "pullback", "crowd")},
+            "regime": res["regime"], "regime_state": ok, "regime_text": f"大盘{REGIME_CN[ok]}。{txt}。{nasdaq_text(res['regime'])}。",
+            "context": context_lines(res),
+            "perf": None if res["perf"] is None else {"lines": perf_lines(res["perf"], res["data_day"]), "rows": perf_rows(res["perf"], res["data_day"])}, "picks": [one(x) for x in res["picks"]]}
 
 
 def explain(data: Data, tickers: list[str]) -> None:
@@ -625,11 +851,16 @@ def main(argv=None) -> int:
         explain(data, a.tickers.split(","))
         return 0
     if a.premarket:
-        rows = premarket(data)
-        print(f"盘前跳空 ≥10%（{premarket_when(data.now)}），共 {len(rows)} 只；盘前量 / 日均量越大越好，催化剂自己核实")
-        for r in rows:
-            print(f"  {r['code'][3:]:<6} {pct(r['gap'], 1, True):>7}  盘前价 {price(r['price']):>9}  盘前量 / 日均量 {r['pm_vol_ratio']:.2f}  "
-                  f"前 3 个月 {pct(r['prior_3m'], 0, True)}  净利 / 营收增速 {pct(r['eps_growth'])} / {pct(r['rev_growth'])}  {r['name']}")
+        rows, when = premarket(data), premarket_when(data.now)
+        md = premarket_md(rows, when)
+        print(md)
+        if when.endswith("ET"):                                  # 盘前时段内跑的才留底，旧数据不能当成今天的
+            day = f"{data.now.date():%Y%m%d}"
+            os.makedirs(a.out, exist_ok=True)
+            with open(os.path.join(a.out, f"qulla_pre_{day}.md"), "w") as f:
+                f.write(md)
+            qh.record(premarket_history(rows, int(day)), os.path.join(a.out, qh.HISTORY))
+            print(f"已写 {a.out}/qulla_pre_{day}.md，并留底到 {qh.HISTORY}")
         return 0
     if data.live and not a.intraday:
         print("现在是盘中：全市场扫描会占满 Moomoo cur-kline 每分钟 30 次的限额，影响实盘 Flow Pulse 取 SPX K 线。\n"
@@ -637,6 +868,11 @@ def main(argv=None) -> int:
         return 2
     res = scan(data, setups, a.top_pct / 100, load_watchlist())
     os.makedirs(a.out, exist_ok=True)
+    custom = any(getattr(a, k) != ap.get_default(k) for k in ("setup", "top_pct", "min_dollar_vol", "min_price"))
+    if not custom and not res["live"]:                           # 只有默认参数的收盘名单才留底，否则统计的不是同一套规则
+        hist, ledger = qh.record(qh.close_rows(res), os.path.join(a.out, qh.HISTORY)), os.path.join(a.out, qh.TRADES)
+        res["perf"] = qh.evaluate(hist, qh.load(ledger), data.bars, data.intraday, res["data_day"])
+        qh.save(ledger, res["perf"])
     stem = os.path.join(a.out, f"qulla_{res['data_day']}")
     md, js = to_markdown(res), to_json(res)
     with open(stem + ".md", "w") as f:

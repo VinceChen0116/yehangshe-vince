@@ -38,15 +38,19 @@ svg text{font:12px "Schibsted Grotesk",sans-serif;fill:var(--mut)}
 dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:0}dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
 .nt{margin:0;padding:0;list-style:none;font-size:14px}.nt li{padding:4px 0;border-top:1px solid var(--line)}
 a{color:inherit}.tip{font-size:13px;color:var(--mut);min-height:20px;font-variant-numeric:tabular-nums}
+.ctx{margin:16px 0 0;padding:0;list-style:none;max-width:90ch}.ctx li{padding:3px 0}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:4px;padding:4px 16px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:13px;font-weight:500;color:var(--mut)}tr:last-child td{border-bottom:0}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mut);margin:0 0 12px}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-inline-end:6px}
 footer{margin:36px 0 48px;color:var(--mut);font-size:15px;max-width:72ch}
 @media(max-width:480px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header><div class="in"><h1 id="ttl"></h1><p id="sub"></p><div class="figs" id="figs"></div></div></header>
 <div id="reg" class="reg"><div class="in" id="regt"></div></div>
-<main><nav id="nav" aria-label="形态筛选"></nav>
+<main><ul class="ctx" id="ctx"></ul><nav id="nav" aria-label="形态筛选"></nav>
 <p class="key" style="margin-top:12px"><span><i style="background:var(--m10)"></i>10 日线</span><span><i style="background:var(--m20)"></i>20 日线</span><span><i style="background:var(--m50)"></i>50 日线</span><span><i style="background:var(--acc)"></i>突破位 / 止损参考</span><span><i style="background:var(--line);height:10px"></i>平台区间</span></p>
 <div id="out"></div>
+<section id="perf" hidden><h2>名单后续表现</h2><p>从 2026-12-28 的名单起记录。按原文打法量：升破突破位（EP 是开盘 5 分钟高点）进，止损当日低点，收盘跌破 10 日线走。没算分批止盈、手续费和滑点。</p></section>
 <footer><p id="exc" hidden></p><p id="nod" hidden></p>分数只用于同一形态内排序，不是胜率。页面只用日线：进场要看当天开盘区间高点，止损放当日低点，且不宽于 1×ADR。EP 的催化剂需要自己核实。</footer></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>{
@@ -91,7 +95,7 @@ function draw(svg,x,tip){const W=svg.clientWidth,H=250;if(!W)return;svg.replaceC
 const jobs=new Map(),ro=new ResizeObserver(es=>es.forEach(e=>jobs.get(e.target)?.()));
 function card(x){const svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',x.code+' 日 K 线');const tip=el('div',{class:'tip'});jobs.set(svg,()=>draw(svg,x,tip));ro.observe(svg);
  const notes=[...x.notes.map(t=>el('li',{},t))];if(x.setup==='ep'){const li=el('li',{},'催化剂：'+(x.catalyst||''));if(x.news&&/^https:/.test(x.news.url))li.append(x.catalyst?'；':'',el('a',{href:x.news.url,target:'_blank',rel:'noopener'},x.news.title));else if(!x.catalyst)li.append('未查到');notes.unshift(li)}
- if(x.also.length)notes.push(el('li',{},'同时符合：'+x.also.map(s=>SN[s]).join('、')));if(x.next_earnings)notes.push(el('li',{},'下次财报约 '+x.next_earnings+'（按去年同期推算）'));
+ if(x.also.length)notes.push(el('li',{},'同时符合：'+x.also.map(s=>SN[s]).join('、')));if(x.rs!=null)notes.push(el('li',{},`QQQ 回撤 ${pc(-D.pullback.chg)} 的那段时间，它${x.rs<0?'跌 ':'涨 '}${pc(Math.abs(x.rs))}`));if(x.next_earnings)notes.push(el('li',{},'下次财报约 '+x.next_earnings+'（按去年同期推算）'));
  return el('article',{},el('div',{class:'top'},el('h3',{},x.code,el('small',{},[x.name,x.industry].filter(Boolean).join(' · '))),el('div',{class:'st'},...(x.setup==='track'?[el('b',{},x.label)]:[el('b',{},ST[x.status]),Math.round(x.score)+' 分']))),svg,tip,
  el('dl',{},...stats(x).map(([a,b])=>el('div',{},el('dt',{},a),el('dd',{},b)))),notes.length?el('ul',{class:'nt'},...notes):null)}
 function show(k){try{localStorage.qs=k}catch{}for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.k===k);ro.disconnect();jobs.clear();
@@ -102,6 +106,9 @@ $('sub').textContent=`数据截止 ${day(D.data_day)}${D.live?'（盘中，当�
 if(D.excluded.length){$('exc').hidden=false;$('exc').textContent='形态符合但正在被收购，已剔除：'+D.excluded.map(x=>`${x.code.replace('US.','')}（${x.why}）`).join('；')+'。'}
 if(D.no_data.length){$('nod').hidden=false;$('nod').textContent=`${D.no_data.length} 只初筛股票没有当天日线，没有检测：`+D.no_data.map(c=>c.replace('US.','')).join('、')+'。'}
 $('figs').append(...[[g('br')+g('bt'),'突破'],[g('ep'),'EP 跳空'],[g('ps')+g('pl'),'抛物线'],[g('bb'),'还在构筑']].map(([a,b])=>el('div',{},el('b',{},String(a)),el('span',{},b))));
+$('ctx').append(...(D.context||[]).map(t=>el('li',{},t+'。')));
+if(D.perf){const T=D.perf.rows,row=(t,a)=>el('tr',{},...a.map(v=>el(t,{},v)));$('perf').hidden=false;$('perf').append(el('ul',{class:'ctx',style:'margin:0 0 14px'},...D.perf.lines.map(t=>el('li',{},t))));
+ if(T.length)$('perf').append(el('div',{class:'scroll'},el('table',{},el('thead',{},row('th',['代码','形态','进场日','进场价','止损','现价 / 离场价','涨跌','R','状态'])),el('tbody',{},...T.map(t=>row('td',[t.code.slice(3),t.kind==='ep'?'盘前 EP':'突破',day(t.trade_day).slice(5),px(t.entry),px(t.stop),px(t.last),pc(t.pct,1,1),(t.r>0?'+':'')+t.r.toFixed(2),t.why||'还拿着']))))))}
 $('reg').classList.toggle('ok',D.regime_state==='ok');$('regt').textContent=D.regime_text;
 $('nav').append(...[['all','全部'],...G.filter(g=>g[0]!=='wl'||cnt(g))].map(a=>{const b=el('button',{type:'button'},a[0]==='all'?a[1]:`${a[1]} ${cnt(a)}`);b.dataset.k=a[0];b.onclick=()=>show(a[0]);return b}));
 let k0='all';try{k0=localStorage.qs||k0}catch{}show(k0==='all'||G.some(a=>a[0]===k0)?k0:'all');
