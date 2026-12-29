@@ -3,7 +3,7 @@ qulla_scan.py —— Qullamaggie 三种形态的美股选股引擎（只选股�
 ==============================================================================================
 流程（形态规则和每个数字的出处见 qulla_setups.py，说明见 docs/QULLA_SCREENER.md）：
   1. 全市场：Moomoo 筛选器一次拉回所有够流动性的美股（价格、市值、1–126 日涨跌、成交额、盈利 / 营收增速）
-  2. 初筛：突破 = 1 / 3 / 6 个月涨幅各取前 2%（原文 "the 1 or 2% of stocks that are up the most"）；
+  2. 初筛：突破 = 1 / 3 / 6 个月涨幅各取前 6%（原文前 1–2%，他直播里的扫描约前 5–10%）；
            EP = 最近几天涨过；抛物线 = 短期暴涨 / 暴跌
   3. 拉候选的日线，逐个过形态检测
   4. 入选的再查财报日、当天新闻、行业；附上 QQQ 回撤时的相对强弱、板块扎堆（只提示，不参与筛选）
@@ -11,7 +11,7 @@ qulla_scan.py —— Qullamaggie 三种形态的美股选股引擎（只选股�
   6. 名单留底，并量前几天名单的后续表现（qulla_history.py）
 
 用法：
-  python3 qulla_scan.py                         # 三种形态全扫（首次约 5 分钟：Moomoo 日线接口每分钟 30 次；当天重跑走缓存）
+  python3 qulla_scan.py                         # 三种形态全扫（首次约 15 分钟：Moomoo 日线接口每分钟 30 次；当天重跑走缓存）
   python3 qulla_scan.py --setup breakout        # 只找突破；可选 breakout / ep / parabolic，逗号分隔
   python3 qulla_scan.py --tickers NVDA,PLTR     # 查指定股票：符合哪种形态，不符合卡在哪一条
   python3 qulla_scan.py --premarket             # 盘前找 EP：盘前跳空 ≥10% + 新闻，写 reports/qulla_pre_<日期>.md 并留底
@@ -47,7 +47,7 @@ SCREEN = "/api/v1.0/quote/stock-screen"
 
 MIN_PRICE = 3.0             # [自定] 太低价的不看
 MIN_DOLLAR_VOL = 10e6       # [自定] 20 日日均成交额；他只说过 "too thin" 指的是成交额，没给数字
-TOP_PCT = 0.02              # [原文] 1 / 3 / 6 个月涨幅最大的 1–2%
+TOP_PCT = 0.06              # [用户 2026-12-29 定] 1 / 3 / 6 个月涨幅最大的 6%；原文 1–2%，他直播里的扫描约 5–10%。之前是 0.02
 RANK_DAYS = (21, 63, 126)   # 1 / 3 / 6 个月（交易日）
 CHG_DAYS = (1, 2, 3, 4, 5, 10, 15, 21, 63, 126)
 SETUPS = ("breakout", "ep", "parabolic")
@@ -369,7 +369,7 @@ def theme(industry: str) -> str:
 
 
 def crowding(picks: list[dict], leader_ind: dict[str, str]) -> dict:
-    """突破类名单里扎堆的板块，和涨幅榜（前 2%）里最多的板块。涨幅榜只是数个数，没按板块大小折算。"""
+    """突破类名单里扎堆的板块，和涨幅榜（前 TOP_PCT）里最多的板块。涨幅榜只是数个数，没按板块大小折算。"""
     by = collections.defaultdict(list)
     for x in picks:
         if x["hit"].setup == "breakout" and x.get("theme"):
@@ -652,6 +652,11 @@ def price(x: float) -> str:
     return f"{x:,.2f}" if abs(x) < 1000 else f"{x:,.0f}"
 
 
+def rank_text(x: dict) -> str:
+    """三个窗口里最好的涨幅排名（百分位，越小越强）。"""
+    return f"前 {max(min(x['leader'].values()), 0.1):.1f}%" if x["leader"] else "—"
+
+
 def regime_text(regime: dict) -> tuple[str, str]:
     """(ok / mixed / bad, 说明)。SPY、QQQ 都满足才算支持做多。"""
     oks = [r["ok"] for r in regime.values()]
@@ -675,7 +680,7 @@ def context_lines(res: dict) -> list[str]:
         out.append("板块扎堆：突破类 {} 只里，{}。同时买几只等于重仓一个板块".format(
             c["n"], "；".join(f"{t} {len(v)} 只（{'、'.join(v)}）" for t, v in c["crowded"])))
     if c["leaders"]:
-        out.append(f"涨幅前 2% 的 {c['n_leaders']} 只里最多的板块：" + "、".join(f"{t} {n}" for t, n in c["leaders"]))
+        out.append(f"1 / 3 / 6 个月涨幅进前 {res['params']['top_pct'] * 100:g}% 的 {c['n_leaders']} 只里最多的板块：" + "、".join(f"{t} {n}" for t, n in c["leaders"]))
     return out
 
 
@@ -735,16 +740,16 @@ def to_markdown(res: dict) -> str:
             L += ["没有符合条件的。", ""]
             continue
         if status == "triggered":
-            L += ["| 代码 | 分 | 突破日 | 现价 | 突破位 | 高出 | 止损参考（突破日低点） | 止损宽 / ADR | 平台 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            L += ["| 代码 | 分 | 排名 | 突破日 | 现价 | 突破位 | 高出 | 止损参考（突破日低点） | 止损宽 / ADR | 平台 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for x in xs:
                 m = x["hit"].metrics
-                L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {m['trigger_date']} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['close'] / m['pivot'] - 1, 1)} | "
+                L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {rank_text(x)} | {m['trigger_date']} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['close'] / m['pivot'] - 1, 1)} | "
                          f"{price(m['stop'])} | {pct(m['stop_width'], 1)} / {pct(m['adr'], 1)} | {m['base_len']} 天 | {pct(x['rs'], 0, True)} | {x['industry']} | {x['next_earnings'] or '未知'} | {'；'.join(x['hit'].notes)} |")
         elif setup == "breakout":
-            L += ["| 代码 | 分 | 现价 | 突破位 | 距离 | ADR | 之前涨幅 | 平台 | 深度→收窄 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            L += ["| 代码 | 分 | 排名 | 现价 | 突破位 | 距离 | ADR | 之前涨幅 | 平台 | 深度→收窄 | QQQ 回撤时 | 行业 | 下次财报约 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for x in xs:
                 m = x["hit"].metrics
-                L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['pivot'] / m['close'] - 1, 1, True)} | "
+                L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {rank_text(x)} | {price(m['close'])} | {price(m['pivot'])} | {pct(m['pivot'] / m['close'] - 1, 1, True)} | "
                          f"{pct(m['adr'], 1)} | {pct(m['move'])} | {m['base_len']} 天 | {pct(m['depth'])}→{pct(m['tight'])} | {pct(x['rs'], 0, True)} | {x['industry']} | {x['next_earnings'] or '未知'} | {'；'.join(x['hit'].notes)} |")
         elif setup == "ep":
             L += ["| 代码 | 分 | 日期 | 跳空 | 量比 | 现价 | 止损参考 | 前 3 个月 | 净利 / 营收增速 | 催化剂 | 备注 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -821,7 +826,7 @@ def explain(data: Data, tickers: list[str]) -> None:
             print("  没有日线")
             continue
         rk = leaders.get(code)
-        print("  涨幅排名：" + ("、".join(f"{d} 日前 {v:.1f}%" for d, v in rk.items()) if rk else "1 / 3 / 6 个月都没进前 2%（突破不会入选）"))
+        print("  涨幅排名：" + ("、".join(f"{d} 日前 {v:.1f}%" for d, v in rk.items()) if rk else f"1 / 3 / 6 个月都没进前 {TOP_PCT * 100:g}%（突破不会入选）"))
         hits, why = detect(b, row or {}, SETUPS)
         for h in hits:
             print(f"  ✔ {NAME_CN[h.setup]} · {STATUS_CN[h.status]}（{h.score:.0f} 分）{'；'.join(h.notes)}")
@@ -835,7 +840,7 @@ def main(argv=None) -> int:
     ap.add_argument("--setup", default=",".join(SETUPS), help="breakout,ep,parabolic 任选")
     ap.add_argument("--tickers", help="只查这些股票，说明符合 / 不符合的原因")
     ap.add_argument("--premarket", action="store_true", help="盘前 EP 候选")
-    ap.add_argument("--top-pct", type=float, default=TOP_PCT * 100, help="涨幅排名取前百分之几（原文 1–2）")
+    ap.add_argument("--top-pct", type=float, default=TOP_PCT * 100, help="涨幅排名取前百分之几（原文 1–2，现用 6）")
     ap.add_argument("--min-dollar-vol", type=float, default=MIN_DOLLAR_VOL / 1e6, help="日均成交额下限，百万美元")
     ap.add_argument("--min-price", type=float, default=MIN_PRICE)
     ap.add_argument("--intraday", action="store_true", help="允许盘中全市场扫描（会和实盘抢 cur-kline 每分钟 30 次的额度）")

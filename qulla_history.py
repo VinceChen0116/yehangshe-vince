@@ -18,6 +18,7 @@ import os
 from qulla_setups import Bar, sma
 
 HISTORY, TRADES = "qulla_history.jsonl", "qulla_trades.jsonl"      # 都在 reports/ 下，入库
+RANK_SPLIT = 2.0                # [用户 2026-12-29 定] 初筛从涨幅前 2% 放宽到前 6%，两段分开统计；没记排名的是放宽前的名单
 MIN_SAMPLE = 30                 # [自定] 了结不到这么多笔就写明"还不能下结论"
 RESULT_CN = {"no_trigger": "没突破", "small_gap": "开盘跳空不到 10%", "wide": "止损太宽，不做", "held": "已在跟踪中",
              "no_data": "行情没拿到", "trade": "进场"}
@@ -53,6 +54,7 @@ def close_rows(res: dict) -> list[dict]:
         h, m = x["hit"], x["hit"].metrics
         out.append({"day": res["data_day"], "src": "close", "code": x["code"], "setup": h.setup, "status": h.status, "score": h.score,
                     "ref_day": res["data_day"], "ref_close": x["bars"][-1].c, "adr": m.get("adr"), "level": m.get("pivot"),
+                    "rank": round(min(x["leader"].values()), 2) if x.get("leader") else None,
                     "rs": x.get("rs"), "theme": x.get("theme", ""), "chg1": x.get("chg1"), "next_earnings": x.get("next_earnings"),
                     "regime": {s: r["ok"] for s, r in res["regime"].items()}})
     return out
@@ -126,7 +128,7 @@ def evaluate(history: list[dict], trades: list[dict], daily, intraday, data_day:
             continue
         day, b = bars[i].date, bars[i]
         base = {"kind": kind, "code": r["code"], "day": r["day"], "trade_day": day, "adr": r["adr"], "level": r["level"],
-                "rs": r.get("rs"), "theme": r.get("theme", ""), "regime": r.get("regime")}
+                "rank": r.get("rank"), "rs": r.get("rs"), "theme": r.get("theme", ""), "regime": r.get("regime")}
         if any(p["code"] == r["code"] and p["result"] == "trade" and p["trade_day"] <= day <= (p["exit_day"] or data_day) for p in out):
             out.append({**base, "result": "held"})
             continue
@@ -169,6 +171,17 @@ def summary(trades: list[dict]) -> dict[str, dict]:
 
 
 def summary_text(trades: list[dict]) -> list[str]:
+    """总计；突破再按涨幅排名分两段，用来看放宽到前 6% 之后多出来的那些值不值得留。"""
+    out = _lines(trades)
+    bo = [t for t in trades if t["kind"] == "breakout"]
+    wide = [t for t in bo if (t.get("rank") or 0) > RANK_SPLIT]
+    if wide:
+        for name, ts in ((f"前 {RANK_SPLIT:g}%", [t for t in bo if t not in wide]), (f"{RANK_SPLIT:g}% 以外", wide)):
+            out += [x.replace(KIND_CN["breakout"], f"其中涨幅排名{name}", 1) for x in _lines(ts)]
+    return out
+
+
+def _lines(trades: list[dict]) -> list[str]:
     out = []
     for kind, s in summary(trades).items():
         part = [f"{s['listed']} 次", f"进场 {s['entered']}"]

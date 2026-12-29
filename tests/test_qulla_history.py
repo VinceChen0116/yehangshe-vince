@@ -217,6 +217,22 @@ class Hints(unittest.TestCase):
             self.assertTrue(any(want in x for x in scan.perf_lines(perf, 20270121)), scan.perf_lines(perf, 20270121))
         self.assertIn("| A | 突破 | 20270121 | 102.00 | 100.00 | 104.50 | +2.5% | +1.25 | 还拿着 |", scan.perf_md(trades, 20270121))
 
+    def test_rank_split_in_summary(self):
+        """放宽到前 6% 之后，前 2% 和 2% 以外要分开统计；没记排名的旧名单算前 2%。"""
+        bars = flat() + [bar(21, 100.5, 105, 100, 104.5)]
+        old, top, wide = ready(), {**ready(code="US.B"), "rank": 1.2}, {**ready(code="US.C"), "rank": 4.8}
+        self.assertEqual(len(qh.summary_text(run([old, top], bars, data_day=20270121)[0])), 1)      # 没有 2% 以外的就不拆
+        trades, _ = run([old, top, wide], bars, data_day=20270121)
+        self.assertEqual([t["rank"] for t in trades], [None, 1.2, 4.8])
+        txt = qh.summary_text(trades)
+        self.assertEqual([x.split("，")[0] for x in txt], ["突破：上名单 3 次", "其中涨幅排名前 2%：上名单 2 次", "其中涨幅排名2% 以外：上名单 1 次"])
+
+    def test_rank_text(self):
+        self.assertEqual(scan.rank_text({"leader": {21: 7.0, 63: 4.84, 126: 5.1}}), "前 4.8%")
+        self.assertEqual(scan.rank_text({"leader": {21: 0.04}}), "前 0.1%")
+        self.assertEqual(scan.rank_text({"leader": {}}), "—")
+        self.assertEqual(scan.TOP_PCT, 0.06)
+
     def test_empty_premarket_still_leaves_a_trace(self):
         rows = scan.premarket_history([], 20270121)
         self.assertEqual((len(rows), rows[0]["worth"]), (1, False))

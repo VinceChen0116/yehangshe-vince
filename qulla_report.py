@@ -66,7 +66,7 @@ const G=[['bt','已突破',x=>x.setup==='breakout'&&x.status==='triggered','最�
 ['ps','抛物线做空',x=>x.setup==='parabolic_short','短期涨幅极大且连涨 3 天以上。等走弱信号，不要抢跑。'],
 ['pl','抛物线反弹',x=>x.setup==='parabolic_long','抛物线见顶后几天内跌掉一半以上。'],
 ['bb','还在构筑',x=>x.setup==='breakout'&&x.status==='building','平台不够 2 周，或离突破位还远。先放观察。'],
-['wl','我的跟踪',x=>x.setup==='track','你指定的股票，不管有没有进涨幅前 2%。虚线是近 42 天高点。']];
+['wl','我的跟踪',x=>x.setup==='track','你指定的股票，不管涨幅排名够不够。虚线是近 42 天高点。']];
 const A=[...D.picks,...(D.watch||[]).filter(x=>x.metrics)];
 const lead=x=>Object.entries(x.leader).map(([d,v])=>({21:'1 个月',63:'3 个月',126:'6 个月'})[d]+'涨幅前 '+Math.max(v,.1).toFixed(1)+'%').join('、');
 function stats(x){const m=x.metrics;
