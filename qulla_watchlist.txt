@@ -1,0 +1,13 @@
+# 每日跟踪名单：qulla_scan.py 每次全市场扫描都会单独列出这些股票的状态，不管有没有进前 2%。
+# 一行一个代码，# 后面是备注。增删直接改这个文件。
+NTSK
+APP
+LSCC
+PANW
+SAIL
+S
+RBLX
+SHOP
+FROG
+BB
+QNT

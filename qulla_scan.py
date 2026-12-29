@@ -40,6 +40,7 @@ from qulla_setups import Bar, Hit
 log = logging.getLogger("qulla")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_DIR = os.path.join(ROOT, "yhs_data", "qulla_cache")
+WATCHLIST = os.path.join(ROOT, "qulla_watchlist.txt")
 SCREEN = "/api/v1.0/quote/stock-screen"
 
 MIN_PRICE = 3.0             # [自定] 太低价的不看
@@ -294,7 +295,63 @@ def detect(bars: list[Bar], row: dict, setups) -> tuple[list[Hit], dict[str, str
 
 
 # ------------------------------------------------------------------------------------------- 主流程
-def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT) -> dict:
+def load_watchlist(path: str = WATCHLIST) -> list[str]:
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        codes = [ln.split("#", 1)[0].strip().upper() for ln in f]
+    return list(dict.fromkeys(f"US.{c}" for c in codes if c))
+
+
+def state_of(bars: list[Bar], row: dict) -> tuple[str, list[Hit]]:
+    """一句话状态：符合哪种形态；都不符合就写突破卡在哪一条。"""
+    hits, why = detect(bars, row, SETUPS)
+    if hits:
+        return "、".join(f"{NAME_CN[h.setup]}·{STATUS_CN[h.status]}" for h in hits), hits
+    return f"未成形：{why['breakout']}", []
+
+
+def track(codes: list[str], by: dict, leaders: dict, bars: dict, data_day: int) -> list[dict]:
+    """跟踪名单。昨天的状态用去掉最后一根日线重算，不依赖上一份报告；高点 = 最近 42 根（平台最长窗口）的最高价；
+    低点：有平台的用平台低点，没有的用高点之后的最低价。"""
+    out = []
+    for code in codes:
+        b, row = bars.get(code) or [], by.get(code) or {}
+        x = {"code": code, "name": row.get("name", ""), "row": row, "bars": b, "leader": leaders.get(code, {}), "hits": [], "notes": []}
+        out.append(x)
+        if len(b) < 2 or b[-1].date != data_day:
+            x["state"], x["bars"], x["metrics"] = "没有当天日线，没检测", [], None
+            continue
+        x["state"], x["hits"] = state_of(b, row)
+        prev = state_of(b[:-1], row)[0]
+        x["prev"] = prev if prev != x["state"] else None
+        win = b[-(qs.P.bo_base_max + 1):]
+        top = max(range(len(win)), key=lambda i: win[i].h)
+        c, closes = b[-1].c, [y.c for y in b]
+        v20 = sum(y.v for y in b[-21:-1]) / len(b[-21:-1])
+        base_low = next((h.metrics.get("base_low") for h in x["hits"] if h.setup == "breakout"), None)
+        x["metrics"] = {"close": c, "chg1": c / b[-2].c - 1, "high": win[top].h, "high_date": win[top].date,
+                        "days": len(win) - 1 - top, "low": base_low or min((y.l for y in win[top + 1:]), default=None),
+                        "dist": win[top].h / c - 1, "adr": qs.adr(b), "rvol": b[-1].v / v20 if v20 else None,
+                        "sma10": qs.sma(closes, 10), "sma20": qs.sma(closes, 20)}
+    return out
+
+
+def track_notes(data: Data, watch: list[dict], picks: list[dict]) -> None:
+    """跟踪名单里符合形态的，补上并购 / 财报 / 催化剂备注；已经在主名单里查过的直接用。"""
+    done = {(x["code"], x["hit"].setup): x for x in picks}
+    items = [(w, done.get((w["code"], h.setup)) or {"code": w["code"], "name": w["name"], "row": w["row"], "hit": h,
+                                                     "bars": w["bars"], "leader": w["leader"]}) for w in watch for h in w["hits"]]
+    enrich(data, [x for _, x in items if "industry" not in x])
+    for w, x in items:
+        if x.get("deal") and x["deal"][0] == "target":
+            w["state"] = "正在被收购，不看形态"
+            w["notes"] = [x["deal"][1]]
+            continue
+        w["notes"] += [n for n in x["hit"].notes if n not in w["notes"]]
+
+
+def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] = ()) -> dict:
     index = {s: data.bars(f"US.{s}") for s in ("SPY", "QQQ")}
     regime = {s: qs.market_regime(b) for s, b in index.items()}
     data_day = index["SPY"][-1].date
@@ -303,7 +360,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT) -> dict:
     leaders = rank_leaders(univ, top_pct)
     want = pick(univ, setups, top_pct)
     log.info("全市场 %d 只，初筛 %d 只，开始拉日线", len(univ), len(want))
-    bars = data.bars_many(sorted(want))
+    bars = data.bars_many(sorted(set(want) | set(watch)))
     picks, reasons, no_data = [], collections.Counter(), []
     for code, which in want.items():
         b = bars.get(code) or []
@@ -317,6 +374,8 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT) -> dict:
         if "breakout" in why:
             reasons[why["breakout"]] += 1
     enrich(data, picks)
+    watched = track(list(watch), by, leaders, bars, data_day)
+    track_notes(data, watched, picks)
     excluded = [{"code": x["code"], "name": x["name"], "setup": x["hit"].setup, "why": x["deal"][1]}
                 for x in picks if x.get("deal") and x["deal"][0] == "target"]
     gone = {x["code"] for x in excluded}
@@ -329,7 +388,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT) -> dict:
         x["also"] = [s for s in setups_of[x["code"]] if s != x["hit"].setup]
     return {"data_day": data_day, "live": data.live, "run_at": data.now.strftime("%Y-%m-%d %H:%M ET"), "regime": regime,
             "n_universe": len(univ), "n_leaders": len(leaders), "n_candidates": len(want), "no_data": no_data, "excluded": excluded,
-            "breakout_rejects": reasons.most_common(), "picks": picks, "setups": list(setups),
+            "breakout_rejects": reasons.most_common(), "picks": picks, "watch": watched, "setups": list(setups),
             "params": {"min_price": MIN_PRICE, "min_dollar_vol": MIN_DOLLAR_VOL, "top_pct": top_pct}}
 
 
@@ -485,6 +544,18 @@ def to_markdown(res: dict) -> str:
                 m = x["hit"].metrics
                 L.append(f"| {x['code'][3:]} | {x['hit'].score:.0f} | {pct(m['drop'])} | {m['days_since_top']} 天 | {price(m['close'])} | {price(m['low'])} | {'；'.join(x['hit'].notes)} |")
         L.append("")
+    if res["watch"]:
+        L += [f"## 我的跟踪（{len(res['watch'])}）", "", "| 代码 | 现价 | 当天 | 状态 | 近期高点 | 离高点 | 平台 / 高点后低点 | 离 10 / 20 日线 | 量比 | 备注 |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for w in res["watch"]:
+            m, note = w["metrics"], "；".join(([f"昨天：{w['prev']}"] if w.get("prev") else []) + w["notes"]).replace("|", "/")
+            if not m:
+                L.append(f"| {w['code'][3:]} | — | — | {w['state']} | — | — | — | — | — | {note} |")
+                continue
+            L.append(f"| {w['code'][3:]} | {price(m['close'])} | {pct(m['chg1'], 1, True)} | {w['state']} | {price(m['high'])}（{m['days']} 天前） | "
+                     f"{pct(m['dist'], 1, True)} | {price(m['low']) if m['low'] else '—'} | {pct(m['close'] / m['sma10'] - 1, 1, True)} / "
+                     f"{pct(m['close'] / m['sma20'] - 1, 1, True)} | {m['rvol']:.1f} | {note} |")
+        L.append("")
     if res["breakout_rejects"]:
         L += ["## 突破候选被淘汰的原因", ""] + [f"- {w}：{n}" for w, n in res["breakout_rejects"]] + [""]
     if res["excluded"]:
@@ -502,8 +573,12 @@ def to_json(res: dict, bars_keep: int = 130) -> dict:
                 "catalyst": x.get("catalyst", ""), "news": x.get("news"), "next_earnings": x.get("next_earnings"),
                 "chg": {d: x["row"].get(f"chg{d}") for d in RANK_DAYS},
                 "bars": [[b.date, *(round(v, 4) for v in b[1:5]), int(b.v)] for b in x["bars"][-(bars_keep + 50):]]}
+    def tracked(w):
+        return {"code": w["code"][3:], "name": w["name"], "setup": "track", "status": "track", "label": w["state"], "metrics": w["metrics"],
+                "notes": ([f"昨天：{w['prev']}"] if w.get("prev") else []) + w["notes"], "also": [], "leader": w["leader"],
+                "bars": [[b.date, *(round(v, 4) for v in b[1:5]), int(b.v)] for b in w["bars"][-(bars_keep + 50):]]}
     ok, txt = regime_text(res["regime"])
-    return {**{k: res[k] for k in ("data_day", "live", "run_at", "n_universe", "n_leaders", "n_candidates", "no_data", "excluded",
+    return {"watch": [tracked(w) for w in res["watch"]], **{k: res[k] for k in ("data_day", "live", "run_at", "n_universe", "n_leaders", "n_candidates", "no_data", "excluded",
                                    "breakout_rejects", "params", "setups")},
             "regime": res["regime"], "regime_state": ok, "regime_text": f"大盘{REGIME_CN[ok]}。{txt}。", "picks": [one(x) for x in res["picks"]]}
 
@@ -560,14 +635,15 @@ def main(argv=None) -> int:
         print("现在是盘中：全市场扫描会占满 Moomoo cur-kline 每分钟 30 次的限额，影响实盘 Flow Pulse 取 SPX K 线。\n"
               "收盘 15 分钟后再跑；确定实盘没在跑，可以加 --intraday。")
         return 2
-    res = scan(data, setups, a.top_pct / 100)
+    res = scan(data, setups, a.top_pct / 100, load_watchlist())
     os.makedirs(a.out, exist_ok=True)
     stem = os.path.join(a.out, f"qulla_{res['data_day']}")
     md, js = to_markdown(res), to_json(res)
     with open(stem + ".md", "w") as f:
         f.write(md)
     with open(stem + ".json", "w") as f:
-        json.dump({**js, "picks": [{k: v for k, v in p.items() if k != "bars"} for p in js["picks"]]}, f, ensure_ascii=False, indent=1)
+        json.dump({**js, "picks": [{k: v for k, v in p.items() if k != "bars"} for p in js["picks"]],
+                   "watch": [{k: v for k, v in w.items() if k != "bars"} for w in js["watch"]]}, f, ensure_ascii=False, indent=1)
     from qulla_report import render
     with open(stem + ".html", "w") as f:
         f.write(render(js))

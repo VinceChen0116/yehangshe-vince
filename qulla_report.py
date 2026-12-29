@@ -61,9 +61,12 @@ const G=[['bt','已突破',x=>x.setup==='breakout'&&x.status==='triggered','最�
 ['ep','EP 跳空',x=>x.setup==='ep','跳空 10% 以上、成交量至少 3 倍日均，之后没有收盘跌破当天低点。'],
 ['ps','抛物线做空',x=>x.setup==='parabolic_short','短期涨幅极大且连涨 3 天以上。等走弱信号，不要抢跑。'],
 ['pl','抛物线反弹',x=>x.setup==='parabolic_long','抛物线见顶后几天内跌掉一半以上。'],
-['bb','还在构筑',x=>x.setup==='breakout'&&x.status==='building','平台不够 2 周，或离突破位还远。先放观察。']];
+['bb','还在构筑',x=>x.setup==='breakout'&&x.status==='building','平台不够 2 周，或离突破位还远。先放观察。'],
+['wl','我的跟踪',x=>x.setup==='track','你指定的股票，不管有没有进涨幅前 2%。虚线是近 42 天高点。']];
+const A=[...D.picks,...(D.watch||[]).filter(x=>x.metrics)];
 const lead=x=>Object.entries(x.leader).map(([d,v])=>({21:'1 个月',63:'3 个月',126:'6 个月'})[d]+'涨幅前 '+Math.max(v,.1).toFixed(1)+'%').join('、');
 function stats(x){const m=x.metrics;
+ if(x.setup==='track')return[['现价',px(m.close)],['当天',pc(m.chg1,1,1)],['近期高点',px(m.high)],['离高点',pc(m.dist,1)],['高点后',m.days+' 天'],['回调低点',px(m.low)],['离 10 日线',pc(m.close/m.sma10-1,1,1)],['离 20 日线',pc(m.close/m.sma20-1,1,1)]];
  if(x.setup==='breakout')return[['现价',px(m.close)],['突破位',px(m.pivot)],[x.status==='triggered'?'高出突破位':'离突破位',pc(Math.abs(m.pivot/m.close-1),1)],['ADR',pc(m.adr,1)],['之前涨幅',pc(m.move)],['平台',m.base_len+' 天'],['回调深度',pc(m.depth)],[x.status==='triggered'?'止损宽度':'近 10 天振幅',pc(x.status==='triggered'?m.stop_width:m.tight,1)]];
  if(x.setup==='ep')return[['跳空',pc(m.gap,1)],['量比',m.rvol.toFixed(1)+' 倍'],['跳空日',day(m.ep_date).slice(5)],['当天低点',px(m.stop)],['现价',px(m.close)],['之前 3 个月',pc(m.prior_3m,0,1)],['净利增速',pc(m.eps_growth,0,1)],['营收增速',pc(m.rev_growth,0,1)]];
  if(x.setup==='parabolic_short')return[['现价',px(m.close)],['15 日涨幅',pc(m.gain)],['连涨',m.streak+' 天'],['当日高点',px(m.stop)],['10 日线',px(m.sma10)],['到 10 日线',pc(m.target_10)],['到 20 日线',pc(m.target_20)],['市值',big(x.mktcap)]];
@@ -72,7 +75,7 @@ const NS='http://www.w3.org/2000/svg',S=(t,a,p)=>{const e=document.createElement
 function draw(svg,x,tip){const W=svg.clientWidth,H=250;if(!W)return;svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const all=x.bars,n=Math.min(all.length,W<420?90:120),off=all.length-n,B=all.slice(off),R=52,ph=190,vy=200,vh=32,w=(W-R)/n;
  const ma=k=>all.map((_,i)=>i<k-1?null:all.slice(i-k+1,i+1).reduce((s,b)=>s+b[4],0)/k).slice(off),M=[[ma(50),'--m50'],[ma(20),'--m20'],[ma(10),'--m10']];
- const m=x.metrics,lvl=x.setup==='breakout'?m.pivot:x.setup==='parabolic_long'?m.low:m.stop;
+ const m=x.metrics,lvl=x.setup==='track'?m.high:x.setup==='breakout'?m.pivot:x.setup==='parabolic_long'?m.low:m.stop;
  let lo=Math.min(...B.map(b=>b[3]),lvl),hi=Math.max(...B.map(b=>b[2]),lvl);const pad=(hi-lo)*.05;lo=Math.max(lo-pad,lo*.9);hi+=pad;const lg=hi/lo>2.5,f=lg?Math.log:v=>v;
  const y=v=>4+(f(hi)-f(v))/(f(hi)-f(lo))*(ph-4),X=i=>i*w+w/2,mv=Math.max(...B.map(b=>b[5]))||1;
  if(x.setup==='breakout'){const a=B.findIndex(b=>b[0]>=m.base_start);if(a>=0)S('rect',{x:a*w,y:y(m.base_top),width:(n-a)*w,height:y(m.base_low)-y(m.base_top),fill:'var(--base)'},svg)}
@@ -89,18 +92,18 @@ const jobs=new Map(),ro=new ResizeObserver(es=>es.forEach(e=>jobs.get(e.target)?
 function card(x){const svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',x.code+' 日 K 线');const tip=el('div',{class:'tip'});jobs.set(svg,()=>draw(svg,x,tip));ro.observe(svg);
  const notes=[...x.notes.map(t=>el('li',{},t))];if(x.setup==='ep'){const li=el('li',{},'催化剂：'+(x.catalyst||''));if(x.news&&/^https:/.test(x.news.url))li.append(x.catalyst?'；':'',el('a',{href:x.news.url,target:'_blank',rel:'noopener'},x.news.title));else if(!x.catalyst)li.append('未查到');notes.unshift(li)}
  if(x.also.length)notes.push(el('li',{},'同时符合：'+x.also.map(s=>SN[s]).join('、')));if(x.next_earnings)notes.push(el('li',{},'下次财报约 '+x.next_earnings+'（按去年同期推算）'));
- return el('article',{},el('div',{class:'top'},el('h3',{},x.code,el('small',{},[x.name,x.industry].filter(Boolean).join(' · '))),el('div',{class:'st'},el('b',{},ST[x.status]),Math.round(x.score)+' 分')),svg,tip,
+ return el('article',{},el('div',{class:'top'},el('h3',{},x.code,el('small',{},[x.name,x.industry].filter(Boolean).join(' · '))),el('div',{class:'st'},...(x.setup==='track'?[el('b',{},x.label)]:[el('b',{},ST[x.status]),Math.round(x.score)+' 分']))),svg,tip,
  el('dl',{},...stats(x).map(([a,b])=>el('div',{},el('dt',{},a),el('dd',{},b)))),notes.length?el('ul',{class:'nt'},...notes):null)}
 function show(k){try{localStorage.qs=k}catch{}for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.k===k);ro.disconnect();jobs.clear();
- $('out').replaceChildren(...G.filter(g=>k==='all'?g[0]!=='bb':g[0]===k).flatMap(([id,t,f,d])=>{const xs=D.picks.filter(f);return[el('h2',{},`${t}（${xs.length}）`),el('p',{},xs.length?d:d+' 今天没有符合条件的。'),el('div',{class:'grid'},...xs.map(card))]}))}
-const cnt=g=>D.picks.filter(g[2]).length,g=id=>cnt(G.find(a=>a[0]===id));
+ $('out').replaceChildren(...G.filter(g=>k==='all'?g[0]!=='bb'&&(g[0]!=='wl'||cnt(g)):g[0]===k).flatMap(([id,t,f,d])=>{const xs=A.filter(f);return[el('h2',{},`${t}（${xs.length}）`),el('p',{},xs.length?d:d+' 今天没有符合条件的。'),el('div',{class:'grid'},...xs.map(card))]}))}
+const cnt=g=>A.filter(g[2]).length,g=id=>cnt(G.find(a=>a[0]===id));
 $('ttl').textContent=`${g('br')} 只临近突破，${g('bt')} 只刚突破`;
 $('sub').textContent=`数据截止 ${day(D.data_day)}${D.live?'（盘中，当天日线未走完）':' 收盘'}。从 ${D.n_universe.toLocaleString('en-US')} 只美股里按 Qullamaggie 的三种形态筛出，${D.run_at} 运行。`;
 if(D.excluded.length){$('exc').hidden=false;$('exc').textContent='形态符合但正在被收购，已剔除：'+D.excluded.map(x=>`${x.code.replace('US.','')}（${x.why}）`).join('；')+'。'}
 if(D.no_data.length){$('nod').hidden=false;$('nod').textContent=`${D.no_data.length} 只初筛股票没有当天日线，没有检测：`+D.no_data.map(c=>c.replace('US.','')).join('、')+'。'}
 $('figs').append(...[[g('br')+g('bt'),'突破'],[g('ep'),'EP 跳空'],[g('ps')+g('pl'),'抛物线'],[g('bb'),'还在构筑']].map(([a,b])=>el('div',{},el('b',{},String(a)),el('span',{},b))));
 $('reg').classList.toggle('ok',D.regime_state==='ok');$('regt').textContent=D.regime_text;
-$('nav').append(...[['all','全部'],...G].map(a=>{const b=el('button',{type:'button'},a[0]==='all'?a[1]:`${a[1]} ${cnt(a)}`);b.dataset.k=a[0];b.onclick=()=>show(a[0]);return b}));
+$('nav').append(...[['all','全部'],...G.filter(g=>g[0]!=='wl'||cnt(g))].map(a=>{const b=el('button',{type:'button'},a[0]==='all'?a[1]:`${a[1]} ${cnt(a)}`);b.dataset.k=a[0];b.onclick=()=>show(a[0]);return b}));
 let k0='all';try{k0=localStorage.qs||k0}catch{}show(k0==='all'||G.some(a=>a[0]===k0)?k0:'all');
 }</script></body></html>
 """

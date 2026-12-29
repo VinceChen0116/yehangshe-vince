@@ -191,6 +191,22 @@ class ScanPlumbing(unittest.TestCase):
             scan.time.sleep = old
         self.assertEqual(d.c.calls, 3)
 
+    def test_watchlist_file(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+            f.write("# 说明\nNTSK\n s  # 备注\n\nNTSK\n")
+            f.flush()
+            self.assertEqual(scan.load_watchlist(f.name), ["US.NTSK", "US.S"])
+        self.assertEqual(scan.load_watchlist("/nonexistent"), [])
+
+    def test_track_reports_state_change(self):
+        ready, fired = upto("AXON", 20040108), upto("AXON", 20040109)
+        day = fired[-1].date
+        w, stale = scan.track(["US.AXON", "US.OLD"], {"US.AXON": {"name": "Axon"}}, {}, {"US.AXON": fired, "US.OLD": ready}, day)
+        self.assertEqual((w["state"], w["prev"]), ("突破·已突破", "突破·临近触发"))
+        self.assertAlmostEqual(w["metrics"]["dist"], w["metrics"]["high"] / fired[-1].c - 1)
+        self.assertIsNone(stale["metrics"])                       # 没有当天日线的不能拿旧数据当今天
+        self.assertIn("没检测", stale["state"])
+
     def test_premarket_when(self):
         self.assertEqual(scan.premarket_when(et_datetime(dt.date(2026, 12, 28), "08:30")), "12-28 08:30 ET")
         for d, hm, old in ((28, "22:35", "12-28"), (29, "03:00", "12-28"), (27, "12:00", "12-24")):   # 盘后、凌晨、周日
