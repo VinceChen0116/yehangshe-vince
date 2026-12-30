@@ -48,7 +48,8 @@ td.up{color:#4fd08a}td.down{color:#ff7b7b}td.warn{color:#ffb84d}td.dim{color:#a5
 SHOT = """
 const {chromium}=require('playwright');const [,, ...f]=process.argv;(async()=>{const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:560,height:400},deviceScaleFactor:2});
-for(let i=0;i<f.length;i+=2){await p.goto('file://'+f[i]);await p.evaluate(()=>document.fonts.ready);await p.locator('#t').screenshot({path:f[i+1]});}
+for(let i=0;i<f.length;i+=2){await p.goto('file://'+f[i]);await p.evaluate(async()=>{await document.fonts.ready;
+const t=document.querySelector('#t'),w=t.querySelector('table').offsetWidth+20;if(w>550)t.style.width=w+'px';});await p.locator('#t').screenshot({path:f[i+1]});}
 await b.close();})().catch(e=>{console.error(String(e));process.exit(1)});
 """
 

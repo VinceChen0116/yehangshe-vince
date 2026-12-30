@@ -106,6 +106,40 @@ class MessageTest(unittest.TestCase):
         self.assertEqual(tables, [])
 
 
+def lead(code="US.L", level=100.0, theme="软件", why="回调太深", rank=1.0, **kw) -> dict:
+    return {"day": 20261229, "code": code, "adr": 0.05, "prev_high": 99.5, "ref_close": 98.0, "level": level, "vol20": 1_000_000,
+            "rank": rank, "theme": theme, "why": why, **kw}
+
+
+class MarketTest(unittest.TestCase):
+    def go(self, leaders, quotes, alerted=(), listed=()):
+        return qa.market(leaders, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}", set(listed))
+
+    def test_hits_need_scan_conditions_and_new_high_and_not_listed(self):
+        rows = [lead("US.OK", rank=2), lead("US.LOW", level=103), lead("US.FAR"), lead("US.THIN"), lead("US.IN", why=""), lead("US.OLD"), lead("US.TOP", theme="广播", rank=0.5)]
+        qs_ = [quote("US.OK"), quote("US.LOW"), quote("US.FAR", last=106), quote("US.THIN", vol=9e4), quote("US.IN"), quote("US.OLD", data_date="2026-12-29"), quote("US.TOP")]
+        m = self.go(rows, qs_, listed=["US.IN"])
+        self.assertEqual([x["code"] for x in m["hits"]], ["US.TOP", "US.OK"])
+        self.assertEqual(m["crowd"], [("软件", ["OK", "LOW", "IN"])])            # 扎堆不看新高，也算名单里的
+        self.assertEqual((m["n"], m["missing"]), (7, 1))
+
+    def test_seen_ones_go_last_and_say_when(self):
+        rows = [lead("US.A", rank=0.1), lead("US.B", rank=3, theme="网络安全概念")]
+        m = self.go(rows, [quote("US.A"), quote("US.B")], [{"code": "US.A", "kind": "market", "time": "09:51"}, {"code": "US.A", "kind": "market", "time": "10:36"}])
+        t, = qa.market_table(m)
+        self.assertEqual([(r[0], r[-2][0], r[-1]) for r in t["groups"][0]["rows"]], [("B", "网络安全", ("回调太深", "")), ("A", "软件", ("09:51 报过，回调太深", "dim"))])
+        self.assertTrue(all(len(r) == len(t["columns"]) for r in t["groups"][0]["rows"]))
+
+    def test_too_many_rows_are_named_not_dropped(self):
+        n = qa.MARKET_ROWS + 3
+        rows = [lead(f"US.X{i}", rank=i, theme="") for i in range(n)]
+        g, = qa.market_table(self.go(rows, [quote(r["code"]) for r in rows]))[0]["groups"]
+        self.assertEqual((g["name"], len(g["rows"]), g["rows"][-1]), (f"创近 42 天新高（{n}）", qa.MARKET_ROWS + 1, f"另外：X{n - 3}、X{n - 2}、X{n - 1}"))
+
+    def test_nothing(self):
+        self.assertEqual(qa.market_table(self.go([lead()], [quote("US.L", last=99)])), [])
+
+
 class RunTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -130,6 +164,26 @@ class RunTest(unittest.TestCase):
             self.assertIn(want, self.sent[-1])
             self.assertIn("没有新触发的", self.sent[-1])
         self.assertEqual(len(self.log()), 1)
+
+    def test_market_table_recorded_once(self):
+        qh.save(os.path.join(self.dir.name, qa.LEADERS), [lead(), lead("US.A", why="")])
+        for now, new in ((NOW, "新出现 1 只"), (et_datetime(DAY, "10:36"), "新出现 0 只")):
+            c = Client(quote(now=now), quote("US.L", now=now), now=now)
+            self.assertEqual(self.go(c, now)[0], 0)
+            self.assertEqual(c.calls[0][1]["code_list"], ["US.QQQ", "US.SPY", "US.A", "US.L"])       # 重复的只取一次
+            self.assertIn("全市场：1 只领涨股创新高，其中" + new, self.sent[-1])
+        self.assertEqual([(a["code"], a["kind"]) for a in self.log()], [("US.A", "ready"), ("US.L", "market")])
+
+    def test_old_leader_file_is_not_used(self):
+        qh.save(os.path.join(self.dir.name, qa.LEADERS), [lead(day=20261228)])
+        self.assertEqual(self.go(Client(quote(), quote("US.L")))[0], 0)
+        self.assertIn("没有昨晚的领涨股数据，这次没扫", self.sent[0])
+        self.assertNotIn("全市场扫描", self.sent[0])
+
+    def test_fetch_in_batches(self):
+        c = Client()
+        qa.fetch(c, [f"US.{i}" for i in range(900)])
+        self.assertEqual([len(o["code_list"]) for _, o in c.calls], [400, 400, 100])
 
     def test_yesterdays_alert_does_not_block_today(self):
         qh.save(os.path.join(self.dir.name, qa.ALERTS), [{"day": 20261229, "code": "US.A", "price": 1, "low": 1}])
@@ -159,6 +213,15 @@ class RunTest(unittest.TestCase):
 
 
 class NextRowsTest(unittest.TestCase):
+    def test_leader_rows(self):
+        bars = [Bar(i, 100, 101, 99, 100, 1000) for i in range(60)]
+        bars[10] = Bar(10, 100, 500, 99, 100, 1000)                 # 42 天以前的高点不算
+        bars[30] = Bar(30, 100, 120, 99, 100, 1000)
+        x = lambda c, rank: {"code": c, "name": c, "bars": bars, "rank": rank, "theme": "软件", "why": "回调太深"}   # noqa: E731
+        out = qa.leader_rows({"data_day": 20261229, "leaders": [x("US.B", 3.0), x("US.A", 0.1234)]})
+        self.assertEqual([(r["code"], r["rank"], r["level"], r["prev_high"], r["ref_close"], r["vol20"]) for r in out],
+                         [("US.A", 0.12, 120, 101, 100, 1000), ("US.B", 3.0, 120, 101, 100, 1000)])
+
     def test_rows(self):
         bars = [Bar(20261200 + i, 100, 101, 99, 100, 1000) for i in range(1, 30)]
         m = {"pivot": 101.0, "adr": 0.05, "base_len": 12}

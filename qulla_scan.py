@@ -451,7 +451,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
         ind = ex.submit(data.industries, sorted(set(leaders) | set(watch)))
         bars = data.bars_many(sorted(set(want) | set(watch)))
         leader_ind = {c: n for c, n in ind.result().items() if c in leaders}
-    picks, reasons, no_data = [], collections.Counter(), []
+    picks, reasons, no_data, reject = [], collections.Counter(), [], {}
     for code, which in want.items():
         b = bars.get(code) or []
         if not b or b[-1].date != data_day:                      # 停牌 / 取数失败
@@ -463,6 +463,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
                           "leader": leaders.get(code, {})})
         if "breakout" in why:
             reasons[why["breakout"]] += 1
+            reject[code] = why["breakout"]
     enrich(data, picks)
     watched = track(list(watch), by, leaders, bars, data_day)
     track_notes(data, watched, picks)
@@ -474,6 +475,10 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
     for x in picks + watched:
         x["rs"] = change_in(x["bars"], seg)
         x["theme"] = theme(x.get("industry") or leader_ind.get(x["code"], ""))
+    status = {x["code"]: x["hit"].status for x in picks if x["hit"].setup == "breakout"}
+    lead = [{"code": c, "name": by[c]["name"], "bars": bars[c], "rank": min(leaders[c].values()), "theme": theme(leader_ind.get(c, "")),
+             "why": reject.get(c) or ("昨天已突破" if status.get(c) == "triggered" else "")}
+            for c in leaders if c not in gone and bars.get(c) and bars[c][-1].date == data_day]
     setups_of = collections.defaultdict(list)
     for x in picks:
         setups_of[x["code"]].append(x["hit"].setup)
@@ -481,7 +486,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
         x["also"] = [s for s in setups_of[x["code"]] if s != x["hit"].setup]
     return {"data_day": data_day, "live": data.live, "run_at": data.now.strftime("%Y-%m-%d %H:%M ET"), "regime": regime,
             "n_universe": len(univ), "n_leaders": len(leaders), "n_candidates": len(want), "no_data": no_data, "excluded": excluded,
-            "breakout_rejects": reasons.most_common(), "pullback": seg, "crowd": crowding(picks, leader_ind), "perf": None, "picks": picks, "watch": watched, "setups": list(setups),
+            "breakout_rejects": reasons.most_common(), "pullback": seg, "crowd": crowding(picks, leader_ind), "perf": None, "picks": picks, "watch": watched, "leaders": lead, "setups": list(setups),
             "params": {"min_price": MIN_PRICE, "min_dollar_vol": MIN_DOLLAR_VOL, "top_pct": top_pct}}
 
 
@@ -880,6 +885,7 @@ def main(argv=None) -> int:
         res["perf"] = qh.evaluate(hist, qh.load(ledger), data.bars, data.intraday, res["data_day"])
         qh.save(ledger, res["perf"])
         qh.save(os.path.join(a.out, qa.NEXT), qa.next_rows(res, regime_text(res["regime"])[0]))
+        qh.save(os.path.join(a.out, qa.LEADERS), qa.leader_rows(res))
     stem = os.path.join(a.out, f"qulla_{res['data_day']}")
     md, js = to_markdown(res), to_json(res)
     with open(stem + ".md", "w") as f:
