@@ -1,0 +1,171 @@
+"""qulla_alert.py：盘中突破提醒的判断、去重和"不该推就不推"。"""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import qulla_alert as qa   # noqa: E402
+import qulla_history as qh   # noqa: E402
+from config import et_datetime   # noqa: E402
+from qulla_setups import Bar, Hit   # noqa: E402
+
+DAY = dt.date(2026, 12, 30)
+NOW = et_datetime(DAY, "09:51")
+
+
+def row(code="US.A", kind="ready", level=100.0, base_len=15, **kw) -> dict:
+    return {"day": 20261229, "regime": "ok", "code": code, "name": code, "kind": kind, "level": level, "adr": 0.05, "base_len": base_len,
+            "next_earnings": "2027-02-20", "track": False, "prev_high": 99.5, "ref_close": 98.0, "vol20": 1_000_000, **kw}
+
+
+def quote(code="US.A", last=101.5, prev=98.0, low=98.5, high=102.0, vol=300_000, now=NOW, lag=2, **kw) -> dict:
+    return {"code": code, "last_price": last, "prev_close_price": prev, "low_price": low, "high_price": high, "volume": vol, "suspension": False,
+            "data_date": f"{now.date()}", "data_time": (now.timestamp() - lag) * 1000, **kw}
+
+
+class Client:
+    def __init__(self, *quotes, now=NOW, lag=2):
+        self.q = [quote("US.QQQ", 680, 675, now=now, lag=lag), quote("US.SPY", 738, 736, now=now, lag=lag), *quotes]
+        self.calls = []
+
+    def post(self, path, obj):
+        self.calls.append((path, obj))
+        return {"data": {"quote_list": self.q}}
+
+
+def one(r, q, alerted=()):
+    return qa.check([r], {q["code"]: q}, list(alerted), f"{DAY}")
+
+
+class CheckTest(unittest.TestCase):
+    def test_all_conditions(self):
+        x, = one(row(), quote())["alerts"]
+        self.assertAlmostEqual(x["chg"], 101.5 / 98 - 1)
+        self.assertAlmostEqual(x["stop_width"], 1 - 98.5 / 101.5)
+        self.assertAlmostEqual(x["vol_pct"], 0.3)
+
+    def test_partial_says_which_condition_failed(self):
+        for q, r, why in ((quote(last=106, high=106), row(), "已涨 8.2%，太远不追"), (quote(last=100.2), row(), "才涨 2.2%"),
+                          (quote(vol=90_000), row(), "量才 9.0 万股"), (quote(), row(adr=0.02), "ADR 太低"),
+                          (quote(last=101.5), row(level=100, prev_high=101.8), "没过昨天高点")):
+            res = one(r, q)
+            self.assertEqual((res["alerts"], res["partial"][0]["miss"]), ([], [why]))
+
+    def test_below_level(self):
+        self.assertEqual(one(row(), quote(last=99.9, high=100.0)), {"alerts": [], "partial": [], "faded": [], "before": [], "missing": []})
+        self.assertEqual(len(one(row(), quote(last=99.9, high=100.4))["faded"]), 1)
+
+    def test_old_or_suspended_quote_is_missing(self):
+        for q in (quote(data_date="2026-12-29"), quote(suspension=True), quote(last=0)):
+            self.assertEqual(one(row(), q)["missing"], ["US.A"])
+        self.assertEqual(qa.check([row()], {}, [], f"{DAY}")["missing"], ["US.A"])
+
+    def test_split_overnight(self):
+        """隔夜 1 拆 2：突破位、昨天高点跟着减半，均量翻倍。"""
+        x, = one(row(), quote(last=50.75, prev=49.0, low=49.25, high=51, vol=600_000))["alerts"]
+        self.assertAlmostEqual(x["level"], 50.0)
+        self.assertAlmostEqual(x["vol_pct"], 0.3)
+
+    def test_order(self):
+        rows = [row("US.T", "track", base_len=None, track=True, why="未成形"), row("US.S", "building", base_len=5), row("US.L", "building", base_len=30), row("US.R")]
+        res = qa.check(rows, {r["code"]: quote(r["code"]) for r in rows}, [], f"{DAY}")
+        self.assertEqual([x["code"] for x in res["alerts"]], ["US.R", "US.L", "US.S", "US.T"])
+
+
+class MessageTest(unittest.TestCase):
+    def msg(self, rows, quotes, alerted=()):
+        return qa.message(qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}"), rows, {"US.QQQ": 0.004}, NOW)
+
+    def test_alert_line(self):
+        t = self.msg([row("US.S", "building", base_len=5, track=True, next_earnings=None)], [quote("US.S", low=95)])
+        for part in ("**S** 101.50（+3.6%），突破位 100.00，高出 1.5%，量已是日均的 30%", "平台才 5 天，太短", "你的跟踪股", "止损比 ADR 宽，按原文不做", "财报日未知", "QQQ +0.4%", "支持做多"):
+            self.assertIn(part, t)
+
+    def test_earnings_soon_and_bad_market(self):
+        t = self.msg([row(next_earnings="2027-01-02", regime="mixed")], [quote()])
+        self.assertIn("财报约在 3 天后", t)
+        self.assertIn("先只观察", t)
+
+    def test_nothing_triggered_still_says_so(self):
+        self.assertIn("名单里 1 只，没有触发的。", self.msg([row()], [quote(last=99, high=99.5)]))
+
+    def test_split(self):
+        text = "\n".join(f"第 {i} 行" + "字" * 90 for i in range(60))
+        parts = qa.split(text)
+        self.assertTrue(len(parts) > 1 and all(len(p) <= 1900 for p in parts))
+        self.assertEqual("\n".join(parts), text)
+
+
+class RunTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.sent = []
+        qh.save(os.path.join(self.dir.name, qa.NEXT), [row()])
+
+    def go(self, client, now=NOW, ok=True):
+        return qa.run(client, self.dir.name, now, lambda t: self.sent.append(t) or ok)
+
+    def log(self):
+        return qh.load(os.path.join(self.dir.name, qa.ALERTS))
+
+    def test_alert_once_then_follow(self):
+        c = Client(quote())
+        self.assertEqual(self.go(c)[0], 0)
+        self.assertEqual(c.calls[0][1]["code_list"], ["US.QQQ", "US.SPY", "US.A"])
+        self.assertEqual([(a["day"], a["code"], a["time"]) for a in self.log()], [(20261230, "US.A", "09:51")])
+        later = et_datetime(DAY, "10:36")
+        for q, want in ((quote(now=later), "还在突破位上方"), (quote(last=99, now=later), "跌回突破位下方"), (quote(last=99, low=98, now=later), "跌破提醒时的当日低点")):
+            self.assertEqual(self.go(Client(q, now=later), later)[0], 0)
+            self.assertIn(want, self.sent[-1])
+            self.assertIn("没有新触发的", self.sent[-1])
+        self.assertEqual(len(self.log()), 1)
+
+    def test_yesterdays_alert_does_not_block_today(self):
+        qh.save(os.path.join(self.dir.name, qa.ALERTS), [{"day": 20261229, "code": "US.A", "price": 1, "low": 1}])
+        self.go(Client(quote()))
+        self.assertIn("升破突破位 1 只", self.sent[0])
+        self.assertEqual(len(self.log()), 2)
+
+    def test_refuses(self):
+        """不该推的情况一条都不发、也不记录。"""
+        for now, code in ((et_datetime(DAY, "09:34"), 2), (et_datetime(DAY, "16:00"), 2), (et_datetime(dt.date(2027, 1, 1), "10:00"), 2),
+                          (et_datetime(dt.date(2026, 12, 31), "09:51"), 2)):       # 最后一个：名单还是前天的
+            self.assertEqual(self.go(Client(quote(now=now), now=now), now)[0], code)
+        self.assertEqual(self.go(Client(quote(), lag=900))[0], 3)
+        self.assertIn("延时 15 分钟", self.go(Client(quote(), lag=900))[1])
+        self.assertEqual(self.go(Client(quote(), now=et_datetime(dt.date(2026, 12, 29), "15:59")))[0], 3)
+        self.assertEqual((self.sent, self.log()), ([], []))
+        self.assertEqual(qa.run(Client(quote()), tempfile.gettempdir() + "/no-such-dir", NOW)[0], 2)
+
+    def test_failed_push_is_not_recorded(self):
+        self.assertEqual(self.go(Client(quote()), ok=False)[0], 4)
+        self.assertEqual(self.log(), [])
+
+    def test_print_only(self):
+        code, text = qa.run(Client(quote()), self.dir.name, NOW)
+        self.assertEqual((code, self.log()), (0, []))
+        self.assertIn("升破突破位 1 只", text)
+
+
+class NextRowsTest(unittest.TestCase):
+    def test_rows(self):
+        bars = [Bar(20261200 + i, 100, 101, 99, 100, 1000) for i in range(1, 30)]
+        m = {"pivot": 101.0, "adr": 0.05, "base_len": 12}
+        pick = lambda code, setup, status: {"code": code, "name": code, "hit": Hit(setup, status, 50, 20261229, m, []), "bars": bars, "next_earnings": None}   # noqa: E731
+        w = lambda code, state, metrics={"high": 105.0, "adr": 0.03}: {"code": code, "name": code, "state": state, "metrics": metrics, "bars": bars}   # noqa: E731
+        res = {"data_day": 20261229, "picks": [pick("US.R", "breakout", "ready"), pick("US.B", "breakout", "building"), pick("US.T", "breakout", "triggered"), pick("US.E", "ep", "new")],
+               "watch": [w("US.B", "突破·构筑中"), w("US.W", "未成形：没有更高的低点"), w("US.X", "正在被收购，不看形态"), w("US.N", "没有当天日线，没检测", None)]}
+        rows = {r["code"]: r for r in qa.next_rows(res, "ok")}
+        self.assertEqual({c: (r["kind"], r["level"], r["track"]) for c, r in rows.items()},
+                         {"US.R": ("ready", 101.0, False), "US.B": ("building", 101.0, True), "US.W": ("track", 105.0, True)})
+        self.assertEqual((rows["US.R"]["prev_high"], rows["US.R"]["ref_close"], rows["US.R"]["vol20"]), (101, 100, 1000))
+
+
+if __name__ == "__main__":
+    unittest.main()

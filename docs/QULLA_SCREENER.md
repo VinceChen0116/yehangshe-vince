@@ -12,6 +12,7 @@ python3 qulla_scan.py                      # 三种形态全扫，写 reports/qu
 python3 qulla_scan.py --setup breakout     # 只找突破
 python3 qulla_scan.py --tickers NVDA,PLTR  # 查指定股票：符合哪种，不符合卡在哪一条
 python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%，查新闻和并购），写 reports/qulla_pre_<日期>.md
+python3 qulla_alert.py                     # 盘中看昨晚名单里谁升破了；加 --push 推 Discord
 ```
 
 * 收盘 15 分钟后跑最合适：名单给第二天用（原文："You need to have a watchlist ready before the market open"）。
@@ -41,6 +42,18 @@ python3 qulla_scan.py --premarket          # 盘前找 EP（盘前跳空 ≥10%�
 
 `--premarket` 在盘前时段（04:00–09:30 ET）跑：流动性股票池里盘前跳空 ≥ 10% 的，查财报、新闻和并购。
 查不到原因的、正在被收购的单列为"先别碰"。新闻能不能算催化剂要人判断。
+
+### 盘中突破提醒
+
+`qulla_alert.py --push`，用户 2026-12-29 定：交易日约 9:50、10:35、15:25 ET 各跑一次，推到 `BREAKOUT_SIGNAL_WEBHOOK_URL`。只提醒，不下单。
+
+* **盯谁**：前一晚的临近突破 + 构筑中 + 11 只跟踪股。名单由收盘扫描写进 `reports/qulla_next.jsonl`，不是上一个交易日的就不跑。
+* **条件**：当天涨 2.5%–7%、现价高于昨天最高价、ADR > 2.5%、成交量 > 10 万股（用户给的他早期 TC2000 "Breakout Scan" 截图；截图下面可能还有没截到的），再加上必须升破前一晚的突破位。
+* 跟踪股没有合格平台时用近 42 天高点代替突破位，并标明"未成形"。平台不到 2 周的标明"太短"。
+* 升破了但差条件的、盘中冲过又跌回的，各写一行；没有触发也推一句，免得分不清是没有还是没跑。
+* 同一只一天只详细提醒一次，记在 `reports/qulla_alerts.jsonl`，之后只报还在不在突破位上方。
+* 行情用 Moomoo `stock-quote`（POST，一次取整张名单），不占实盘用的 `cur-kline`。QQQ 最后成交超过 5 分钟就当成延时行情，不推送。
+* 三个时点之间的突破看不到，要等下一次；这几次提醒也不影响"名单后续表现"的统计。
 
 ### 名单后续表现（样本外记录）
 

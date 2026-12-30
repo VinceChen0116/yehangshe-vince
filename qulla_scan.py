@@ -8,7 +8,7 @@ qulla_scan.py —— Qullamaggie 三种形态的美股选股引擎（只选股�
   3. 拉候选的日线，逐个过形态检测
   4. 入选的再查财报日、当天新闻、行业；附上 QQQ 回撤时的相对强弱、板块扎堆（只提示，不参与筛选）
   5. 写 reports/qulla_<数据日>.json / .md / .html（html 带 K 线图）
-  6. 名单留底，并量前几天名单的后续表现（qulla_history.py）
+  6. 名单留底，并量前几天名单的后续表现（qulla_history.py）；写好第二天盘中要盯的名单（qulla_alert.py）
 
 用法：
   python3 qulla_scan.py                         # 三种形态全扫（首次约 15 分钟：Moomoo 日线接口每分钟 30 次；当天重跑走缓存）
@@ -33,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import qulla_alert as qa
 import qulla_history as qh
 import qulla_setups as qs
 from config import et_datetime, et_now, is_trading_day, prev_trading_day, session_close_hhmm
@@ -878,6 +879,7 @@ def main(argv=None) -> int:
         hist, ledger = qh.record(qh.close_rows(res), os.path.join(a.out, qh.HISTORY)), os.path.join(a.out, qh.TRADES)
         res["perf"] = qh.evaluate(hist, qh.load(ledger), data.bars, data.intraday, res["data_day"])
         qh.save(ledger, res["perf"])
+        qh.save(os.path.join(a.out, qa.NEXT), qa.next_rows(res, regime_text(res["regime"])[0]))
     stem = os.path.join(a.out, f"qulla_{res['data_day']}")
     md, js = to_markdown(res), to_json(res)
     with open(stem + ".md", "w") as f:
