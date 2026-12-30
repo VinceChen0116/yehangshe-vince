@@ -14,3 +14,8 @@
 {"day":20261230,"time":"09:50","code":"US.KODK","kind":"market","base_len":null,"track":false,"price":11.54,"chg":0.0607,"level":11.45,"low":10.87,"rvol":2.5}
 {"day":20261230,"time":"09:50","code":"US.AVPT","kind":"market","base_len":null,"track":false,"price":20.725,"chg":0.0672,"level":19.6,"low":19.98,"rvol":5.59}
 {"day":20261230,"time":"09:50","code":"US.NECPY","kind":"market","base_len":null,"track":false,"price":19.74,"chg":0.0602,"level":18.88,"low":19.74,"rvol":12.71}
+{"day":20261230,"time":"10:35","code":"US.QLYS","kind":"ready","base_len":15,"track":false,"price":261.67,"chg":0.0589,"level":248.79,"low":251.6,"rvol":1.38}
+{"day":20261230,"time":"10:35","code":"US.TLS","kind":"market","base_len":null,"track":false,"price":12.955,"chg":0.0323,"level":12.77,"low":12.6,"rvol":2.43}
+{"day":20261230,"time":"10:35","code":"US.PLAY","kind":"market","base_len":null,"track":false,"price":10.45,"chg":0.0503,"level":10.32,"low":10.05,"rvol":2.39}
+{"day":20261230,"time":"10:35","code":"US.CSCO","kind":"market","base_len":null,"track":false,"price":138.9401,"chg":0.0296,"level":135.28,"low":136.22,"rvol":0.99}
+{"day":20261230,"time":"10:35","code":"US.NAT","kind":"market","base_len":null,"track":false,"price":8.445,"chg":0.0324,"level":8.21,"low":8.06,"rvol":1.4}
