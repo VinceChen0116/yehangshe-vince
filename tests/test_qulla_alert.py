@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import qulla_alert as qa   # noqa: E402
 import qulla_history as qh   # noqa: E402
+import qulla_table as qt   # noqa: E402
 from config import et_datetime   # noqa: E402
 from qulla_setups import Bar, Hit   # noqa: E402
 
@@ -78,27 +79,31 @@ class CheckTest(unittest.TestCase):
 
 
 class MessageTest(unittest.TestCase):
-    def msg(self, rows, quotes, alerted=()):
-        return qa.message(qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}"), rows, {"US.QQQ": 0.004}, NOW)
+    def make(self, rows, quotes, alerted=()):
+        res = qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}")
+        return qa.message(res, rows, {"US.QQQ": 0.004}, NOW), qa.table(res, DAY)
 
-    def test_alert_line(self):
-        t = self.msg([row("US.S", "building", base_len=5, track=True, next_earnings=None)], [quote("US.S", low=95)])
-        for part in ("**S** 101.50（+3.6%），突破位 100.00，高出 1.5%，量已是日均的 30%", "平台才 5 天，太短", "你的跟踪股", "止损比 ADR 宽，按原文不做", "财报日未知", "QQQ +0.4%", "支持做多"):
-            self.assertIn(part, t)
+    def test_alert_row(self):
+        note, (t,) = self.make([row("US.S", "building", base_len=5, track=True, next_earnings=None)], [quote("US.S", low=95)])
+        for part in ("1 只升破突破位", "盯 1 只", "QQQ +0.4%", "支持做多"):
+            self.assertIn(part, note)
+        self.assertEqual(t["groups"], [{"name": "🚨 升破突破位（1）", "rows": [["S★", "101.50", ("+3.6%", "up"), "100.00", ("+1.5%", ""), "30%", ("6.4%", "warn"),
+                                                                          ("平台太短（5 天），财报日未知，止损太宽，不做", "")]]}])
+        self.assertEqual(len(t["columns"]), 8)
 
-    def test_earnings_soon_and_bad_market(self):
-        t = self.msg([row(next_earnings="2027-01-02", regime="mixed")], [quote()])
-        self.assertIn("财报约在 3 天后", t)
-        self.assertIn("先只观察", t)
+    def test_groups_and_notes(self):
+        rows = [row("US.A", next_earnings="2027-01-02", regime="mixed"), row("US.B"), row("US.C"), row("US.D")]
+        note, (t,) = self.make(rows, [quote(), quote("US.B", last=100.2), quote("US.C", last=99, high=100.5), quote("US.D")],
+                               [{"code": "US.D", "price": 101, "low": 98.5, "time": "09:51"}])
+        self.assertIn("先只观察", note)
+        self.assertEqual([(g["name"], g["rows"][0][0], g["rows"][0][-1]) for g in t["groups"]],
+                         [("🚨 升破突破位（1）", "A", ("平台 15 天，财报约 3 天后", "")), ("今天提醒过的", "D", ("09:51 在 101.00 提醒，还在突破位上方", "up")),
+                          ("升破了，但条件不全", "B", ("才涨 2.2%", "dim")), ("盘中冲过，又跌回", "C", ("最高到 100.50", "dim"))])
 
     def test_nothing_triggered_still_says_so(self):
-        self.assertIn("名单里 1 只，没有触发的。", self.msg([row()], [quote(last=99, high=99.5)]))
-
-    def test_split(self):
-        text = "\n".join(f"第 {i} 行" + "字" * 90 for i in range(60))
-        parts = qa.split(text)
-        self.assertTrue(len(parts) > 1 and all(len(p) <= 1900 for p in parts))
-        self.assertEqual("\n".join(parts), text)
+        note, tables = self.make([row()], [quote(last=99, high=99.5)])
+        self.assertIn("没有触发的", note)
+        self.assertEqual(tables, [])
 
 
 class RunTest(unittest.TestCase):
@@ -109,7 +114,7 @@ class RunTest(unittest.TestCase):
         qh.save(os.path.join(self.dir.name, qa.NEXT), [row()])
 
     def go(self, client, now=NOW, ok=True):
-        return qa.run(client, self.dir.name, now, lambda t: self.sent.append(t) or ok)
+        return qa.run(client, self.dir.name, now, lambda note, tables: self.sent.append("\n".join([note, *map(qt.as_text, tables)])) or ok)
 
     def log(self):
         return qh.load(os.path.join(self.dir.name, qa.ALERTS))
@@ -129,7 +134,7 @@ class RunTest(unittest.TestCase):
     def test_yesterdays_alert_does_not_block_today(self):
         qh.save(os.path.join(self.dir.name, qa.ALERTS), [{"day": 20261229, "code": "US.A", "price": 1, "low": 1}])
         self.go(Client(quote()))
-        self.assertIn("升破突破位 1 只", self.sent[0])
+        self.assertIn("1 只升破突破位", self.sent[0])
         self.assertEqual(len(self.log()), 2)
 
     def test_refuses(self):
@@ -150,7 +155,7 @@ class RunTest(unittest.TestCase):
     def test_print_only(self):
         code, text = qa.run(Client(quote()), self.dir.name, NOW)
         self.assertEqual((code, self.log()), (0, []))
-        self.assertIn("升破突破位 1 只", text)
+        self.assertIn("1 只升破突破位", text)
 
 
 class NextRowsTest(unittest.TestCase):
