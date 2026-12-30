@@ -884,6 +884,10 @@ def main(argv=None) -> int:
         hist, ledger = qh.record(qh.close_rows(res), os.path.join(a.out, qh.HISTORY)), os.path.join(a.out, qh.TRADES)
         res["perf"] = qh.evaluate(hist, qh.load(ledger), data.bars, data.intraday, res["data_day"])
         qh.save(ledger, res["perf"])
+        try:
+            qa.close_volume(data.c, a.out, res["data_day"])
+        except (MoomooError, OSError, ValueError, KeyError) as e:   # 只是攒校准数据，失败不影响名单
+            log.warning("收盘成交量没记上：%s", e)
         qh.save(os.path.join(a.out, qa.NEXT), qa.next_rows(res, regime_text(res["regime"])[0]))
         qh.save(os.path.join(a.out, qa.LEADERS), qa.leader_rows(res))
     stem = os.path.join(a.out, f"qulla_{res['data_day']}")

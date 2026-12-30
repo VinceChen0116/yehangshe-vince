@@ -32,15 +32,27 @@ def quote(code="US.A", last=101.5, prev=98.0, low=98.5, high=102.0, vol=300_000,
 class Client:
     def __init__(self, *quotes, now=NOW, lag=2):
         self.q = [quote("US.QQQ", 680, 675, now=now, lag=lag), quote("US.SPY", 738, 736, now=now, lag=lag), *quotes]
-        self.calls = []
+        self.calls, self.bars = [], []
 
     def post(self, path, obj):
         self.calls.append((path, obj))
         return {"data": {"quote_list": self.q}}
 
 
-def one(r, q, alerted=(), share=0.2):
-    return qa.check([r], {q["code"]: q}, list(alerted), f"{DAY}", share)
+    def cur_kline(self, code, num, ktype, autype):
+        self.calls.append(("cur-kline", code))
+        if self.bars is None:
+            raise OSError("限频")
+        return self.bars
+
+
+def bars(*vol, first="09:35"):
+    t0 = int(et_datetime(DAY, first).timestamp() * 1000)
+    return [{"time_key": f"{t0 + i * 300_000}", "volume": v} for i, v in enumerate(vol)]
+
+
+def one(r, q, alerted=()):
+    return qa.check([r], {q["code"]: q}, list(alerted), f"{DAY}")
 
 
 class CheckTest(unittest.TestCase):
@@ -48,8 +60,7 @@ class CheckTest(unittest.TestCase):
         x, = one(row(), quote())["alerts"]
         self.assertAlmostEqual(x["chg"], 101.5 / 98 - 1)
         self.assertAlmostEqual(x["stop_width"], 1 - 98.5 / 101.5)
-        self.assertAlmostEqual(x["rvol"], 1.5)                    # 30 万股 ÷（日均 100 万 × 平时到这时的 20%）
-        self.assertIsNone(one(row(), quote(), share=None)["alerts"][0]["rvol"])
+        self.assertIsNone(x["rvol"])                             # 报价里的成交量口径不对，量比另外用 5 分钟线算
 
     def test_narrow(self):
         r, q = row(level=110, narrow=100.0), quote()
@@ -84,7 +95,7 @@ class CheckTest(unittest.TestCase):
         """隔夜 1 拆 2：突破位、昨天高点跟着减半，均量翻倍。"""
         x, = one(row(), quote(last=50.75, prev=49.0, low=49.25, high=51, vol=600_000))["alerts"]
         self.assertAlmostEqual(x["level"], 50.0)
-        self.assertAlmostEqual(x["rvol"], 1.5)
+        self.assertAlmostEqual(x["vol20"], 2_000_000)
         x, = one(row(level=110, narrow=100.0), quote(last=50.75, prev=49.0, low=49.25, high=51, vol=600_000))["narrow"]
         self.assertAlmostEqual(x["level"], 50.0)
 
@@ -95,8 +106,11 @@ class CheckTest(unittest.TestCase):
 
 
 class MessageTest(unittest.TestCase):
-    def make(self, rows, quotes, alerted=()):
-        res = qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}", 0.4)
+    def make(self, rows, quotes, alerted=(), rvol=0.8):
+        res = qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}")
+        for k in ("alerts", "narrow", "before", "partial"):
+            for x in res[k]:
+                x["rvol"] = rvol
         return qa.message(res, rows, {"US.QQQ": 0.004}, NOW), qa.table(res, DAY)
 
     def test_alert_row(self):
@@ -118,7 +132,7 @@ class MessageTest(unittest.TestCase):
 
     def test_narrow_group(self):
         note, (t,) = self.make([row(level=110, narrow=100.0), row("US.B", level=110, narrow=100.0), row("US.C", level=110, narrow=100.0)],
-                               [quote(vol=900_000), quote("US.B", last=100.2), quote("US.C")], [{"code": "US.C", "kind": "narrow", "price": 101, "low": 98.5, "time": "09:51"}])
+                               [quote(), quote("US.B", last=100.2), quote("US.C")], [{"code": "US.C", "kind": "narrow", "price": 101, "low": 98.5, "time": "09:51"}], rvol=2.2)
         self.assertIn("名单里 1 只升破窄区突破位", note)
         self.assertEqual([g["name"] for g in t["groups"]], ["🔹 升破窄区突破位，还没到原突破位（1）", "今天提醒过的", "升破了窄区，但条件不全"])
         self.assertEqual((t["groups"][0]["rows"][0][3], t["groups"][0]["rows"][0][5], t["groups"][0]["rows"][0][-1]), ("100.00", ("2.2", "up"), ("原突破位 110.00，平台 15 天", "")))
@@ -134,6 +148,25 @@ class MessageTest(unittest.TestCase):
 def lead(code="US.L", level=100.0, theme="软件", why="回调太深", rank=1.0, **kw) -> dict:
     return {"day": 20261229, "code": code, "adr": 0.05, "prev_high": 99.5, "ref_close": 98.0, "level": level, "vol20": 1_000_000,
             "rank": rank, "theme": theme, "why": why, **kw}
+
+
+class RatioTest(unittest.TestCase):
+    def test_bar_ratio(self):
+        ks = bars(40_000, 30_000, 25_000, 25_000, 99_000)                             # 最后一根 09:55 还没走完
+        self.assertAlmostEqual(qa.bar_ratio(ks, 1_000_000, NOW), 120_000 / (1_000_000 * qa.qs.day_share(20)))
+        self.assertIsNone(qa.bar_ratio(bars(1, 2), 1_000_000, et_datetime(DAY, "10:36")))      # 线太旧
+        self.assertIsNone(qa.bar_ratio([], 1_000_000, NOW))
+        old = [{**k, "time_key": f"{int(k['time_key']) - 86_400_000}"} for k in ks]
+        self.assertAlmostEqual(qa.bar_ratio(old + ks, 1_000_000, NOW), qa.bar_ratio(ks, 1_000_000, NOW))   # 昨天的不算
+
+    def test_capped_and_new_ones_first(self):
+        c, res = Client(), {k: [{"code": f"US.{k}{i}", "vol20": 1e6, "rvol": None} for i in range(6)] for k in ("partial", "before", "alerts", "narrow")}
+        qa.add_ratio(c, res, NOW, sleep=lambda s: None)
+        self.assertEqual([x for _, x in c.calls], [f"US.alerts{i}" for i in range(6)] + [f"US.narrow{i}" for i in range(4)])
+        half = et_datetime(dt.date(2026, 12, 24), "10:36")
+        c.calls.clear()
+        qa.add_ratio(c, res, half, sleep=lambda s: None)
+        self.assertEqual(c.calls, [])                                                 # 半日市没有对照
 
 
 class MarketTest(unittest.TestCase):
@@ -201,10 +234,31 @@ class RunTest(unittest.TestCase):
 
     def test_narrow_is_recorded_as_its_own_kind_with_volume(self):
         qh.save(os.path.join(self.dir.name, qa.NEXT), [row(level=110, narrow=100.0)])
-        self.assertEqual(self.go(Client(quote(vol=126_000)))[0], 0)                    # 09:51 平时约成交 6.5%
+        c = Client(quote(vol=900_000))
+        c.bars = bars(40_000, 30_000, 25_000, 25_000)                                  # 到 09:50 共 12 万股，平时约成交日均的 6.3%
+        self.assertEqual(self.go(c)[0], 0)
         (a,) = self.log()
         self.assertEqual((a["kind"], a["level"]), ("narrow", 100.0))
-        self.assertAlmostEqual(a["rvol"], 1.9, 1)
+        self.assertAlmostEqual(a["rvol"], 1.9, 1)                                      # 报价里的 90 万股不能用
+        self.assertEqual(self.go(Client(quote(now=et_datetime(DAY, "10:36")), now=et_datetime(DAY, "10:36")), et_datetime(DAY, "10:36"))[0], 0)
+        (v1, v2) = qh.load(os.path.join(self.dir.name, qa.VOLUME))                     # 攒校准数据
+        self.assertEqual((v1["time"], v1["vol"]["US.A"], v2["time"]), ("09:51", 900_000, "10:36"))
+        qa.close_volume(Client(quote(vol=5_000_000)), self.dir.name, 20261230)
+        qa.close_volume(Client(quote(vol=5_000_000)), self.dir.name, 20261231)         # 那天盘中没记过，不补
+        self.assertEqual([(r["day"], r["time"], r["vol"]["US.A"]) for r in qh.load(os.path.join(self.dir.name, qa.VOLUME))][2:], [(20261230, "close", 5_000_000)])
+
+    def test_bars_unavailable_still_pushes(self):
+        c = Client(quote())
+        c.bars = None
+        with self.assertLogs("qulla", "WARNING"):
+            self.assertEqual(self.go(c)[0], 0)
+        self.assertIsNone(self.log()[0]["rvol"])
+        self.assertIn("量比 —", self.sent[0])
+
+    def test_volume_log_is_trimmed(self):
+        for d in range(1, 15):
+            qa.save_volume(self.dir.name, 20261200 + d, "09:50", {})
+        self.assertEqual(len(qh.load(os.path.join(self.dir.name, qa.VOLUME))), qa.VOLUME_DAYS)
 
     def test_old_leader_file_is_not_used(self):
         qh.save(os.path.join(self.dir.name, qa.LEADERS), [lead(day=20261228)])

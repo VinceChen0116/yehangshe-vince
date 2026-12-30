@@ -10,7 +10,10 @@ qulla_alert.py —— 盘中突破提醒：前一晚的名单 + 全市场领涨�
 
 名单 = reports/qulla_next.jsonl：临近突破 + 构筑中 + 11 只跟踪股；领涨股 = reports/qulla_leaders.jsonl：
 前一晚从全市场（股价 ≥ $3、日均成交额 ≥ $1000 万）按涨幅排出来的，约 320 只。都由 qulla_scan.py 每晚覆盖。
-量比 = 已成交量 ÷ 平时到这一刻的成交量（20 日均量 × qulla_setups.DAY_CURVE），是估计，越早越粗；只标注，不当门槛。
+量比 = 今天到这一刻的 5 分钟线成交量 ÷ 平时到这一刻的成交量（20 日均量 × qulla_setups.DAY_CURVE），是估计；只标注，不当门槛。
+  不能用报价里的成交量：它比 5 分钟线多出盘前等一大块，开盘时就全进来了，2026-12-30 9:50 用它算出来的量比大了一倍左右。
+  5 分钟线走 cur-kline，和实盘 Flow Pulse 共用每分钟约 30 次的限额，所以只查名单里触发的，每次最多 MAX_BARS 只，其余写"—"。
+  全市场表暂时没有量比：每次把报价成交量记进 reports/qulla_volume.jsonl，收盘再记一次全天的，攒几天就能算出同口径的曲线。
 行情 = Moomoo stock-quote，一次最多 400 只；和实盘用的 cur-kline 不是同一个接口。
 提醒过的记在 reports/qulla_alerts.jsonl（全市场表的 kind = market），同一只一天只当新的报一次。
 
@@ -24,17 +27,21 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime as dt
+import logging
 import os
 import re
 import sys
+import time
 
 import qulla_history as qh
 import qulla_setups as qs
 import qulla_table as qt
 from config import et_datetime, et_now, is_trading_day, prev_trading_day, session_close_hhmm, to_et
+from moomoo_client import MoomooError
 
+log = logging.getLogger("qulla")
 ROOT = os.path.dirname(os.path.abspath(__file__))
-NEXT, LEADERS, ALERTS = "qulla_next.jsonl", "qulla_leaders.jsonl", "qulla_alerts.jsonl"   # 都在 reports/ 下，入库（容器回收后还在）
+NEXT, LEADERS, ALERTS, VOLUME = "qulla_next.jsonl", "qulla_leaders.jsonl", "qulla_alerts.jsonl", "qulla_volume.jsonl"   # 都在 reports/ 下，入库（容器回收后还在）
 QUOTE = "/api/v1.0/quote/stock-quote"
 INDEX = ("US.QQQ", "US.SPY")
 MIN_CHG, MAX_CHG = 0.025, 0.07  # [截图] Price Percent Change Today > 2,5 且 < 7
@@ -42,6 +49,8 @@ MIN_ADR = 0.025                 # [截图] ADR % 20 days > 2,5
 MIN_VOL = 100_000               # [截图] Volume > 100000
 MAX_LAG = 300                   # [自定] QQQ 最后成交离现在超过 5 分钟就当成延时行情，不推送
 MARKET_ROWS = 15                # [自定] 全市场表最多列几只，其余只写代码
+MAX_BARS = 10                   # [自定] 每次最多查几只的 5 分钟线（和实盘共用限额）
+VOLUME_DAYS = 10                # [自定] 成交量记录保留几个交易日
 CROWD_MIN = 3                   # [自定] 同一板块至少几只才算扎堆（和 qulla_scan 一致）
 KIND_ORDER = {"ready": 0, "building": 1, "track": 2}
 
@@ -80,8 +89,8 @@ def leader_rows(res: dict) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------- 盘中：判断
-def measure(r: dict, q: dict | None, today: str, share: float | None = None) -> dict | None:
-    """一只股票现在的样子；没有今天的报价返回 None。miss = 四个扫描条件里差哪些。share = 平时到这一刻成交了全天的多少。"""
+def measure(r: dict, q: dict | None, today: str) -> dict | None:
+    """一只股票现在的样子；没有今天的报价返回 None。miss = 四个扫描条件里差哪些。rvol 由 add_ratio 另外填。"""
     if not q or q.get("suspension") or q.get("data_date") != today or not q.get("last_price"):
         return None
     p, prev, low, high = (float(q[k]) for k in ("last_price", "prev_close_price", "low_price", "high_price"))
@@ -99,15 +108,15 @@ def measure(r: dict, q: dict | None, today: str, share: float | None = None) -> 
     if vol <= MIN_VOL:
         miss.append(f"量才 {vol / 1e4:.1f} 万股")
     return {**r, "price": p, "chg": chg, "level": level, "low": low, "high": high, "vol": vol, "miss": miss,
-            "rvol": vol / (r["vol20"] / f * share) if r["vol20"] and share else None, "narrow": r["narrow"] * f if r.get("narrow") else None, "over": p / level - 1, "stop_width": 1 - low / p}
+            "rvol": None, "vol20": r["vol20"] / f, "narrow": r["narrow"] * f if r.get("narrow") else None, "over": p / level - 1, "stop_width": 1 - low / p}
 
 
-def market(leaders: list[dict], quotes: dict[str, dict], alerted: list[dict], today: str, listed: set[str], share: float | None = None) -> dict:
+def market(leaders: list[dict], quotes: dict[str, dict], alerted: list[dict], today: str, listed: set[str]) -> dict:
     """全市场表。hits 不在名单里、四个条件满足、又创近 42 天新高的，新的在前、再按涨幅排名；crowd 板块扎堆（四个条件满足的全部领涨股，含名单里的）。"""
     seen = {a["code"]: a["time"] for a in reversed(alerted) if a.get("kind") == "market"}
     hits, themes, missing = [], collections.defaultdict(list), 0
     for r in leaders:
-        x = measure(r, quotes.get(r["code"]), today, share)
+        x = measure(r, quotes.get(r["code"]), today)
         if x is None:
             missing += 1
         elif not x["miss"]:
@@ -120,7 +129,7 @@ def market(leaders: list[dict], quotes: dict[str, dict], alerted: list[dict], to
             "crowd": sorted(((t, c) for t, c in themes.items() if len(c) >= CROWD_MIN), key=lambda x: -len(x[1]))}
 
 
-def check(rows: list[dict], quotes: dict[str, dict], alerted: list[dict], today: str, share: float | None = None) -> dict:
+def check(rows: list[dict], quotes: dict[str, dict], alerted: list[dict], today: str) -> dict:
     """alerts 全部条件满足；narrow 还没到原突破位、但升破了窄区突破位且条件满足（narrow_partial 条件不全）；partial 升破了突破位但差条件；faded 盘中冲过又跌回；before 今天提醒过的现在怎样；missing 没有今天的报价。"""
     out = {"alerts": [], "narrow": [], "partial": [], "narrow_partial": [], "faded": [], "before": [], "missing": []}
     seen, seen_narrow = {}, {}
@@ -128,7 +137,7 @@ def check(rows: list[dict], quotes: dict[str, dict], alerted: list[dict], today:
         (seen_narrow if a.get("kind") == "narrow" else seen).setdefault(a["code"], a)
     at_narrow = lambda x: {**x, "level": x["narrow"], "over": x["price"] / x["narrow"] - 1, "main": x["level"]}   # noqa: E731
     for r in rows:
-        x = measure(r, quotes.get(r["code"]), today, share)
+        x = measure(r, quotes.get(r["code"]), today)
         if x is None:
             out["missing"].append(r["code"])
         elif r["code"] in seen:
@@ -192,7 +201,7 @@ def table(res: dict, today: dt.date) -> list[dict]:
               ("升破了窄区，但条件不全", ["；".join(f"{x['code'][3:]}（{'，'.join(x['miss'])}）" for x in res["narrow_partial"])] if res["narrow_partial"] else []),
               ("盘中冲过，又跌回", [row(x, f"最高到 {qt.money(x['high'])}", "dim") for x in res["faded"]])]
     groups = [{"name": n, "rows": r} for n, r in groups if r]
-    return [{"title": "盘中突破提醒", "sub": f"★ 你的跟踪股；量比 = 和平时同一时刻比（估计），≥ {qs.P.bo_vol_up:g} 标绿算放量；离低点超过 ADR 标橙",
+    return [{"title": "盘中突破提醒", "sub": f"★ 你的跟踪股；量比 = 和平时同一时刻比（估计，— 是没查），≥ {qs.P.bo_vol_up:g} 标绿算放量；离低点超过 ADR 标橙",
              "columns": ["代码", "现价", "今天", "突破位", "高出", "量比", "离低点", "注意"], "groups": groups}] if groups else []
 
 
@@ -200,15 +209,14 @@ def market_table(m: dict) -> list[dict]:
     """全市场表；没有就返回空。"""
     def row(x):
         why = x["why"] or "—"
-        return [x["code"][3:], qt.money(x["price"]), qt.signed(x["chg"]), qt.money(x["level"]), f"{x['over']:+.1%}",
-                ratio(x), (re.sub("概念股?$", "", x["theme"])[:5] or "—", "dim"),
+        return [x["code"][3:], qt.money(x["price"]), qt.signed(x["chg"]), qt.money(x["level"]), f"{x['over']:+.1%}", (re.sub("概念股?$", "", x["theme"])[:5] or "—", "dim"),
                 (f"{x['seen']} 报过，{why}", "dim") if x["seen"] else (why, "")]
     show, rest = m["hits"][:MARKET_ROWS], m["hits"][MARKET_ROWS:]
     groups = [(f"创近 42 天新高（{len(m['hits'])}）", [row(x) for x in show] + (["另外：" + "、".join(x["code"][3:] for x in rest)] if rest else [])),
               ("板块扎堆（四个条件都满足的领涨股，含名单里的）", [f"{t} {len(c)} 只：{'、'.join(c)}" for t, c in m["crowd"]])]
     groups = [{"name": n, "rows": r} for n, r in groups if r]
     return [{"title": "全市场扫描", "sub": "昨晚不在名单里的领涨股。没有合格平台和突破位，只用来发现新股票和板块，不是买点",
-             "columns": ["代码", "现价", "今天", "前高", "高出", "量比", "板块", "昨晚落选原因"], "groups": groups}] if groups else []
+             "columns": ["代码", "现价", "今天", "前高", "高出", "板块", "昨晚落选原因"], "groups": groups}] if groups else []
 
 
 def message(res: dict, rows: list[dict], index: dict[str, float], now: dt.datetime, m: dict | None = None) -> str:
@@ -244,6 +252,46 @@ def stale(quotes: dict[str, dict], now: dt.datetime) -> str | None:
     return f"行情延时 {lag / 60:.0f} 分钟（最后成交 {to_et(dt.datetime.fromtimestamp(float(q['data_time']) / 1000, dt.timezone.utc)):%H:%M:%S} ET）" if lag > MAX_LAG else None
 
 
+def bar_ratio(ks: list[dict], vol20: float, now: dt.datetime) -> float | None:
+    """今天已经走完的 5 分钟线 → 量比；最后一根离现在超过 10 分钟就不算。ks 的 time_key 是每根的结束时刻（毫秒）。"""
+    start = et_datetime(now.date(), "09:30").timestamp()
+    ks = [(float(k["time_key"]) / 1000, float(k["volume"])) for k in ks]
+    ks = [(t, v) for t, v in ks if start < t <= now.timestamp()]
+    if not ks or not vol20 or now.timestamp() - (end := max(t for t, _ in ks)) > 600:
+        return None
+    share = qs.day_share((end - start) / 60)
+    return sum(v for _, v in ks) / (vol20 * share) if share else None
+
+
+def add_ratio(client, res: dict, now: dt.datetime, sleep=time.sleep) -> None:
+    """给名单里触发的填 rvol：新触发的优先，然后是提醒过的、条件不全的。取不到就空着，不影响推送。"""
+    if session_close_hhmm(now.date()) != "16:00":                 # 半日市没有对照曲线
+        return
+    for i, x in enumerate([x for k in ("alerts", "narrow", "before", "partial") for x in res[k]][:MAX_BARS]):
+        if i:
+            sleep(1)
+        try:
+            x["rvol"] = bar_ratio(client.cur_kline(x["code"], num=80, ktype=6, autype=1), x["vol20"], now)
+        except (MoomooError, OSError, ValueError, KeyError) as e:
+            log.warning("%s 5 分钟线取不到，量比空着：%s", x["code"], e)
+
+
+def save_volume(out_dir: str, day: int, when: str, quotes: dict[str, dict]) -> None:
+    """记一次报价成交量，以后用来算同口径的盘中进度曲线。when = 时刻，收盘那次写 close；同一天同一时刻重跑就覆盖。"""
+    path, iso = os.path.join(out_dir, VOLUME), f"{day // 10000}-{day // 100 % 100:02d}-{day % 100:02d}"
+    rows = [r for r in qh.load(path) if (r["day"], r["time"]) != (day, when)]
+    rows.append({"day": day, "time": when, "vol": {c: int(q["volume"]) for c, q in sorted(quotes.items()) if q.get("data_date") == iso}})
+    keep = sorted({r["day"] for r in rows})[-VOLUME_DAYS:]
+    qh.save(path, sorted((r for r in rows if r["day"] in keep), key=lambda r: (r["day"], r["time"])))
+
+
+def close_volume(client, out_dir: str, day: int) -> None:
+    """收盘后把当天盘中记过的那些股票的全天成交量补上；当天盘中没记过就不用补。"""
+    codes = {c for r in qh.load(os.path.join(out_dir, VOLUME)) if r["day"] == day and r["time"] != "close" for c in r["vol"]}
+    if codes:
+        save_volume(out_dir, day, "close", fetch(client, sorted(codes)))
+
+
 def run(client, out_dir: str, now: dt.datetime, send=None) -> tuple[int, str]:
     """send(说明, 表格) → bool；不给就只返回文字版，不推送也不记录。"""
     day = now.date()
@@ -259,12 +307,11 @@ def run(client, out_dir: str, now: dt.datetime, send=None) -> tuple[int, str]:
     if why := stale(quotes, now):
         return 3, why
     path, today = os.path.join(out_dir, ALERTS), int(f"{day:%Y%m%d}")
-    log = qh.load(path)
-    alerted = [a for a in log if a["day"] == today]
-    full_day = session_close_hhmm(day) == "16:00"                 # 半日市没有对照曲线，量比留空
-    share = qs.day_share((now - et_datetime(day, "09:30")).total_seconds() / 60) if full_day else None
-    res = check(rows, quotes, alerted, f"{day}", share)
-    m = market(leaders, quotes, alerted, f"{day}", {r["code"] for r in rows}, share) if leaders else None
+    past = qh.load(path)
+    alerted = [a for a in past if a["day"] == today]
+    res = check(rows, quotes, alerted, f"{day}")
+    add_ratio(client, res, now)
+    m = market(leaders, quotes, alerted, f"{day}", {r["code"] for r in rows}) if leaders else None
     index = {c: float(quotes[c]["last_price"]) / float(quotes[c]["prev_close_price"]) - 1 for c in INDEX if c in quotes}
     note, tables = message(res, rows, index, now, m), table(res, day) + (market_table(m) if m else [])
     text = "\n\n".join([note, *map(qt.as_text, tables)])
@@ -273,9 +320,10 @@ def run(client, out_dir: str, now: dt.datetime, send=None) -> tuple[int, str]:
     if not send(note, tables):
         return 4, text
     new = res["alerts"] + [{**x, "kind": "narrow"} for x in res["narrow"]] + [{**x, "kind": "market", "base_len": None, "track": False} for x in (m["hits"] if m else []) if not x["seen"]]
-    qh.save(path, log + [{"day": today, "time": f"{now:%H:%M}", "code": x["code"], "kind": x["kind"], "base_len": x["base_len"], "track": x["track"],
+    qh.save(path, past + [{"day": today, "time": f"{now:%H:%M}", "code": x["code"], "kind": x["kind"], "base_len": x["base_len"], "track": x["track"],
                           "price": x["price"], "chg": round(x["chg"], 4), "level": round(x["level"], 4), "low": x["low"],
                           "rvol": round(x["rvol"], 2) if x["rvol"] is not None else None} for x in new])
+    save_volume(out_dir, today, f"{now:%H:%M}", quotes)
     return 0, text
 
 
@@ -284,6 +332,7 @@ def main(argv=None) -> int:
     ap.add_argument("--push", action="store_true", help=f"推到 {qt.WEBHOOK} 的频道并记录；不加只打印")
     ap.add_argument("--out", default=os.path.join(ROOT, "reports"))
     a = ap.parse_args(argv)
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     from moomoo_client import MoomooClient
     code, text = run(MoomooClient(), a.out, et_now(), qt.push if a.push else None)
     print(text)
