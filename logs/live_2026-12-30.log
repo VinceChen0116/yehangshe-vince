@@ -121,3 +121,38 @@
 14:56:21 [INFO] yhs.main: [09:56:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 32443；下一轮 10:00:25；B 盯仓：推送 30 秒
 15:01:21 [INFO] yhs.main: [10:01:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 32334；下一轮 10:05:25；B 盯仓：推送 30 秒
 15:06:21 [INFO] yhs.main: [10:06:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 32103；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:11:21 [INFO] yhs.main: [10:11:21] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 31988；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:13:55 [INFO] yhs.trader: 【阶段4·平仓】P20261230-0001 INTC BUY_CALL | 原因 18 分钟零动能截断 | 现货 57.99→57.73 | 期权 0.840→0.690 | ROI -17.9% | 峰值 +0.0% | 最大逆行 -17.9% | 盈亏 $-120.00
+15:13:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30.csv
+15:13:55 [INFO] yhs.trader: 【阶段4·平仓】S20261230-0001 INTC BUY_CALL | 原因 18 分钟零动能截断 | 现货 57.99→57.73 | 期权 0.840→0.690 | ROI -17.9% | 峰值 +0.0% | 最大逆行 -17.9% | 盈亏 $-120.00
+15:13:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30_S.csv
+15:13:55 [INFO] yhs.trader: 【阶段4·平仓】W20261230-0001 INTC BUY_CALL | 原因 18 分钟零动能截断 | 现货 57.99→57.73 | 期权 0.840→0.690 | ROI -17.9% | 峰值 +0.0% | 最大逆行 -17.9% | 盈亏 $-120.00
+15:13:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30_W.csv
+15:15:38 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:15:38 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:15:38 [INFO] yhs.baseline: 【baseline·信号】SNDK CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:16:22 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $80,960，合约当日量 5,552 ≥ OI 294（日内主动建仓）
+15:16:25 [INFO] yhs.trader: 【阶段4·开仓】P20261230-0002 SNDK BUY_PUT | 行权价 87.50 到期 2026-12-31 | 现货 87.52 | 中间价 1.725 → 成本 1.800（按 ask 成交（bid 1.650 / ask 1.800）） | δ=0.465 γ=0.0885 | 定价来源=quote | 目标加速位 85.00
+15:16:25 [INFO] yhs.baseline: 【baseline·开仓依据】P20261230-0002 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:16:25 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 SNDK(78)
+15:16:26 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $80,960，合约当日量 5,552 ≥ OI 294（日内主动建仓）
+15:16:26 [INFO] yhs.trader: 【阶段4·开仓】S20261230-0002 SNDK BUY_PUT | 行权价 87.50 到期 2026-12-31 | 现货 87.52 | 中间价 1.725 → 成本 1.800（按 ask 成交（bid 1.650 / ask 1.800）） | δ=0.465 γ=0.0885 | 定价来源=quote | 目标加速位 85.00
+15:16:26 [INFO] yhs.baseline: 【baseline·开仓依据】S20261230-0002 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:16:26 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 SNDK(78)
+15:16:27 [INFO] yhs.trader: 【Flow 记录】SNDK 有大单：Ask 侧大单 $80,960，合约当日量 5,552 ≥ OI 294（日内主动建仓）
+15:16:27 [INFO] yhs.trader: 【阶段4·开仓】W20261230-0002 SNDK BUY_PUT | 行权价 87.50 到期 2026-12-31 | 现货 87.52 | 中间价 1.725 → 成本 1.800（按 ask 成交（bid 1.650 / ask 1.800）） | δ=0.465 γ=0.0885 | 定价来源=quote | 目标加速位 85.00
+15:16:27 [INFO] yhs.baseline: 【baseline·开仓依据】W20261230-0002 CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 78 | 天花板 88.75(+6.8M) 距 1.41% · 燃料 87(-1.8M) · 路径负 2.9M / 正 0.0M · 目标 = 下方超大正节点 85(+3.0M) 空间 2.88% · R:R 1.92 | 环境 RANGE_BUFFER · 节点 FLAT · 墙体 STABLE · 共振 0 | 现货止损 88.83 目标 85.00
+15:16:27 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 SNDK(78)
+15:16:27 [INFO] yhs.main: [10:16:27] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 48 只，配额剩余 31861；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:19:55 [INFO] yhs.trader: 【阶段4·平仓】P20261230-0002 SNDK BUY_PUT | 原因 连续棘轮锁利 | 现货 87.52→87.15 | 期权 1.800→1.850 | ROI +2.8% | 峰值 +11.1% | 最大逆行 -8.3% | 盈亏 $+20.00
+15:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30.csv
+15:19:55 [INFO] yhs.trader: 【阶段4·平仓】S20261230-0002 SNDK BUY_PUT | 原因 连续棘轮锁利 | 现货 87.52→87.15 | 期权 1.800→1.850 | ROI +2.8% | 峰值 +11.1% | 最大逆行 -8.3% | 盈亏 $+20.00
+15:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30_S.csv
+15:19:55 [INFO] yhs.trader: 【阶段4·平仓】W20261230-0002 SNDK BUY_PUT | 原因 连续棘轮锁利 | 现货 87.52→87.15 | 期权 1.800→1.850 | ROI +2.8% | 峰值 +11.1% | 最大逆行 -8.3% | 盈亏 $+20.00
+15:19:55 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-30_W.csv
+15:21:21 [INFO] yhs.main: [10:21:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 31644；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:22:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 70 / 对面 0、3 道 gate、现价 7397.24（5 分钟 +3.13 点）
+15:26:21 [INFO] yhs.main: [10:26:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 31529；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:31:21 [INFO] yhs.main: [10:31:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 31433；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:33:02 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 66 / 对面 0、4 道 gate、现价 7376.88（5 分钟 -11.85 点）
+15:36:21 [INFO] yhs.main: [10:36:21] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 48 只，配额剩余 31206；下一轮 10:40:25；B 盯仓：推送 30 秒
