@@ -2,7 +2,8 @@
 python3 -m unittest tests.test_qulla_setups -v
 
 data/qulla_examples.json 是他文章里示例股票的真实日线（Moomoo 前复权）：改参数后这里必须仍然全过，
-否则说明引擎已经不认识他本人举的例子了。LAZR 2020、AMTD 1999 两个例子 Moomoo 没有历史数据，没法测。"""
+否则说明引擎已经不认识他本人举的例子了。LAZR 2020、AMTD 1999 两个例子 Moomoo 没有历史数据，没法测。
+CVNA 2020 是用户 2026-12-30 给的图（"surfing the 20d"、越收越紧），日线取自 Yahoo（已按 1 拆 5 复权）。"""
 from __future__ import annotations
 
 import datetime as dt
@@ -45,6 +46,16 @@ class HisExamples(unittest.TestCase):
             self.assertIsNotNone(h, f"{sym} {day}: {why}")
             self.assertEqual(h.status, "ready", f"{sym} {day}")
 
+    def test_narrow_pivot_cvna(self):
+        """用户给的图上两个箭头：前一晚就要给出窄区突破位（图上约 96 和 122，拆股后除以 5），原突破位不变。"""
+        for day, narrow, pivot in ((20200601, 96.0, 103.5), (20200630, 121.7, 131.9)):
+            h, why = qs.detect_breakout(upto("CVNA", day))
+            self.assertIsNotNone(h, why)
+            self.assertAlmostEqual(h.metrics["narrow"] * 5, narrow, 0)
+            self.assertAlmostEqual(h.metrics["pivot"] * 5, pivot, 0)
+            self.assertTrue(any(n.startswith("窄区突破位") for n in h.notes))
+        self.assertNotIn("narrow", qs.detect_breakout(upto("CVNA", 20200528))[0].metrics)          # 前一天刚大幅回落，还不窄
+
     def test_episodic_pivots(self):
         for sym, day in (("NVDA", 20161111), ("NVDA", 20170510), ("FSLR", 20071108), ("BB", 20040630)):
             h, why = qs.detect_ep(upto(sym, day))
@@ -79,6 +90,28 @@ def series(closes, rng=0.05, vol=1e6, start=1):
         out.append(Bar(start + i, prev, hi, lo, c, vol))
         prev = c
     return out
+
+
+class Volume(unittest.TestCase):
+    def test_narrow_pivot_needs_tight_and_dry_and_lower(self):
+        base = [Bar(i, 100, 106, 97, 100, 1000) for i in range(57)]
+        w = lambda h, lo, v: base + [Bar(57 + i, 100, h, lo, 100, v) for i in range(3)]   # noqa: E731
+        n = qs.narrow_pivot(w(102, 98, 500), 106, 0.05)
+        self.assertEqual(n["narrow"], 102)
+        self.assertAlmostEqual(n["narrow_rng"], 1 - 98 / 102)
+        self.assertEqual(qs.narrow_pivot(w(102, 96, 500), 106, 0.05), {})       # 三天振幅超过 1 × ADR
+        self.assertEqual(qs.narrow_pivot(w(102, 98, 900), 106, 0.05), {})       # 没缩量
+        self.assertEqual(qs.narrow_pivot(w(106, 102, 500), 106, 0.05), {})      # 和原突破位一样高，没有意义
+
+    def test_day_share(self):
+        xs = [qs.day_share(m) for m in range(1, 391)]
+        self.assertEqual(xs, sorted(xs))
+        self.assertAlmostEqual(xs[-1], 1.0)
+        self.assertTrue(0.05 < qs.day_share(20) < 0.08)
+        self.assertEqual((qs.day_share(0), qs.day_share(391)), (None, None))
+
+    def test_volume_text(self):
+        self.assertEqual([qs.volume_text(x) for x in (0.7, 1.2, 1.5)], ["没放量（0.7 倍）", "量 1.2 倍", "放量 1.5 倍"])
 
 
 class Gates(unittest.TestCase):

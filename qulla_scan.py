@@ -702,7 +702,7 @@ def perf_rows(trades: list[dict], day: int) -> list[dict]:
 def perf_today(trades: list[dict], day: int) -> list[str]:
     """上一份名单今天怎么样，一类一行。"""
     out = []
-    for kind, what in (("breakout", "上一份名单的临近突破"), ("ep", "今早的盘前 EP")):
+    for kind, what in (("breakout", "上一份名单的临近突破"), ("narrow", "上一份名单的窄区突破位"), ("ep", "今早的盘前 EP")):
         ts = [t for t in trades if t["kind"] == kind and t["trade_day"] == day and t["result"] != "held"]
         if ts:
             by = collections.defaultdict(list)

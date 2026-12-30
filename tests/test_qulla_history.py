@@ -145,6 +145,32 @@ class Evaluate(unittest.TestCase):
         self.assertIn("还不能下结论", s)
 
 
+class Narrow(unittest.TestCase):
+    """窄区突破位单独量，不影响原来的突破；进场时的量比只用来分开统计。"""
+    BARS = flat() + [bar(21, 100.5, 105, 100, 104.5)]
+
+    def test_tracked_apart_from_the_main_pivot(self):
+        r = {**ready(level=104.0), "narrow": 102.0}
+        out, _ = run([r, {**ready(code="US.B", level=110.0), "status": "building", "narrow": 102.0}, {**ready(code="US.C"), "status": "building"}], self.BARS, data_day=20270121)
+        self.assertEqual([(t["code"], t["kind"], t["level"], t["result"], t.get("entry")) for t in out],
+                         [("US.A", "breakout", 104.0, "trade", 104.0), ("US.A", "narrow", 102.0, "trade", 102.0), ("US.B", "narrow", 102.0, "trade", 102.0)])
+        self.assertEqual([x.split("，")[0] for x in qh.summary_text(out)], ["突破：上名单 1 次", "窄区突破：上名单 2 次"])
+        again, calls = run([r], self.BARS + [bar(22, 105, 106, 104, 105)], trades=out[:2])          # 接着跟踪，不重复取 5 分钟线
+        self.assertEqual((len(again), calls), (2, []))
+
+    def test_volume_at_entry(self):
+        """平时每天 1000 股；进场时开盘 15 分钟，平时约成交 5%。"""
+        def b5(v):
+            return [Bar(0, 100.5, 101, 100, 100.8, v), Bar(0, 100.8, 101.9, 100.7, 101.8, v), Bar(0, 101.8, 103, 101.5, 102.9, v)] + [Bar(0, 103, 105, 102.5, 104.5, 1)] * 75
+        out = []
+        for code, v in (("US.A", 40), ("US.B", 10)):
+            (t,), _ = run([ready(code=code)], self.BARS, b5(v), data_day=20270121)
+            self.assertAlmostEqual(t["rvol"], 3 * v / (1000 * qh.day_share(15)), 2)
+            out.append(t)
+        self.assertEqual(qh.summary_text(out)[1:], ["突破和窄区里，进场时放量（≥ 1.5 倍）：进场 1 笔，已了结 0 笔。", "突破和窄区里，进场时没放量：进场 1 笔，已了结 0 笔。"])
+        self.assertIsNone(run([ready()], self.BARS, b5(10)[:42], data_day=20270121)[0][0]["rvol"])   # 半日市没有对照
+
+
 class Hints(unittest.TestCase):
     def test_pullback_and_relative_strength(self):
         q = [Bar(20270101 + i, c, c, c, c, 1) for i, c in enumerate((90, 100, 95, 85, 92, 99, 96))]

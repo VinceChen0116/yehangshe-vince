@@ -198,6 +198,8 @@ def tags(p: dict) -> str:
         out.append(f"平台太短（{p['metrics']['base_len']} 天）")
     if p.get("chg1") is not None and p["chg1"] > p["metrics"]["adr"]:
         out.append(f"今天已涨 {p['chg1']:.1%}，不追")
+    if p["status"] == "triggered" and p["metrics"].get("rvol") is not None:
+        out.append(qs.volume_text(p["metrics"]["rvol"]))
     out.append(f"财报 {day_text(p['next_earnings'])}" if p.get("next_earnings") else "财报日未知")
     if any("并购" in n for n in p["notes"]):
         out.append("有并购消息，先核实")
@@ -224,6 +226,12 @@ def close_tables(js: dict) -> list[dict]:
             "columns": ["代码", "现价", "突破位", "还差", "排名", "抗跌", "注意"], "groups": [{"name": n, "rows": r} for n, r in groups if r]}]
     if not bo:
         out = []
+    if nar := sorted((p for p in ready + build if p["metrics"].get("narrow")), key=lambda p: p["metrics"]["narrow"] / p["metrics"]["close"]):
+        out.append({"title": "窄区突破位", "sub": "近 3 天又窄又缩量的，另加一个更低的突破位，单独统计；3 天量 = 占 50 日均量的比例",
+                    "columns": ["代码", "现价", "窄区位", "还差", "原突破位", "3 天振幅", "3 天量", "平台"], "groups": [{"rows": [
+                        [p["code"], money(m["close"]), (money(m["narrow"]), "bold"), f"{m['narrow'] / m['close'] - 1:.1%}", money(m["pivot"]),
+                         f"{m['narrow_rng']:.1%}", f"{m['narrow_vol']:.0%}", f"{m['base_len']} 天" + ("，太短" if m["base_len"] < qs.P.bo_base_min else "")]
+                        for p in nar for m in [p["metrics"]]]}]})
     rows = []
     for w in js["watch"]:
         m = w["metrics"]
@@ -239,7 +247,7 @@ def close_tables(js: dict) -> list[dict]:
     perf = js.get("perf") or {}
     if perf.get("rows"):
         out.append({"title": "名单后续表现", "sub": "按他的打法量，没算手续费", "columns": ["代码", "进场日", "进场价", "止损", "现价/离场", "涨跌", "状态"], "groups": [{"rows": [
-            [t["code"].replace("US.", ""), f"{t['trade_day'] // 100 % 100}/{t['trade_day'] % 100}", money(t["entry"]), money(t["stop"]), money(t["last"]), signed(t["pct"]),
+            [t["code"].replace("US.", "") + ("（窄）" if t.get("kind") == "narrow" else ""), f"{t['trade_day'] // 100 % 100}/{t['trade_day'] % 100}", money(t["entry"]), money(t["stop"]), money(t["last"]), signed(t["pct"]),
              f"{t['why'] or '还拿着'}（{t['r']:+.2f}R）"] for t in perf["rows"]]}]})
     return out
 

@@ -39,8 +39,8 @@ class Client:
         return {"data": {"quote_list": self.q}}
 
 
-def one(r, q, alerted=()):
-    return qa.check([r], {q["code"]: q}, list(alerted), f"{DAY}")
+def one(r, q, alerted=(), share=0.2):
+    return qa.check([r], {q["code"]: q}, list(alerted), f"{DAY}", share)
 
 
 class CheckTest(unittest.TestCase):
@@ -48,7 +48,21 @@ class CheckTest(unittest.TestCase):
         x, = one(row(), quote())["alerts"]
         self.assertAlmostEqual(x["chg"], 101.5 / 98 - 1)
         self.assertAlmostEqual(x["stop_width"], 1 - 98.5 / 101.5)
-        self.assertAlmostEqual(x["vol_pct"], 0.3)
+        self.assertAlmostEqual(x["rvol"], 1.5)                    # 30 万股 ÷（日均 100 万 × 平时到这时的 20%）
+        self.assertIsNone(one(row(), quote(), share=None)["alerts"][0]["rvol"])
+
+    def test_narrow(self):
+        r, q = row(level=110, narrow=100.0), quote()
+        res = one(r, q)
+        (x,) = res["narrow"]
+        self.assertEqual((res["alerts"], res["partial"], x["level"], x["main"]), ([], [], 100.0, 110))
+        self.assertAlmostEqual(x["over"], 0.015)
+        self.assertEqual(one(r, quote(last=100.2))["narrow_partial"][0]["miss"], ["才涨 2.2%"])
+        self.assertEqual(len(one({**r, "level": 101.8}, q)["faded"]), 1)             # 冲过原突破位又跌回，不算窄区突破
+        self.assertEqual(len(one({**r, "level": 101}, q)["alerts"]), 1)              # 已经过了原突破位，按原来的提醒
+        a = {"code": "US.A", "kind": "narrow", "time": "09:51", "price": 101, "low": 98.5}
+        self.assertEqual(one(r, q, [a])["before"][0]["level"], 100.0)
+        self.assertEqual(len(one({**r, "level": 101}, q, [a])["alerts"]), 1)         # 窄区报过，过原突破位再报一次
 
     def test_partial_says_which_condition_failed(self):
         for q, r, why in ((quote(last=106, high=106), row(), "已涨 8.2%，太远不追"), (quote(last=100.2), row(), "才涨 2.2%"),
@@ -58,7 +72,7 @@ class CheckTest(unittest.TestCase):
             self.assertEqual((res["alerts"], res["partial"][0]["miss"]), ([], [why]))
 
     def test_below_level(self):
-        self.assertEqual(one(row(), quote(last=99.9, high=100.0)), {"alerts": [], "partial": [], "faded": [], "before": [], "missing": []})
+        self.assertEqual(one(row(), quote(last=99.9, high=100.0)), {"alerts": [], "narrow": [], "partial": [], "narrow_partial": [], "faded": [], "before": [], "missing": []})
         self.assertEqual(len(one(row(), quote(last=99.9, high=100.4))["faded"]), 1)
 
     def test_old_or_suspended_quote_is_missing(self):
@@ -70,7 +84,9 @@ class CheckTest(unittest.TestCase):
         """隔夜 1 拆 2：突破位、昨天高点跟着减半，均量翻倍。"""
         x, = one(row(), quote(last=50.75, prev=49.0, low=49.25, high=51, vol=600_000))["alerts"]
         self.assertAlmostEqual(x["level"], 50.0)
-        self.assertAlmostEqual(x["vol_pct"], 0.3)
+        self.assertAlmostEqual(x["rvol"], 1.5)
+        x, = one(row(level=110, narrow=100.0), quote(last=50.75, prev=49.0, low=49.25, high=51, vol=600_000))["narrow"]
+        self.assertAlmostEqual(x["level"], 50.0)
 
     def test_order(self):
         rows = [row("US.T", "track", base_len=None, track=True, why="未成形"), row("US.S", "building", base_len=5), row("US.L", "building", base_len=30), row("US.R")]
@@ -80,15 +96,15 @@ class CheckTest(unittest.TestCase):
 
 class MessageTest(unittest.TestCase):
     def make(self, rows, quotes, alerted=()):
-        res = qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}")
+        res = qa.check(rows, {q["code"]: q for q in quotes}, list(alerted), f"{DAY}", 0.4)
         return qa.message(res, rows, {"US.QQQ": 0.004}, NOW), qa.table(res, DAY)
 
     def test_alert_row(self):
         note, (t,) = self.make([row("US.S", "building", base_len=5, track=True, next_earnings=None)], [quote("US.S", low=95)])
         for part in ("1 只升破突破位", "盯 1 只", "QQQ +0.4%", "支持做多"):
             self.assertIn(part, note)
-        self.assertEqual(t["groups"], [{"name": "🚨 升破突破位（1）", "rows": [["S★", "101.50", ("+3.6%", "up"), "100.00", ("+1.5%", ""), "30%", ("6.4%", "warn"),
-                                                                          ("平台太短（5 天），财报日未知，止损太宽，不做", "")]]}])
+        self.assertEqual(t["groups"], [{"name": "🚨 升破突破位（1）", "rows": [["S★", "101.50", ("+3.6%", "up"), "100.00", ("+1.5%", ""), ("0.8", "dim"), ("6.4%", "warn"),
+                                                                          ("平台太短（5 天），财报日未知，没放量，止损太宽，不做", "")]]}])
         self.assertEqual(len(t["columns"]), 8)
 
     def test_groups_and_notes(self):
@@ -97,8 +113,17 @@ class MessageTest(unittest.TestCase):
                                [{"code": "US.D", "price": 101, "low": 98.5, "time": "09:51"}])
         self.assertIn("先只观察", note)
         self.assertEqual([(g["name"], g["rows"][0][0], g["rows"][0][-1]) for g in t["groups"]],
-                         [("🚨 升破突破位（1）", "A", ("平台 15 天，财报约 3 天后", "")), ("今天提醒过的", "D", ("09:51 在 101.00 提醒，还在突破位上方", "up")),
+                         [("🚨 升破突破位（1）", "A", ("平台 15 天，财报约 3 天后，没放量", "")), ("今天提醒过的", "D", ("09:51 在 101.00 提醒，还在突破位上方", "up")),
                           ("升破了，但条件不全", "B", ("才涨 2.2%", "dim")), ("盘中冲过，又跌回", "C", ("最高到 100.50", "dim"))])
+
+    def test_narrow_group(self):
+        note, (t,) = self.make([row(level=110, narrow=100.0), row("US.B", level=110, narrow=100.0), row("US.C", level=110, narrow=100.0)],
+                               [quote(vol=900_000), quote("US.B", last=100.2), quote("US.C")], [{"code": "US.C", "kind": "narrow", "price": 101, "low": 98.5, "time": "09:51"}])
+        self.assertIn("名单里 1 只升破窄区突破位", note)
+        self.assertEqual([g["name"] for g in t["groups"]], ["🔹 升破窄区突破位，还没到原突破位（1）", "今天提醒过的", "升破了窄区，但条件不全"])
+        self.assertEqual((t["groups"][0]["rows"][0][3], t["groups"][0]["rows"][0][5], t["groups"][0]["rows"][0][-1]), ("100.00", ("2.2", "up"), ("原突破位 110.00，平台 15 天", "")))
+        self.assertEqual(t["groups"][1]["rows"][0][-1], ("09:51 在 101.00 提醒，还在窄区上方", "up"))
+        self.assertEqual(t["groups"][2]["rows"], ["B（才涨 2.2%）"])
 
     def test_nothing_triggered_still_says_so(self):
         note, tables = self.make([row()], [quote(last=99, high=99.5)])
@@ -173,6 +198,13 @@ class RunTest(unittest.TestCase):
             self.assertEqual(c.calls[0][1]["code_list"], ["US.QQQ", "US.SPY", "US.A", "US.L"])       # 重复的只取一次
             self.assertIn("全市场：1 只领涨股创新高，其中" + new, self.sent[-1])
         self.assertEqual([(a["code"], a["kind"]) for a in self.log()], [("US.A", "ready"), ("US.L", "market")])
+
+    def test_narrow_is_recorded_as_its_own_kind_with_volume(self):
+        qh.save(os.path.join(self.dir.name, qa.NEXT), [row(level=110, narrow=100.0)])
+        self.assertEqual(self.go(Client(quote(vol=126_000)))[0], 0)                    # 09:51 平时约成交 6.5%
+        (a,) = self.log()
+        self.assertEqual((a["kind"], a["level"]), ("narrow", 100.0))
+        self.assertAlmostEqual(a["rvol"], 1.9, 1)
 
     def test_old_leader_file_is_not_used(self):
         qh.save(os.path.join(self.dir.name, qa.LEADERS), [lead(day=20261228)])

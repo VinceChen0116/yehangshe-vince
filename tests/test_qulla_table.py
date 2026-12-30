@@ -73,13 +73,16 @@ class CloseTest(unittest.TestCase):
               "watch": [{"code": "W", "label": "未成形：没有平台", "metrics": m, "notes": ["昨天：突破·构筑中"]}, {"code": "UP", "label": "突破·构筑中", "metrics": {**m, "chg1": 0.05}, "notes": []},
                         {"code": "N", "label": "没有当天日线，没检测", "metrics": None, "notes": []}],
               "perf": {"rows": [{"code": "US.Q", "trade_day": 20261229, "entry": 247.76, "stop": 241.35, "last": 247.11, "pct": -0.0026, "why": None, "r": -0.1}]}}
-        bo, watch, perf = qt.close_tables(js)
+        js["picks"][1]["metrics"].update(narrow=10.2, narrow_rng=0.04, narrow_vol=0.5)
+        js["picks"][0]["metrics"]["rvol"] = 0.7
+        bo, nar, watch, perf = qt.close_tables(js)
+        self.assertEqual(nar["groups"][0]["rows"], [["FAR", "10.00", ("10.20", "bold"), "2.0%", "10.40", "4.0%", "50%", "12 天"]])
         self.assertEqual([[r if isinstance(r, str) else r[0] for r in g["rows"]] for g in bo["groups"]], [["T"], ["NEAR", "FAR"], ["LONG"], ["SHORT"]])
-        self.assertEqual(bo["groups"][0]["rows"][0], ["T", "10.00", "9.90", ("已过", "up"), "0.1%", ("-10%", "down"), "财报 2/5"])
+        self.assertEqual(bo["groups"][0]["rows"][0], ["T", "10.00", "9.90", ("已过", "up"), "0.1%", ("-10%", "down"), "没放量（0.7 倍），财报 2/5"])
         self.assertEqual(bo["groups"][1]["rows"][0][-1], "今天已涨 8.0%，不追，财报日未知")
         self.assertEqual([(r[0], r[-1]) for r in watch["groups"][0]["rows"]], [("UP", "突破·构筑中"), ("W", "没有平台（新）"), ("N", "没有当天日线，没检测")])
         self.assertEqual(perf["groups"][0]["rows"][0], ["Q", "12/29", "247.76", "241.35", "247.11", ("-0.3%", "down"), "还拿着（-0.10R）"])
-        for t in (bo, watch, perf):
+        for t in (bo, nar, watch, perf):
             self.assertTrue(all(isinstance(r, str) or len(r) == len(t["columns"]) for g in t["groups"] for r in g["rows"]))
         self.assertEqual(qt.close_tables({"picks": [], "watch": []}), [])
 

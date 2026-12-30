@@ -5,8 +5,10 @@ qulla_history.py —— 选股名单的留底和后续表现（qulla_scan.py 调
 量法照他文章里的打法（2021-01-08《3 TIMELESS setups》）：
   突破  只量"临近触发"：名单给下一个交易日用，那天没突破就作废（第二天还在名单里会重新算一条）。
         进场 = 升破 max(突破位, 开盘第一根 5 分钟高点)；止损 = 进场时的当日低点，宽于 1×ADR 的按原文不做。
+  窄区  形态合格（临近触发或构筑中）又有窄区突破位的，用同样的办法单独量，和上面的突破互不影响（用户 2026-12-30 定）。
   EP    只量盘前名单里查得到消息的。进场 = 升破开盘第一根 5 分钟高点；止损 = 进场时的当日低点（原文没给 EP 的宽度上限）。
   离场  碰到止损，或进场次日起第一次收盘跌破 10 日线。
+进场那一刻的量比也记下来，放量和没放量分开统计；不当门槛。
 没算进去的：原文的"3–5 天后卖 1/3–1/2 并把止损移到成本价"（是个范围，没有唯一做法）、手续费、滑点。
 """
 from __future__ import annotations
@@ -15,14 +17,14 @@ import collections
 import json
 import os
 
-from qulla_setups import Bar, sma
+from qulla_setups import P, Bar, day_share, sma
 
 HISTORY, TRADES = "qulla_history.jsonl", "qulla_trades.jsonl"      # 都在 reports/ 下，入库
 RANK_SPLIT = 2.0                # [用户 2026-12-29 定] 初筛从涨幅前 2% 放宽到前 6%，两段分开统计；没记排名的是放宽前的名单
 MIN_SAMPLE = 30                 # [自定] 了结不到这么多笔就写明"还不能下结论"
 RESULT_CN = {"no_trigger": "没突破", "small_gap": "开盘跳空不到 10%", "wide": "止损太宽，不做", "held": "已在跟踪中",
              "no_data": "行情没拿到", "trade": "进场"}
-KIND_CN = {"breakout": "突破", "ep": "盘前 EP"}
+KIND_CN = {"breakout": "突破", "narrow": "窄区突破", "ep": "盘前 EP"}
 
 
 def load(path: str) -> list[dict]:
@@ -54,6 +56,7 @@ def close_rows(res: dict) -> list[dict]:
         h, m = x["hit"], x["hit"].metrics
         out.append({"day": res["data_day"], "src": "close", "code": x["code"], "setup": h.setup, "status": h.status, "score": h.score,
                     "ref_day": res["data_day"], "ref_close": x["bars"][-1].c, "adr": m.get("adr"), "level": m.get("pivot"),
+                    "narrow": m.get("narrow"), "base_len": m.get("base_len"),
                     "rank": round(min(x["leader"].values()), 2) if x.get("leader") else None,
                     "rs": x.get("rs"), "theme": x.get("theme", ""), "chg1": x.get("chg1"), "next_earnings": x.get("next_earnings"),
                     "regime": {s: r["ok"] for s, r in res["regime"].items()}})
@@ -75,7 +78,7 @@ def enter(bars5: list[Bar], level: float | None) -> dict | None:
     for i in range(1, len(bars5)):
         if bars5[i].h > trig:
             return {"entry": max(trig, bars5[i].o), "stop": min(b.l for b in bars5[:i + 1]),
-                    "low_after": min((b.l for b in bars5[i + 1:]), default=None)}
+                    "vol": sum(b.v for b in bars5[:i + 1]), "minute": (i + 1) * 5, "low_after": min((b.l for b in bars5[i + 1:]), default=None)}
     return None
 
 
@@ -108,8 +111,9 @@ def evaluate(history: list[dict], trades: list[dict], daily, intraday, data_day:
     daily(code) → 日线；intraday(code, day) → 那天的 5 分钟线（拿不到返回 []）。已有定论的不再取数。"""
     done = {(t["kind"], t["code"], t["day"]): t for t in trades}
     out = []
-    rows = [(("breakout" if r["src"] == "close" else "ep"), r) for r in history
-            if (r["src"] == "close" and r["setup"] == "breakout" and r["status"] == "ready") or (r["src"] == "premarket" and r["worth"])]
+    bo = [r for r in history if r["src"] == "close" and r["setup"] == "breakout"]
+    rows = [("breakout", r) for r in bo if r["status"] == "ready"] + [("ep", r) for r in history if r["src"] == "premarket" and r["worth"]]
+    rows += [("narrow", {**r, "level": r["narrow"]}) for r in bo if r.get("narrow") and r["status"] in ("ready", "building")]
     for kind, r in sorted(rows, key=lambda x: (x[1]["day"], x[0], x[1]["code"])):
         t = done.get((kind, r["code"], r["day"]))
         if t and (t["result"] not in ("trade", "no_data") or t.get("status") == "closed"):
@@ -123,16 +127,16 @@ def evaluate(history: list[dict], trades: list[dict], daily, intraday, data_day:
         if t and t["result"] == "trade":
             out.append(follow(t, bars, f))
             continue
-        i = next((i for i, b in enumerate(bars) if (b.date > r["day"] if kind == "breakout" else b.date == r["day"])), None)
+        i = next((i for i, b in enumerate(bars) if (b.date == r["day"] if kind == "ep" else b.date > r["day"])), None)
         if i is None:                                            # 下一个交易日还没到 / 当天没有成交
             continue
         day, b = bars[i].date, bars[i]
         base = {"kind": kind, "code": r["code"], "day": r["day"], "trade_day": day, "adr": r["adr"], "level": r["level"],
                 "rank": r.get("rank"), "rs": r.get("rs"), "theme": r.get("theme", ""), "regime": r.get("regime")}
-        if any(p["code"] == r["code"] and p["result"] == "trade" and p["trade_day"] <= day <= (p["exit_day"] or data_day) for p in out):
+        if any(p["code"] == r["code"] and (p["kind"] == "narrow") == (kind == "narrow") and p["result"] == "trade" and p["trade_day"] <= day <= (p["exit_day"] or data_day) for p in out):
             out.append({**base, "result": "held"})
             continue
-        if kind == "breakout" and b.h <= r["level"] * f:
+        if kind != "ep" and b.h <= r["level"] * f:
             out.append({**base, "result": "no_trigger"})
             continue
         if kind == "ep" and b.o / bars[i - 1].c - 1 < min_gap:
@@ -146,10 +150,13 @@ def evaluate(history: list[dict], trades: list[dict], daily, intraday, data_day:
         if e is None:
             out.append({**base, "result": "no_trigger"})
             continue
+        vol, minute = e.pop("vol"), e.pop("minute")
+        v20, share = sum(x.v for x in bars[max(0, i - 20):i]) / min(i, 20) if i else 0, day_share(minute)
+        base["rvol"] = round(vol / (v20 * share), 2) if v20 and share and len(b5) == 78 else None      # 半日市没有对照曲线
         e = {k: v and v / f for k, v in e.items()}
         width = 1 - e["stop"] / e["entry"]
         base.update({k: v and round(v, 4) for k, v in e.items()}, width=round(width, 4))
-        if width <= 0 or (kind == "breakout" and width > r["adr"]):
+        if width <= 0 or (kind != "ep" and width > r["adr"]):
             out.append({**base, "result": "wide" if width > 0 else "no_data"})
             continue
         out.append(follow({**base, "result": "trade"}, bars, f))
@@ -158,7 +165,7 @@ def evaluate(history: list[dict], trades: list[dict], daily, intraday, data_day:
 
 def summary(trades: list[dict]) -> dict[str, dict]:
     out = {}
-    for kind in ("breakout", "ep"):
+    for kind in KIND_CN:
         ts = [t for t in trades if t["kind"] == kind]
         if not ts:
             continue
@@ -178,6 +185,12 @@ def summary_text(trades: list[dict]) -> list[str]:
     if wide:
         for name, ts in ((f"前 {RANK_SPLIT:g}%", [t for t in bo if t not in wide]), (f"{RANK_SPLIT:g}% 以外", wide)):
             out += [x.replace(KIND_CN["breakout"], f"其中涨幅排名{name}", 1) for x in _lines(ts)]
+    ent = [t for t in trades if t["kind"] != "ep" and t["result"] == "trade" and t.get("rvol") is not None]
+    for name, ts in ((f"放量（≥ {P.bo_vol_up:g} 倍）", [t for t in ent if t["rvol"] >= P.bo_vol_up]), ("没放量", [t for t in ent if t["rvol"] < P.bo_vol_up])):
+        if ts:
+            c = [t for t in ts if t["status"] == "closed"]
+            out.append(f"突破和窄区里，进场时{name}：进场 {len(ts)} 笔，已了结 {len(c)} 笔"
+                       + (f"，赚钱 {sum(t['r'] > 0 for t in c)} 笔，平均 {sum(t['r'] for t in c) / len(c):+.2f}R" if c else "") + "。")
     return out
 
 

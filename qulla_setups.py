@@ -49,6 +49,11 @@ class Params:
     bo_near_adr: float = 1.0            # [自定] 离突破位 ≤ 1 × ADR 才算"临近触发"
     bo_fresh: int = 2                   # [自定] 突破后 2 天内仍列出（含当天共 3 天）
     bo_min_adr: float = 0.04            # [自定] "fast moving stocks"；原文没给数字，第三方整理多为 4–5%
+    # 窄区突破位（用户 2026-12-30 定：形态合格的，如果近 3 天很窄而且缩量，另加一个更低的突破位；原突破位不变，两种分开统计）
+    bo_narrow_bars: int = 3             # [用户] 近 3 天
+    bo_narrow_adr: float = 1.0          # [自定] "很窄" = 3 天总振幅 ≤ 1 × ADR
+    bo_narrow_vol: float = 0.80         # [自定] "缩量" = 3 天均量 ≤ 50 日均量的 80%
+    bo_vol_up: float = 1.5              # [自定] 突破时量比 ≥ 1.5 写"放量"，< 1 写"没放量"；只标注和分开统计，不当门槛
     max_stop_adr: float = 1.0           # [原文] 止损（当日低点）不能宽于 1 × ADR / ATR，否则不做
     # ---- EP
     ep_min_gap: float = 0.10            # [原文] 跳空 10%+
@@ -160,6 +165,33 @@ def find_base(bars: list[Bar], p: Params = P) -> tuple[dict | None, str]:
             "dry_up": v5 / v50 if v50 else 1.0, "dist": pivot / c - 1}, ""
 
 
+def narrow_pivot(bars: list[Bar], pivot: float, a: float, p: Params = P) -> dict:
+    """平台右端又窄又缩量的那几天的最高价；不合格、或者不比原突破位低，返回空。"""
+    w = bars[-p.bo_narrow_bars:]
+    hi, lo, v50 = max(b.h for b in w), min(b.l for b in w), sma([b.v for b in bars], 50)
+    dry = sum(b.v for b in w) / len(w) / v50 if v50 else 1.0
+    if hi >= pivot or 1 - lo / hi > p.bo_narrow_adr * a or dry > p.bo_narrow_vol:
+        return {}
+    return {"narrow": hi, "narrow_rng": 1 - lo / hi, "narrow_vol": dry}
+
+
+# [校准] 平时到这一分钟成交了全天的多少（开盘后分钟数 → 占比）：2026-12-22 至 12-29 领涨股 52 只 × 4 个完整交易日的 5 分钟线平均。
+# 个股差别不小（9:50 那格四分位 3%–8%），所以盘中量比只是估计，越早越粗。
+DAY_CURVE = ((0, 0.0), (5, 0.026), (10, 0.037), (20, 0.063), (30, 0.083), (45, 0.117), (65, 0.158), (90, 0.205), (120, 0.256), (150, 0.301), (210, 0.390), (270, 0.482), (315, 0.555), (355, 0.629), (375, 0.691), (385, 0.748), (390, 1.000))
+
+
+def day_share(minute: float) -> float | None:
+    """开盘后 minute 分钟，平时已经成交了全天的多少。只适用于 390 分钟的正常交易日。"""
+    for (a, x), (b, y) in zip(DAY_CURVE, DAY_CURVE[1:]):
+        if a < minute <= b:
+            return x + (y - x) * (minute - a) / (b - a)
+    return None
+
+
+def volume_text(ratio: float, p: Params = P) -> str:
+    return f"放量 {ratio:.1f} 倍" if ratio >= p.bo_vol_up else f"没放量（{ratio:.1f} 倍）" if ratio < 1 else f"量 {ratio:.1f} 倍"
+
+
 def _base_score(b: dict) -> float:
     """平台质量 0–100：之前涨幅、收窄、均线、缩量、离突破位、波动率。"""
     s = 25 * _clip((b["move"] - 0.30) / 0.70)
@@ -188,7 +220,7 @@ def detect_breakout(bars: list[Bar], p: Params = P) -> tuple[Hit | None, str]:
         m = {**prev, "close": c, "trigger_date": t.date, "days_ago": ago, "stop": t.l, "stop_width": 1 - t.l / buy,
              "day_chg": t.c / bars[i - 1].c - 1, "ext_adr": (c / prev["pivot"] - 1) / a, "dist": 0.0,
              "rvol": t.v / (sum(b.v for b in bars[i - 20:i]) / 20)}
-        notes = []
+        notes = [f"突破日{volume_text(m['rvol'], p)}"]
         if m["stop_width"] > p.max_stop_adr * a:
             notes.append("突破日低点离买点超过 1×ADR，按原文规则不做")
         if m["ext_adr"] > 1:
@@ -204,7 +236,9 @@ def detect_breakout(bars: list[Bar], p: Params = P) -> tuple[Hit | None, str]:
         notes.append(f"平台才 {cur['base_len']} 天，原文要 2 周以上")
     if not cur["ma20_rising"]:
         notes.append("20 日线走平，不如上行的好")
-    return Hit("breakout", status, _base_score(cur), bars[-1].date, {**cur, "close": c}, notes), ""
+    if nar := narrow_pivot(bars, cur["pivot"], cur["adr"], p):
+        notes.append(f"窄区突破位 {nar['narrow']:.2f}（近 {p.bo_narrow_bars} 天振幅 {nar['narrow_rng']:.1%}，量是 50 日均量的 {nar['narrow_vol']:.0%}）")
+    return Hit("breakout", status, _base_score(cur), bars[-1].date, {**cur, "close": c, **nar}, notes), ""
 
 
 # ------------------------------------------------------------------------------------------- EP
