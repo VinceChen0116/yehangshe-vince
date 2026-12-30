@@ -124,3 +124,9 @@
 19:30:36 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
 19:30:37 [INFO] yhs.stream_hub: 【中转】上游已连接（session 29251a54-8187-4434-ae0d-e6d01114a3ca）
 19:33:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 99538 行｜上游重连 4 次
+19:38:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 99832 行｜上游重连 4 次
+19:43:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 100118 行｜上游重连 4 次
+19:48:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 100406 行｜上游重连 4 次
+19:53:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 100691 行｜上游重连 4 次
+19:58:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 100975 行｜上游重连 4 次
+20:03:27 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-spx:0,yhs-live:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 101260 行｜上游重连 4 次
