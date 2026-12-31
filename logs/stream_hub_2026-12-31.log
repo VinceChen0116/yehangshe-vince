@@ -73,3 +73,6 @@
 16:50:09 [INFO] yhs.stream_hub: 【中转】客户端 yhs-live 连入（优先级 0）
 16:50:09 [INFO] websockets.server: connection open
 16:50:09 [INFO] yhs.stream_hub: 【中转】客户端 yhs-spx 连入（优先级 1）
+16:55:06 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 285 行｜上游重连 0 次
+17:00:06 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 573 行｜上游重连 0 次
+17:05:06 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 865 行｜上游重连 0 次
