@@ -32,3 +32,7 @@
 15:33:34 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,yhs-spx:0｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 194690 行｜上游重连 1 次
 15:38:34 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:2,yhs-spx:0｜上游合约 2（已确认 2）｜指数 ['SPX']｜收到 226409 行｜上游重连 1 次
 15:43:34 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 254901 行｜上游重连 1 次
+15:48:35 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 255195 行｜上游重连 1 次
+15:53:35 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 255485 行｜上游重连 1 次
+15:58:35 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 255775 行｜上游重连 1 次
+16:03:35 [INFO] yhs.stream_hub: 【中转】状态 上游已连接｜客户端 yhs-live:0,yhs-spx:0｜上游合约 0（已确认 0）｜指数 ['SPX']｜收到 256065 行｜上游重连 1 次
