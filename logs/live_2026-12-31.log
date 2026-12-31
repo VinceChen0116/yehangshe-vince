@@ -138,3 +138,101 @@
 15:06:28 [INFO] yhs.baseline: 【baseline·开仓依据】W20261231-0002 CLIFF_STRUCTURE/REJECTION_DROP 评分 84 | 天花板 67(+3.3M) 距 0.19% · 燃料 66.5(-1.6M) · 路径负 1.6M / 正 0.0M · 目标 = 下方超大正节点 66(+3.5M) 空间 1.31% · R:R 1.64 | 环境 RANGE_BUFFER · 节点 GROWING · 墙体 STABLE · 共振 1 | 现货止损 67.41 目标 66.00
 15:06:28 [INFO] yhs.baseline: 【baseline·排序】10:06 本轮信号 1 个 → 开仓 MSTR(84)
 15:06:28 [INFO] yhs.main: [10:06:28] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 20934；下一轮 10:10:25；B 盯仓：推送 30 秒
+15:08:31 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 70 / 对面 0、4 道 gate、现价 7302.86（5 分钟 +2.83 点）
+15:10:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.4M) 距 0.15% · 燃料 272.5(-4.7M) · 路径负 4.7M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.68% · R:R 2.09 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.80 目标 270.00
+15:10:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.4M) 距 0.15% · 燃料 272.5(-4.7M) · 路径负 4.7M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.68% · R:R 2.09 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.80 目标 270.00
+15:10:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.4M) 距 0.15% · 燃料 272.5(-4.7M) · 路径负 4.7M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.68% · R:R 2.09 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.80 目标 270.00
+15:11:24 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00290000 当日量 18 < OI 135（疑似平仓）
+15:11:26 [INFO] yhs.trader: 【阶段4·平仓】P20261231-0002 MSTR BUY_PUT | 原因 连续棘轮锁利 | 现货 66.88→66.65 | 期权 0.950→1.000 | ROI +5.3% | 峰值 +16.8% | 最大逆行 -6.3% | 盈亏 $+35.00
+15:11:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31.csv
+15:11:26 [INFO] yhs.trader: 【阶段4·平仓】W20261231-0002 MSTR BUY_PUT | 原因 连续棘轮锁利 | 现货 66.88→66.65 | 期权 0.950→1.000 | ROI +5.3% | 峰值 +16.8% | 最大逆行 -6.3% | 盈亏 $+35.00
+15:11:26 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31_W.csv
+15:11:26 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 18%（bid 1.79 / ask 2.14）> 10%，不开仓
+15:11:26 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 无
+15:11:27 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00290000 当日量 18 < OI 135（疑似平仓）
+15:11:27 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 18%（bid 1.79 / ask 2.14）> 10%，不开仓
+15:11:27 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 无
+15:11:29 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00290000 当日量 18 < OI 135（疑似平仓）
+15:11:29 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 18%（bid 1.79 / ask 2.14）> 10%，不开仓
+15:11:29 [INFO] yhs.baseline: 【baseline·排序】10:11 本轮信号 1 个 → 开仓 无
+15:11:29 [INFO] yhs.main: [10:11:29] 本轮完成：B 持仓 0；S 持仓 1；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 20805；下一轮 10:15:25；B 盯仓：推送 30 秒
+15:11:59 [INFO] yhs.trader: 【阶段4·平仓】S20261231-0002 MSTR BUY_PUT | 原因 连续棘轮锁利 | 现货 66.88→66.82 | 期权 0.950→0.900 | ROI -5.3% | 峰值 +16.8% | 最大逆行 -6.3% | 盈亏 $-35.00
+15:11:59 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31_S.csv
+15:15:34 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:15:34 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:15:34 [INFO] yhs.baseline: 【baseline·信号】TSLA CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:16:24 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $85,595，合约当日量 30,743 ≥ OI 5,098（日内主动建仓）
+15:16:26 [INFO] yhs.trader: 【阶段4·开仓】P20261231-0003 TSLA BUY_PUT | 行权价 387.50 到期 2026-12-31 | 现货 387.17 | 中间价 2.050 → 成本 2.080（按 ask 成交（bid 2.020 / ask 2.080）） | δ=0.528 γ=0.0817 | 定价来源=quote | 目标加速位 382.50
+15:16:26 [INFO] yhs.baseline: 【baseline·开仓依据】P20261231-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:16:26 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 TSLA(62)
+15:16:27 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $85,595，合约当日量 30,743 ≥ OI 5,098（日内主动建仓）
+15:16:27 [INFO] yhs.trader: 【阶段4·开仓】S20261231-0003 TSLA BUY_PUT | 行权价 387.50 到期 2026-12-31 | 现货 387.17 | 中间价 2.050 → 成本 2.080（按 ask 成交（bid 2.020 / ask 2.080）） | δ=0.528 γ=0.0817 | 定价来源=quote | 目标加速位 382.50
+15:16:27 [INFO] yhs.baseline: 【baseline·开仓依据】S20261231-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:16:27 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 TSLA(62)
+15:16:28 [INFO] yhs.trader: 【Flow 记录】TSLA 有大单：Ask 侧大单 $85,595，合约当日量 30,743 ≥ OI 5,098（日内主动建仓）
+15:16:28 [INFO] yhs.trader: 【阶段4·开仓】W20261231-0003 TSLA BUY_PUT | 行权价 387.50 到期 2026-12-31 | 现货 387.17 | 中间价 2.050 → 成本 2.080（按 ask 成交（bid 2.020 / ask 2.080）） | δ=0.528 γ=0.0817 | 定价来源=quote | 目标加速位 382.50
+15:16:28 [INFO] yhs.baseline: 【baseline·开仓依据】W20261231-0003 CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 387.5(+34.2M) 距 0.08% · 燃料 385(-12.8M) · 路径负 12.8M / 正 0.0M · 目标 = 下方超大正节点 382.5(+19.7M) 空间 1.21% · R:R 1.51 | 环境 NEUTRAL · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 390.27 目标 382.50
+15:16:28 [INFO] yhs.baseline: 【baseline·排序】10:16 本轮信号 1 个 → 开仓 TSLA(62)
+15:16:28 [INFO] yhs.main: [10:16:28] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 20677；下一轮 10:20:25；B 盯仓：推送 30 秒
+15:20:32 [INFO] yhs.baseline: 【baseline·候选未过】NVDA 悬崖：几何与触发通过但评分 26 < 55（CLIFF_STRUCTURE/TREND_PULLBACK_REJECT 评分 26 | 天花板 137(+16.0M) 距 0.71% · 燃料 135(-3.0M) · 路径负 4.8M / 正 0.0M · 目标 = 下方超大正节点 134(+21.1M) 空间 1.49% · R:R 1.47 | 环境 DISORDERED_WHIPSAW · 节点 DECAYING · 墙体 WHIPSAW · 共振 1 · 到期冲突 | 现货止损 137.41 目标 134.00）
+15:20:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.9M) 距 0.10% · 燃料 272.5(-5.4M) · 路径负 5.4M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.72% · R:R 2.15 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.91 目标 270.00
+15:20:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.9M) 距 0.10% · 燃料 272.5(-5.4M) · 路径负 5.4M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.72% · R:R 2.15 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.91 目标 270.00
+15:20:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 70 | 天花板 275(+8.9M) 距 0.10% · 燃料 272.5(-5.4M) · 路径负 5.4M / 正 0.0M · 目标 = 下方超大正节点 270(+5.3M) 空间 1.72% · R:R 2.15 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.91 目标 270.00
+15:21:24 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:21:26 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 27%（bid 1.81 / ask 2.37）> 10%，不开仓
+15:21:26 [INFO] yhs.baseline: 【baseline·排序】10:21 本轮信号 1 个 → 开仓 无
+15:21:27 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:21:27 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 27%（bid 1.81 / ask 2.37）> 10%，不开仓
+15:21:27 [INFO] yhs.baseline: 【baseline·排序】10:21 本轮信号 1 个 → 开仓 无
+15:21:28 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:21:28 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 27%（bid 1.81 / ask 2.37）> 10%，不开仓
+15:21:28 [INFO] yhs.baseline: 【baseline·排序】10:21 本轮信号 1 个 → 开仓 无
+15:21:28 [INFO] yhs.main: [10:21:28] 本轮完成：B 持仓 1；S 持仓 1；W 持仓 1；A 持仓 0；监控 49 只，配额剩余 20446；下一轮 10:25:25；B 盯仓：推送 30 秒
+15:22:30 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 68 / 对面 0、3 道 gate、现价 7287.09（5 分钟 -9.15 点）
+15:25:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:25:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:25:33 [INFO] yhs.baseline: 【baseline·信号】MU CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:25:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+8.5M) 距 0.40% · 燃料 272.5(-5.8M) · 路径负 5.8M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.43% · R:R 1.79 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.11 目标 270.00
+15:25:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+8.5M) 距 0.40% · 燃料 272.5(-5.8M) · 路径负 5.8M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.43% · R:R 1.79 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.11 目标 270.00
+15:25:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+8.5M) 距 0.40% · 燃料 272.5(-5.8M) · 路径负 5.8M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.43% · R:R 1.79 | 环境 STACKED_FLIP_ZONE · 节点 FLAT · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.11 目标 270.00
+15:26:24 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:26:26 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 11%（bid 2.38 / ask 2.66）> 10%，不开仓
+15:26:27 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $140,000，合约当日量 8,610 ≥ OI 630（日内主动建仓）
+15:26:30 [INFO] yhs.trader: 【阶段4·开仓】P20261231-0004 MU BUY_PUT | 行权价 687.50 到期 2026-12-31 | 现货 689.59 | 中间价 3.775 → 成本 3.850（按 ask 成交（bid 3.700 / ask 3.850）） | δ=0.274 γ=0.0274 | 定价来源=quote | 目标加速位 680.00
+15:26:30 [INFO] yhs.baseline: 【baseline·开仓依据】P20261231-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:26:30 [INFO] yhs.baseline: 【baseline·排序】10:26 本轮信号 2 个 → 开仓 MU(60)
+15:26:31 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:26:31 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 11%（bid 2.38 / ask 2.66）> 10%，不开仓
+15:26:32 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $140,000，合约当日量 8,610 ≥ OI 630（日内主动建仓）
+15:26:32 [INFO] yhs.trader: 【阶段4·开仓】S20261231-0004 MU BUY_PUT | 行权价 687.50 到期 2026-12-31 | 现货 689.59 | 中间价 3.775 → 成本 3.850（按 ask 成交（bid 3.700 / ask 3.850）） | δ=0.274 γ=0.0274 | 定价来源=quote | 目标加速位 680.00
+15:26:32 [INFO] yhs.baseline: 【baseline·开仓依据】S20261231-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:26:32 [INFO] yhs.baseline: 【baseline·排序】10:26 本轮信号 2 个 → 开仓 MU(60)
+15:26:33 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：O:CRWD270319P00257500 当日量 88 < OI 270（疑似平仓）
+15:26:33 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 11%（bid 2.38 / ask 2.66）> 10%，不开仓
+15:26:35 [INFO] yhs.trader: 【Flow 记录】MU 有大单：Ask 侧大单 $140,000，合约当日量 8,610 ≥ OI 630（日内主动建仓）
+15:26:35 [INFO] yhs.trader: 【阶段4·开仓】W20261231-0004 MU BUY_PUT | 行权价 687.50 到期 2026-12-31 | 现货 689.59 | 中间价 3.775 → 成本 3.850（按 ask 成交（bid 3.700 / ask 3.850）） | δ=0.274 γ=0.0274 | 定价来源=quote | 目标加速位 680.00
+15:26:35 [INFO] yhs.baseline: 【baseline·开仓依据】W20261231-0004 CLIFF_STRUCTURE/REJECTION_DROP 评分 60 | 天花板 690(+5.4M) 距 0.06% · 燃料 687.5(-7.5M) · 路径负 12.6M / 正 0.0M · 目标 = 下方超大正节点 680(+6.7M) 空间 1.39% · R:R 1.74 | 环境 TREND_DRIVER · 节点 UNKNOWN · 墙体 MIGRATING_UP · 共振 1 | 现货止损 695.11 目标 680.00
+15:26:35 [INFO] yhs.baseline: 【baseline·排序】10:26 本轮信号 2 个 → 开仓 MU(60)
+15:26:35 [INFO] yhs.main: [10:26:35] 本轮完成：B 持仓 2；S 持仓 2；W 持仓 2；A 持仓 0；监控 49 只，配额剩余 20311；下一轮 10:30:25；B 盯仓：推送 30 秒
+15:27:06 [INFO] yhs.trader: 【阶段4·平仓】P20261231-0003 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 387.17→386.49 | 期权 2.080→2.370 | ROI +13.9% | 峰值 +35.1% | 最大逆行 -4.3% | 盈亏 $+87.00
+15:27:06 [INFO] yhs.trader: 【阶段4·平仓】P20261231-0004 MU BUY_PUT | 原因 初始止损 −22% | 现货 689.59→690.88 | 期权 3.850→3.000 | ROI -22.1% | 峰值 +0.0% | 最大逆行 -22.1% | 盈亏 $-170.00
+15:27:06 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31.csv
+15:27:06 [INFO] yhs.trader: 【阶段4·平仓】S20261231-0004 MU BUY_PUT | 原因 初始止损 −22% | 现货 689.59→690.88 | 期权 3.850→3.000 | ROI -22.1% | 峰值 +0.0% | 最大逆行 -22.1% | 盈亏 $-170.00
+15:27:06 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31_S.csv
+15:27:06 [INFO] yhs.trader: 【阶段4·平仓】W20261231-0003 TSLA BUY_PUT | 原因 连续棘轮锁利 | 现货 387.17→386.49 | 期权 2.080→2.370 | ROI +13.9% | 峰值 +35.1% | 最大逆行 -4.3% | 盈亏 $+87.00
+15:27:06 [INFO] yhs.trader: 【阶段4·平仓】W20261231-0004 MU BUY_PUT | 原因 初始止损 −22% | 现货 689.59→690.88 | 期权 3.850→3.000 | ROI -22.1% | 峰值 +0.0% | 最大逆行 -22.1% | 盈亏 $-170.00
+15:27:06 [INFO] yhs.trader: 交易明细已导出：/home/user/yehangshe-vince/live/trades_2026-12-31_W.csv
+15:30:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+9.5M) 距 0.41% · 燃料 272.5(-5.3M) · 路径负 5.3M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.42% · R:R 1.77 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.08 目标 270.00
+15:30:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+9.5M) 距 0.41% · 燃料 272.5(-5.3M) · 路径负 5.3M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.42% · R:R 1.77 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.08 目标 270.00
+15:30:56 [INFO] yhs.baseline: 【baseline·信号】CRWD CLIFF_STRUCTURE/REJECTION_DROP 评分 62 | 天花板 275(+9.5M) 距 0.41% · 燃料 272.5(-5.3M) · 路径负 5.3M / 正 0.0M · 目标 = 下方超大正节点 270(+6.2M) 空间 1.42% · R:R 1.77 | 环境 STACKED_FLIP_ZONE · 节点 GROWING · 墙体 STABLE · 共振 1 · 到期冲突 | 现货止损 276.08 目标 270.00
+15:31:24 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+15:31:26 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 32%（bid 2.83 / ask 3.90）> 10%，不开仓
+15:31:26 [INFO] yhs.baseline: 【baseline·排序】10:31 本轮信号 1 个 → 开仓 无
+15:31:27 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+15:31:27 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 32%（bid 2.83 / ask 3.90）> 10%，不开仓
+15:31:27 [INFO] yhs.baseline: 【baseline·排序】10:31 本轮信号 1 个 → 开仓 无
+15:31:28 [INFO] yhs.trader: 【Flow 记录】CRWD 无大单：近 15 分钟无 ≥$50,000 的 Ask 侧Put大单
+15:31:28 [INFO] yhs.trader: 【阶段4·放弃】CRWD O:CRWD261231P00275000 买卖价差 32%（bid 2.83 / ask 3.90）> 10%，不开仓
+15:31:28 [INFO] yhs.baseline: 【baseline·排序】10:31 本轮信号 1 个 → 开仓 无
+15:31:28 [INFO] yhs.main: [10:31:28] 本轮完成：B 持仓 0；S 持仓 1；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 20189；下一轮 10:35:25；B 盯仓：推送 30 秒
+15:36:22 [INFO] yhs.main: [10:36:22] 本轮完成：B 持仓 0；S 持仓 1；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 19949；下一轮 10:40:25；B 盯仓：推送 30 秒
