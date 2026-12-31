@@ -313,3 +313,39 @@
 18:01:00 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 PUT 领先 74 / 对面 0、4 道 gate、现价 7233.41（5 分钟 +8.73 点）
 18:01:22 [INFO] yhs.main: [13:01:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15519；下一轮 13:05:25；B 盯仓：推送 30 秒
 18:06:22 [INFO] yhs.main: [13:06:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15395；下一轮 13:10:25；B 盯仓：推送 30 秒
+18:11:22 [INFO] yhs.main: [13:11:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15207；下一轮 13:15:25；B 盯仓：推送 30 秒
+18:16:22 [INFO] yhs.main: [13:16:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15051；下一轮 13:20:25；B 盯仓：推送 30 秒
+18:21:00 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 CALL 领先 65 / 对面 8、3 道 gate、现价 7231.85（5 分钟 +7.04 点）
+18:21:22 [INFO] yhs.main: [13:21:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 14929；下一轮 13:25:25；B 盯仓：推送 30 秒
+18:25:25 [WARNING] yhs.client: 429 /v1/derived/heatmap/IONQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:25:41 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRML/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:25:48 [WARNING] yhs.client: 429 /v1/derived/heatmap/CRML/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:25:59 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPY/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:00 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:06 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPY/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:07 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:12 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPY/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:13 [WARNING] yhs.client: 429 /v1/derived/heatmap/SPX/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:23 [WARNING] yhs.client: 429 /v1/derived/heatmap/QQQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:30 [WARNING] yhs.client: 429 /v1/derived/heatmap/QQQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:36 [WARNING] yhs.client: 429 /v1/derived/heatmap/QQQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:43 [WARNING] yhs.client: 429 /v1/derived/heatmap/QQQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:49 [WARNING] yhs.client: 429 /v1/derived/heatmap/QQQ/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:26:55 [WARNING] yhs.main: QQQ Heatmap 拉取失败：HTTP 429 RATE_LIMITED: Per-user rate limit exceeded (/v1/derived/heatmap/QQQ/snapshot)
+18:27:00 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:07 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:13 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:19 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:26 [WARNING] yhs.client: 429 /v1/derived/heatmap/NVDA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:32 [WARNING] yhs.main: NVDA Heatmap 拉取失败：HTTP 429 RATE_LIMITED: Per-user rate limit exceeded (/v1/derived/heatmap/NVDA/snapshot)
+18:27:37 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:27:44 [WARNING] yhs.client: 429 /v1/derived/heatmap/MU/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:00 [WARNING] yhs.client: 429 /v1/derived/heatmap/TSLA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:07 [WARNING] yhs.client: 429 /v1/derived/heatmap/TSLA/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:18 [WARNING] yhs.client: 429 /v1/derived/heatmap/SNDK/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:25 [WARNING] yhs.client: 429 /v1/derived/heatmap/SNDK/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:31 [WARNING] yhs.client: 429 /v1/derived/heatmap/SNDK/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:28:37 [WARNING] yhs.client: 429 /v1/derived/heatmap/SNDK/snapshot（RATE_LIMITED），按 Retry-After 等待 1.0s
+18:29:50 [INFO] yhs.main: [13:29:50] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 14378；下一轮 13:30:25；B 盯仓：推送 30 秒
+18:31:22 [INFO] yhs.main: [13:31:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 14306；下一轮 13:35:25；B 盯仓：推送 30 秒
+18:36:22 [INFO] yhs.main: [13:36:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 14193；下一轮 13:40:25；B 盯仓：推送 30 秒
