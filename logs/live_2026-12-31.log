@@ -300,3 +300,16 @@
 17:35:01 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
 17:35:04 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
 17:36:22 [INFO] yhs.main: [12:36:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 16368；下一轮 12:40:25；B 盯仓：推送 30 秒
+17:41:22 [INFO] yhs.main: [12:41:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 16145；下一轮 12:45:25；B 盯仓：推送 30 秒
+17:42:01 [INFO] yhs.flow_pulse: 【Flow Pulse】点火 PUT 领先 74 / 对面 3、4 道 gate、现价 7223.71（5 分钟 -6.18 点）
+17:46:22 [INFO] yhs.main: [12:46:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 16011；下一轮 12:50:25；B 盯仓：推送 30 秒
+17:48:21 [WARNING] yhs.flow_stream: 【Flow 采集】连接关闭 code=None reason=
+17:48:23 [INFO] yhs.flow_stream: 【Flow 采集】已订阅：单腿、买卖两侧、≥ $50,000
+17:51:22 [INFO] yhs.main: [12:51:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15888；下一轮 12:55:25；B 盯仓：推送 30 秒
+17:53:18 [WARNING] yhs.spx_index: 【SPX 指数价】连接断开：ConnectionClosedError: received 1012 (service restart) upstream reconnecting; then sent 1012 (service restart) upstream reconnecting
+17:53:18 [WARNING] yhs.quote_stream: 【报价推送】连接关闭 code=1012 reason=upstream reconnecting
+17:53:19 [INFO] yhs.spx_index: 【SPX 指数价】已订阅 SPX index-price（经本机中转）
+17:56:22 [INFO] yhs.main: [12:56:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15695；下一轮 13:00:25；B 盯仓：推送 30 秒
+18:01:00 [INFO] yhs.flow_pulse: 【Flow Pulse】反转确认 PUT 领先 74 / 对面 0、4 道 gate、现价 7233.41（5 分钟 +8.73 点）
+18:01:22 [INFO] yhs.main: [13:01:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15519；下一轮 13:05:25；B 盯仓：推送 30 秒
+18:06:22 [INFO] yhs.main: [13:06:22] 本轮完成：B 持仓 0；S 持仓 0；W 持仓 0；A 持仓 0；监控 49 只，配额剩余 15395；下一轮 13:10:25；B 盯仓：推送 30 秒
