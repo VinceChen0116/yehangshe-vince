@@ -1,315 +1,304 @@
-{"day":20261230,"code":"US.JLHL","adr":0.2867,"prev_high":21.365,"ref_close":19.12,"level":21.365,"vol20":1545102,"rank":0.04,"theme":"建筑产品与设备","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.RCEL","adr":0.0623,"prev_high":20.14,"ref_close":19.92,"level":20.55,"vol20":715500,"rank":0.04,"theme":"医疗器械","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.SKIL","adr":0.2913,"prev_high":5.7795,"ref_close":5.61,"level":6.89,"vol20":2751811,"rank":0.08,"theme":"教育培训","why":"回调太深"}
-{"day":20261230,"code":"US.NTSK","adr":0.0714,"prev_high":45.37,"ref_close":44.88,"level":45.37,"vol20":13100978,"rank":0.08,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.SLGL","adr":0.0794,"prev_high":256.29,"ref_close":250.17,"level":286.5499,"vol20":94966,"rank":0.08,"theme":"生物医药","why":""}
-{"day":20261230,"code":"US.JUNS","adr":0.3988,"prev_high":4.7,"ref_close":3.95,"level":5.2699,"vol20":12614115,"rank":0.12,"theme":"生物医药","why":"回调太深"}
-{"day":20261230,"code":"US.TLS","adr":0.0695,"prev_high":13.12,"ref_close":12.65,"level":13.12,"vol20":1494583,"rank":0.12,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.MRNA","adr":0.0728,"prev_high":265.6199,"ref_close":259.88,"level":282.5,"vol20":9359507,"rank":0.12,"theme":"生物医药","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.EZGO","adr":0.4297,"prev_high":3.875,"ref_close":3.51,"level":7.65,"vol20":6321619,"rank":0.16,"theme":"休闲车","why":"回调太深"}
-{"day":20261230,"code":"US.EGG","adr":0.0638,"prev_high":13.7,"ref_close":13.55,"level":14.69,"vol20":888421,"rank":0.16,"theme":"咨询服务","why":""}
-{"day":20261230,"code":"US.DFLI","adr":0.2199,"prev_high":5.9,"ref_close":4.0,"level":5.9,"vol20":6311124,"rank":0.2,"theme":"电气设备及零件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.IRLA","adr":0.1061,"prev_high":71.14,"ref_close":58.15,"level":74.81,"vol20":273288,"rank":0.2,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.SGLY","adr":0.2942,"prev_high":9.45,"ref_close":8.16,"level":9.45,"vol20":3123173,"rank":0.24,"theme":"综合货运与物流","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.LYCA","adr":0.1056,"prev_high":47.5966,"ref_close":44.91,"level":51.26,"vol20":654033,"rank":0.24,"theme":"已上市新股","why":"历史不足"}
-{"day":20261230,"code":"US.CYPH","adr":0.1572,"prev_high":21.15,"ref_close":19.95,"level":30.6,"vol20":2005091,"rank":0.24,"theme":"资产管理","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.EHGO","adr":0.2949,"prev_high":3.7499,"ref_close":3.37,"level":5.4,"vol20":7299477,"rank":0.28,"theme":"商业设备和用品","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.BRBR","adr":0.048,"prev_high":18.285,"ref_close":17.8,"level":18.285,"vol20":3307744,"rank":0.28,"theme":"包装食品","why":""}
-{"day":20261230,"code":"US.KOD","adr":0.0631,"prev_high":113.115,"ref_close":108.78,"level":146.38,"vol20":1256964,"rank":0.28,"theme":"生物医药","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.PPCB","adr":0.1978,"prev_high":3.92,"ref_close":3.7,"level":6.2599,"vol20":4711543,"rank":0.32,"theme":"生物医药","why":"回调太深"}
-{"day":20261230,"code":"US.BMBL","adr":0.0023,"prev_high":6.03,"ref_close":6.01,"level":6.04,"vol20":2391119,"rank":0.32,"theme":"互联网内容与信息","why":"ADR 太低"}
-{"day":20261230,"code":"US.CDNA","adr":0.0587,"prev_high":84.24,"ref_close":81.195,"level":93.525,"vol20":1845241,"rank":0.32,"theme":"诊断与研究","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.CSBR","adr":0.1306,"prev_high":9.72,"ref_close":9.31,"level":18.03,"vol20":1580858,"rank":0.36,"theme":"生物医药","why":"回调太深"}
-{"day":20261230,"code":"US.RPD","adr":0.0825,"prev_high":25.19,"ref_close":23.9,"level":25.19,"vol20":2466969,"rank":0.36,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.XERS","adr":0.0325,"prev_high":21.1939,"ref_close":20.81,"level":21.31,"vol20":2253990,"rank":0.36,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.CCTG","adr":0.2515,"prev_high":11.0,"ref_close":11.0,"level":16.5,"vol20":1116346,"rank":0.4,"theme":"电气设备及零件","why":"回调太深"}
-{"day":20261230,"code":"US.LFTO","adr":0.0551,"prev_high":34.58,"ref_close":33.81,"level":35.1001,"vol20":2618892,"rank":0.4,"theme":"广告代理","why":"没有更高的低点"}
-{"day":20261230,"code":"US.MOD","adr":0.0229,"prev_high":253.99,"ref_close":253.54,"level":254.36,"vol20":4634165,"rank":0.44,"theme":"建筑产品与设备","why":"ADR 太低"}
-{"day":20261230,"code":"US.LQDA","adr":0.0489,"prev_high":62.9551,"ref_close":61.27,"level":69.4,"vol20":1634602,"rank":0.44,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.QXL","adr":0.2013,"prev_high":3.67,"ref_close":3.48,"level":6.8,"vol20":8260421,"rank":0.48,"theme":"量子计算概念","why":"回调太深"}
-{"day":20261230,"code":"US.UPBD","adr":0.0517,"prev_high":30.88,"ref_close":30.36,"level":34.045,"vol20":1418592,"rank":0.48,"theme":"软件","why":""}
-{"day":20261230,"code":"US.TRAX","adr":0.055,"prev_high":49.3,"ref_close":47.41,"level":54.78,"vol20":774505,"rank":0.48,"theme":"生物医药","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.MSAI","adr":0.1728,"prev_high":4.2695,"ref_close":4.16,"level":4.39,"vol20":3783324,"rank":0.52,"theme":"电子元件","why":"回调太深"}
-{"day":20261230,"code":"US.GDYN","adr":0.0364,"prev_high":15.87,"ref_close":15.77,"level":16.0,"vol20":1323833,"rank":0.52,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.QMCO","adr":0.0965,"prev_high":23.42,"ref_close":22.96,"level":23.42,"vol20":1953046,"rank":0.56,"theme":"计算机硬件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.SGRY","adr":0.0136,"prev_high":27.755,"ref_close":27.6,"level":27.9,"vol20":1613564,"rank":0.56,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.AGLT","adr":0.147,"prev_high":14.8,"ref_close":13.3,"level":18.27,"vol20":6393190,"rank":0.6,"theme":"计算机硬件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.APPN","adr":0.0474,"prev_high":59.79,"ref_close":58.58,"level":59.79,"vol20":819194,"rank":0.6,"theme":"软件","why":"区间没有收窄"}
-{"day":20261230,"code":"US.FEIM","adr":0.0611,"prev_high":99.45,"ref_close":96.29,"level":107.5,"vol20":291512,"rank":0.64,"theme":"通讯设备","why":"没有更高的低点"}
-{"day":20261230,"code":"US.VRDN","adr":0.0358,"prev_high":40.66,"ref_close":39.2,"level":41.4399,"vol20":1784917,"rank":0.64,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.CRCT","adr":0.0432,"prev_high":10.51,"ref_close":10.37,"level":10.78,"vol20":1281095,"rank":0.64,"theme":"计算机硬件","why":""}
-{"day":20261230,"code":"US.FRVO","adr":0.0802,"prev_high":17.06,"ref_close":16.5,"level":18.58,"vol20":8538454,"rank":0.68,"theme":"公用事业","why":"没有更高的低点"}
-{"day":20261230,"code":"US.LIFE","adr":0.0598,"prev_high":47.29,"ref_close":45.57,"level":49.98,"vol20":1915084,"rank":0.68,"theme":"保险","why":"回调太深"}
-{"day":20261230,"code":"US.QNT","adr":0.1197,"prev_high":61.89,"ref_close":59.54,"level":68.8672,"vol20":4173758,"rank":0.72,"theme":"软件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.RBLX","adr":0.0472,"prev_high":79.49,"ref_close":79.05,"level":79.7,"vol20":11542496,"rank":0.72,"theme":"电子游戏与多媒体","why":""}
-{"day":20261230,"code":"US.NLST","adr":0.0922,"prev_high":6.85,"ref_close":6.68,"level":6.85,"vol20":2762579,"rank":0.72,"theme":"电子与计算机分销","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.PLAY","adr":0.1133,"prev_high":10.871,"ref_close":10.69,"level":10.871,"vol20":2948615,"rank":0.76,"theme":"休闲","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.AMPL","adr":0.0442,"prev_high":19.72,"ref_close":19.54,"level":20.545,"vol20":1941211,"rank":0.76,"theme":"软件","why":""}
-{"day":20261230,"code":"US.XIFR","adr":0.0344,"prev_high":10.78,"ref_close":10.76,"level":10.86,"vol20":4368489,"rank":0.8,"theme":"公用事业","why":"ADR 太低"}
-{"day":20261230,"code":"US.BRZE","adr":0.0032,"prev_high":46.715,"ref_close":46.7,"level":46.81,"vol20":2659261,"rank":0.8,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.VIA","adr":0.0546,"prev_high":43.97,"ref_close":42.79,"level":48.37,"vol20":860613,"rank":0.8,"theme":"公用事业","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.BBNX","adr":0.076,"prev_high":26.2,"ref_close":25.6,"level":26.465,"vol20":1453187,"rank":0.84,"theme":"医疗器械","why":""}
-{"day":20261230,"code":"US.ANT","adr":0.0815,"prev_high":154.88,"ref_close":153.37,"level":161.87,"vol20":157450496,"rank":0.84,"theme":"软件","why":"历史不足"}
-{"day":20261230,"code":"US.ECO","adr":0.0389,"prev_high":97.55,"ref_close":94.82,"level":101.87,"vol20":607021,"rank":0.84,"theme":"海运","why":"ADR 太低"}
-{"day":20261230,"code":"US.LSCC","adr":0.0657,"prev_high":186.49,"ref_close":179.83,"level":190.79,"vol20":5455324,"rank":0.88,"theme":"半导体","why":"没有更高的低点"}
-{"day":20261230,"code":"US.GTN","adr":0.0468,"prev_high":8.4,"ref_close":8.2,"level":8.435,"vol20":1897868,"rank":0.88,"theme":"广播","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.XNCR","adr":0.0523,"prev_high":35.555,"ref_close":34.59,"level":43.29,"vol20":1269900,"rank":0.88,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.S","adr":0.0538,"prev_high":41.23,"ref_close":39.41,"level":41.23,"vol20":15004705,"rank":0.92,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.SLN","adr":0.0023,"prev_high":19.92,"ref_close":19.88,"level":20.155,"vol20":698253,"rank":0.92,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.SILC","adr":0.1138,"prev_high":51.805,"ref_close":48.49,"level":53.9902,"vol20":489358,"rank":0.96,"theme":"通讯设备","why":"没有更高的低点"}
-{"day":20261230,"code":"US.ATEN","adr":0.0565,"prev_high":50.12,"ref_close":49.16,"level":50.12,"vol20":2253811,"rank":0.96,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.RSKD","adr":0.0467,"prev_high":11.46,"ref_close":10.88,"level":11.46,"vol20":1821135,"rank":0.96,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.ARDT","adr":0.032,"prev_high":18.53,"ref_close":18.24,"level":18.57,"vol20":953262,"rank":1.0,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.IQMX","adr":0.1059,"prev_high":13.53,"ref_close":13.13,"level":15.99,"vol20":1451344,"rank":1.04,"theme":"计算机硬件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.RDWR","adr":0.0568,"prev_high":53.88,"ref_close":52.54,"level":53.88,"vol20":671480,"rank":1.04,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.EFOR","adr":0.0509,"prev_high":37.7007,"ref_close":37.12,"level":39.79,"vol20":540163,"rank":1.04,"theme":"信息技术服务","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.BB","adr":0.0623,"prev_high":14.67,"ref_close":14.46,"level":14.67,"vol20":19589236,"rank":1.08,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.CRTO","adr":0.0423,"prev_high":26.59,"ref_close":26.57,"level":26.73,"vol20":2550697,"rank":1.08,"theme":"广告代理","why":"价格钉死，疑似被收购"}
-{"day":20261230,"code":"US.FTNT","adr":0.0507,"prev_high":219.0,"ref_close":214.82,"level":219.0,"vol20":6502868,"rank":1.12,"theme":"网络安全概念","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.REPL","adr":0.0537,"prev_high":24.525,"ref_close":22.85,"level":27.23,"vol20":2246174,"rank":1.12,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.UTI","adr":0.0583,"prev_high":29.26,"ref_close":27.76,"level":29.26,"vol20":1474756,"rank":1.16,"theme":"教育培训","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.TENB","adr":0.057,"prev_high":63.94,"ref_close":62.28,"level":63.94,"vol20":3370268,"rank":1.16,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.BLZE","adr":0.0676,"prev_high":10.92,"ref_close":10.8,"level":10.92,"vol20":1209839,"rank":1.2,"theme":"软件","why":""}
-{"day":20261230,"code":"US.APP","adr":0.0524,"prev_high":506.61,"ref_close":495.14,"level":509.68,"vol20":5185415,"rank":1.2,"theme":"广告代理","why":""}
-{"day":20261230,"code":"US.FIGS","adr":0.043,"prev_high":22.171,"ref_close":20.79,"level":24.26,"vol20":3136000,"rank":1.2,"theme":"服装鞋帽","why":"跌破 20 日线太多"}
-{"day":20261230,"code":"US.EROC","adr":0.1028,"prev_high":8.64,"ref_close":8.23,"level":9.07,"vol20":3427886,"rank":1.28,"theme":"已上市新股","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.XNDU","adr":0.1115,"prev_high":3.25,"ref_close":3.14,"level":3.95,"vol20":9642867,"rank":1.32,"theme":"软件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.TRUP","adr":0.0309,"prev_high":39.5,"ref_close":39.12,"level":40.99,"vol20":361403,"rank":1.32,"theme":"保险","why":"ADR 太低"}
-{"day":20261230,"code":"US.ATRC","adr":0.052,"prev_high":60.548,"ref_close":60.45,"level":67.23,"vol20":753480,"rank":1.32,"theme":"医疗器械","why":"之前没有 30% 以上的大涨"}
-{"day":20261230,"code":"US.OOMA","adr":0.0567,"prev_high":26.3599,"ref_close":25.68,"level":26.4613,"vol20":483554,"rank":1.36,"theme":"软件","why":""}
-{"day":20261230,"code":"US.CHPT","adr":0.1239,"prev_high":12.71,"ref_close":11.98,"level":13.7,"vol20":1872099,"rank":1.36,"theme":"专业零售","why":"回调太深"}
-{"day":20261230,"code":"US.GKOS","adr":0.036,"prev_high":278.29,"ref_close":274.43,"level":281.595,"vol20":1298425,"rank":1.36,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.RBRK","adr":0.0704,"prev_high":167.15,"ref_close":164.62,"level":167.15,"vol20":4298504,"rank":1.4,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.FFIV","adr":0.0527,"prev_high":480.14,"ref_close":465.82,"level":480.14,"vol20":1376912,"rank":1.48,"theme":"软件","why":"50 日线没有上行"}
-{"day":20261230,"code":"US.CARS","adr":0.0279,"prev_high":17.07,"ref_close":17.01,"level":17.12,"vol20":1439979,"rank":1.48,"theme":"互联网内容与信息","why":"ADR 太低"}
-{"day":20261230,"code":"US.OSPN","adr":0.0443,"prev_high":29.83,"ref_close":29.04,"level":29.83,"vol20":649971,"rank":1.48,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.EXTR","adr":0.0483,"prev_high":35.82,"ref_close":35.48,"level":35.82,"vol20":1759459,"rank":1.52,"theme":"通讯设备","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.ANF","adr":0.0413,"prev_high":190.095,"ref_close":184.36,"level":197.505,"vol20":1122434,"rank":1.52,"theme":"服装鞋帽","why":"区间没有收窄"}
-{"day":20261230,"code":"US.ADTN","adr":0.0856,"prev_high":7.14,"ref_close":6.88,"level":7.3786,"vol20":3530859,"rank":1.56,"theme":"通讯设备","why":""}
-{"day":20261230,"code":"US.ADT","adr":0.002,"prev_high":9.99,"ref_close":9.98,"level":10.0,"vol20":10629165,"rank":1.56,"theme":"安全与保护","why":"ADR 太低"}
-{"day":20261230,"code":"US.CSCO","adr":0.0374,"prev_high":140.02,"ref_close":137.38,"level":140.02,"vol20":30968063,"rank":1.6,"theme":"通讯设备","why":"ADR 太低"}
-{"day":20261230,"code":"US.AMC","adr":0.0656,"prev_high":3.85,"ref_close":3.73,"level":3.97,"vol20":24099425,"rank":1.6,"theme":"娱乐","why":"区间没有收窄"}
-{"day":20261230,"code":"US.PRCT","adr":0.0546,"prev_high":30.06,"ref_close":29.72,"level":31.7,"vol20":1041711,"rank":1.6,"theme":"机器人概念股","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.WOLF","adr":0.0788,"prev_high":27.75,"ref_close":27.55,"level":31.84,"vol20":2820139,"rank":1.64,"theme":"半导体","why":"没有更高的低点"}
-{"day":20261230,"code":"US.AVPT","adr":0.0388,"prev_high":22.74,"ref_close":22.04,"level":22.74,"vol20":2397783,"rank":1.64,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.SAIL","adr":0.0654,"prev_high":30.6419,"ref_close":29.48,"level":30.6419,"vol20":8240951,"rank":1.68,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.ALKS","adr":0.0402,"prev_high":67.6519,"ref_close":65.68,"level":69.94,"vol20":2537458,"rank":1.72,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.GMAB","adr":0.0314,"prev_high":53.7025,"ref_close":52.95,"level":61.13,"vol20":3135365,"rank":1.72,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.ARQQ","adr":0.1793,"prev_high":23.35,"ref_close":22.73,"level":30.01,"vol20":1888017,"rank":1.76,"theme":"软件","why":"回调太深"}
-{"day":20261230,"code":"US.AZTA","adr":0.0388,"prev_high":50.86,"ref_close":49.85,"level":51.98,"vol20":696082,"rank":1.76,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.CHTR","adr":0.0478,"prev_high":183.57,"ref_close":179.2,"level":187.04,"vol20":2662518,"rank":1.8,"theme":"电信服务","why":"区间没有收窄"}
-{"day":20261230,"code":"US.PAYC","adr":0.0305,"prev_high":254.22,"ref_close":253.87,"level":273.07,"vol20":767326,"rank":1.8,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.BAH","adr":0.0349,"prev_high":111.95,"ref_close":111.23,"level":112.59,"vol20":2692202,"rank":1.84,"theme":"咨询服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.AXGN","adr":0.0341,"prev_high":68.5,"ref_close":67.38,"level":69.18,"vol20":1352542,"rank":1.88,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.HURN","adr":0.0269,"prev_high":182.07,"ref_close":181.31,"level":199.73,"vol20":171912,"rank":1.88,"theme":"咨询服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.QFIN","adr":0.0684,"prev_high":6.78,"ref_close":6.49,"level":7.34,"vol20":3959093,"rank":1.92,"theme":"信贷","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.VSTM","adr":0.0632,"prev_high":7.76,"ref_close":7.71,"level":10.1,"vol20":2832602,"rank":1.92,"theme":"生物医药","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.GEN","adr":0.0304,"prev_high":35.2,"ref_close":34.86,"level":35.2,"vol20":7155632,"rank":1.96,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.EPAM","adr":0.0272,"prev_high":160.8,"ref_close":159.65,"level":172.66,"vol20":921741,"rank":2.0,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.SFTBY","adr":0.0464,"prev_high":13.53,"ref_close":12.99,"level":14.09,"vol20":7282277,"rank":2.04,"theme":"日企美股精选","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.WEN","adr":0.0317,"prev_high":9.94,"ref_close":9.9,"level":9.94,"vol20":6221509,"rank":2.04,"theme":"餐厅","why":"ADR 太低"}
-{"day":20261230,"code":"US.GCT","adr":0.049,"prev_high":65.02,"ref_close":61.81,"level":73.3087,"vol20":484444,"rank":2.04,"theme":"软件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.IRWD","adr":0.0474,"prev_high":6.3,"ref_close":6.2,"level":6.64,"vol20":3451434,"rank":2.08,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.AKAM","adr":0.0426,"prev_high":130.22,"ref_close":125.32,"level":130.22,"vol20":5598496,"rank":2.12,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.VCEL","adr":0.0324,"prev_high":62.535,"ref_close":62.51,"level":64.5,"vol20":597073,"rank":2.12,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.DMRA","adr":0.0743,"prev_high":34.285,"ref_close":33.0,"level":36.0,"vol20":831900,"rank":2.16,"theme":"生物医药","why":""}
-{"day":20261230,"code":"US.TXG","adr":0.0731,"prev_high":75.23,"ref_close":71.94,"level":77.66,"vol20":2143281,"rank":2.16,"theme":"医疗器械","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.KODK","adr":0.0719,"prev_high":11.63,"ref_close":10.87,"level":11.63,"vol20":2576548,"rank":2.2,"theme":"专业商务服务","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.KD","adr":0.0428,"prev_high":17.63,"ref_close":17.45,"level":18.29,"vol20":2692020,"rank":2.2,"theme":"信息技术服务","why":"区间没有收窄"}
-{"day":20261230,"code":"US.HAE","adr":0.0243,"prev_high":137.54,"ref_close":135.49,"level":137.54,"vol20":554372,"rank":2.2,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.AVEX","adr":0.0707,"prev_high":19.78,"ref_close":19.16,"level":21.13,"vol20":1432972,"rank":2.24,"theme":"航空航天与国防","why":"没有更高的低点"}
-{"day":20261230,"code":"US.WING","adr":0.0514,"prev_high":162.87,"ref_close":161.5,"level":179.09,"vol20":830693,"rank":2.24,"theme":"餐厅","why":""}
-{"day":20261230,"code":"US.OKTA","adr":0.0637,"prev_high":263.9999,"ref_close":254.05,"level":263.9999,"vol20":3591545,"rank":2.24,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.SHAZ","adr":0.1195,"prev_high":33.13,"ref_close":28.39,"level":34.2799,"vol20":2895639,"rank":2.28,"theme":"信息技术服务","why":""}
-{"day":20261230,"code":"US.P","adr":0.0475,"prev_high":142.0,"ref_close":139.17,"level":142.59,"vol20":2495619,"rank":2.28,"theme":"计算机硬件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.VERX","adr":0.0357,"prev_high":18.105,"ref_close":18.06,"level":19.385,"vol20":1147016,"rank":2.28,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.PGNY","adr":0.0271,"prev_high":38.815,"ref_close":38.6,"level":38.89,"vol20":1049336,"rank":2.32,"theme":"医疗计划","why":"ADR 太低"}
-{"day":20261230,"code":"US.NAT","adr":0.0415,"prev_high":8.47,"ref_close":8.17,"level":8.47,"vol20":5758202,"rank":2.36,"theme":"油气","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.CHKP","adr":0.0348,"prev_high":197.43,"ref_close":195.93,"level":197.43,"vol20":1382410,"rank":2.36,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.ACN","adr":0.0408,"prev_high":232.93,"ref_close":231.25,"level":271.76,"vol20":5695162,"rank":2.36,"theme":"信息技术服务","why":"回调太深"}
-{"day":20261230,"code":"US.DOCU","adr":0.0391,"prev_high":83.0782,"ref_close":82.49,"level":93.34,"vol20":3316000,"rank":2.4,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.RLAY","adr":0.05,"prev_high":25.7099,"ref_close":24.87,"level":26.25,"vol20":4028899,"rank":2.44,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.NAVN","adr":0.0493,"prev_high":32.57,"ref_close":32.0,"level":34.93,"vol20":4877606,"rank":2.44,"theme":"软件","why":"区间没有收窄"}
-{"day":20261230,"code":"US.BHC","adr":0.0398,"prev_high":8.68,"ref_close":8.54,"level":9.465,"vol20":3168676,"rank":2.44,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.QLYS","adr":0.0588,"prev_high":263.6,"ref_close":256.69,"level":263.6,"vol20":796731,"rank":2.48,"theme":"软件","why":"昨天已突破"}
-{"day":20261230,"code":"US.FCN","adr":0.0207,"prev_high":205.86,"ref_close":204.74,"level":217.72,"vol20":317090,"rank":2.48,"theme":"咨询服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.PANW","adr":0.0446,"prev_high":535.85,"ref_close":522.92,"level":535.85,"vol20":7801798,"rank":2.52,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.ENOV","adr":0.0445,"prev_high":28.2,"ref_close":27.78,"level":29.89,"vol20":896507,"rank":2.52,"theme":"医疗器械","why":""}
-{"day":20261230,"code":"US.PCOR","adr":0.0299,"prev_high":77.2,"ref_close":75.39,"level":82.95,"vol20":2199405,"rank":2.52,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.IRD","adr":0.072,"prev_high":5.95,"ref_close":5.76,"level":6.53,"vol20":2167162,"rank":2.56,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.TGLS","adr":0.0394,"prev_high":55.25,"ref_close":53.8,"level":59.9,"vol20":436289,"rank":2.56,"theme":"建筑材料","why":"ADR 太低"}
-{"day":20261230,"code":"US.FOSL","adr":0.0645,"prev_high":7.52,"ref_close":7.5,"level":10.55,"vol20":1278983,"rank":2.56,"theme":"服装鞋帽","why":"回调太深"}
-{"day":20261230,"code":"US.IONQ","adr":0.0924,"prev_high":34.51,"ref_close":33.92,"level":38.19,"vol20":35901472,"rank":2.6,"theme":"计算机硬件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.BRVE","adr":0.106,"prev_high":32.27,"ref_close":30.51,"level":40.48,"vol20":744707,"rank":2.6,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.U","adr":0.0552,"prev_high":54.47,"ref_close":53.2,"level":56.21,"vol20":9558383,"rank":2.6,"theme":"软件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.UI","adr":0.0362,"prev_high":856.93,"ref_close":855.91,"level":856.93,"vol20":74667,"rank":2.64,"theme":"通讯设备","why":"ADR 太低"}
-{"day":20261230,"code":"US.AMLX","adr":0.0436,"prev_high":31.915,"ref_close":31.55,"level":35.0625,"vol20":1221309,"rank":2.64,"theme":"生物医药","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.CHA","adr":0.0439,"prev_high":14.2,"ref_close":14.12,"level":14.56,"vol20":1145857,"rank":2.68,"theme":"餐厅","why":"回调太深"}
-{"day":20261230,"code":"US.RNG","adr":0.0407,"prev_high":73.36,"ref_close":71.75,"level":83.77,"vol20":1131730,"rank":2.68,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.AD","adr":0.038,"prev_high":37.37,"ref_close":36.65,"level":38.5299,"vol20":336028,"rank":2.72,"theme":"电信服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.PRG","adr":0.0332,"prev_high":47.2279,"ref_close":46.21,"level":47.28,"vol20":551970,"rank":2.72,"theme":"智能家居","why":"ADR 太低"}
-{"day":20261230,"code":"US.DHT","adr":0.0374,"prev_high":26.0,"ref_close":25.37,"level":26.0,"vol20":3794899,"rank":2.72,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.CHWY","adr":0.0494,"prev_high":26.245,"ref_close":25.67,"level":28.305,"vol20":12009283,"rank":2.76,"theme":"WSB热门概念","why":"区间没有收窄"}
-{"day":20261230,"code":"US.INSM","adr":0.0027,"prev_high":170.4,"ref_close":170.34,"level":171.31,"vol20":4749601,"rank":2.76,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.ZETA","adr":0.0512,"prev_high":37.74,"ref_close":36.41,"level":39.34,"vol20":4130465,"rank":2.76,"theme":"软件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.SHOP","adr":0.0489,"prev_high":180.43,"ref_close":176.06,"level":184.5,"vol20":16963013,"rank":2.8,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.PD","adr":0.0469,"prev_high":17.655,"ref_close":17.48,"level":17.7,"vol20":1859927,"rank":2.8,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.AVAV","adr":0.0646,"prev_high":133.08,"ref_close":128.67,"level":147.6,"vol20":1758001,"rank":2.84,"theme":"航空航天与国防","why":"区间没有收窄"}
-{"day":20261230,"code":"US.COAG","adr":0.0671,"prev_high":49.515,"ref_close":45.84,"level":51.46,"vol20":432509,"rank":2.84,"theme":"已上市新股","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.FRO","adr":0.0362,"prev_high":55.15,"ref_close":54.03,"level":57.16,"vol20":2658386,"rank":2.84,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.PSQL","adr":0.148,"prev_high":5.5,"ref_close":5.22,"level":8.4265,"vol20":2368976,"rank":2.88,"theme":"计算机硬件","why":"回调太深"}
-{"day":20261230,"code":"US.CDW","adr":0.0344,"prev_high":190.92,"ref_close":189.61,"level":191.35,"vol20":1209069,"rank":2.88,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.PUBM","adr":0.04,"prev_high":24.66,"ref_close":24.08,"level":24.99,"vol20":584596,"rank":2.88,"theme":"软件","why":""}
-{"day":20261230,"code":"US.SFIX","adr":0.0916,"prev_high":3.67,"ref_close":3.32,"level":3.86,"vol20":4860416,"rank":2.92,"theme":"服装鞋帽","why":"没有更高的低点"}
-{"day":20261230,"code":"US.FET","adr":0.0414,"prev_high":86.9005,"ref_close":84.91,"level":88.23,"vol20":158398,"rank":2.92,"theme":"油气","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.ANET","adr":0.0415,"prev_high":238.2799,"ref_close":233.24,"level":238.2799,"vol20":7111525,"rank":2.96,"theme":"计算机硬件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.HLF","adr":0.0344,"prev_high":18.27,"ref_close":17.98,"level":19.1,"vol20":1688690,"rank":2.96,"theme":"包装食品","why":"ADR 太低"}
-{"day":20261230,"code":"US.HAWK","adr":0.0608,"prev_high":22.36,"ref_close":22.35,"level":23.29,"vol20":1790427,"rank":3.0,"theme":"航空航天与国防","why":"没有更高的低点"}
-{"day":20261230,"code":"US.HAFN","adr":0.0327,"prev_high":9.29,"ref_close":9.15,"level":9.509643385,"vol20":2362126,"rank":3.0,"theme":"海运","why":"ADR 太低"}
-{"day":20261230,"code":"US.NECPY","adr":0.0305,"prev_high":19.74,"ref_close":19.3,"level":19.74,"vol20":1473776,"rank":3.04,"theme":"","why":"ADR 太低"}
-{"day":20261230,"code":"US.SG","adr":0.0575,"prev_high":13.335,"ref_close":13.08,"level":14.49,"vol20":4413098,"rank":3.04,"theme":"餐厅","why":"没有更高的低点"}
-{"day":20261230,"code":"US.VREX","adr":0.0083,"prev_high":18.47,"ref_close":18.4,"level":18.5989,"vol20":868480,"rank":3.04,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.JMIA","adr":0.1089,"prev_high":4.34,"ref_close":4.0,"level":5.795,"vol20":3220564,"rank":3.08,"theme":"互联网零售","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.GTLB","adr":0.0558,"prev_high":55.405,"ref_close":54.32,"level":58.51,"vol20":3904656,"rank":3.08,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.ALM","adr":0.0731,"prev_high":9.84,"ref_close":9.49,"level":9.88,"vol20":8065664,"rank":3.12,"theme":"其他工业金属与采矿","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.EXLS","adr":0.0212,"prev_high":46.215,"ref_close":46.065,"level":46.94,"vol20":1623794,"rank":3.12,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.PRIM","adr":0.0471,"prev_high":75.785,"ref_close":75.7,"level":84.45,"vol20":915119,"rank":3.15,"theme":"建筑工程","why":"回调太深"}
-{"day":20261230,"code":"US.RHLD","adr":0.0446,"prev_high":175.57,"ref_close":173.86,"level":184.0,"vol20":159431,"rank":3.15,"theme":"专业商务服务","why":"没有更高的低点"}
-{"day":20261230,"code":"US.TRMD","adr":0.0275,"prev_high":40.85,"ref_close":40.28,"level":43.31,"vol20":926948,"rank":3.15,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.MBGL","adr":0.0254,"prev_high":25.27,"ref_close":25.05,"level":25.855,"vol20":3953655,"rank":3.23,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.ETON","adr":0.0634,"prev_high":68.26,"ref_close":62.43,"level":75.37,"vol20":665596,"rank":3.23,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.PAYS","adr":0.068,"prev_high":15.33,"ref_close":14.52,"level":17.04,"vol20":1034461,"rank":3.27,"theme":"软件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.REAL","adr":0.063,"prev_high":13.565,"ref_close":12.89,"level":15.01,"vol20":2632125,"rank":3.27,"theme":"奢侈品","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.BOX","adr":0.0338,"prev_high":46.87,"ref_close":46.54,"level":51.09,"vol20":2775020,"rank":3.31,"theme":"远程办公概念","why":"ADR 太低"}
-{"day":20261230,"code":"US.EVLV","adr":0.0502,"prev_high":5.72,"ref_close":5.62,"level":6.23,"vol20":2847404,"rank":3.35,"theme":"安全与保护","why":"没有更高的低点"}
-{"day":20261230,"code":"US.PLMR","adr":0.0222,"prev_high":179.26,"ref_close":178.92,"level":179.26,"vol20":227235,"rank":3.35,"theme":"保险","why":"ADR 太低"}
-{"day":20261230,"code":"US.PLTR","adr":0.0362,"prev_high":216.19,"ref_close":212.92,"level":216.19,"vol20":17759284,"rank":3.39,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.BILL","adr":0.0037,"prev_high":61.755,"ref_close":61.73,"level":66.58,"vol20":2517893,"rank":3.39,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.NET","adr":0.0578,"prev_high":428.15,"ref_close":417.01,"level":428.15,"vol20":5896410,"rank":3.43,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.CRAI","adr":0.0239,"prev_high":240.105,"ref_close":237.26,"level":241.26,"vol20":87003,"rank":3.43,"theme":"咨询服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.ULCC","adr":0.0589,"prev_high":8.765,"ref_close":8.65,"level":9.5955,"vol20":2814056,"rank":3.47,"theme":"航空服务","why":""}
-{"day":20261230,"code":"US.REGN","adr":0.0217,"prev_high":1054.419,"ref_close":1038.25,"level":1068.0,"vol20":775064,"rank":3.47,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.XENE","adr":0.038,"prev_high":52.26,"ref_close":51.28,"level":56.5,"vol20":1794992,"rank":3.51,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.RXO","adr":0.0138,"prev_high":29.81,"ref_close":29.63,"level":30.0,"vol20":3372844,"rank":3.51,"theme":"货运","why":"ADR 太低"}
-{"day":20261230,"code":"US.NIQ","adr":0.0402,"prev_high":16.4995,"ref_close":16.02,"level":21.515,"vol20":1054792,"rank":3.51,"theme":"软件","why":"之前没有 30% 以上的大涨"}
-{"day":20261230,"code":"US.CMBT","adr":0.0265,"prev_high":22.11,"ref_close":21.82,"level":22.11,"vol20":1125368,"rank":3.55,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.GRPN","adr":0.064,"prev_high":14.29,"ref_close":14.0,"level":17.63,"vol20":1368893,"rank":3.59,"theme":"互联网内容与信息","why":"之前没有 30% 以上的大涨"}
-{"day":20261230,"code":"US.SBGI","adr":0.0395,"prev_high":18.26,"ref_close":18.07,"level":18.66,"vol20":718563,"rank":3.59,"theme":"广播","why":"ADR 太低"}
-{"day":20261230,"code":"US.NUS","adr":0.0189,"prev_high":5.19,"ref_close":5.17,"level":5.29,"vol20":2108999,"rank":3.63,"theme":"家庭和个人用品","why":"ADR 太低"}
-{"day":20261230,"code":"US.BIP","adr":0.0256,"prev_high":51.29,"ref_close":50.91,"level":51.82,"vol20":2630346,"rank":3.63,"theme":"公用事业","why":"ADR 太低"}
-{"day":20261230,"code":"US.INSW","adr":0.037,"prev_high":119.9648,"ref_close":116.59,"level":119.9648,"vol20":745846,"rank":3.63,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.PAR","adr":0.0505,"prev_high":20.41,"ref_close":19.83,"level":25.33,"vol20":618858,"rank":3.67,"theme":"软件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.KNSA","adr":0.0364,"prev_high":106.83,"ref_close":103.72,"level":111.3756,"vol20":588757,"rank":3.67,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.SKYD","adr":0.0526,"prev_high":8.65,"ref_close":8.13,"level":9.005,"vol20":23811893,"rank":3.71,"theme":"娱乐","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.OMER","adr":0.0528,"prev_high":16.56,"ref_close":15.52,"level":19.0065,"vol20":949019,"rank":3.71,"theme":"生物医药","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.PTC","adr":0.0029,"prev_high":197.24,"ref_close":197.14,"level":197.24,"vol20":1192639,"rank":3.75,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.CECO","adr":0.0592,"prev_high":65.9999,"ref_close":63.37,"level":69.54,"vol20":758946,"rank":3.79,"theme":"污染控制与治理","why":""}
-{"day":20261230,"code":"US.PRCH","adr":0.042,"prev_high":24.11,"ref_close":23.82,"level":24.3,"vol20":1510601,"rank":3.79,"theme":"保险","why":"区间没有收窄"}
-{"day":20261230,"code":"US.PCTY","adr":0.0279,"prev_high":183.255,"ref_close":182.67,"level":191.89,"vol20":520135,"rank":3.83,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.WBI","adr":0.0375,"prev_high":33.575,"ref_close":33.11,"level":33.8,"vol20":663460,"rank":3.87,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.EXPO","adr":0.0215,"prev_high":93.7282,"ref_close":92.51,"level":95.27,"vol20":411526,"rank":3.87,"theme":"建筑工程","why":"ADR 太低"}
-{"day":20261230,"code":"US.MANH","adr":0.0308,"prev_high":240.55,"ref_close":240.16,"level":264.0,"vol20":557622,"rank":3.87,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.INFQ","adr":0.0844,"prev_high":9.26,"ref_close":9.0,"level":10.77,"vol20":9379805,"rank":3.91,"theme":"软件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.MHVIY","adr":0.0291,"prev_high":10.94,"ref_close":10.84,"level":11.0,"vol20":1253435,"rank":3.95,"theme":"","why":"ADR 太低"}
-{"day":20261230,"code":"US.INTA","adr":0.0439,"prev_high":43.22,"ref_close":42.95,"level":49.47,"vol20":539444,"rank":3.95,"theme":"软件","why":"之前没有 30% 以上的大涨"}
-{"day":20261230,"code":"US.PRGO","adr":0.0363,"prev_high":16.53,"ref_close":16.17,"level":17.07,"vol20":1877590,"rank":3.99,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.SN","adr":0.0376,"prev_high":249.9,"ref_close":244.33,"level":269.33,"vol20":1810849,"rank":4.03,"theme":"家具、灯具与家电","why":"ADR 太低"}
-{"day":20261230,"code":"US.NTCT","adr":0.0426,"prev_high":42.01,"ref_close":41.56,"level":42.01,"vol20":672602,"rank":4.07,"theme":"软件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.MGNI","adr":0.0365,"prev_high":33.3858,"ref_close":32.55,"level":33.9,"vol20":4051772,"rank":4.07,"theme":"广告代理","why":"ADR 太低"}
-{"day":20261230,"code":"US.BLSH","adr":0.0634,"prev_high":24.21,"ref_close":23.09,"level":27.12,"vol20":1806216,"rank":4.11,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.MIR","adr":0.0363,"prev_high":20.14,"ref_close":19.79,"level":20.66,"vol20":2950588,"rank":4.11,"theme":"专用工业机械","why":"ADR 太低"}
-{"day":20261230,"code":"US.THC","adr":0.0259,"prev_high":308.88,"ref_close":306.51,"level":315.43,"vol20":671937,"rank":4.11,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.LUMN","adr":0.0713,"prev_high":5.1473,"ref_close":4.92,"level":5.51,"vol20":14727623,"rank":4.15,"theme":"电信服务","why":"没有更高的低点"}
-{"day":20261230,"code":"US.OPCH","adr":0.0026,"prev_high":31.53,"ref_close":31.51,"level":31.9,"vol20":2427756,"rank":4.15,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.RUN","adr":0.0581,"prev_high":8.64,"ref_close":8.34,"level":10.63,"vol20":7127888,"rank":4.19,"theme":"太阳能","why":"回调太深"}
-{"day":20261230,"code":"US.IBTA","adr":0.0377,"prev_high":56.6,"ref_close":55.18,"level":66.39,"vol20":384824,"rank":4.19,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.TSAT","adr":0.0732,"prev_high":56.53,"ref_close":55.0,"level":57.05,"vol20":200280,"rank":4.23,"theme":"通讯设备","why":""}
-{"day":20261230,"code":"US.TLN","adr":0.0359,"prev_high":450.0,"ref_close":437.03,"level":450.0,"vol20":891103,"rank":4.23,"theme":"公用事业","why":"ADR 太低"}
-{"day":20261230,"code":"US.CERT","adr":0.0409,"prev_high":10.99,"ref_close":10.72,"level":12.61,"vol20":2225982,"rank":4.23,"theme":"健康信息服务","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.FSLY","adr":0.0642,"prev_high":22.355,"ref_close":21.67,"level":24.46,"vol20":4050761,"rank":4.27,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.FWRG","adr":0.0433,"prev_high":14.37,"ref_close":14.21,"level":15.27,"vol20":1149281,"rank":4.27,"theme":"餐厅","why":"没有更高的低点"}
-{"day":20261230,"code":"US.HSAI","adr":0.0408,"prev_high":16.845,"ref_close":16.68,"level":18.275,"vol20":1740904,"rank":4.31,"theme":"汽车零件","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.VNT","adr":0.0255,"prev_high":44.605,"ref_close":43.78,"level":46.83,"vol20":1685413,"rank":4.31,"theme":"科技仪器","why":"ADR 太低"}
-{"day":20261230,"code":"US.LINC","adr":0.0526,"prev_high":28.27,"ref_close":27.265,"level":28.34,"vol20":603486,"rank":4.35,"theme":"教育培训","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.CBOE","adr":0.0243,"prev_high":384.86,"ref_close":382.36,"level":391.37,"vol20":803617,"rank":4.35,"theme":"金融数据与证券交易所","why":"ADR 太低"}
-{"day":20261230,"code":"US.ASC","adr":0.0353,"prev_high":21.63,"ref_close":21.25,"level":21.63,"vol20":566702,"rank":4.35,"theme":"海运","why":"ADR 太低"}
-{"day":20261230,"code":"US.YOU","adr":0.0642,"prev_high":62.45,"ref_close":58.24,"level":66.2,"vol20":2152575,"rank":4.39,"theme":"软件","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.CRL","adr":0.0314,"prev_high":365.495,"ref_close":360.53,"level":374.56,"vol20":833105,"rank":4.39,"theme":"诊断与研究","why":"ADR 太低"}
-{"day":20261230,"code":"US.WD","adr":0.0315,"prev_high":49.725,"ref_close":48.03,"level":49.835,"vol20":541244,"rank":4.43,"theme":"抵押贷款金融","why":"ADR 太低"}
-{"day":20261230,"code":"US.CHYM","adr":0.0359,"prev_high":33.0,"ref_close":32.97,"level":36.94,"vol20":6645821,"rank":4.43,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.HNGE","adr":0.0362,"prev_high":133.97,"ref_close":132.32,"level":133.97,"vol20":1388521,"rank":4.47,"theme":"健康信息服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.IDXX","adr":0.0173,"prev_high":733.09,"ref_close":726.3,"level":735.0,"vol20":433612,"rank":4.47,"theme":"诊断与研究","why":"ADR 太低"}
-{"day":20261230,"code":"US.ONC","adr":0.0195,"prev_high":459.72,"ref_close":455.665,"level":459.72,"vol20":299944,"rank":4.47,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.ARX","adr":0.0021,"prev_high":20.15,"ref_close":20.1,"level":20.18,"vol20":960657,"rank":4.51,"theme":"保险","why":"ADR 太低"}
-{"day":20261230,"code":"US.ESLT","adr":0.0246,"prev_high":858.63,"ref_close":852.13,"level":868.56,"vol20":90021,"rank":4.55,"theme":"航空航天与国防","why":"ADR 太低"}
-{"day":20261230,"code":"US.NTAP","adr":0.0409,"prev_high":207.3899,"ref_close":206.05,"level":209.58,"vol20":1886847,"rank":4.59,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.EVC","adr":0.0551,"prev_high":10.4,"ref_close":10.16,"level":11.375,"vol20":1115840,"rank":4.59,"theme":"广告代理","why":"没有更高的低点"}
-{"day":20261230,"code":"US.RMBS","adr":0.0488,"prev_high":94.56,"ref_close":92.63,"level":98.91,"vol20":1456587,"rank":4.63,"theme":"半导体","why":""}
-{"day":20261230,"code":"US.ADMA","adr":0.0325,"prev_high":13.58,"ref_close":13.37,"level":14.5,"vol20":2367575,"rank":4.63,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.AVGO","adr":0.0383,"prev_high":402.04,"ref_close":393.69,"level":405.65,"vol20":32083903,"rank":4.67,"theme":"半导体","why":"ADR 太低"}
-{"day":20261230,"code":"US.SMPL","adr":0.0439,"prev_high":13.38,"ref_close":13.14,"level":13.585,"vol20":1597331,"rank":4.67,"theme":"包装食品","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.VCYT","adr":0.0473,"prev_high":34.0,"ref_close":33.29,"level":52.755,"vol20":1635408,"rank":4.71,"theme":"诊断与研究","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.CACI","adr":0.029,"prev_high":724.73,"ref_close":722.74,"level":741.525,"vol20":240523,"rank":4.71,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.YAAS","adr":0.5821,"prev_high":5.5978,"ref_close":4.8,"level":6.46,"vol20":3924392,"rank":4.75,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.CBIO","adr":0.0868,"prev_high":20.35,"ref_close":20.11,"level":27.03,"vol20":818206,"rank":4.75,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.CBLL","adr":0.0316,"prev_high":31.6,"ref_close":30.96,"level":32.31,"vol20":421303,"rank":4.75,"theme":"医疗器械","why":"ADR 太低"}
-{"day":20261230,"code":"US.ALMR","adr":0.0722,"prev_high":35.34,"ref_close":34.41,"level":35.67,"vol20":856255,"rank":4.79,"theme":"医疗器械","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.G","adr":0.0233,"prev_high":43.62,"ref_close":43.27,"level":46.935,"vol20":2119006,"rank":4.79,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.IRTC","adr":0.0415,"prev_high":120.63,"ref_close":120.16,"level":138.36,"vol20":608382,"rank":4.83,"theme":"医疗器械","why":"回调太深"}
-{"day":20261230,"code":"US.TNK","adr":0.0323,"prev_high":100.9408,"ref_close":98.51,"level":101.52,"vol20":286476,"rank":4.83,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.EE","adr":0.0322,"prev_high":44.09,"ref_close":44.06,"level":44.09,"vol20":260592,"rank":4.87,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.ALOY","adr":0.1164,"prev_high":5.3234,"ref_close":5.11,"level":7.12,"vol20":2527535,"rank":4.91,"theme":"其他工业金属与采矿","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.MSGR","adr":0.0375,"prev_high":309.13,"ref_close":301.15,"level":313.05,"vol20":233375,"rank":4.91,"theme":"已上市新股","why":"历史不足"}
-{"day":20261230,"code":"US.TEAM","adr":0.0469,"prev_high":131.31,"ref_close":127.81,"level":202.5,"vol20":2532319,"rank":4.91,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.XE","adr":0.0866,"prev_high":11.165,"ref_close":10.44,"level":11.77,"vol20":9361122,"rank":4.99,"theme":"核电","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.BLKB","adr":0.0345,"prev_high":46.96,"ref_close":46.21,"level":57.845,"vol20":340964,"rank":4.99,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.CRML","adr":0.1539,"prev_high":4.425,"ref_close":3.63,"level":7.53,"vol20":26966051,"rank":5.03,"theme":"其他工业金属与采矿","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.BLMN","adr":0.0545,"prev_high":10.625,"ref_close":10.62,"level":11.81,"vol20":1874778,"rank":5.03,"theme":"餐厅","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.BH.A","adr":0.0478,"prev_high":2261.25,"ref_close":2233.02,"level":2261.25,"vol20":16276,"rank":5.07,"theme":"餐厅","why":""}
-{"day":20261230,"code":"US.EVER","adr":0.0407,"prev_high":27.922,"ref_close":27.44,"level":31.2,"vol20":478528,"rank":5.11,"theme":"互联网内容与信息","why":"跌破 20 日线太多"}
-{"day":20261230,"code":"US.BWLP","adr":0.0271,"prev_high":24.6361,"ref_close":24.34,"level":25.565,"vol20":695155,"rank":5.11,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.CVLT","adr":0.0411,"prev_high":201.23,"ref_close":198.36,"level":201.23,"vol20":721389,"rank":5.15,"theme":"网络安全概念","why":"还在创新高，没有平台"}
-{"day":20261230,"code":"US.GPGI","adr":0.0378,"prev_high":16.87,"ref_close":16.19,"level":17.425,"vol20":1309480,"rank":5.15,"theme":"金属加工","why":"ADR 太低"}
-{"day":20261230,"code":"US.PSN","adr":0.0325,"prev_high":55.84,"ref_close":55.78,"level":60.91,"vol20":963576,"rank":5.19,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.DXC","adr":0.0416,"prev_high":14.89,"ref_close":14.59,"level":16.15,"vol20":2370926,"rank":5.19,"theme":"信息技术服务","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.NOVT","adr":0.0408,"prev_high":144.645,"ref_close":140.98,"level":151.68,"vol20":446873,"rank":5.23,"theme":"科技仪器","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.IOVA","adr":0.0493,"prev_high":6.23,"ref_close":6.07,"level":9.17,"vol20":7902583,"rank":5.23,"theme":"生物医药","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.VNDA","adr":0.063,"prev_high":5.16,"ref_close":5.05,"level":6.0799,"vol20":3807912,"rank":5.27,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.KYMR","adr":0.0401,"prev_high":152.7,"ref_close":151.94,"level":182.26,"vol20":1769525,"rank":5.27,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.ONDS","adr":0.0786,"prev_high":5.14,"ref_close":4.89,"level":6.6,"vol20":39685203,"rank":5.31,"theme":"通讯设备","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.ACM","adr":0.0252,"prev_high":80.835,"ref_close":79.7,"level":86.94,"vol20":1377330,"rank":5.31,"theme":"建筑工程","why":"ADR 太低"}
-{"day":20261230,"code":"US.KRSA","adr":0.1098,"prev_high":37.29,"ref_close":35.92,"level":48.1,"vol20":793709,"rank":5.31,"theme":"生物医药","why":"回吐超过涨幅一半"}
-{"day":20261230,"code":"US.AGX","adr":0.0496,"prev_high":365.81,"ref_close":353.68,"level":386.05,"vol20":285657,"rank":5.35,"theme":"建筑工程","why":"没有更高的低点"}
-{"day":20261230,"code":"US.ORKA","adr":0.0612,"prev_high":119.0855,"ref_close":113.12,"level":124.44,"vol20":1819121,"rank":5.35,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.PRLB","adr":0.0324,"prev_high":77.38,"ref_close":76.46,"level":79.51,"vol20":246004,"rank":5.39,"theme":"金属加工","why":"ADR 太低"}
-{"day":20261230,"code":"US.TBBB","adr":0.0256,"prev_high":64.235,"ref_close":63.26,"level":70.26,"vol20":732297,"rank":5.39,"theme":"折扣店","why":"ADR 太低"}
-{"day":20261230,"code":"US.TDOC","adr":0.0492,"prev_high":8.2,"ref_close":7.87,"level":9.79,"vol20":3816531,"rank":5.43,"theme":"AI医疗概念股","why":"回调太深"}
-{"day":20261230,"code":"US.COTY","adr":0.0543,"prev_high":3.635,"ref_close":3.46,"level":4.64,"vol20":6330416,"rank":5.43,"theme":"家庭和个人用品","why":"回调太深"}
-{"day":20261230,"code":"US.ATI","adr":0.0305,"prev_high":226.88,"ref_close":222.72,"level":226.88,"vol20":1639183,"rank":5.47,"theme":"金属加工","why":"ADR 太低"}
-{"day":20261230,"code":"US.AVAH","adr":0.0385,"prev_high":13.61,"ref_close":13.39,"level":14.55,"vol20":2408389,"rank":5.47,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.DT","adr":0.0385,"prev_high":56.37,"ref_close":55.47,"level":60.95,"vol20":4656099,"rank":5.51,"theme":"软件","why":"ADR 太低"}
-{"day":20261230,"code":"US.BNAI","adr":0.2465,"prev_high":9.2,"ref_close":8.23,"level":19.0,"vol20":1481924,"rank":5.51,"theme":"软件","why":"回调太深"}
-{"day":20261230,"code":"US.LIND","adr":0.0024,"prev_high":40.44,"ref_close":40.38,"level":40.75,"vol20":2455318,"rank":5.51,"theme":"旅游服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.SNDA","adr":0.0338,"prev_high":42.38,"ref_close":41.71,"level":42.56,"vol20":614252,"rank":5.55,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.CCI","adr":0.0213,"prev_high":91.03,"ref_close":89.15,"level":93.4991,"vol20":2754341,"rank":5.55,"theme":"房地产","why":"ADR 太低"}
-{"day":20261230,"code":"US.VEEV","adr":0.0312,"prev_high":280.47,"ref_close":277.95,"level":316.2,"vol20":1315357,"rank":5.55,"theme":"健康信息服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.JBL","adr":0.0359,"prev_high":298.5887,"ref_close":293.89,"level":316.87,"vol20":1476027,"rank":5.59,"theme":"电子元件","why":"ADR 太低"}
-{"day":20261230,"code":"US.STN","adr":0.018,"prev_high":91.77,"ref_close":91.17,"level":93.19,"vol20":266838,"rank":5.59,"theme":"区域型ETF","why":"ADR 太低"}
-{"day":20261230,"code":"US.QNST","adr":0.0448,"prev_high":20.675,"ref_close":20.27,"level":22.64,"vol20":934294,"rank":5.63,"theme":"广告代理","why":""}
-{"day":20261230,"code":"US.LPG","adr":0.0392,"prev_high":51.67,"ref_close":50.41,"level":54.94,"vol20":592873,"rank":5.63,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.GRND","adr":0.042,"prev_high":17.545,"ref_close":17.47,"level":18.92,"vol20":1796292,"rank":5.67,"theme":"软件","why":"没有更高的低点"}
-{"day":20261230,"code":"US.PSX","adr":0.0244,"prev_high":261.29,"ref_close":260.14,"level":284.48,"vol20":3108303,"rank":5.67,"theme":"油气","why":"ADR 太低"}
-{"day":20261230,"code":"US.RELY","adr":0.0432,"prev_high":26.955,"ref_close":26.63,"level":28.408,"vol20":4109362,"rank":5.75,"theme":"软件","why":"回调太深"}
-{"day":20261230,"code":"US.BIIB","adr":0.0321,"prev_high":309.165,"ref_close":304.38,"level":310.84,"vol20":1508896,"rank":5.75,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.CTSH","adr":0.0301,"prev_high":61.565,"ref_close":61.02,"level":67.95,"vol20":4889390,"rank":5.75,"theme":"信息技术服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.SEPN","adr":0.0476,"prev_high":53.65,"ref_close":51.87,"level":55.48,"vol20":312633,"rank":5.79,"theme":"生物医药","why":"没有更高的低点"}
-{"day":20261230,"code":"US.CRS","adr":0.0413,"prev_high":331.15,"ref_close":325.68,"level":332.02,"vol20":844443,"rank":5.83,"theme":"航空航天与国防","why":"50 日线没有上行"}
-{"day":20261230,"code":"US.RYTM","adr":0.0148,"prev_high":128.04,"ref_close":127.94,"level":129.0,"vol20":2470458,"rank":5.83,"theme":"生物医药","why":"ADR 太低"}
-{"day":20261230,"code":"US.ATRO","adr":0.0343,"prev_high":74.26,"ref_close":73.06,"level":75.94,"vol20":441235,"rank":5.87,"theme":"航空航天与国防","why":"ADR 太低"}
-{"day":20261230,"code":"US.AMTM","adr":0.0288,"prev_high":24.62,"ref_close":24.34,"level":26.1,"vol20":2475864,"rank":5.87,"theme":"建筑工程","why":"ADR 太低"}
-{"day":20261230,"code":"US.PS","adr":0.0571,"prev_high":38.44,"ref_close":38.11,"level":53.46,"vol20":1068649,"rank":5.91,"theme":"资产管理","why":"回调太深"}
-{"day":20261230,"code":"US.LBTYK","adr":0.0326,"prev_high":12.045,"ref_close":11.94,"level":12.365,"vol20":1571713,"rank":5.91,"theme":"电信服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.DDOG","adr":0.0591,"prev_high":209.75,"ref_close":202.44,"level":253.87,"vol20":5443681,"rank":5.95,"theme":"软件","why":"平台超过 2 个月"}
-{"day":20261230,"code":"US.CON","adr":0.0246,"prev_high":45.98,"ref_close":45.84,"level":46.3,"vol20":996327,"rank":5.95,"theme":"医疗保健设施","why":"ADR 太低"}
-{"day":20261230,"code":"US.VOD","adr":0.0152,"prev_high":16.19,"ref_close":16.08,"level":16.35,"vol20":4694656,"rank":5.99,"theme":"电信服务","why":"ADR 太低"}
-{"day":20261230,"code":"US.IBN","adr":0.0151,"prev_high":37.07,"ref_close":36.91,"level":38.1374,"vol20":5931869,"rank":5.99,"theme":"银行","why":"ADR 太低"}
+{"day":20261231,"code":"US.JLHL","adr":0.3336,"prev_high":30.68,"ref_close":19.79,"level":30.68,"vol20":1693810,"rank":0.04,"theme":"建筑产品与设备","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.RCEL","adr":0.0602,"prev_high":20.13,"ref_close":20.02,"level":20.55,"vol20":721615,"rank":0.04,"theme":"医疗器械","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.JUNS","adr":0.404,"prev_high":3.925,"ref_close":3.87,"level":5.2699,"vol20":12626944,"rank":0.08,"theme":"生物医药","why":"回调太深"}
+{"day":20261231,"code":"US.NTSK","adr":0.071,"prev_high":45.3,"ref_close":43.72,"level":45.37,"vol20":12858357,"rank":0.08,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.SLGL","adr":0.0748,"prev_high":268.24,"ref_close":267.96,"level":286.5499,"vol20":84223,"rank":0.08,"theme":"生物医药","why":"昨天已突破"}
+{"day":20261231,"code":"US.DFLI","adr":0.2136,"prev_high":5.68,"ref_close":5.15,"level":5.9,"vol20":8435787,"rank":0.12,"theme":"电气设备及零件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.TLS","adr":0.0702,"prev_high":12.65,"ref_close":12.25,"level":13.12,"vol20":1516720,"rank":0.12,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.SKIL","adr":0.3031,"prev_high":5.5354,"ref_close":4.54,"level":6.89,"vol20":2771782,"rank":0.16,"theme":"教育培训","why":"回调太深"}
+{"day":20261231,"code":"US.EGG","adr":0.0655,"prev_high":14.09,"ref_close":13.74,"level":14.69,"vol20":890980,"rank":0.16,"theme":"咨询服务","why":"昨天已突破"}
+{"day":20261231,"code":"US.MRNA","adr":0.0712,"prev_high":262.6881,"ref_close":255.01,"level":282.5,"vol20":9162683,"rank":0.16,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.WNW","adr":0.863,"prev_high":6.9,"ref_close":5.25,"level":6.9,"vol20":11399582,"rank":0.2,"theme":"互联网零售","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.IRLA","adr":0.1091,"prev_high":58.15,"ref_close":54.38,"level":74.81,"vol20":280402,"rank":0.2,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.CCTG","adr":0.2338,"prev_high":10.86,"ref_close":10.85,"level":16.5,"vol20":1111155,"rank":0.24,"theme":"电气设备及零件","why":"回调太深"}
+{"day":20261231,"code":"US.BRBR","adr":0.0469,"prev_high":17.86,"ref_close":17.69,"level":18.285,"vol20":3238012,"rank":0.24,"theme":"包装食品","why":"区间没有收窄"}
+{"day":20261231,"code":"US.CYPH","adr":0.165,"prev_high":23.3927,"ref_close":19.61,"level":30.6,"vol20":2095019,"rank":0.24,"theme":"资产管理","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.PPCB","adr":0.2026,"prev_high":3.8188,"ref_close":3.69,"level":6.2599,"vol20":4712389,"rank":0.28,"theme":"生物医药","why":"回调太深"}
+{"day":20261231,"code":"US.BMBL","adr":0.0024,"prev_high":6.03,"ref_close":6.02,"level":6.04,"vol20":2542980,"rank":0.28,"theme":"互联网内容与信息","why":"ADR 太低"}
+{"day":20261231,"code":"US.KOD","adr":0.0613,"prev_high":110.655,"ref_close":109.69,"level":146.38,"vol20":1273120,"rank":0.28,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.CSBR","adr":0.1314,"prev_high":9.15,"ref_close":8.84,"level":18.03,"vol20":1585516,"rank":0.32,"theme":"生物医药","why":"回调太深"}
+{"day":20261231,"code":"US.LYCA","adr":0.105,"prev_high":45.57,"ref_close":41.32,"level":51.26,"vol20":644512,"rank":0.32,"theme":"已上市新股","why":"历史不足"}
+{"day":20261231,"code":"US.CDNA","adr":0.0529,"prev_high":80.665,"ref_close":80.4,"level":93.525,"vol20":1808031,"rank":0.32,"theme":"诊断与研究","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.PLAY","adr":0.1121,"prev_high":11.215,"ref_close":11.16,"level":11.215,"vol20":3004006,"rank":0.36,"theme":"休闲","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.XERS","adr":0.032,"prev_high":21.205,"ref_close":20.95,"level":21.31,"vol20":2205234,"rank":0.36,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.SGLY","adr":0.2968,"prev_high":7.27,"ref_close":6.06,"level":9.45,"vol20":3158494,"rank":0.4,"theme":"综合货运与物流","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.LQDA","adr":0.0462,"prev_high":61.82,"ref_close":61.79,"level":69.4,"vol20":1615831,"rank":0.4,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.GDYN","adr":0.0354,"prev_high":15.78,"ref_close":15.67,"level":16.0,"vol20":1314567,"rank":0.4,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.MOD","adr":0.0207,"prev_high":253.6,"ref_close":253.42,"level":254.36,"vol20":4600707,"rank":0.44,"theme":"建筑产品与设备","why":"ADR 太低"}
+{"day":20261231,"code":"US.QXL","adr":0.2006,"prev_high":3.4799,"ref_close":3.45,"level":6.8,"vol20":8266535,"rank":0.48,"theme":"量子计算概念","why":"回调太深"}
+{"day":20261231,"code":"US.LFTO","adr":0.0519,"prev_high":33.8557,"ref_close":33.48,"level":35.1001,"vol20":2208502,"rank":0.48,"theme":"广告代理","why":"没有更高的低点"}
+{"day":20261231,"code":"US.RPD","adr":0.0811,"prev_high":24.4376,"ref_close":23.23,"level":25.19,"vol20":2522799,"rank":0.48,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.SILC","adr":0.111,"prev_high":54.49,"ref_close":50.23,"level":54.49,"vol20":501524,"rank":0.52,"theme":"通讯设备","why":"没有更高的低点"}
+{"day":20261231,"code":"US.SGRY","adr":0.0135,"prev_high":27.86,"ref_close":27.69,"level":27.9,"vol20":1625366,"rank":0.52,"theme":"医疗保健设施","why":"ADR 太低"}
+{"day":20261231,"code":"US.RBRK","adr":0.0698,"prev_high":170.59,"ref_close":167.97,"level":170.59,"vol20":4406516,"rank":0.56,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.VRDN","adr":0.035,"prev_high":39.27,"ref_close":38.99,"level":41.4399,"vol20":1729364,"rank":0.56,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.TRAX","adr":0.0546,"prev_high":47.77,"ref_close":46.34,"level":54.78,"vol20":768080,"rank":0.56,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.QMCO","adr":0.0948,"prev_high":23.3999,"ref_close":22.85,"level":23.42,"vol20":1983161,"rank":0.6,"theme":"计算机硬件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.UPBD","adr":0.0502,"prev_high":30.06,"ref_close":30.05,"level":34.045,"vol20":1390328,"rank":0.6,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.APPN","adr":0.0466,"prev_high":58.69,"ref_close":58.13,"level":59.79,"vol20":807728,"rank":0.6,"theme":"软件","why":""}
+{"day":20261231,"code":"US.XIFR","adr":0.0329,"prev_high":10.77,"ref_close":10.76,"level":10.86,"vol20":4449224,"rank":0.64,"theme":"公用事业","why":"ADR 太低"}
+{"day":20261231,"code":"US.CRCT","adr":0.0431,"prev_high":10.315,"ref_close":10.1,"level":10.78,"vol20":1271714,"rank":0.64,"theme":"计算机硬件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.AGLT","adr":0.1427,"prev_high":14.25,"ref_close":13.97,"level":18.27,"vol20":6563930,"rank":0.68,"theme":"计算机硬件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.LIFE","adr":0.0581,"prev_high":45.92,"ref_close":45.31,"level":49.98,"vol20":1844661,"rank":0.68,"theme":"保险","why":"回调太深"}
+{"day":20261231,"code":"US.SLN","adr":0.0023,"prev_high":19.915,"ref_close":19.91,"level":20.155,"vol20":703312,"rank":0.72,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.BBNX","adr":0.073,"prev_high":25.75,"ref_close":25.54,"level":26.465,"vol20":1437975,"rank":0.76,"theme":"医疗器械","why":""}
+{"day":20261231,"code":"US.RBLX","adr":0.047,"prev_high":80.1164,"ref_close":78.7,"level":80.1164,"vol20":11499329,"rank":0.76,"theme":"电子游戏与多媒体","why":""}
+{"day":20261231,"code":"US.XNCR","adr":0.0517,"prev_high":34.95,"ref_close":34.36,"level":43.29,"vol20":1211820,"rank":0.76,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.FEIM","adr":0.0602,"prev_high":95.8,"ref_close":94.56,"level":107.5,"vol20":284515,"rank":0.8,"theme":"通讯设备","why":"没有更高的低点"}
+{"day":20261231,"code":"US.GTN","adr":0.0452,"prev_high":8.275,"ref_close":8.15,"level":8.435,"vol20":1902117,"rank":0.8,"theme":"广播","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.S","adr":0.0533,"prev_high":40.07,"ref_close":39.29,"level":41.23,"vol20":15180401,"rank":0.84,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.BRZE","adr":0.0032,"prev_high":46.79,"ref_close":46.74,"level":46.81,"vol20":2519617,"rank":0.84,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.ARQQ","adr":0.168,"prev_high":23.64,"ref_close":23.39,"level":30.01,"vol20":1889057,"rank":0.88,"theme":"软件","why":"回调太深"}
+{"day":20261231,"code":"US.AMPL","adr":0.0444,"prev_high":19.675,"ref_close":19.51,"level":20.545,"vol20":1895475,"rank":0.88,"theme":"软件","why":""}
+{"day":20261231,"code":"US.MSAI","adr":0.1763,"prev_high":4.16,"ref_close":3.55,"level":4.39,"vol20":3786274,"rank":0.92,"theme":"电子元件","why":"回调太深"}
+{"day":20261231,"code":"US.VIA","adr":0.054,"prev_high":42.865,"ref_close":42.57,"level":48.37,"vol20":841753,"rank":0.92,"theme":"公用事业","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.IQMX","adr":0.1026,"prev_high":13.3499,"ref_close":13.1,"level":15.99,"vol20":1448924,"rank":0.96,"theme":"计算机硬件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.PRCT","adr":0.0527,"prev_high":30.215,"ref_close":30.13,"level":31.7,"vol20":993832,"rank":0.96,"theme":"机器人概念股","why":"没有更高的低点"}
+{"day":20261231,"code":"US.ECO","adr":0.0393,"prev_high":98.07,"ref_close":96.16,"level":98.6,"vol20":596716,"rank":0.96,"theme":"海运","why":"ADR 太低"}
+{"day":20261231,"code":"US.QNT","adr":0.1156,"prev_high":61.79,"ref_close":57.79,"level":68.8672,"vol20":4088251,"rank":1.0,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.APP","adr":0.052,"prev_high":495.5669,"ref_close":493.24,"level":509.68,"vol20":5200631,"rank":1.0,"theme":"广告代理","why":"没有更高的低点"}
+{"day":20261231,"code":"US.NLST","adr":0.088,"prev_high":6.75,"ref_close":6.48,"level":6.85,"vol20":2808556,"rank":1.0,"theme":"电子与计算机分销","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.FTNT","adr":0.0504,"prev_high":217.8983,"ref_close":213.67,"level":219.0,"vol20":6504973,"rank":1.04,"theme":"网络安全概念","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.ANT","adr":0.0813,"prev_high":152.9,"ref_close":144.7,"level":161.87,"vol20":156813314,"rank":1.04,"theme":"软件","why":"历史不足"}
+{"day":20261231,"code":"US.RSKD","adr":0.0457,"prev_high":10.95,"ref_close":10.77,"level":11.46,"vol20":1766870,"rank":1.04,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.LSCC","adr":0.0648,"prev_high":178.05,"ref_close":175.84,"level":190.79,"vol20":5496533,"rank":1.08,"theme":"半导体","why":"没有更高的低点"}
+{"day":20261231,"code":"US.CRTO","adr":0.0399,"prev_high":26.63,"ref_close":26.55,"level":26.73,"vol20":2591806,"rank":1.08,"theme":"广告代理","why":"ADR 太低"}
+{"day":20261231,"code":"US.EFOR","adr":0.0504,"prev_high":37.18,"ref_close":36.99,"level":39.79,"vol20":536129,"rank":1.08,"theme":"信息技术服务","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.BB","adr":0.0605,"prev_high":14.88,"ref_close":14.34,"level":14.88,"vol20":20442002,"rank":1.12,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.ATEN","adr":0.0563,"prev_high":49.15,"ref_close":47.98,"level":50.12,"vol20":2265282,"rank":1.12,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.REPL","adr":0.0534,"prev_high":23.4,"ref_close":23.35,"level":27.23,"vol20":2145921,"rank":1.12,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.ARDT","adr":0.0325,"prev_high":18.295,"ref_close":17.8,"level":18.57,"vol20":936321,"rank":1.16,"theme":"医疗保健设施","why":"ADR 太低"}
+{"day":20261231,"code":"US.FIGS","adr":0.0422,"prev_high":20.94,"ref_close":20.69,"level":24.26,"vol20":3168187,"rank":1.16,"theme":"服装鞋帽","why":"跌破 20 日线太多"}
+{"day":20261231,"code":"US.QFIN","adr":0.0682,"prev_high":6.765,"ref_close":6.68,"level":7.34,"vol20":3874203,"rank":1.2,"theme":"信贷","why":"没有更高的低点"}
+{"day":20261231,"code":"US.FFIV","adr":0.053,"prev_high":474.33,"ref_close":466.28,"level":480.14,"vol20":1395033,"rank":1.24,"theme":"软件","why":""}
+{"day":20261231,"code":"US.OSPN","adr":0.0436,"prev_high":29.5,"ref_close":29.18,"level":29.83,"vol20":672499,"rank":1.24,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.OOMA","adr":0.0508,"prev_high":25.64,"ref_close":25.23,"level":26.4613,"vol20":461991,"rank":1.28,"theme":"软件","why":""}
+{"day":20261231,"code":"US.RDWR","adr":0.0575,"prev_high":53.24,"ref_close":52.15,"level":53.88,"vol20":680145,"rank":1.28,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.TENB","adr":0.0555,"prev_high":63.1,"ref_close":61.83,"level":63.94,"vol20":3382932,"rank":1.32,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.UTI","adr":0.0575,"prev_high":27.92,"ref_close":27.7,"level":29.26,"vol20":1477901,"rank":1.36,"theme":"教育培训","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.CARS","adr":0.0269,"prev_high":17.035,"ref_close":16.98,"level":17.12,"vol20":1449325,"rank":1.36,"theme":"互联网内容与信息","why":"ADR 太低"}
+{"day":20261231,"code":"US.AXGN","adr":0.0327,"prev_high":67.85,"ref_close":67.34,"level":69.18,"vol20":1332301,"rank":1.4,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.GKOS","adr":0.0349,"prev_high":274.99,"ref_close":273.18,"level":281.595,"vol20":1273052,"rank":1.44,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.ANF","adr":0.0408,"prev_high":186.975,"ref_close":185.14,"level":197.505,"vol20":1087730,"rank":1.44,"theme":"服装鞋帽","why":""}
+{"day":20261231,"code":"US.FRVO","adr":0.077,"prev_high":16.85,"ref_close":16.39,"level":18.58,"vol20":8275908,"rank":1.48,"theme":"公用事业","why":"没有更高的低点"}
+{"day":20261231,"code":"US.ADTN","adr":0.0835,"prev_high":7.0,"ref_close":6.74,"level":7.3786,"vol20":3496815,"rank":1.52,"theme":"通讯设备","why":""}
+{"day":20261231,"code":"US.WEN","adr":0.0322,"prev_high":10.28,"ref_close":10.2,"level":10.28,"vol20":6301484,"rank":1.52,"theme":"餐厅","why":"ADR 太低"}
+{"day":20261231,"code":"US.GCT","adr":0.0506,"prev_high":64.9244,"ref_close":64.68,"level":73.3087,"vol20":486096,"rank":1.52,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.AVPT","adr":0.0395,"prev_high":22.245,"ref_close":22.17,"level":22.74,"vol20":2504552,"rank":1.56,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.TRUP","adr":0.0315,"prev_high":39.22,"ref_close":38.65,"level":40.99,"vol20":360597,"rank":1.56,"theme":"保险","why":"ADR 太低"}
+{"day":20261231,"code":"US.SAIL","adr":0.0647,"prev_high":29.765,"ref_close":29.45,"level":30.6419,"vol20":8442306,"rank":1.6,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.DMRA","adr":0.0721,"prev_high":33.0,"ref_close":32.54,"level":36.0,"vol20":832406,"rank":1.64,"theme":"生物医药","why":""}
+{"day":20261231,"code":"US.AMC","adr":0.0654,"prev_high":3.76,"ref_close":3.63,"level":3.97,"vol20":23959853,"rank":1.64,"theme":"娱乐","why":"区间没有收窄"}
+{"day":20261231,"code":"US.CSCO","adr":0.0382,"prev_high":137.3145,"ref_close":134.31,"level":140.02,"vol20":31250324,"rank":1.68,"theme":"通讯设备","why":"ADR 太低"}
+{"day":20261231,"code":"US.ALKS","adr":0.0393,"prev_high":65.795,"ref_close":65.03,"level":69.94,"vol20":2504006,"rank":1.68,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.IRWD","adr":0.0413,"prev_high":6.16,"ref_close":6.025,"level":6.64,"vol20":3167243,"rank":1.72,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.AZTA","adr":0.0379,"prev_high":49.63,"ref_close":48.95,"level":51.98,"vol20":685017,"rank":1.72,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.CHWY","adr":0.0496,"prev_high":25.74,"ref_close":25.51,"level":28.305,"vol20":11925711,"rank":1.76,"theme":"WSB热门概念","why":"没有更高的低点"}
+{"day":20261231,"code":"US.CHPT","adr":0.1195,"prev_high":11.9,"ref_close":11.21,"level":13.7,"vol20":1872180,"rank":1.76,"theme":"专业零售","why":"回调太深"}
+{"day":20261231,"code":"US.ADT","adr":0.002,"prev_high":9.98,"ref_close":9.98,"level":10.0,"vol20":9279475,"rank":1.76,"theme":"安全与保护","why":"ADR 太低"}
+{"day":20261231,"code":"US.SFIX","adr":0.089,"prev_high":3.46,"ref_close":3.43,"level":3.86,"vol20":4877715,"rank":1.8,"theme":"服装鞋帽","why":"没有更高的低点"}
+{"day":20261231,"code":"US.P","adr":0.0474,"prev_high":139.845,"ref_close":136.02,"level":142.59,"vol20":2429172,"rank":1.8,"theme":"计算机硬件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.CHTR","adr":0.0473,"prev_high":180.73,"ref_close":177.66,"level":187.04,"vol20":2691198,"rank":1.8,"theme":"电信服务","why":"区间没有收窄"}
+{"day":20261231,"code":"US.ATRC","adr":0.0511,"prev_high":60.425,"ref_close":59.03,"level":67.23,"vol20":734925,"rank":1.84,"theme":"医疗器械","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.AD","adr":0.0371,"prev_high":37.135,"ref_close":36.72,"level":38.5299,"vol20":325951,"rank":1.88,"theme":"电信服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.GMAB","adr":0.0307,"prev_high":53.25,"ref_close":52.69,"level":61.13,"vol20":3010954,"rank":1.88,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.PANW","adr":0.0443,"prev_high":531.4,"ref_close":514.17,"level":535.85,"vol20":7808828,"rank":1.92,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.VCEL","adr":0.032,"prev_high":62.2099,"ref_close":62.05,"level":64.5,"vol20":587482,"rank":1.92,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.HURN","adr":0.0269,"prev_high":182.38,"ref_close":178.99,"level":199.73,"vol20":169247,"rank":1.92,"theme":"咨询服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.RLAY","adr":0.0492,"prev_high":24.9,"ref_close":24.72,"level":26.25,"vol20":3998256,"rank":1.96,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.BAH","adr":0.0353,"prev_high":111.7,"ref_close":109.92,"level":112.59,"vol20":2681012,"rank":1.96,"theme":"咨询服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.KODK","adr":0.073,"prev_high":10.85,"ref_close":10.4,"level":11.63,"vol20":2641583,"rank":2.0,"theme":"专业商务服务","why":"没有更高的低点"}
+{"day":20261231,"code":"US.EXTR","adr":0.0488,"prev_high":35.39,"ref_close":34.49,"level":35.82,"vol20":1763739,"rank":2.0,"theme":"通讯设备","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.INSM","adr":0.0025,"prev_high":170.395,"ref_close":170.26,"level":171.31,"vol20":4418660,"rank":2.04,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.PAYC","adr":0.029,"prev_high":253.57,"ref_close":251.19,"level":273.07,"vol20":741102,"rank":2.04,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.JMIA","adr":0.1023,"prev_high":4.03,"ref_close":3.99,"level":5.795,"vol20":3072776,"rank":2.08,"theme":"互联网零售","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.TXG","adr":0.0688,"prev_high":71.94,"ref_close":70.56,"level":77.66,"vol20":2129447,"rank":2.08,"theme":"医疗器械","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.IMMR","adr":0.0494,"prev_high":9.04,"ref_close":8.79,"level":9.6062,"vol20":1234093,"rank":2.12,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.GEN","adr":0.0305,"prev_high":35.135,"ref_close":34.59,"level":35.2,"vol20":7151243,"rank":2.12,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.EPAM","adr":0.0268,"prev_high":160.25,"ref_close":159.62,"level":172.66,"vol20":900759,"rank":2.12,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.DOCU","adr":0.0379,"prev_high":82.8,"ref_close":82.63,"level":93.34,"vol20":3238967,"rank":2.16,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.AKAM","adr":0.0428,"prev_high":125.75,"ref_close":122.62,"level":130.22,"vol20":5570468,"rank":2.2,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.WING","adr":0.0494,"prev_high":162.92,"ref_close":161.38,"level":179.09,"vol20":790277,"rank":2.2,"theme":"餐厅","why":""}
+{"day":20261231,"code":"US.U","adr":0.0549,"prev_high":53.46,"ref_close":52.75,"level":56.21,"vol20":9344873,"rank":2.2,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.RNG","adr":0.0376,"prev_high":71.61,"ref_close":71.6,"level":81.15,"vol20":1078093,"rank":2.24,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.NUS","adr":0.0164,"prev_high":5.18,"ref_close":5.16,"level":5.29,"vol20":2076236,"rank":2.28,"theme":"家庭和个人用品","why":"ADR 太低"}
+{"day":20261231,"code":"US.PGNY","adr":0.0255,"prev_high":38.725,"ref_close":38.43,"level":38.89,"vol20":1048464,"rank":2.28,"theme":"医疗计划","why":"ADR 太低"}
+{"day":20261231,"code":"US.HAE","adr":0.0227,"prev_high":135.475,"ref_close":134.63,"level":137.54,"vol20":553354,"rank":2.28,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.NAT","adr":0.042,"prev_high":8.3868,"ref_close":8.21,"level":8.47,"vol20":5646263,"rank":2.32,"theme":"油气","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.PUBM","adr":0.0405,"prev_high":24.4425,"ref_close":24.25,"level":24.99,"vol20":574810,"rank":2.32,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.FET","adr":0.0412,"prev_high":86.2,"ref_close":83.96,"level":86.9005,"vol20":160449,"rank":2.36,"theme":"油气","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.GRPN","adr":0.063,"prev_high":14.14,"ref_close":14.04,"level":17.63,"vol20":1359949,"rank":2.4,"theme":"互联网内容与信息","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.NAVN","adr":0.0496,"prev_high":32.41,"ref_close":32.23,"level":34.93,"vol20":4824501,"rank":2.44,"theme":"软件","why":"区间没有收窄"}
+{"day":20261231,"code":"US.ZETA","adr":0.0514,"prev_high":36.6,"ref_close":36.48,"level":39.34,"vol20":4088178,"rank":2.44,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.OKTA","adr":0.0594,"prev_high":257.8452,"ref_close":248.97,"level":263.9999,"vol20":3337610,"rank":2.48,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.TGLS","adr":0.0394,"prev_high":53.08,"ref_close":52.2,"level":59.9,"vol20":418391,"rank":2.48,"theme":"建筑材料","why":"ADR 太低"}
+{"day":20261231,"code":"US.SG","adr":0.0549,"prev_high":13.17,"ref_close":12.89,"level":14.49,"vol20":4180108,"rank":2.52,"theme":"餐厅","why":"没有更高的低点"}
+{"day":20261231,"code":"US.HSAI","adr":0.0413,"prev_high":17.54,"ref_close":17.06,"level":18.275,"vol20":1789157,"rank":2.56,"theme":"汽车零件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.ENOV","adr":0.0456,"prev_high":27.78,"ref_close":26.78,"level":29.89,"vol20":890414,"rank":2.56,"theme":"医疗器械","why":"跌破 20 日线太多"}
+{"day":20261231,"code":"US.IRTC","adr":0.0408,"prev_high":120.77,"ref_close":120.66,"level":138.36,"vol20":578758,"rank":2.6,"theme":"医疗器械","why":"回调太深"}
+{"day":20261231,"code":"US.PRG","adr":0.0314,"prev_high":46.61,"ref_close":45.96,"level":47.28,"vol20":549794,"rank":2.6,"theme":"智能家居","why":"ADR 太低"}
+{"day":20261231,"code":"US.ACN","adr":0.0404,"prev_high":234.4,"ref_close":234.04,"level":271.76,"vol20":5676507,"rank":2.6,"theme":"信息技术服务","why":"回调太深"}
+{"day":20261231,"code":"US.PSQL","adr":0.1418,"prev_high":5.25,"ref_close":5.07,"level":8.4265,"vol20":2341022,"rank":2.64,"theme":"计算机硬件","why":"回调太深"}
+{"day":20261231,"code":"US.COAG","adr":0.0668,"prev_high":46.25,"ref_close":45.81,"level":51.46,"vol20":422134,"rank":2.64,"theme":"已上市新股","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.VREX","adr":0.0081,"prev_high":18.47,"ref_close":18.39,"level":18.5989,"vol20":823812,"rank":2.64,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.CHKP","adr":0.0346,"prev_high":196.0,"ref_close":192.57,"level":197.43,"vol20":1358255,"rank":2.68,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.AMLX","adr":0.0424,"prev_high":31.65,"ref_close":31.38,"level":35.0625,"vol20":1246985,"rank":2.68,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.SFTBY","adr":0.0462,"prev_high":12.93,"ref_close":12.7,"level":14.09,"vol20":7300449,"rank":2.72,"theme":"日企美股精选","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.CHA","adr":0.0386,"prev_high":14.19,"ref_close":13.95,"level":14.56,"vol20":1098918,"rank":2.72,"theme":"餐厅","why":"ADR 太低"}
+{"day":20261231,"code":"US.PCOR","adr":0.029,"prev_high":75.62,"ref_close":75.39,"level":82.95,"vol20":2113837,"rank":2.72,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.XENE","adr":0.038,"prev_high":51.63,"ref_close":50.11,"level":56.5,"vol20":1786188,"rank":2.76,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.PAYS","adr":0.068,"prev_high":14.571,"ref_close":14.16,"level":17.04,"vol20":1037434,"rank":2.76,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.PD","adr":0.0469,"prev_high":17.455,"ref_close":17.1,"level":17.7,"vol20":1869979,"rank":2.8,"theme":"软件","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.BHC","adr":0.0377,"prev_high":8.6699,"ref_close":8.39,"level":9.465,"vol20":3115476,"rank":2.8,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.EROC","adr":0.0957,"prev_high":8.31,"ref_close":8.18,"level":9.07,"vol20":3299084,"rank":2.84,"theme":"已上市新股","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.AVAV","adr":0.0647,"prev_high":128.65,"ref_close":127.37,"level":147.6,"vol20":1766974,"rank":2.88,"theme":"航空航天与国防","why":""}
+{"day":20261231,"code":"US.DHT","adr":0.037,"prev_high":25.881,"ref_close":25.51,"level":26.0,"vol20":3733434,"rank":2.88,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.SBGI","adr":0.037,"prev_high":18.09,"ref_close":17.965,"level":18.66,"vol20":668610,"rank":2.88,"theme":"广播","why":"ADR 太低"}
+{"day":20261231,"code":"US.IRD","adr":0.0713,"prev_high":5.785,"ref_close":5.64,"level":6.53,"vol20":2149063,"rank":2.92,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.GTLB","adr":0.0481,"prev_high":54.475,"ref_close":54.38,"level":58.51,"vol20":2986448,"rank":2.92,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.BLZE","adr":0.0676,"prev_high":10.78,"ref_close":10.28,"level":10.92,"vol20":1150478,"rank":2.96,"theme":"软件","why":""}
+{"day":20261231,"code":"US.ETON","adr":0.0632,"prev_high":64.71,"ref_close":63.58,"level":75.37,"vol20":659778,"rank":2.96,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.QLYS","adr":0.0584,"prev_high":258.2,"ref_close":250.96,"level":263.6,"vol20":803998,"rank":3.0,"theme":"软件","why":"昨天已突破"}
+{"day":20261231,"code":"US.NET","adr":0.0582,"prev_high":422.43,"ref_close":410.41,"level":428.15,"vol20":5886014,"rank":3.04,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.RHLD","adr":0.0441,"prev_high":174.04,"ref_close":171.55,"level":184.0,"vol20":158340,"rank":3.04,"theme":"专业商务服务","why":"没有更高的低点"}
+{"day":20261231,"code":"US.EXLS","adr":0.0212,"prev_high":46.115,"ref_close":45.78,"level":46.94,"vol20":1625453,"rank":3.04,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.NECPY","adr":0.0298,"prev_high":19.45,"ref_close":19.1,"level":19.74,"vol20":1547965,"rank":3.08,"theme":"","why":"ADR 太低"}
+{"day":20261231,"code":"US.HAWK","adr":0.0607,"prev_high":22.6,"ref_close":21.37,"level":23.29,"vol20":1792832,"rank":3.08,"theme":"航空航天与国防","why":"没有更高的低点"}
+{"day":20261231,"code":"US.OMER","adr":0.053,"prev_high":15.93,"ref_close":15.72,"level":18.77,"vol20":884140,"rank":3.08,"theme":"生物医药","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.SKYD","adr":0.0514,"prev_high":8.185,"ref_close":8.03,"level":9.005,"vol20":24568616,"rank":3.12,"theme":"娱乐","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.VERX","adr":0.0353,"prev_high":18.09,"ref_close":17.81,"level":19.385,"vol20":1119537,"rank":3.12,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.HLF","adr":0.0332,"prev_high":17.98,"ref_close":17.78,"level":19.1,"vol20":1657303,"rank":3.16,"theme":"包装食品","why":"ADR 太低"}
+{"day":20261231,"code":"US.FOSL","adr":0.0633,"prev_high":7.43,"ref_close":7.14,"level":10.55,"vol20":1224060,"rank":3.16,"theme":"服装鞋帽","why":"回调太深"}
+{"day":20261231,"code":"US.VSTM","adr":0.0622,"prev_high":7.8,"ref_close":7.58,"level":10.1,"vol20":2728493,"rank":3.2,"theme":"生物医药","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.CVLT","adr":0.0414,"prev_high":203.15,"ref_close":200.12,"level":203.15,"vol20":749008,"rank":3.24,"theme":"网络安全概念","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.FRO","adr":0.0363,"prev_high":55.389,"ref_close":54.87,"level":55.62,"vol20":2638253,"rank":3.24,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.FCN","adr":0.0212,"prev_high":207.305,"ref_close":203.92,"level":217.72,"vol20":311192,"rank":3.24,"theme":"咨询服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.CMBT","adr":0.0266,"prev_high":22.22,"ref_close":21.86,"level":22.22,"vol20":1092596,"rank":3.28,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.BOX","adr":0.0305,"prev_high":46.71,"ref_close":46.59,"level":51.09,"vol20":2483933,"rank":3.28,"theme":"远程办公概念","why":"ADR 太低"}
+{"day":20261231,"code":"US.SHOP","adr":0.0489,"prev_high":174.935,"ref_close":172.11,"level":184.5,"vol20":16994052,"rank":3.32,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.BRVE","adr":0.1049,"prev_high":30.665,"ref_close":29.84,"level":40.48,"vol20":748036,"rank":3.32,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.KD","adr":0.0414,"prev_high":17.37,"ref_close":17.3,"level":18.29,"vol20":2633956,"rank":3.32,"theme":"信息技术服务","why":""}
+{"day":20261231,"code":"US.PLTR","adr":0.0369,"prev_high":215.2,"ref_close":210.54,"level":216.19,"vol20":17607791,"rank":3.4,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.REAL","adr":0.0616,"prev_high":12.855,"ref_close":12.69,"level":15.01,"vol20":2561438,"rank":3.4,"theme":"奢侈品","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.HAFN","adr":0.0325,"prev_high":9.32,"ref_close":9.21,"level":9.32,"vol20":2313155,"rank":3.44,"theme":"海运","why":"ADR 太低"}
+{"day":20261231,"code":"US.BIP","adr":0.025,"prev_high":50.78,"ref_close":50.22,"level":51.82,"vol20":2579052,"rank":3.44,"theme":"公用事业","why":"ADR 太低"}
+{"day":20261231,"code":"US.PRCH","adr":0.0422,"prev_high":23.78,"ref_close":23.71,"level":24.3,"vol20":1535886,"rank":3.48,"theme":"保险","why":""}
+{"day":20261231,"code":"US.TRMD","adr":0.0276,"prev_high":40.83,"ref_close":40.23,"level":42.41,"vol20":926443,"rank":3.48,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.WD","adr":0.0319,"prev_high":48.12,"ref_close":48.0,"level":49.835,"vol20":529032,"rank":3.52,"theme":"抵押贷款金融","why":"ADR 太低"}
+{"day":20261231,"code":"US.NIQ","adr":0.0393,"prev_high":15.98,"ref_close":15.97,"level":21.515,"vol20":1074225,"rank":3.52,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.BILL","adr":0.0034,"prev_high":61.75,"ref_close":61.7,"level":66.58,"vol20":2419400,"rank":3.56,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.NTCT","adr":0.0432,"prev_high":42.0535,"ref_close":40.86,"level":42.0535,"vol20":688749,"rank":3.6,"theme":"软件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.HNGE","adr":0.0328,"prev_high":132.4,"ref_close":130.89,"level":133.97,"vol20":1344419,"rank":3.64,"theme":"健康信息服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.MBGL","adr":0.0237,"prev_high":25.0499,"ref_close":24.87,"level":25.855,"vol20":3812895,"rank":3.64,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.CRAI","adr":0.0237,"prev_high":237.26,"ref_close":234.26,"level":241.26,"vol20":86482,"rank":3.64,"theme":"咨询服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.UI","adr":0.0355,"prev_high":848.72,"ref_close":841.02,"level":856.93,"vol20":72290,"rank":3.68,"theme":"通讯设备","why":"ADR 太低"}
+{"day":20261231,"code":"US.PLMR","adr":0.0219,"prev_high":178.93,"ref_close":176.75,"level":179.26,"vol20":222823,"rank":3.68,"theme":"保险","why":"ADR 太低"}
+{"day":20261231,"code":"US.BLSH","adr":0.0633,"prev_high":24.49,"ref_close":23.86,"level":26.51,"vol20":1858372,"rank":3.72,"theme":"软件","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.RXO","adr":0.014,"prev_high":30.21,"ref_close":30.04,"level":30.21,"vol20":3361293,"rank":3.72,"theme":"货运","why":"ADR 太低"}
+{"day":20261231,"code":"US.REGN","adr":0.0212,"prev_high":1041.82,"ref_close":1026.73,"level":1068.0,"vol20":745412,"rank":3.76,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.PCTY","adr":0.0267,"prev_high":183.88,"ref_close":183.07,"level":191.89,"vol20":491607,"rank":3.76,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.AXON","adr":0.0481,"prev_high":432.0,"ref_close":423.08,"level":458.67,"vol20":1343917,"rank":3.8,"theme":"航空航天与国防","why":"没有更高的低点"}
+{"day":20261231,"code":"US.MGNI","adr":0.0362,"prev_high":32.5,"ref_close":32.31,"level":33.9,"vol20":4058398,"rank":3.8,"theme":"广告代理","why":"ADR 太低"}
+{"day":20261231,"code":"US.OPCH","adr":0.0026,"prev_high":31.54,"ref_close":31.53,"level":31.88,"vol20":2432147,"rank":3.8,"theme":"医疗保健设施","why":"ADR 太低"}
+{"day":20261231,"code":"US.PTC","adr":0.0028,"prev_high":197.25,"ref_close":197.14,"level":197.25,"vol20":1173347,"rank":3.84,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.AVEX","adr":0.0698,"prev_high":19.1454,"ref_close":18.46,"level":21.13,"vol20":1446099,"rank":3.88,"theme":"航空航天与国防","why":"没有更高的低点"}
+{"day":20261231,"code":"US.IDXX","adr":0.017,"prev_high":724.648,"ref_close":721.82,"level":735.0,"vol20":429157,"rank":3.88,"theme":"诊断与研究","why":"ADR 太低"}
+{"day":20261231,"code":"US.SN","adr":0.0353,"prev_high":243.5,"ref_close":239.71,"level":269.33,"vol20":1705185,"rank":3.88,"theme":"家具、灯具与家电","why":"ADR 太低"}
+{"day":20261231,"code":"US.MHVIY","adr":0.0292,"prev_high":10.905,"ref_close":10.79,"level":11.0,"vol20":1244665,"rank":3.92,"theme":"","why":"ADR 太低"}
+{"day":20261231,"code":"US.MANH","adr":0.03,"prev_high":240.16,"ref_close":238.9,"level":264.0,"vol20":559584,"rank":3.92,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.CBOE","adr":0.0229,"prev_high":385.81,"ref_close":384.87,"level":391.37,"vol20":773235,"rank":3.96,"theme":"金融数据与证券交易所","why":"ADR 太低"}
+{"day":20261231,"code":"US.CBLL","adr":0.032,"prev_high":31.09,"ref_close":30.82,"level":32.31,"vol20":417941,"rank":3.96,"theme":"医疗器械","why":"ADR 太低"}
+{"day":20261231,"code":"US.EVLV","adr":0.0497,"prev_high":5.64,"ref_close":5.57,"level":6.23,"vol20":2821253,"rank":4.0,"theme":"安全与保护","why":"没有更高的低点"}
+{"day":20261231,"code":"US.INSW","adr":0.0365,"prev_high":119.3,"ref_close":117.76,"level":119.9648,"vol20":750545,"rank":4.0,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.SEPN","adr":0.0438,"prev_high":53.17,"ref_close":52.81,"level":55.48,"vol20":299670,"rank":4.04,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.LUMN","adr":0.0714,"prev_high":4.91,"ref_close":4.88,"level":5.51,"vol20":14605500,"rank":4.12,"theme":"电信服务","why":"没有更高的低点"}
+{"day":20261231,"code":"US.CDW","adr":0.0348,"prev_high":189.24,"ref_close":186.96,"level":191.35,"vol20":1191618,"rank":4.12,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.CHYM","adr":0.0357,"prev_high":32.85,"ref_close":32.75,"level":36.94,"vol20":6276353,"rank":4.12,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.BIIB","adr":0.0315,"prev_high":303.99,"ref_close":302.69,"level":310.84,"vol20":1489481,"rank":4.16,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.ESLT","adr":0.0251,"prev_high":854.36,"ref_close":839.18,"level":868.56,"vol20":90109,"rank":4.2,"theme":"航空航天与国防","why":"ADR 太低"}
+{"day":20261231,"code":"US.MSGR","adr":0.0368,"prev_high":310.01,"ref_close":302.35,"level":313.05,"vol20":224998,"rank":4.2,"theme":"已上市新股","why":"历史不足"}
+{"day":20261231,"code":"US.ALM","adr":0.0721,"prev_high":9.86,"ref_close":9.65,"level":9.88,"vol20":8045668,"rank":4.24,"theme":"其他工业金属与采矿","why":"50 日线没有上行"}
+{"day":20261231,"code":"US.KYMR","adr":0.039,"prev_high":154.03,"ref_close":151.64,"level":182.26,"vol20":1716640,"rank":4.24,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.CRL","adr":0.0293,"prev_high":361.15,"ref_close":358.59,"level":369.61,"vol20":814200,"rank":4.24,"theme":"诊断与研究","why":"ADR 太低"}
+{"day":20261231,"code":"US.RYTM","adr":0.0138,"prev_high":128.1,"ref_close":128.0,"level":129.0,"vol20":2486822,"rank":4.28,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.WBI","adr":0.0381,"prev_high":33.58,"ref_close":32.47,"level":33.8,"vol20":674376,"rank":4.32,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.VNT","adr":0.0255,"prev_high":43.81,"ref_close":43.35,"level":46.83,"vol20":1875991,"rank":4.32,"theme":"科技仪器","why":"ADR 太低"}
+{"day":20261231,"code":"US.IBTA","adr":0.0371,"prev_high":55.81,"ref_close":54.56,"level":66.39,"vol20":359702,"rank":4.36,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.RMBS","adr":0.0481,"prev_high":93.29,"ref_close":92.99,"level":98.91,"vol20":1449999,"rank":4.4,"theme":"半导体","why":""}
+{"day":20261231,"code":"US.KNSA","adr":0.0396,"prev_high":104.7599,"ref_close":99.65,"level":111.3756,"vol20":623775,"rank":4.4,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.CRML","adr":0.1486,"prev_high":3.88,"ref_close":3.735,"level":7.51,"vol20":28315821,"rank":4.44,"theme":"其他工业金属与采矿","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.HTFL","adr":0.0392,"prev_high":43.24,"ref_close":43.15,"level":60.655,"vol20":977103,"rank":4.44,"theme":"健康信息服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.FSLY","adr":0.0662,"prev_high":22.6,"ref_close":20.94,"level":23.3474,"vol20":4005149,"rank":4.48,"theme":"软件","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.LIND","adr":0.0024,"prev_high":40.43,"ref_close":40.43,"level":40.75,"vol20":2345741,"rank":4.48,"theme":"旅游服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.EXK","adr":0.0473,"prev_high":8.375,"ref_close":8.08,"level":8.85,"vol20":9482339,"rank":4.52,"theme":"贵金属","why":"没有更高的低点"}
+{"day":20261231,"code":"US.TDOC","adr":0.0495,"prev_high":7.86,"ref_close":7.72,"level":9.79,"vol20":3791939,"rank":4.52,"theme":"AI医疗概念股","why":"回调太深"}
+{"day":20261231,"code":"US.ONC","adr":0.0186,"prev_high":458.68,"ref_close":457.86,"level":459.72,"vol20":298176,"rank":4.52,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.CCI","adr":0.0212,"prev_high":89.21,"ref_close":88.85,"level":93.4991,"vol20":2734097,"rank":4.56,"theme":"房地产","why":"ADR 太低"}
+{"day":20261231,"code":"US.SNDA","adr":0.033,"prev_high":41.825,"ref_close":41.38,"level":42.56,"vol20":594290,"rank":4.6,"theme":"医疗保健设施","why":"ADR 太低"}
+{"day":20261231,"code":"US.CBIO","adr":0.0758,"prev_high":20.14,"ref_close":19.39,"level":27.03,"vol20":801578,"rank":4.6,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.EVC","adr":0.0537,"prev_high":10.3,"ref_close":9.98,"level":11.375,"vol20":1126322,"rank":4.64,"theme":"广告代理","why":"没有更高的低点"}
+{"day":20261231,"code":"US.VOD","adr":0.015,"prev_high":16.12,"ref_close":16.05,"level":16.35,"vol20":4606271,"rank":4.68,"theme":"电信服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.ASC","adr":0.0349,"prev_high":21.605,"ref_close":21.38,"level":21.63,"vol20":559896,"rank":4.68,"theme":"海运","why":"ADR 太低"}
+{"day":20261231,"code":"US.BLKB","adr":0.0333,"prev_high":46.35,"ref_close":46.0,"level":57.845,"vol20":346436,"rank":4.72,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.PRME","adr":0.0773,"prev_high":4.13,"ref_close":4.06,"level":5.13,"vol20":3710404,"rank":4.76,"theme":"生物医药","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.INTA","adr":0.0436,"prev_high":42.92,"ref_close":41.87,"level":49.47,"vol20":530912,"rank":4.76,"theme":"软件","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.CERT","adr":0.0377,"prev_high":10.705,"ref_close":10.64,"level":12.61,"vol20":2074255,"rank":4.8,"theme":"健康信息服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.ANET","adr":0.0416,"prev_high":233.24,"ref_close":228.02,"level":238.2799,"vol20":6872966,"rank":4.84,"theme":"计算机硬件","why":"还在创新高，没有平台"}
+{"day":20261231,"code":"US.MIR","adr":0.0357,"prev_high":19.69,"ref_close":19.47,"level":20.66,"vol20":2934161,"rank":4.84,"theme":"专用工业机械","why":"ADR 太低"}
+{"day":20261231,"code":"US.IONQ","adr":0.0925,"prev_high":34.96,"ref_close":32.49,"level":38.19,"vol20":39979928,"rank":4.88,"theme":"计算机硬件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.ARGX","adr":0.0191,"prev_high":1159.87,"ref_close":1149.43,"level":1215.28,"vol20":288427,"rank":4.92,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.TEAM","adr":0.0454,"prev_high":128.495,"ref_close":127.77,"level":195.58,"vol20":2471923,"rank":4.92,"theme":"软件","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.STN","adr":0.0174,"prev_high":91.5,"ref_close":90.59,"level":93.19,"vol20":251342,"rank":4.96,"theme":"区域型ETF","why":"ADR 太低"}
+{"day":20261231,"code":"US.PSN","adr":0.033,"prev_high":56.25,"ref_close":55.38,"level":60.91,"vol20":935485,"rank":5.0,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.NSIT","adr":0.0475,"prev_high":176.125,"ref_close":172.43,"level":180.155,"vol20":521237,"rank":5.0,"theme":"电子与计算机分销","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.GRND","adr":0.0418,"prev_high":17.63,"ref_close":17.38,"level":18.92,"vol20":1696915,"rank":5.04,"theme":"软件","why":"没有更高的低点"}
+{"day":20261231,"code":"US.NXST","adr":0.0363,"prev_high":213.348,"ref_close":212.22,"level":230.8694,"vol20":407980,"rank":5.04,"theme":"广播","why":"ADR 太低"}
+{"day":20261231,"code":"US.EXPO","adr":0.0214,"prev_high":92.86,"ref_close":91.72,"level":95.27,"vol20":406883,"rank":5.08,"theme":"建筑工程","why":"ADR 太低"}
+{"day":20261231,"code":"US.G","adr":0.0228,"prev_high":43.485,"ref_close":43.35,"level":46.935,"vol20":2029391,"rank":5.12,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.BKD","adr":0.0468,"prev_high":10.61,"ref_close":10.51,"level":11.445,"vol20":5080000,"rank":5.16,"theme":"医疗保健设施","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.PAR","adr":0.0511,"prev_high":19.81,"ref_close":19.37,"level":25.33,"vol20":632631,"rank":5.16,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.WOLF","adr":0.079,"prev_high":27.17,"ref_close":25.8,"level":31.84,"vol20":2826927,"rank":5.2,"theme":"半导体","why":"没有更高的低点"}
+{"day":20261231,"code":"US.AMPH","adr":0.0339,"prev_high":29.59,"ref_close":29.41,"level":31.26,"vol20":414684,"rank":5.2,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.CRWD","adr":0.0492,"prev_high":278.0995,"ref_close":269.57,"level":280.66,"vol20":10338926,"rank":5.24,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.EVER","adr":0.0408,"prev_high":27.17,"ref_close":26.84,"level":31.2,"vol20":480202,"rank":5.24,"theme":"互联网内容与信息","why":"没有更高的低点"}
+{"day":20261231,"code":"US.PRGO","adr":0.0356,"prev_high":16.1,"ref_close":15.85,"level":17.07,"vol20":1859784,"rank":5.24,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.RELY","adr":0.0432,"prev_high":27.11,"ref_close":26.98,"level":28.408,"vol20":4117114,"rank":5.28,"theme":"软件","why":"回调太深"}
+{"day":20261231,"code":"US.IBN","adr":0.014,"prev_high":37.08,"ref_close":36.95,"level":38.1374,"vol20":5757614,"rank":5.28,"theme":"银行","why":"ADR 太低"}
+{"day":20261231,"code":"US.THC","adr":0.0256,"prev_high":306.07,"ref_close":304.44,"level":315.43,"vol20":663688,"rank":5.28,"theme":"医疗保健设施","why":"ADR 太低"}
+{"day":20261231,"code":"US.SMDS","adr":0,"prev_high":10.27,"ref_close":10.1,"level":10.895,"vol20":17117668,"rank":5.32,"theme":"已上市新股","why":"历史不足"}
+{"day":20261231,"code":"US.ORKA","adr":0.0601,"prev_high":113.18,"ref_close":111.8,"level":124.44,"vol20":1772563,"rank":5.32,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.PSX","adr":0.0242,"prev_high":264.23,"ref_close":260.28,"level":283.4659,"vol20":3044871,"rank":5.32,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.MRVI","adr":0.0609,"prev_high":8.05,"ref_close":7.95,"level":8.625,"vol20":1839764,"rank":5.36,"theme":"生物医药","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.TLN","adr":0.0356,"prev_high":438.99,"ref_close":432.75,"level":450.0,"vol20":881081,"rank":5.36,"theme":"公用事业","why":"ADR 太低"}
+{"day":20261231,"code":"US.TBBB","adr":0.0255,"prev_high":63.5,"ref_close":62.67,"level":70.26,"vol20":738533,"rank":5.36,"theme":"折扣店","why":"ADR 太低"}
+{"day":20261231,"code":"US.VCYT","adr":0.0447,"prev_high":33.3012,"ref_close":33.12,"level":52.755,"vol20":1578099,"rank":5.4,"theme":"诊断与研究","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.JBS","adr":0.0372,"prev_high":14.405,"ref_close":14.29,"level":14.635,"vol20":8348775,"rank":5.44,"theme":"包装食品","why":"ADR 太低"}
+{"day":20261231,"code":"US.VSNT","adr":0.0359,"prev_high":41.62,"ref_close":41.28,"level":43.82,"vol20":2165130,"rank":5.44,"theme":"娱乐","why":"ADR 太低"}
+{"day":20261231,"code":"US.LPG","adr":0.0392,"prev_high":51.7,"ref_close":50.84,"level":53.9699,"vol20":578557,"rank":5.44,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.GPRE","adr":0.0399,"prev_high":12.88,"ref_close":12.78,"level":14.26,"vol20":1531532,"rank":5.48,"theme":"化学制品","why":"ADR 太低"}
+{"day":20261231,"code":"US.CTSH","adr":0.0297,"prev_high":61.59,"ref_close":61.56,"level":67.95,"vol20":4877100,"rank":5.48,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.HPQ","adr":0.0385,"prev_high":32.1199,"ref_close":31.83,"level":33.35,"vol20":11528951,"rank":5.52,"theme":"明星股","why":"ADR 太低"}
+{"day":20261231,"code":"US.DT","adr":0.0348,"prev_high":55.945,"ref_close":54.87,"level":58.1185,"vol20":4476035,"rank":5.6,"theme":"软件","why":"ADR 太低"}
+{"day":20261231,"code":"US.QNST","adr":0.0446,"prev_high":20.21,"ref_close":19.91,"level":22.64,"vol20":925745,"rank":5.6,"theme":"广告代理","why":"没有更高的低点"}
+{"day":20261231,"code":"US.NVCR","adr":0.0415,"prev_high":12.86,"ref_close":12.63,"level":14.94,"vol20":1469117,"rank":5.64,"theme":"医疗器械","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.KRSA","adr":0.1092,"prev_high":36.6646,"ref_close":35.45,"level":48.1,"vol20":792332,"rank":5.64,"theme":"生物医药","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.AGX","adr":0.0488,"prev_high":356.14,"ref_close":355.37,"level":386.05,"vol20":282312,"rank":5.68,"theme":"建筑工程","why":"没有更高的低点"}
+{"day":20261231,"code":"US.ACM","adr":0.0243,"prev_high":79.26,"ref_close":79.0,"level":86.94,"vol20":1324156,"rank":5.68,"theme":"建筑工程","why":"ADR 太低"}
+{"day":20261231,"code":"US.NUVB","adr":0.0512,"prev_high":5.04,"ref_close":5.03,"level":5.655,"vol20":5789263,"rank":5.72,"theme":"生物医药","why":"没有更高的低点"}
+{"day":20261231,"code":"US.GPGI","adr":0.0359,"prev_high":16.2,"ref_close":16.03,"level":17.425,"vol20":1265046,"rank":5.72,"theme":"金属加工","why":"ADR 太低"}
+{"day":20261231,"code":"US.TNK","adr":0.0322,"prev_high":100.08,"ref_close":98.85,"level":100.9408,"vol20":286701,"rank":5.72,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.FWRG","adr":0.0445,"prev_high":14.08,"ref_close":13.595,"level":15.27,"vol20":1226763,"rank":5.76,"theme":"餐厅","why":"没有更高的低点"}
+{"day":20261231,"code":"US.DXC","adr":0.0411,"prev_high":14.79,"ref_close":14.58,"level":16.15,"vol20":2289992,"rank":5.76,"theme":"信息技术服务","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.CHEF","adr":0.0311,"prev_high":117.88,"ref_close":116.28,"level":120.459,"vol20":435404,"rank":5.8,"theme":"食品分销","why":"ADR 太低"}
+{"day":20261231,"code":"US.TME","adr":0.0257,"prev_high":10.34,"ref_close":10.3,"level":10.79,"vol20":8085435,"rank":5.8,"theme":"互联网内容与信息","why":"ADR 太低"}
+{"day":20261231,"code":"US.TPB","adr":0.0557,"prev_high":54.36,"ref_close":52.87,"level":71.52,"vol20":589034,"rank":5.84,"theme":"烟草","why":"之前没有 30% 以上的大涨"}
+{"day":20261231,"code":"US.CPNG","adr":0.0295,"prev_high":18.3,"ref_close":18.29,"level":18.56,"vol20":12352629,"rank":5.84,"theme":"互联网零售","why":"ADR 太低"}
+{"day":20261231,"code":"US.ADMA","adr":0.0318,"prev_high":13.33,"ref_close":13.14,"level":14.5,"vol20":2256070,"rank":5.84,"theme":"生物医药","why":"ADR 太低"}
+{"day":20261231,"code":"US.NMM","adr":0.0264,"prev_high":99.78,"ref_close":97.4,"level":100.6537,"vol20":139177,"rank":5.88,"theme":"海运","why":"ADR 太低"}
+{"day":20261231,"code":"US.EE","adr":0.0335,"prev_high":44.32,"ref_close":42.45,"level":44.32,"vol20":271928,"rank":5.88,"theme":"油气","why":"ADR 太低"}
+{"day":20261231,"code":"US.ADPT","adr":0.0399,"prev_high":31.29,"ref_close":31.06,"level":33.62,"vol20":1374750,"rank":5.92,"theme":"诊断与研究","why":"ADR 太低"}
+{"day":20261231,"code":"US.CACI","adr":0.0271,"prev_high":722.65,"ref_close":719.45,"level":741.525,"vol20":239578,"rank":5.96,"theme":"信息技术服务","why":"ADR 太低"}
+{"day":20261231,"code":"US.YOU","adr":0.0634,"prev_high":58.37,"ref_close":55.13,"level":66.2,"vol20":2234039,"rank":5.96,"theme":"软件","why":"回吐超过涨幅一半"}
+{"day":20261231,"code":"US.COTY","adr":0.054,"prev_high":3.44,"ref_close":3.37,"level":4.64,"vol20":6246644,"rank":5.96,"theme":"家庭和个人用品","why":"回调太深"}
+{"day":20261231,"code":"US.GGAL","adr":0.0427,"prev_high":31.77,"ref_close":31.07,"level":32.92,"vol20":1253363,"rank":6.0,"theme":"银行","why":"平台超过 2 个月"}
+{"day":20261231,"code":"US.DIS","adr":0.0161,"prev_high":134.67,"ref_close":133.12,"level":136.635,"vol20":11090462,"rank":6.0,"theme":"娱乐","why":"ADR 太低"}
