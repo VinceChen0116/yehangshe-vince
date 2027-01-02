@@ -185,12 +185,13 @@ def summary_text(trades: list[dict]) -> list[str]:
     if wide:
         for name, ts in ((f"前 {RANK_SPLIT:g}%", [t for t in bo if t not in wide]), (f"{RANK_SPLIT:g}% 以外", wide)):
             out += [x.replace(KIND_CN["breakout"], f"其中涨幅排名{name}", 1) for x in _lines(ts)]
-    ent = [t for t in trades if t["kind"] != "ep" and t["result"] == "trade" and t.get("rvol") is not None]
-    for name, ts in ((f"放量（≥ {P.bo_vol_up:g} 倍）", [t for t in ent if t["rvol"] >= P.bo_vol_up]), ("没放量", [t for t in ent if t["rvol"] < P.bo_vol_up])):
-        if ts:
-            c = [t for t in ts if t["status"] == "closed"]
-            out.append(f"突破和窄区里，进场时{name}：进场 {len(ts)} 笔，已了结 {len(c)} 笔"
-                       + (f"，赚钱 {sum(t['r'] > 0 for t in c)} 笔，平均 {sum(t['r'] for t in c) / len(c):+.2f}R" if c else "") + "。")
+    for kind in ("breakout", "narrow"):                         # 同一只可以两边都进场，合在一起会算两次
+        ent = [t for t in trades if t["kind"] == kind and t["result"] == "trade" and t.get("rvol") is not None]
+        for name, ts in ((f"放量（≥ {P.bo_vol_up:g} 倍）", [t for t in ent if t["rvol"] >= P.bo_vol_up]), ("没放量", [t for t in ent if t["rvol"] < P.bo_vol_up])):
+            if ts:
+                c = [t for t in ts if t["status"] == "closed"]
+                out.append(f"{KIND_CN[kind]}里，进场时{name}：进场 {len(ts)} 笔，已了结 {len(c)} 笔"
+                           + (f"，赚钱 {sum(t['r'] > 0 for t in c)} 笔，平均 {sum(t['r'] for t in c) / len(c):+.2f}R" if c else "") + "。")
     return out
 
 

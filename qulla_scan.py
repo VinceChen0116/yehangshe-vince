@@ -31,6 +31,7 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 import qulla_alert as qa
@@ -224,11 +225,21 @@ class Data:
         return next((n for t, n in names if t == "INDUSTRY"),
                     next((n for _, n in names if n and not any(j in n for j in junk)), ""))
 
-    def search_news(self, keyword: str, n: int) -> list[dict]:
-        """新闻接口偶尔报 −5（orchestration error），重试两次；还不行就抛出，不能当成"没有新闻"。"""
+    def names(self, codes: list[str]) -> dict[str, tuple]:
+        """{代码: (英文名, 简体名, 繁体名)}。股票池里只有简体名，英文新闻的标题对不上（麦克莫兰铜金 = Freeport-McMoRan）。"""
+        try:
+            q = qa.fetch(self.c, codes) if codes else {}
+        except (MoomooError, OSError, ValueError, KeyError) as e:
+            log.info("英文名取不到，只用中文名对新闻：%s", e)
+            q = {}
+        return {c: tuple(dict.fromkeys(n for k in ("name", "sc_name", "tc_name") if (n := q.get(c, {}).get(k)))) for c in codes}
+
+    def search_news(self, keyword: str, n: int, kind: str = "ALL") -> list[dict]:
+        """新闻接口偶尔报 −5（orchestration error），重试两次；还不行就抛出，不能当成"没有新闻"。
+        kind="POST" 只要文章和快讯：不限类型时公告会占掉名额，当天的文章反而挤不进来。"""
         for i in range(3):
             try:
-                return self.get("/api/v1.0/news/search", {"keyword": keyword, "page_size": n}).get("items") or []
+                return self.get("/api/v1.0/news/search", {"keyword": keyword, "page_size": n, "news_type": kind}).get("items") or []
             except MoomooError:
                 if i == 2:
                     raise
@@ -246,28 +257,113 @@ class Data:
                     out.append(f"{dt.datetime.fromtimestamp(t, dt.timezone.utc):%m-%d} {x.get('title') or ''}")
         return out
 
-    def headline(self, code: str, day: int) -> dict | None:
-        """EP 当天前后（前一日 16:00 – 当日收盘）的新闻标题，给人核实催化剂用。"""
+    def fresh_news(self, keyword: str, day: int) -> list[dict]:
+        """前一日 16:00 – 当日收盘的文章和快讯，新的在前。"""
         d = dt.date(day // 10000, day // 100 % 100, day % 100)
         a = et_datetime(prev_trading_day(d), "16:00").timestamp() * 1000
         z = et_datetime(d, "16:00").timestamp() * 1000
-        items = self.search_news(code, 50)
-        items = [x for x in items if a <= float(x.get("publish_time") or 0) <= z and x.get("news_type") != "NOTICE"]
+        return [x for x in self.search_news(keyword, 50, "POST")
+                if a <= float(x.get("publish_time") or 0) <= z and x.get("news_type") != "NOTICE"]
+
+    def headline(self, code: str, day: int, names=()) -> dict | None:
+        """EP 当天前后的新闻标题，给人核实催化剂用。标题里没有这家公司名字或代码的不算它的。"""
+        tick = code.split(".", 1)[-1]
+        items = [x for x in self.fresh_news(code, day) if mentions(x, tick, names)]
+        if all(noise(x) for x in items) and len(tick) >= 3:      # 有些英文标题只写代码，按 US.X 搜不到
+            items += [x for x in self.fresh_news(tick, day) if mentions(x, tick, names)]
         if not items:
             return None
-        noise = lambda i: bool(NOISE.search(i.get("title") or ""))   # noqa: E731
         x = min(items, key=lambda i: (noise(i), i.get("news_type") == "FLASH"))
         return {"title": x.get("title", ""), "url": x.get("url", ""), "source": x.get("source", ""), "noise": noise(x)}
 
+    def sector_headline(self, industry: str, codes: list[str], day: int) -> dict | None:
+        """整个行业的消息：标题要有行业名，正文要标了 codes 里的股票；标得多的优先，再取最早的。"""
+        for kw in dict.fromkeys((industry, theme(industry))):
+            items = [(len(tagged(x) & {c.split(".", 1)[-1] for c in codes}), x) for x in self.fresh_news(kw, day)
+                     if kw in (x.get("title") or "") and not noise(x)]
+            if items := [(n, x) for n, x in items if n]:
+                x = min(items, key=lambda i: (-i[0], float(i[1]["publish_time"])))[1]
+                return {"title": x.get("title", ""), "url": x.get("url", ""), "source": x.get("source", ""), "noise": False, "sector": industry}
+        return None
 
-NOISE = re.compile(r"美股(收盘|盘前|开盘|异动|早报|晚报)|隔夜美股|收评|成交额\s*TOP|期权(聚焦|异动)|盘[前中后]异动|option alert", re.I)   # 行情播报，没说为什么涨
+
+NOISE = re.compile(r"美股(收盘|盘前|开盘|异动|早报|晚报)|隔夜美股|收评|成交额\s*TOP|期权(聚焦|异动)|盘[前中后]异动|option alert"
+                   r"|活动股票|(?:stock|market|premarket|biggest) movers|stock market today"                                  # 行情播报，没说为什么涨
+                   r"|here['’]s why|why (?:is|are) .{0,60}(?:stock|shares)|what['’]s going on|on pace for (?:the )?(?:largest|biggest|best)"
+                   r"|ex-dividend|除[权權]除息|派股息|配当金"                                                                    # 例行公告，不会让股价跳空
+                   r"|insiders?\b.{0,40}\b(?:sell|sells|sold|sales)|\b(?:sell|sells|sold|sales)\b.{0,60}\binsiders?", re.I)
+
+
+def noise(x: dict) -> bool:
+    return bool(NOISE.search(x.get("title") or ""))
+
+
+def tagged(x: dict) -> set[str]:
+    """新闻正文里标了哪些美股，例 {"FCX", "SCCO"}。"""
+    return set(re.findall(r'stocksymbol="([A-Z][A-Z.\-]*)\.US"', x.get("content") or ""))
+
+
+def short_name(name: str) -> str:
+    return re.sub(r"(?i)[\s,]+(inc|corp|corporation|ltd|limited|lp|plc|co|holdings?|group|technologies|therapeutics)\.?(?=\s|$)", "", name).strip()
+
+
+def mentions(x: dict, tick: str, names) -> bool:
+    """标题里有没有这家公司：代码或名字。两个字母以内的代码太容易撞词（SA 是很多公司名的后缀），要写成 (SA) / SA.US 才算；
+    三个字母以上在英文标题里可以直接写，但正文标了别的股票、没标它的不算；中文标题里的裸代码不算（HBM 多半说的是内存）。"""
+    plain = lambda t: "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))   # noqa: E731   全角 → 半角，é → e
+    title, t = plain(x.get("title") or ""), re.escape(tick)
+    if re.search(rf"[(:]\s*{t}\s*\)|\${t}(?![A-Za-z0-9])|(?<![A-Za-z0-9]){t}\.US(?![A-Za-z0-9])", title):
+        return True
+    for n in (short_name(plain(n)) for n in names):
+        if n.isascii():
+            hit = len(n) >= 3 and re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])", title, re.I)
+            if hit and not hit.group()[0].islower():            # 公司名首字母大写，普通单词不算
+                return True
+        elif len(n) >= 2 and n in title:
+            return True
+    return (len(tick) >= 3 and not re.search("[\u3040-\u30ff\u4e00-\u9fff]", title) and bool(re.search(rf"(?<![A-Za-z0-9.]){t}(?![A-Za-z0-9])", title))
+            and not (tagged(x) and tick not in tagged(x)))
+
+
+SECTOR_MIN = 3        # 同一行业一起跳空多少只，才按行业名再搜一次新闻
+
+
+def unexplained(r: dict) -> bool:
+    return not r["catalyst"] and (not r["news"] or r["news"]["noise"])
+
+
+def fill_sector_news(data: Data, rows: list[dict], day: int) -> None:
+    """同一行业 ≥ SECTOR_MIN 只一起跳空，多半是行业消息（例：2026-12-30 美国宣布精炼铜关税，FCX、TGB、IE），按公司搜不到。
+    只补给自己没有消息的；接口出错的不补，因为并购也没查到。"""
+    by = collections.defaultdict(list)
+    for r in rows:
+        if r["industry"]:
+            by[r["industry"]].append(r)
+    for ind, g in by.items():
+        need = [r for r in g if unexplained(r) and not r.get("news_error")]
+        if len(g) < SECTOR_MIN or not need:
+            continue
+        try:
+            news = data.sector_headline(ind, [r["code"] for r in g], day)
+        except (MoomooError, OSError, ValueError, KeyError) as e:
+            log.info("%s 行业新闻取不到：%s", ind, e)
+            continue
+        for r in need if news else []:
+            r["news"] = news
+
+
+def sector_note(r: dict, rows: list[dict]) -> list[str]:
+    if not (r["news"] or {}).get("sector"):
+        return []
+    g = [x["code"].split(".", 1)[-1] for x in rows if x["industry"] == r["industry"]]
+    return [f"消息是整个行业的（{r['industry']}，{'、'.join(g)} 一起跳空），是不是直接受益要自己核实"]
 
 
 def takeover(code: str, name: str, titles: list[str]) -> tuple[str, str] | None:
     """新闻标题里它是不是被收购方：("target", 标题) / 只是提到并购 ("mention", 标题) / None。
     现金收购会让价格钉死，detect 能拦；换股收购的股价跟着收购方走，振幅还在，只能靠新闻（例：2026-11 CrowdStrike 换股收购 ZS）。"""
     tick = re.escape(code.split(".", 1)[-1])
-    short = re.sub(r"(?i)[\s,]+(inc|corp|corporation|ltd|limited|lp|plc|co|holdings?|group|technologies|therapeutics)\.?(?=\s|$)", "", name).strip()
+    short = short_name(name)
     who = rf"(?:{re.escape(short)}|{tick}\.US|[(（]{tick}[)）])" if len(short) >= 2 else rf"(?:{tick}\.US|[(（]{tick}[)）])"
     target = re.compile(rf"收购\s*{who}(?![^，。；]{{0,12}}(?:股份|股权|万股))"
                         rf"|(?:to acquire|acquires?|acquiring|acquisition of|to buy|merger of|takeover of)\s+{who}"
@@ -493,6 +589,7 @@ def scan(data: Data, setups=SETUPS, top_pct: float = TOP_PCT, watch: list[str] =
 def enrich(data: Data, picks: list[dict]) -> None:
     """财报日 / 行业 / EP 新闻。只查入选的；任何一项失败都只是留空。"""
     ind = data.industries(sorted({x["code"] for x in picks}))
+    names = data.names(sorted({x["code"] for x in picks if x["hit"].setup == "ep"}))
 
     def one(x):
         code, h = x["code"], x["hit"]
@@ -519,14 +616,11 @@ def enrich(data: Data, picks: list[dict]) -> None:
             if x["catalyst"] and (not grow or min(grow) < 0.4):
                 h.notes.append("原文要求财报 EP 有中高双位数以上的盈利和营收增长，这只不够或没数据")
             try:
-                x["news"] = data.headline(code, h.metrics["ep_date"])
+                x["news"] = data.headline(code, h.metrics["ep_date"], (*names[code], x["name"]))
             except (MoomooError, OSError, ValueError, KeyError) as e:
                 log.info("%s 新闻取不到：%s", code, e)
-                x["news"] = None
+                x["news"], x["news_error"] = None, True
                 h.notes.append("新闻接口出错，催化剂没查到，自己搜")
-            else:
-                if not x["catalyst"] and (not x["news"] or x["news"]["noise"]):
-                    h.notes.append(f"{'只有行情播报' if x['news'] else '没查到财报或新闻'}，不知道为什么跳空，按原文不算 EP，先别碰")
         elif h.setup == "breakout":
             days = (dt.date.fromisoformat(x["next_earnings"]) - dt.date.fromisoformat(iso(h.date))).days if x["next_earnings"] else None
             if days is None:
@@ -542,6 +636,16 @@ def enrich(data: Data, picks: list[dict]) -> None:
                 h.notes.append(f"当天已涨 {pct(x['chg1'], 1)}，超过 ADR {pct(a, 1)}，他一般不追")
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(one, picks))
+    by = collections.defaultdict(list)
+    for x in picks:
+        if x["hit"].setup == "ep":
+            by[x["hit"].metrics["ep_date"]].append(x)
+    for day, rows in by.items():
+        fill_sector_news(data, rows, day)
+        for x in rows:
+            x["hit"].notes += sector_note(x, rows)
+            if unexplained(x) and not x.get("news_error"):
+                x["hit"].notes.append(f"{'只有行情播报' if x['news'] else '没查到财报或新闻'}，不知道为什么跳空，按原文不算 EP，先别碰")
 
 
 def guess_next_earnings(days: list[str], today: str) -> str | None:
@@ -585,49 +689,60 @@ def premarket(data: Data) -> list[dict]:
                            "pm_vol_ratio": vol / adv if adv else 0.0, "pm_turnover": float(x["pre_market_turnover"]),
                            "prior_3m": u["chg63"], "eps_growth": u["eps_growth"], "rev_growth": u["rev_growth"]}
     bars = data.bars_many(sorted(rows))
-    ind = data.industries(sorted(rows))
+    ind, names = data.industries(sorted(rows)), data.names(sorted(rows))
     day = int(f"{data.now.date():%Y%m%d}")
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda r: premarket_check(data, r, bars.get(r["code"]) or [], ind[r["code"]], day), rows.values()))
+        list(ex.map(lambda r: premarket_check(data, r, bars.get(r["code"]) or [], ind[r["code"]], day, names[r["code"]]), rows.values()))
+    premarket_judge(data, list(rows.values()), day)
     return sorted(rows.values(), key=lambda r: (not r["worth"], -r["pm_vol_ratio"]))
 
 
-def premarket_check(data: Data, r: dict, bars: list[Bar], industry: str, day: int) -> None:
-    """补上 ADR、板块、催化剂；说不清为什么跳空的、正在被收购的不列入"值得看"。"""
-    r.update(notes=[], worth=True, catalyst="", news=None, theme=theme(industry), adr=qs.adr(bars) if len(bars) > qs.P.adr_len else None,
-             ref_day=bars[-1].date if bars else None, ref_close=bars[-1].c if bars else None)
+def premarket_check(data: Data, r: dict, bars: list[Bar], industry: str, day: int, names=()) -> None:
+    """补上 ADR、板块，查这只自己的催化剂和并购。"""
+    r.update(notes=[], worth=True, catalyst="", news=None, deal=None, news_error=False, industry=industry, theme=theme(industry),
+             adr=qs.adr(bars) if len(bars) > qs.P.adr_len else None, ref_day=bars[-1].date if bars else None, ref_close=bars[-1].c if bars else None)
     try:
         if str(dt.date(day // 10000, day // 100 % 100, day % 100)) in data.earnings_days(r["code"]):
             r["catalyst"] = "财报"
     except (MoomooError, OSError, ValueError, KeyError) as e:
         log.info("%s 财报日取不到：%s", r["code"], e)
     try:
-        r["news"] = data.headline(r["code"], day)
-        deal = takeover(r["code"], r["name"], data.deal_titles(r["code"], r["name"], day))
+        r["news"] = data.headline(r["code"], day, (*names, r["name"]))
+        r["deal"] = takeover(r["code"], r["name"], data.deal_titles(r["code"], r["name"], day))
     except (MoomooError, OSError, ValueError, KeyError) as e:
         log.info("%s 新闻取不到：%s", r["code"], e)
-        r["worth"] = False
-        r["notes"].append("新闻接口出错，催化剂和并购都没查到，自己搜")
-        return
-    if deal and deal[0] == "target":
-        r["worth"] = False
-        r["notes"].append(f"正在被收购，不是 EP：{deal[1][:70]}")
-    elif deal:
-        r["notes"].append(f"新闻提到并购，先核实：{deal[1][:70]}")
-    if not r["catalyst"] and (not r["news"] or r["news"]["noise"]):
-        r["worth"] = False
-        r["notes"].append(f"只有行情播报，没说为什么跳空（{r['news']['title'][:60]}）" if r["news"] else "没查到财报或新闻，不知道为什么跳空")
-    if not bars:
-        r["worth"] = False
-        r["notes"].append("日线没拿到，算不出 ADR")
-    if r["prior_3m"] is not None and r["prior_3m"] > qs.P.ep_quiet_rally:
-        r["notes"].append("之前 3 个月已经涨过一段，惊喜程度打折")
+        r["news_error"] = True
+
+
+def premarket_judge(data: Data, rows: list[dict], day: int) -> None:
+    """说不清为什么跳空的、正在被收购的不列入"值得看"。要等全部查完，才看得出是不是整个行业一起跳空。"""
+    fill_sector_news(data, rows, day)
+    for r in rows:
+        if r["news_error"]:
+            r["worth"] = False
+            r["notes"].append("新闻接口出错，催化剂和并购都没查到，自己搜")
+            continue
+        if r["deal"] and r["deal"][0] == "target":
+            r["worth"] = False
+            r["notes"].append(f"正在被收购，不是 EP：{r['deal'][1][:70]}")
+        elif r["deal"]:
+            r["notes"].append(f"新闻提到并购，先核实：{r['deal'][1][:70]}")
+        if unexplained(r):
+            r["worth"] = False
+            r["notes"].append(f"只有行情播报，没说为什么跳空（{r['news']['title'][:60]}）" if r["news"] else "没查到财报或新闻，不知道为什么跳空")
+        r["notes"] += sector_note(r, rows)
+        if r["ref_day"] is None:
+            r["worth"] = False
+            r["notes"].append("日线没拿到，算不出 ADR")
+        if r["prior_3m"] is not None and r["prior_3m"] > qs.P.ep_quiet_rally:
+            r["notes"].append("之前 3 个月已经涨过一段，惊喜程度打折")
 
 
 def premarket_history(rows: list[dict], day: int) -> list[dict]:
     """盘前名单 → 留底。没有候选也记一行空的，免得分不清"没有"和"没跑"。"""
     keep = ("code", "gap", "price", "pm_vol_ratio", "prior_3m", "eps_growth", "rev_growth", "catalyst", "theme", "adr", "ref_day", "ref_close", "worth")
-    out = [{"day": day, "src": "premarket", **{k: r[k] for k in keep}, "level": None, "news": (r["news"] or {}).get("title", "")} for r in rows]
+    out = [{"day": day, "src": "premarket", **{k: r[k] for k in keep}, "level": None, "news": (r["news"] or {}).get("title", ""),
+            "sector": (r["news"] or {}).get("sector", "")} for r in rows]
     return out or [{"day": day, "src": "premarket", "code": "", "worth": False}]
 
 

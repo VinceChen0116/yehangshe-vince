@@ -167,7 +167,9 @@ class Narrow(unittest.TestCase):
             (t,), _ = run([ready(code=code)], self.BARS, b5(v), data_day=20270121)
             self.assertAlmostEqual(t["rvol"], 3 * v / (1000 * qh.day_share(15)), 2)
             out.append(t)
-        self.assertEqual(qh.summary_text(out)[1:], ["突破和窄区里，进场时放量（≥ 1.5 倍）：进场 1 笔，已了结 0 笔。", "突破和窄区里，进场时没放量：进场 1 笔，已了结 0 笔。"])
+        self.assertEqual(qh.summary_text(out)[1:], ["突破里，进场时放量（≥ 1.5 倍）：进场 1 笔，已了结 0 笔。", "突破里，进场时没放量：进场 1 笔，已了结 0 笔。"])
+        both = [{**t, "kind": k, "status": "closed", "r": -1.0} for t in out[:1] for k in ("breakout", "narrow")]      # 同一只两边都进场：各算各的
+        self.assertEqual(qh.summary_text(both)[2:], [f"{k}里，进场时放量（≥ 1.5 倍）：进场 1 笔，已了结 1 笔，赚钱 0 笔，平均 -1.00R。" for k in ("突破", "窄区突破")])
         self.assertIsNone(run([ready()], self.BARS, b5(10)[:42], data_day=20270121)[0][0]["rvol"])   # 半日市没有对照
 
 
@@ -191,6 +193,7 @@ class Hints(unittest.TestCase):
     def notes(self, closes: tuple, earnings: list[str]) -> list[str]:
         class D:
             def industries(self, codes): return {c: "软件基础设施" for c in codes}
+            def names(self, codes): return {c: () for c in codes}
             def earnings_days(self, code): return earnings
             def deal_titles(self, *a): return []
         h = Hit("breakout", "ready", 1.0, 20261228, {"adr": 0.05}, [])
@@ -209,31 +212,102 @@ class Hints(unittest.TestCase):
     def test_far_guess_means_missing_records(self):
         self.assertIsNone(scan.guess_next_earnings(["2026-08-04"], "2026-12-28"))     # 刚上市：漏了一季，不能写成明年 8 月
 
-    def test_premarket_check(self):
+    def premarket(self, rows):
+        """rows：[(代码, 行业, 自己的新闻, 并购标题)]；行业新闻固定有一条铜的。"""
         class D:
-            def __init__(self, news, titles): self.news, self.titles = news, titles
+            calls = []
             def earnings_days(self, code): return []
-            def headline(self, code, day): return self.news
-            def deal_titles(self, *a): return self.titles
-        def go(news, titles=()):
-            r = {"code": "US.ZS", "name": "Zscaler", "prior_3m": 0.0}
-            scan.premarket_check(D(news, list(titles)), r, flat(30), "软件基础设施", 20270131)
-            return r
-        self.assertTrue(go({"title": "盈利大超预期", "noise": False})["worth"])
-        self.assertFalse(go(None)["worth"])
-        self.assertFalse(go({"title": "美股收盘", "noise": True})["worth"])
-        self.assertFalse(go({"title": "x", "noise": False}, ["Capital One to Acquire Zscaler in All-Cash Deal"])["worth"])
+            def headline(self, code, day, names=()):
+                n = news[code]
+                if n == "error":
+                    raise OSError("x")
+                return n
+            def deal_titles(self, code, *a): return deals[code]
+            def sector_headline(self, ind, codes, day):
+                self.calls.append((ind, codes))
+                return {"title": "美国上调精炼铜进口关税", "noise": False, "sector": ind} if ind == "铜" else None
+        news, deals = {c: n for c, _, n, _ in rows}, {c: t for c, _, _, t in rows}
+        d, out = D(), [{"code": c, "name": "Zscaler", "prior_3m": 0.0} for c, *_ in rows]
+        for r, (_, ind, _, _) in zip(out, rows):
+            scan.premarket_check(d, r, flat(30), ind, 20270131)
+        scan.premarket_judge(d, out, 20270131)
+        return out, d.calls
+
+    def test_premarket_check(self):
+        go = lambda news, titles=(): self.premarket([("US.ZS", "软件基础设施", news, list(titles))])[0][0]["worth"]   # noqa: E731
+        self.assertTrue(go({"title": "盈利大超预期", "noise": False}))
+        self.assertFalse(go(None))
+        self.assertFalse(go("error"))
+        self.assertFalse(go({"title": "美股收盘", "noise": True}))
+        self.assertFalse(go({"title": "x", "noise": False}, ["Capital One to Acquire Zscaler in All-Cash Deal"]))
+
+    def test_sector_news(self):
+        """2026-12-31：FCX、TGB、IE 因为精炼铜关税一起跳空，按公司搜都搜不到。"""
+        own = {"title": "Ivanhoe Electric 获批", "noise": False}
+        rows, calls = self.premarket([("US.FCX", "铜", None, []), ("US.TGB", "铜", {"title": "美股异动", "noise": True}, []), ("US.IE", "铜", own, []),
+                                      ("US.BAD", "铜", "error", []), ("US.X", "黄金", None, []), ("US.DEAL", "铜", None, ["X to Acquire Zscaler in All-Cash Deal"])])
+        self.assertEqual([(r["code"][3:], r["worth"]) for r in rows], [("FCX", True), ("TGB", True), ("IE", True), ("BAD", False), ("X", False), ("DEAL", False)])
+        self.assertEqual((calls[-1][0], len(calls)), ("铜", 1))                         # 黄金只有一只，不搜
+        self.assertIn("消息是整个行业的（铜，FCX、TGB、IE", rows[0]["notes"][0])
+        self.assertEqual((rows[2]["news"], rows[2]["notes"]), (own, []))                # 自己有消息的不换
+        keep = [{**r, "gap": 0.1, "price": 1, "pm_vol_ratio": 0.1, "eps_growth": None, "rev_growth": None} for r in rows]
+        self.assertEqual([r["sector"] for r in scan.premarket_history(keep, 20270131)], ["铜", "铜", "", "", "", "铜"])
+        rows, calls = self.premarket([("US.FCX", "铜", None, []), ("US.TGB", "铜", None, [])])
+        self.assertEqual(([r["worth"] for r in rows], calls), ([False, False], []))     # 不到 3 只不算行业消息
+
+    def test_sector_news_after_close(self):
+        """收盘名单也一样，按跳空那天分组：不同天的不算一起跳空。"""
+        class D:
+            def industries(self, codes): return {c: "铜" for c in codes}
+            def names(self, codes): return {c: () for c in codes}
+            def earnings_days(self, code): return []
+            def deal_titles(self, *a): return []
+            def headline(self, code, day, names): return None if code in names else {"title": "英文名取不到时也要用中文名去对", "noise": False}
+            def sector_headline(self, ind, codes, day): return {"title": "精炼铜关税", "noise": False, "sector": ind}
+        pk = lambda c, d: {"code": c, "name": c, "bars": [], "hit": Hit("ep", "new", 1.0, 20261231, {"ep_date": d, "eps_growth": None, "rev_growth": None}, [])}   # noqa: E731
+        xs = [pk("US.A", 20261231), pk("US.B", 20261231), pk("US.C", 20261231), pk("US.D", 20261230)]
+        scan.enrich(D(), xs)
+        self.assertEqual([(x["news"] or {}).get("title") for x in xs], ["精炼铜关税"] * 3 + [None])
+        self.assertEqual([x["hit"].notes[-1][:8] for x in xs], ["消息是整个行业的"] * 3 + ["没查到财报或新闻"])
+
+    def test_sector_headline_needs_a_tagged_stock(self):
+        d, t = scan.Data.__new__(scan.Data), et_datetime(dt.date(2026, 12, 30), "21:00").timestamp() * 1000
+        tag = lambda *c: "".join(f'<a stocksymbol="{x}.US" href="">x</a>' for x in c)   # noqa: E731
+        items = [("铜价大涨", "", 0), ("美国上调精炼铜进口关税", tag("FCX", "SCCO", ".DJI"), 2), ("铜矿股疯涨", tag("FCX"), 9), ("关税落地", tag("FCX", "TGB"), 1),
+                 ("美股异动 | 铜矿股普涨", tag("FCX", "TGB"), 1)]
+        d.search_news = lambda kw, n, kind="ALL": [{"title": a, "content": b, "news_type": "FLASH", "publish_time": t + c} for a, b, c in items]
+        x = d.sector_headline("铜", ["US.FCX", "US.TGB", "US.IE"], 20261231)
+        self.assertEqual((x["title"], x["sector"], x["noise"]), ("美国上调精炼铜进口关税", "铜", False))
+        self.assertIsNone(d.sector_headline("铜", ["US.HBM", "US.TGBX", "US.IE"], 20261231))      # 没标到这几只就当没有
+
+    def test_mentions(self):
+        """都是 2026-12 的真实标题。"""
+        tag = lambda *c: "".join(f'<a stocksymbol="{x}.US">' for x in c)   # noqa: E731
+        for want, tick, names, title, body in (
+                (False, "SA", ("Seabridge Gold",), "LOCALIZA RENT A CAR SA SPON ADR EA REPR 1 ORD BRL0.00は2027年1月4日に1株特別配当金を支払う予定", tag("LZRFY")),
+                (True, "SA", ("Seabridge Gold",), "Seabridge Gold股价周三为何飙升？", ""),
+                (True, "FCX", ("Freeport-McMoRan", "麦克莫兰铜金"), "Freeport-McMoRan Up Nearly 14%, on Pace for Largest Percent Increase Since April 2025", ""),
+                (True, "FCX", ("Freeport-McMoRan", "麦克莫兰铜金"), "麦克莫兰铜金 | 8-K：重大事件", ""),
+                (True, "AMD", ("Advanced Micro Devices",), "AMD Raises Guidance", ""), (False, "AMD", ("Advanced Micro Devices",), "AMD Raises Guidance", tag("NVDA")),
+                (False, "HBM", ("Hudbay Minerals",), "韩国龙仁市长：龙仁生产的HBM将在10月左右出口全球", ""),
+                (True, "JEM", ("x",), "707 Cayman Holdings（纳斯达克：JEM）与Lingcrest Ltd.签署非约束性", ""),
+                (True, "IE", ("Ivanhoe Electric",), "艾芬豪电气(IE.US)手中美国最顶级新铜矿成“香饽饽”", ""),
+                (False, "GAP", ("Gap",), "Mind the gap: futures slide", ""), (True, "GAP", ("Gap",), "Gap raises outlook", "")):
+            self.assertEqual(scan.mentions({"title": title, "content": body}, tick, names), want, title)
 
     def test_headline_skips_market_recaps(self):
         day, d = dt.date(2026, 12, 28), scan.Data.__new__(scan.Data)
         t = et_datetime(day, "08:00").timestamp() * 1000
-        recap = ["美股收盘 | 三大指数集体收跌；USAR升逾13%", "USA Rare Earth期权聚焦：12月28日成交23.03万张", "USA Rare Earth Option Alert: Mar 19 $14 Calls",
-                 "成交额TOP20｜英伟达尾盘转涨", "美股异动 | 稀土概念股普涨"]
+        recap = ["美股收盘 | 三大指数集体收跌；USA Rare Earth升逾13%", "USA Rare Earth期权聚焦：12月28日成交23.03万张", "USA Rare Earth Option Alert: Mar 19 $14 Calls",
+                 "成交额TOP20｜英伟达尾盘转涨", "美股异动 | 稀土概念股普涨", "Biggest Stock Movers Monday: USAR", "Why Is USA Rare Earth (USAR) Stock Up Today?",
+                 "USA Rare Earth Up Nearly 14%, on Pace for Largest Percent Increase", "USA Rare Earth To Go Ex-Dividend", "US$856k Of Sales By USA Rare Earth Insiders"]
         items = [{"title": x, "news_type": "POST", "publish_time": t} for x in recap]
-        d.search_news = lambda kw, n: items
-        self.assertTrue(d.headline("US.USAR", 20261228)["noise"])
+        d.search_news = lambda kw, n, kind="ALL": items if kind == "POST" else []      # 不限类型时公告会把文章挤掉
+        go = lambda: d.headline("US.USAR", 20261228, ("USA Rare Earth",))   # noqa: E731
+        self.assertTrue(go()["noise"])
+        self.assertIsNone(d.headline("US.ZZZZ", 20261228, ("别的公司",)))                # 都不是它的新闻
         items.append({"title": "USA Rare Earth 获国防部 5 亿美元合同", "news_type": "FLASH", "publish_time": t})
-        self.assertEqual((d.headline("US.USAR", 20261228)["title"], d.headline("US.USAR", 20261228)["noise"]), (items[-1]["title"], False))
+        self.assertEqual((go()["title"], go()["noise"]), (items[-1]["title"], False))
 
     def test_report_sections(self):
         """同一份结果在 md 和网页数据里都要有后续表现；第一天还没有结果时也不能出错。"""
